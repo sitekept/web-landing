@@ -101,6 +101,8 @@ interface BlogPostingJsonLdProps {
   updatedAt: string;
   author: string;
   locale: string;
+  /** Sources externes citées dans l'article (propriété `citation`). */
+  citations?: { label: string; url: string }[];
 }
 
 /**
@@ -116,6 +118,7 @@ export function BlogPostingJsonLd({
   updatedAt,
   author,
   locale,
+  citations,
 }: BlogPostingJsonLdProps) {
   const url = absoluteUrl(path);
 
@@ -133,6 +136,15 @@ export function BlogPostingJsonLd({
     author: { "@type": "Organization", name: author, url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#organization` },
     image: `${SITE_URL}/opengraph-image`,
+    ...(citations?.length
+      ? {
+          citation: citations.map((source) => ({
+            "@type": "CreativeWork",
+            name: source.label,
+            url: source.url,
+          })),
+        }
+      : {}),
   };
 
   return (

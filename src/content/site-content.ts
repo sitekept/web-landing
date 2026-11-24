@@ -78,6 +78,26 @@ export interface BlogPost {
   sections: BlogSection[];
   ctaTitle: LocalizedText;
   ctaDescription: LocalizedText;
+  /**
+   * Sources externes citées dans le corps de l'article. Affichées en fin
+   * d'article et reprises dans `citation` du JSON-LD BlogPosting. Seulement
+   * des pages réellement consultées, chacune utilisée dans le texte.
+   */
+  sources?: BlogSource[];
+  /** Liens internes affichés en fin d'article (chemins FR, localisés au rendu). */
+  relatedLinks?: BlogRelatedLink[];
+}
+
+export interface BlogSource {
+  /** Titre de la page et éditeur, tels qu'affichés. */
+  label: string;
+  url: string;
+}
+
+export interface BlogRelatedLink {
+  /** Chemin FR, passé par `linkLocalizer` pour la version anglaise. */
+  href: string;
+  label: LocalizedText;
 }
 
 export interface HomeContent {
@@ -2092,6 +2112,240 @@ export const blogPosts: BlogPost[] = [
       fr: "Chaque site que nous livrons part avec ces vérifications faites : structure, canonical, sitemap, données structurées et performance. Ce que nous ne promettons pas, c'est une position — personne ne la contrôle.",
       en: "Every website we deliver comes with these checks done: structure, canonical tags, sitemap, structured data and performance. What we don't promise is a ranking position — no one controls that.",
     },
+  },
+  {
+    slug: "site-restaurant-menu-prix-allergenes",
+    enSlug: "restaurant-website-menu-prices-allergens",
+    publishedAt: "2026-11-25",
+    updatedAt: "2026-11-25",
+    author: "Équipe Sitekept",
+    category: {
+      fr: "Métiers",
+      en: "Trades",
+    },
+    title: {
+      fr: "Site de restaurant : menu, prix et allergènes, ce que la réglementation impose vraiment",
+      en: "Restaurant website: menu, prices and allergens, what the rules actually require in France",
+    },
+    excerpt: {
+      fr: "Allergènes, prix, commande en ligne : ce que les règles françaises et européennes imposent au site d'un restaurant, et ce qu'elles n'imposent pas.",
+      en: "Allergens, prices, online ordering: what French and EU rules require from a restaurant website, and what they don't.",
+    },
+    seoTitle: {
+      fr: "Restaurant : menu, prix et allergènes en ligne | Sitekept",
+      en: "Restaurant website: menu, prices, allergens | Sitekept",
+    },
+    seoDescription: {
+      fr: "Les 14 allergènes, l'affichage des prix, la commande en ligne : ce que la réglementation impose au site d'un restaurant en France, et ses limites.",
+      en: "The 14 allergens, price display, online ordering: what French and EU rules require from a restaurant website, and what they leave up to you.",
+    },
+    intro: {
+      fr: "Un client allergique aux fruits à coque consulte votre carte sur son téléphone avant de réserver. Ce qu'il lit sur votre site, il le tient pour vrai. Pourtant, ce que la réglementation exige en ligne n'est pas toujours clair : faut-il publier ses prix, ses allergènes, sa carte complète ? Que change la commande en ligne ? Cet article fait le point sur les textes français et européens, sans jargon, en distinguant ce qui est obligatoire de ce qui relève du bon sens. Il ne remplace pas un avis juridique : pour un cas précis, la DGCCRF et la DDPP de votre département restent les interlocuteurs compétents.",
+      en: "A guest with a tree nut allergy checks your menu on their phone before booking a table. Whatever your website says, they will take at face value. Yet what the rules actually require online is not always obvious: do you have to publish prices, allergens, the full menu? What changes once you take orders online? This article walks through the French and EU rules that apply to restaurants operating in France, in plain language, separating what is mandatory from what is simply good practice. It is not legal advice: for a specific situation, the French consumer protection authorities (the DGCCRF and your local DDPP) are the right people to ask.",
+    },
+    sections: [
+      {
+        id: "regle-europeenne-14-allergenes",
+        title: {
+          fr: "La base : le règlement européen INCO et ses 14 allergènes",
+          en: "The starting point: the EU food information regulation and its 14 allergens",
+        },
+        paragraphs: {
+          fr: [
+            "Tout part du règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires, dit règlement « INCO », applicable depuis le 13 décembre 2014. Son article 9 range parmi les mentions obligatoires tout ingrédient ou auxiliaire technologique énuméré à son annexe II, c'est-à-dire les substances qui provoquent des allergies ou des intolérances.",
+            "Un restaurant est bien concerné. Le règlement définit la « collectivité » comme tout établissement, « tel qu'un restaurant », où des denrées prêtes à être consommées sont préparées dans un cadre professionnel. Et pour les denrées non préemballées, ce qui est le cas d'un plat servi à table, l'article 44 du règlement est clair : l'indication des allergènes est obligatoire, alors que les autres mentions (liste complète des ingrédients, valeurs nutritionnelles…) ne le sont pas, sauf si un État membre l'exige. Le même article laisse chaque pays fixer la manière dont l'information est donnée.",
+            "La liste de l'annexe II est limitative. Les 14 allergènes à connaître sont les suivants.",
+          ],
+          en: [
+            "Everything starts with Regulation (EU) No 1169/2011 on the provision of food information to consumers, usually called the FIC regulation (or “INCO” in France), which has applied since 13 December 2014. Article 9 lists among the mandatory particulars any ingredient or processing aid listed in Annex II, which is the list of substances causing allergies or intolerances.",
+            "Restaurants are squarely in scope. The regulation defines a “mass caterer” as any establishment, explicitly including a restaurant, where food ready for consumption by the final consumer is prepared as part of a business. For non-prepacked food, which covers a dish served at the table, Article 44 is straightforward: allergen information is mandatory, while the other particulars (full ingredient list, nutrition declaration and so on) are not, unless a member state decides otherwise. The same article lets each country set the practical means of providing the information.",
+            "The Annex II list is exhaustive. These are the 14 allergens to know.",
+          ],
+        },
+        bullets: {
+          fr: [
+            "Céréales contenant du gluten",
+            "Crustacés",
+            "Œufs",
+            "Poissons",
+            "Arachides",
+            "Soja",
+            "Lait",
+            "Fruits à coque",
+            "Céleri",
+            "Moutarde",
+            "Graines de sésame",
+            "Anhydride sulfureux et sulfites (au-delà de 10 mg/kg ou 10 mg/l)",
+            "Lupin",
+            "Mollusques",
+          ],
+          en: [
+            "Cereals containing gluten",
+            "Crustaceans",
+            "Eggs",
+            "Fish",
+            "Peanuts",
+            "Soybeans",
+            "Milk",
+            "Tree nuts",
+            "Celery",
+            "Mustard",
+            "Sesame seeds",
+            "Sulphur dioxide and sulphites (above 10 mg/kg or 10 mg/litre)",
+            "Lupin",
+            "Molluscs",
+          ],
+        },
+      },
+      {
+        id: "en-salle-ce-que-la-france-impose",
+        title: {
+          fr: "En salle : ce que la France impose depuis 2015",
+          en: "In the dining room: the French rules since 2015",
+        },
+        paragraphs: {
+          fr: [
+            "La France a précisé les modalités par le décret n° 2015-447 du 17 avril 2015 relatif à l'information des consommateurs sur les allergènes et les denrées alimentaires non préemballées, entré en vigueur le 1er juillet 2015. Pour les lieux où sont proposés des repas à consommer sur place, le décret exige une information écrite, lisible et visible depuis les endroits où le public est admis. Deux options sont possibles : afficher directement les allergènes, ou afficher la manière dont le client peut les consulter. Dans ce second cas, le client doit pouvoir accéder « directement et librement » à une information disponible par écrit. Aujourd'hui, ces règles figurent aux articles R412-12 à R412-16 du Code de la consommation.",
+            "Concrètement, la fiche « Quels allergènes doivent être mentionnés sur un produit alimentaire ? » de Service Public Entreprendre cite comme supports possibles une ardoise, un cahier répertoriant les allergènes des plats servis ou une mention sur la carte. Elle précise aussi qu'il faut nommer les allergènes sans code : on écrit « lécithine de soja », pas « E 322 ». Une réponse orale du serveur ne suffit donc pas à elle seule : l'écrit est la règle.",
+            "Le même décret prévoit que chaque livraison de denrées à un établissement de restauration est accompagnée d'un document indiquant ces allergènes. C'est utile à retenir : votre information client dépend aussi de ce que vos fournisseurs vous transmettent, et elle doit suivre quand vous changez de produit.",
+          ],
+          en: [
+            "France set out the practical rules in Decree No 2015-447 of 17 April 2015 on consumer information about allergens and non-prepacked food, in force since 1 July 2015. Wherever meals are served for consumption on the premises, the decree requires written information, legible and visible from the areas open to the public. There are two options: display the allergen information itself, or display how customers can access it. In the second case, customers must be able to consult written information directly and freely. Today, these rules sit in Articles R412-12 to R412-16 of the French Consumer Code.",
+            "In practice, the French government's business portal (Service Public Entreprendre) gives examples such as a chalkboard, a binder listing the allergens in each dish, or a note on the menu. It also states that allergens must be named in full rather than coded: “soy lecithin”, not “E 322”. A server's verbal answer is therefore not enough on its own; written information is the baseline.",
+            "The same decree requires every food delivery to a restaurant to come with a document stating these allergens. Worth remembering: what you tell guests depends on what your suppliers tell you, and it has to change when a product or supplier changes.",
+          ],
+        },
+      },
+      {
+        id: "commande-en-ligne-vente-a-distance",
+        title: {
+          fr: "Commande en ligne : la vente à distance change la donne",
+          en: "Online ordering: distance selling changes the picture",
+        },
+        paragraphs: {
+          fr: [
+            "Tant que votre site se contente de présenter le restaurant, la question des allergènes se joue surtout en salle. Dès qu'il permet de commander et de payer des plats, vous faites de la vente à distance au sens du règlement INCO, et son article 14 s'applique.",
+            "Cet article prévoit que les informations obligatoires sont disponibles avant la conclusion de l'achat, sur le support de la vente à distance ou par un autre moyen clairement précisé, sans frais supplémentaires pour le client. Elles doivent aussi être fournies au moment de la livraison. Pour les denrées non préemballées, ce qui est le cas de la plupart des plats préparés à la commande, l'article 14 renvoie aux mentions de l'article 44 : autrement dit, les allergènes doivent être accessibles avant que le client valide sa commande, pas seulement sur le ticket glissé dans le sac.",
+            "Un point de vigilance : la fiche de Service Public Entreprendre indique que l'obligation d'affichage des allergènes vise les repas à consommer sur place et ne s'applique pas à la restauration à emporter. Les textes sont pourtant plus nuancés : le règlement INCO (article 44) comme le décret de 2015 visent aussi les denrées emballées sur le lieu de vente à la demande du client, et une commande en ligne reste soumise aux règles européennes de vente à distance. Les régimes se superposent, et c'est précisément le genre de situation où un échange avec la DDPP de votre département vaut mieux qu'une interprétation au hasard.",
+          ],
+          en: [
+            "As long as your website only presents the restaurant, allergen information mostly happens in the dining room. Once guests can order and pay for food on the site, you are selling at a distance under the EU regulation, and its Article 14 applies.",
+            "Article 14 says mandatory information must be available before the purchase is concluded, on the distance selling medium itself or through other clearly identified means, at no extra cost to the customer. It must also be provided at the time of delivery. For non-prepacked food, which covers most dishes cooked to order, Article 14 points back to the Article 44 particulars. In other words, allergens must be visible before the customer confirms the order, not just printed on the receipt slipped into the bag.",
+            "A word of caution: the French business portal states that the allergen display obligation covers meals eaten on the premises and does not apply to takeaway. The underlying texts are more nuanced: both Article 44 of the EU regulation and the 2015 French decree also cover food packed at the point of sale at the customer's request, and online orders remain subject to the EU distance selling rules. The rules overlap, and this is exactly the kind of situation where a quick question to your local DDPP is better than guessing.",
+          ],
+        },
+      },
+      {
+        id: "affichage-des-prix",
+        title: {
+          fr: "Les prix : une obligation d'affichage dans l'établissement",
+          en: "Prices: a display obligation at the restaurant itself",
+        },
+        paragraphs: {
+          fr: [
+            "L'affichage des prix en restauration repose toujours sur l'arrêté du 27 mars 1987 relatif à l'affichage des prix dans les établissements servant des repas, denrées ou boissons à consommer sur place : c'est le texte que cite la fiche « Réglementation dans un bar ou un restaurant » de Service-Public.fr, vérifiée en février 2025.",
+            "Selon cette fiche, le prix des plats et de toutes les boissons doit figurer sur la carte. Le menu et la carte du jour doivent être affichés à l'extérieur pendant le service, ainsi que les prix d'une liste de produits courants (café, bière pression, plat du jour, sandwich…). La mention « prix service compris » s'impose lorsque le service est inclus. L'établissement doit aussi indiquer qu'il sert gratuitement de l'eau potable.",
+            "Ces règles visent l'établissement : la devanture, la salle, la carte remise au client. Elles ne créent pas, à elles seules, une obligation de publier vos prix sur Internet. Mais si vous les publiez, le client s'attend à payer ce qu'il a lu. Une carte en ligne avec les prix de l'an dernier crée au minimum une discussion pénible à l'addition, et au pire un litige.",
+          ],
+          en: [
+            "In France, price display in restaurants is still governed by a ministerial order of 27 March 1987 on price display in establishments serving meals, food or drinks for consumption on the premises. That is the text listed by Service-Public.fr, the official French government information site, on its page about rules for bars and restaurants, last checked in February 2025.",
+            "According to that page, the price of every dish and every drink must appear on the menu. The set menus and the daily menu must be displayed outside during service, along with the prices of a list of everyday items (coffee, draught beer, dish of the day, sandwich and so on). The words “prix service compris” (service included) are required when service is included in the price. Restaurants must also show that they serve drinking water free of charge.",
+            "These rules apply to the premises: the front window, the dining room, the menu handed to the guest. On their own, they do not require you to publish prices online. But if you do, customers expect to pay what they read. An online menu still showing last year's prices leads at best to an awkward conversation when the bill arrives, and at worst to a dispute.",
+          ],
+        },
+      },
+      {
+        id: "ce-que-le-site-n-est-pas-oblige-d-afficher",
+        title: {
+          fr: "Ce que votre site n'est pas obligé d'afficher",
+          en: "What your website does not have to show",
+        },
+        paragraphs: {
+          fr: [
+            "Soyons honnêtes : les textes cités plus haut n'obligent pas un restaurant qui ne vend pas en ligne à publier sa carte, ses prix ou ses allergènes sur son site. Pour un site vitrine sans commande, les obligations « allergènes » et « prix » se jouent dans l'établissement.",
+            "De même, pour un plat servi, le règlement INCO n'impose pas la liste complète des ingrédients ni de tableau nutritionnel : seule l'information sur les allergènes est obligatoire, sauf mesure nationale contraire. Et les traces involontaires (« traces éventuelles de… ») relèvent d'une mention de précaution que Service Public Entreprendre présente comme recommandée mais non obligatoire.",
+            "Pour autant, rien ne vous empêche de publier votre carte, et c'est souvent l'information qu'un client vient chercher. Si vous le faites, faites-le bien : mêmes plats, mêmes prix et mêmes allergènes qu'en salle. Une information en ligne inexacte ne protège personne, elle déplace simplement l'erreur vers le moment où le client a déjà choisi votre restaurant.",
+          ],
+          en: [
+            "To be clear: the texts above do not require a restaurant that does not sell online to publish its menu, prices or allergens on its website. For a simple showcase site with no ordering, the allergen and price obligations apply at the restaurant.",
+            "Likewise, for a dish served at the table, the EU regulation does not require a full ingredient list or a nutrition table: only allergen information is mandatory, unless national rules say otherwise. Precautionary statements about unintended traces (such as “may contain traces of…”) are optional; the French business portal describes them as recommended but not required.",
+            "Still, nothing stops you from publishing your menu, and it is often exactly what a guest is looking for. If you publish it, do it properly: same dishes, same prices and same allergens as in the dining room. Inaccurate information online protects nobody; it just moves the mistake to the moment the guest has already picked your restaurant.",
+          ],
+        },
+      },
+      {
+        id: "garder-la-main-sur-sa-carte",
+        title: {
+          fr: "Pourquoi le restaurateur doit garder la main sur sa carte",
+          en: "Why restaurant owners need to stay in control of their menu",
+        },
+        paragraphs: {
+          fr: [
+            "Une carte change tout le temps : un fournisseur remplace une sauce, le plat du jour bascule, un prix augmente, un dessert passe aux noisettes. Chaque modification peut toucher un allergène ou un prix, et c'est le restaurateur, pas son prestataire web, qui en répond auprès du client et de l'administration.",
+            "C'est pourquoi la vraie question n'est pas seulement « que dois-je afficher ? » mais « combien de temps me faut-il pour corriger une erreur ? ». Si chaque changement passe par un ticket chez une agence, un délai de quelques jours ou un forfait de maintenance, la carte en ligne finit par décrocher de la réalité. Même chose quand votre menu vit uniquement sur une plateforme tierce qui garde la main sur l'affichage : vous dépendez de ses outils et de ses délais pour une information qui vous engage.",
+            "Chez Sitekept, c'est le principe de départ : le site est livré sur des comptes GitHub, Vercel et Hostinger ouverts à votre nom, sans abonnement imposé. Vous détenez tous les accès : vous pouvez faire corriger votre carte, vos prix ou vos allergènes par le prestataire de votre choix, ou les corriger vous-même si vous en avez les compétences, sans dépendre d'un prestataire unique ni d'un forfait. Le site vous appartient, et la responsabilité de ce qu'il affiche aussi : autant garder la main dessus.",
+          ],
+          en: [
+            "A menu changes all the time: a supplier swaps a sauce, the daily special rotates, a price goes up, a dessert switches to hazelnuts. Each change can affect an allergen or a price, and it is the restaurant owner, not the web provider, who answers for it to guests and to the authorities.",
+            "So the real question is not only “what must I display?” but “how long does it take me to fix a mistake?”. If every change means a support ticket with an agency, a few days' wait or a maintenance plan, the online menu drifts away from reality. The same goes for a menu that lives only on a third-party platform that controls how it is shown: you depend on its tools and timelines for information you are accountable for.",
+            "That is Sitekept's starting point: the site is delivered on GitHub, Vercel and Hostinger accounts opened in your name, with no forced subscription. You hold every access: you can have your menu, prices or allergens corrected by whoever you choose, or edit them yourself if you have the skills, without depending on a single provider or a maintenance plan. The website is yours, and so is the responsibility for what it says, so you should stay in control of it.",
+          ],
+        },
+      },
+    ],
+    ctaTitle: {
+      fr: "Un site de restaurant dont vous gardez la carte en main",
+      en: "A restaurant website where you stay in charge of the menu",
+    },
+    ctaDescription: {
+      fr: "Carte, prix, allergènes, horaires : Sitekept crée votre site sur des comptes à votre nom, mis en ligne en 48 h, dès 500 €, sans abonnement imposé.",
+      en: "Menu, prices, allergens, opening hours: Sitekept builds your site on accounts in your name, live in 48 hours, from €500, with no forced subscription.",
+    },
+    sources: [
+      {
+        label:
+          "Règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires — EUR-Lex (Office des publications de l'Union européenne)",
+        url: "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011R1169",
+      },
+      {
+        label:
+          "Décret n° 2015-447 du 17 avril 2015 relatif à l'information des consommateurs sur les allergènes et les denrées alimentaires non préemballées — Journal officiel du 19 avril 2015 (copie FAOLEX, FAO)",
+        url: "https://faolex.fao.org/docs/pdf/fra147954.pdf",
+      },
+      {
+        label:
+          "Quels allergènes doivent être mentionnés sur un produit alimentaire ? — Service Public Entreprendre",
+        url: "https://entreprendre.service-public.gouv.fr/vosdroits/F32192",
+      },
+      {
+        label:
+          "Réglementation dans un bar ou un restaurant (alcool, aliment, hygiène, sécurité) — Service-Public.fr",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F22387",
+      },
+    ],
+    relatedLinks: [
+      {
+        href: "/site-internet-restaurant",
+        label: {
+          fr: "Notre offre de site internet pour restaurant",
+          en: "Our restaurant website offer",
+        },
+      },
+      {
+        href: "/blog/louer-ou-posseder-son-site-internet",
+        label: {
+          fr: "Louer ou posséder son site internet ?",
+          en: "Rent or own your website?",
+        },
+      },
+      {
+        href: "/tarifs",
+        label: {
+          fr: "Voir les tarifs",
+          en: "See pricing",
+        },
+      },
+    ],
   },
 ];
 
