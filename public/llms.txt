@@ -1,0 +1,33 @@
+# Sitekept
+
+> Sitekept crée des sites internet pour les petites entreprises, artisans, restaurants et professions libérales, livrés pour que le client en possède 100 % : le code est sur un compte GitHub à son nom, le site est déployé sur un compte Vercel à son nom et le nom de domaine est acheté sur un compte Hostinger à son nom. Pas d'abonnement imposé, mise en ligne en 48 h, à partir de 500 €. Site bilingue français / anglais.
+
+## Pages principales
+
+- [Accueil](https://www.sitekept.com/): présentation de l'offre et formulaire de contact
+- [Tarifs](https://www.sitekept.com/tarifs): prix d'un site vitrine sans abonnement, ce qui est inclus et ce qui ne l'est pas
+- [Modèles par métier](https://www.sitekept.com/templates): démonstrations publiques de sites par métier
+- [Réalisations](https://www.sitekept.com/realization): sites livrés
+- [SEO et GEO](https://www.sitekept.com/seo-geo): référencement naturel et visibilité dans les moteurs de réponse IA
+- [Blog](https://www.sitekept.com/blog): guides sur la propriété d'un site, le référencement et les obligations par métier
+
+## Guides utiles
+
+- [Louer ou posséder son site internet](https://www.sitekept.com/blog/louer-ou-posseder-son-site-internet)
+- [Récupérer son site web chez un prestataire](https://www.sitekept.com/blog/recuperer-son-site-web-chez-un-prestataire)
+- [Checklist SEO avant mise en ligne](https://www.sitekept.com/blog/checklist-seo-avant-mise-en-ligne)
+
+## English
+
+- [Home](https://www.sitekept.com/en): websites for small businesses, tradespeople, restaurants and independent professionals that the client owns 100%, no subscription required, launched in 48 hours, from €500
+- [Pricing](https://www.sitekept.com/en/pricing): price of a business website with no subscription, what is included and what is not
+- [Templates by trade](https://www.sitekept.com/en/templates): public website demos by trade
+- [Our work](https://www.sitekept.com/en/our-work): delivered websites
+- [SEO and GEO](https://www.sitekept.com/en/seo-geo): search engine optimization and visibility in AI answer engines
+- [Blog](https://www.sitekept.com/en/blog): guides on website ownership, SEO and trade-specific obligations
+
+### Guides
+
+- [Rent or own your website](https://www.sitekept.com/en/blog/rent-or-own-your-website)
+- [Get your website back from a provider](https://www.sitekept.com/en/blog/get-your-website-back-from-a-provider)
+- [Pre-launch SEO checklist](https://www.sitekept.com/en/blog/pre-launch-seo-checklist)

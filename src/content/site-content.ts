@@ -1923,8 +1923,8 @@ export const blogPosts: BlogPost[] = [
       en: "20 SEO checks to run before publishing a website: indexability, canonical tags, titles, speed, structured data. With how to verify each one.",
     },
     intro: {
-      fr: "La plupart des problèmes de référencement ne viennent pas d'un manque d'optimisation, mais d'une erreur de configuration passée inaperçue à la mise en ligne. Un noindex oublié, un canonical qui pointe ailleurs, un sitemap listant des adresses qui redirigent : chacune de ces erreurs suffit à rendre invisible un site par ailleurs bien construit. Cette liste est classée par gravité, et chaque point indique comment le vérifier soi-même.",
-      en: "Most SEO problems don't come from a lack of optimization, but from a configuration error that went unnoticed at launch. A forgotten noindex, a canonical tag pointing elsewhere, a sitemap listing addresses that redirect: any one of these errors is enough to make an otherwise well-built website invisible. This list is ranked by severity, and each point explains how to check it yourself.",
+      fr: "La plupart des problèmes de référencement ne viennent pas d'un manque d'optimisation, mais d'une erreur de configuration passée inaperçue à la mise en ligne. Un noindex oublié, un canonical qui pointe ailleurs, un sitemap listant des adresses qui redirigent : chacune de ces erreurs suffit à rendre invisible un site par ailleurs bien construit. Cette liste est classée par gravité, et chaque point indique comment le vérifier soi-même. Elle sert aussi avant chaque redéploiement important, car une refonte ou une migration peut réintroduire les mêmes erreurs.",
+      en: "Most SEO problems don't come from a lack of optimization, but from a configuration error that went unnoticed at launch. A forgotten noindex, a canonical tag pointing elsewhere, a sitemap listing addresses that redirect: any one of these errors is enough to make an otherwise well-built website invisible. This list is ranked by severity, and each point explains how to check it yourself. It also works as a pre-deployment SEO check whenever you ship a major update, since a redesign or migration can reintroduce the same errors.",
     },
     sections: [
       {
@@ -2343,6 +2343,259 @@ export const blogPosts: BlogPost[] = [
         label: {
           fr: "Voir les tarifs",
           en: "See pricing",
+        },
+      },
+    ],
+  },
+  {
+    slug: "site-internet-dentiste-ce-que-l-on-peut-publier",
+    enSlug: "dentist-website-what-you-can-publish",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    author: "Équipe Sitekept",
+    category: {
+      fr: "Santé",
+      en: "Healthcare",
+    },
+    title: {
+      fr: "Site internet de dentiste : ce que vous avez le droit de publier, et ce qui reste interdit",
+      en: "Dentist website in France: what you can publish, and what is still off-limits",
+    },
+    excerpt: {
+      fr: "Depuis le décret de 2020, un dentiste est libre de communiquer en ligne. Ce que le code et l'Ordre autorisent, imposent et interdisent sur votre site.",
+      en: "Since a 2020 decree, French dentists may inform the public online. What the public health code and the Ordre allow, require and still ban on a website.",
+    },
+    seoTitle: {
+      fr: "Dentiste : ce que votre site peut publier | Sitekept",
+      en: "French dentists: what your website can publish | Sitekept",
+    },
+    seoDescription: {
+      fr: "Honoraires obligatoires, témoignages exclus, avant/après déconseillés, référencement payant proscrit : les règles d'un site de dentiste depuis 2020.",
+      en: "Fees you must show, testimonials you can't use, before/after photos to avoid, paid ranking that's banned: French rules for a dentist's website since 2020.",
+    },
+    intro: {
+      fr: "Longtemps, la publicité était interdite de manière générale aux chirurgiens-dentistes, et leur communication très étroitement limitée. Depuis le décret n° 2020-1658 du 22 décembre 2020, publié au Journal officiel le 24 décembre 2020, le chirurgien-dentiste est libre de communiquer, y compris sur un site internet. Libre, mais pas sans règles : le code de la santé publique et les recommandations du Conseil national de l'Ordre fixent ce qu'un site de cabinet peut, doit et ne doit jamais afficher. Voici le point, textes à l'appui. Cet article ne remplace pas l'avis de votre conseil départemental de l'Ordre, qui reste l'interlocuteur à consulter en cas de doute.",
+      en: "For a long time, French dentists were under a general ban on advertising, and what they could say about their practice was tightly restricted. Since decree no. 2020-1658 of 22 December 2020, published in the Journal officiel on 24 December 2020, French dentists are free to communicate with the public, including through a website. Free, but within limits: the French public health code and the recommendations of the national council of the Ordre des chirurgiens-dentistes (the French dental regulator) set out what a practice website may say, what it must say, and what it must never show. This article walks through those French rules, with the texts behind them. It is not legal advice: your departmental council of the Ordre (its local branch) remains the right place to check anything you are unsure about.",
+    },
+    sections: [
+      {
+        id: "ce-qui-a-change",
+        title: {
+          fr: "Ce qui a changé avec le décret du 22 décembre 2020",
+          en: "What changed with the December 2020 decree",
+        },
+        paragraphs: {
+          fr: [
+            "Le point de départ est européen. Dans l'arrêt Vanderborght du 4 mai 2017 (affaire C-339/15), la Cour de justice de l'Union européenne a jugé qu'une interdiction générale et absolue de toute publicité pour des soins dentaires est incompatible avec le droit de l'Union, y compris lorsqu'elle vise le site internet créé par un dentiste. La Cour admettait toutefois que la protection de la santé publique et la dignité de la profession peuvent justifier d'encadrer la forme et les modalités de cette communication.",
+            "En France, le Conseil d'État a publié le 21 juin 2018 un rapport sur les règles d'information et de publicité des professionnels de santé, comme le rappelle l'Ordre dans sa Lettre n° 190. Le décret du 22 décembre 2020 a ensuite réécrit la partie du code de déontologie consacrée à la communication. Selon la Lettre n° 188 de l'Ordre, l'article R.4127-225 supprime la notion de « publicité » personnelle du praticien, mais maintient l'interdiction de toute publicité au profit d'un tiers ou d'une entreprise industrielle ou commerciale.",
+            "Le principe qui encadre tout le reste n'a pas bougé. L'article R.4127-215 du code de la santé publique tient en une phrase : la profession de chirurgien-dentiste ne doit pas être pratiquée comme un commerce. L'article R.4127-215-1 ajoute que la communication est loyale et honnête, et qu'elle tient compte des recommandations du Conseil national de l'Ordre. Ces recommandations, adoptées le 6 mai 2021, ont été modifiées le 9 décembre 2021, le 24 mars 2023 puis le 19 juin 2026.",
+          ],
+          en: [
+            "The starting point is European. In the Vanderborght judgment of 4 May 2017 (case C-339/15), the Court of Justice of the European Union ruled that a general and absolute ban on all advertising of dental care is incompatible with EU law, including where it covers a website set up by a dentist. The Court did accept that protecting public health and the dignity of the profession can justify rules on the form and manner of that communication.",
+            "In France, the Conseil d'État (the country's highest administrative court and government legal adviser) published a report on 21 June 2018 on information and advertising rules for health professionals, as the Ordre recalls in its newsletter La Lettre no. 190. The December 2020 decree then rewrote the communication chapter of the dentists' code of ethics. According to the Ordre's La Lettre no. 188, article R.4127-225 drops the notion of personal advertising by the practitioner but keeps the ban on any advertising that benefits a third party or an industrial or commercial company.",
+            "The principle that frames everything else has not moved. Article R.4127-215 of the French public health code fits in one sentence: dentistry must not be practised as a business. Article R.4127-215-1 adds that communication must be fair and honest, and must take the Ordre's recommendations into account. Those recommendations were adopted on 6 May 2021 and amended on 9 December 2021, 24 March 2023 and 19 June 2026.",
+          ],
+        },
+      },
+      {
+        id: "ce-que-le-site-peut-presenter",
+        title: {
+          fr: "Ce que votre site peut présenter",
+          en: "What your website can show",
+        },
+        paragraphs: {
+          fr: [
+            "L'article R.4127-215-1 autorise le chirurgien-dentiste à communiquer au public, par tout moyen, y compris sur un site internet, des informations de nature à contribuer au libre choix du praticien par le patient : ses compétences et pratiques professionnelles, son parcours et ses conditions d'exercice. Les recommandations de l'Ordre détaillent ce que cela recouvre.",
+            "Deux précisions permettent d'éviter une présentation trompeuse. D'abord, un omnipraticien qui oriente sa pratique ne doit pas laisser croire qu'il est spécialiste : l'Ordre demande des formulations du type « oriente/limite sa pratique aux actes d'orthodontie ». Ensuite, l'Ordre conseille de ne retenir, pour chaque point, que les éléments les plus significatifs, car trop d'informations peuvent rendre l'ensemble incompréhensible. Le praticien reste responsable de ses déclarations et doit pouvoir justifier ses formations, diplômes et fonctions en cas de contentieux.",
+          ],
+          en: [
+            "Article R.4127-215-1 allows a dentist to communicate with the public by any means, including a website, information that helps patients freely choose their practitioner: their skills and professional practice, their career and the conditions in which they work. The Ordre's recommendations spell out what that covers.",
+            'Two details help you avoid a misleading presentation. First, a general dentist who focuses on one type of treatment must not suggest they are a specialist: the Ordre asks for wording along the lines of "focuses / limits their practice to orthodontic treatment" (« oriente/limite sa pratique aux actes d\'orthodontie »). Second, the Ordre advises picking only the most significant items under each heading, because too much information can make the whole page hard to follow. The practitioner remains responsible for every claim and must be able to prove their training, degrees and positions if a dispute arises.',
+          ],
+        },
+        bullets: {
+          fr: [
+            "Identité et coordonnées : noms, prénoms, numéro RPPS, votre photo et éventuellement celle de l'équipe, mentions relatives à la société d'exercice et à l'accessibilité.",
+            "Diplômes, titres et fonctions reconnus par le Conseil national de l'Ordre, dont les trois spécialités : orthopédie dento-faciale, chirurgie orale, médecine bucco-dentaire.",
+            "Formation continue et DPC ; les autres formations non reconnues, à condition de préciser qu'il ne s'agit ni de spécialités ni de diplômes reconnus par l'Ordre.",
+            "Parcours professionnel en synthèse, langues parlées, publications les plus significatives.",
+            "Actes habituellement pratiqués (endodontie, parodontologie, implantologie…), décrits de façon objective et conforme aux données acquises de la science.",
+            "Conditions pratiques : adresse et accès, horaires, modalités de prise de rendez-vous, mode d'exercice, équipe, plateau technique et équipements.",
+          ],
+          en: [
+            "Identity and contact details: names, RPPS number (the French health professional ID), your photo and optionally your team's, details of the practice company and accessibility information.",
+            "Degrees, titles and positions recognised by the Ordre's national council, including the three French dental specialties: orthodontics, oral surgery and special-care dentistry (médecine bucco-dentaire).",
+            "Continuing education; other training not recognised by the Ordre, provided you state that it is neither a specialty nor a degree recognised by the Ordre.",
+            "A short summary of your career, the languages you speak, your most significant publications.",
+            "The treatments you usually provide (endodontics, periodontics, implants…), described objectively and in line with established science.",
+            "Practical details: address and access, opening hours, how to book, how you practise, your team, your equipment and facilities.",
+          ],
+        },
+      },
+      {
+        id: "honoraires",
+        title: {
+          fr: "Les honoraires : une mention obligatoire, pas une option",
+          en: "Fees: a requirement, not an extra",
+        },
+        paragraphs: {
+          fr: [
+            "C'est une obligation écrite dans le code, et non une simple recommandation. L'article R.4127-240 du code de la santé publique prévoit que le chirurgien-dentiste qui présente son activité au public, notamment sur un site internet, doit y inclure une information sur les honoraires pratiqués, les modes de paiement acceptés et les obligations posées par la loi pour permettre l'accès de toute personne à la prévention ou aux soins sans discrimination. Cette information doit être claire, honnête, précise et non comparative.",
+            "La liste des actes dentaires est trop longue pour tout afficher. Les recommandations de l'Ordre préconisent donc de mentionner au moins les honoraires des 5 à 10 prestations les plus pratiquées au cabinet. Le site peut renvoyer vers l'annuaire santé d'ameli.fr pour les actes conventionnés, et doit rappeler les obligations liées à la complémentaire santé solidaire et à l'aide médicale d'État. Les ristournes restent interdites : « 3 implants pour le prix de 2 » ou « -50 % au 10e soin » figurent parmi les exemples cités par l'Ordre.",
+            "Une information sur les honoraires n'est donc pas un bonus : la réglementation l'impose, et il faudra la tenir à jour.",
+          ],
+          en: [
+            "This is an obligation written into the code, not just a recommendation. Article R.4127-240 of the French public health code says that a dentist who presents their practice to the public, in particular on a website, must include information on the fees charged, the payment methods accepted and the legal obligations that guarantee access to prevention or care for everyone without discrimination. That information must be clear, honest, precise and non-comparative.",
+            'The French list of dental procedures is far too long to publish in full, so the Ordre recommends showing at least the fees for the 5 to 10 procedures the practice performs most often. The site can point to the health directory on ameli.fr (the French national health insurance website) for procedures covered by the standard agreement, and must also mention the obligations linked to France\'s means-tested health schemes, the complémentaire santé solidaire and the aide médicale d\'État. Discounts remain banned: "3 implants for the price of 2" or "50% off your 10th visit" are among the examples the Ordre gives.',
+            "In practice, information on your fees is not a nice-to-have: the rules require it, and you will need to update it every time your prices change.",
+          ],
+        },
+      },
+      {
+        id: "ce-qui-reste-interdit",
+        title: {
+          fr: "Ce qui reste interdit, même sur votre propre site",
+          en: "What is still banned, even on your own website",
+        },
+        paragraphs: {
+          fr: [
+            "La liberté de communiquer s'arrête là où la communication devient commerciale, trompeuse ou contraire au secret professionnel. Les recommandations de l'Ordre citent des exemples précis de communications qui pourraient ne pas respecter ces règles.",
+            "Ces règles s'appliquent quel que soit l'auteur du texte. Un modèle de site pensé pour un restaurant ou un artisan, avec son bloc d'avis clients et sa galerie de réalisations, peut poser problème s'il est repris tel quel par un cabinet dentaire.",
+          ],
+          en: [
+            "Freedom to communicate stops where communication becomes commercial, misleading or a breach of patient confidentiality. The Ordre's recommendations give specific examples of communication that may breach these rules.",
+            "These rules apply whoever wrote the text. A template designed for a restaurant or a contractor, with its customer review block and its gallery of past work, can become a problem if a dental practice uses it unchanged.",
+          ],
+        },
+        bullets: {
+          fr: [
+            "Les témoignages de patients et les notations : l'article R.4127-215-1 exclut les témoignages de tiers, et l'Ordre précise qu'une communication loyale ne fait pas appel aux notations.",
+            "Les photos « avant/après » : selon l'Ordre, elles tendraient à suggérer au patient un résultat positif certain.",
+            "Toute comparaison avec d'autres praticiens ou établissements, sur les prix comme sur les pratiques (« moins cher que », « mieux équipés que »).",
+            "Les offres qui incitent à des soins inutiles, du type « une séance d'éclaircissement offerte dès la pose de 4 couronnes ».",
+            "Les liens vers le site d'une société commerciale et la promotion de ses produits, au titre de l'article R.4127-225.",
+            "Tout patient identifiable : même s'il donne son accord, son visage doit être flouté et aucun élément permettant de le reconnaître ne doit apparaître.",
+            "Les formules qui présentent la normale comme exceptionnelle, par exemple une stérilisation « avant-gardiste » qui ne fait que respecter les obligations légales.",
+          ],
+          en: [
+            "Patient testimonials and ratings: article R.4127-215-1 rules out third-party testimonials, and the Ordre adds that fair communication does not rely on ratings.",
+            "Before-and-after photos: according to the Ordre, they tend to suggest to patients that a positive result is guaranteed.",
+            'Any comparison with other dentists or clinics, on price or on practice ("cheaper than", "better equipped than").',
+            "Offers that encourage unnecessary treatment, such as a free whitening session once four crowns are fitted.",
+            "Links to an industrial or commercial company's website and promotion of its products, under article R.4127-225.",
+            "Any identifiable patient: even with their consent, their face must be blurred and nothing that could identify them may appear.",
+            'Wording that presents the standard as exceptional, such as "cutting-edge" sterilisation that simply meets legal requirements.',
+          ],
+        },
+      },
+      {
+        id: "referencement",
+        title: {
+          fr: "Le référencement : une interdiction à connaître",
+          en: "Search rankings: a ban worth knowing about",
+        },
+        paragraphs: {
+          fr: [
+            "L'article R.4127-217 interdit au chirurgien-dentiste d'obtenir, contre paiement ou par tout autre moyen, un référencement numérique faisant apparaître de manière prioritaire les informations le concernant dans les résultats d'une recherche sur internet. Les recommandations de l'Ordre reprennent cette interdiction pour le référencement prioritaire « payant ou non », et la Lettre n° 190 parle de référencement « non naturel ».",
+            "Le texte ne détaille pas chaque outil. Un lien sponsorisé acheté sur un moteur de recherche, ou une option de mise en avant sur un annuaire payant, paraît difficilement compatible avec cette règle ; si vous avez un doute sur une offre précise, posez la question à votre conseil départemental avant de signer. À notre lecture, ce qui reste possible, c'est un site propre, rapide, bien structuré et décrivant honnêtement votre activité, que les moteurs indexent comme n'importe quelle page. Personne ne peut honnêtement vous promettre une position dans Google.",
+            "L'Ordre signale aussi un piège plus discret : des noms de domaine de sites de chirurgiens-dentistes comprenant des termes similaires figurent parmi ses exemples de communication qui pourrait manquer de loyauté.",
+          ],
+          en: [
+            'Article R.4127-217 prohibits a dentist from obtaining, for payment or by any other means, a digital listing that makes information about them appear first in internet search results. The Ordre\'s recommendations restate this ban for priority listings "paid or not", and La Lettre no. 190 describes the banned practice as "non-natural" ranking.',
+            'The text does not go through every tool one by one. A sponsored search ad, or a paid "featured" slot in an online directory, looks hard to reconcile with this rule; if you are unsure about a specific offer, ask your departmental council before signing anything. On our reading, what remains open is a clean, fast, well-structured website that describes your practice honestly and that search engines index like any other page. Nobody can honestly promise you a position on Google.',
+            "The Ordre also flags a less obvious trap: dentists' website domain names using similar terms appear among its examples of communication that may not be fair.",
+          ],
+        },
+      },
+      {
+        id: "proprietaire-du-site",
+        title: {
+          fr: "Le praticien répond du site : il doit en garder les clés",
+          en: "The dentist answers for the site, so the dentist should hold the keys",
+        },
+        paragraphs: {
+          fr: [
+            "Un point ressort de tous ces textes : c'est le chirurgien-dentiste, pas son prestataire, qui est soumis au code de déontologie. L'article R.4127-201 du code de la santé publique précise que les infractions à ces dispositions relèvent de la juridiction disciplinaire de l'Ordre, et les recommandations rappellent que la responsabilité du praticien peut être engagée en cas de déclaration mensongère ou erronée. Si un témoignage ou un tarif erroné reste en ligne, c'est le praticien qui pourra avoir à en répondre devant l'Ordre.",
+            "D'où une conséquence pratique, qui relève de notre analyse et non d'un texte : un cabinet doit pouvoir corriger son site sans attendre la disponibilité d'un prestataire. Les recommandations de l'Ordre ont été modifiées trois fois depuis 2021 et l'Ordre indique qu'elles sont susceptibles d'évoluer ; vos honoraires changent ; un collaborateur arrive ou s'en va. Si le nom de domaine, l'hébergement ou le code appartiennent à l'agence, chaque correction dépend d'elle, et un changement de prestataire peut tourner à la négociation.",
+            "C'est la logique que nous appliquons chez Sitekept : les comptes GitHub, Vercel et Hostinger sont ouverts au nom du cabinet, sans abonnement imposé. Vous pouvez faire modifier une page par qui vous voulez, nous comme un autre prestataire, ou la modifier vous-même si vous en avez les compétences, sans demander d'autorisation à personne. Ce n'est pas une garantie de conformité : le contenu reste à valider par vous et, en cas de doute, par votre conseil départemental. Mais vous restez en mesure de corriger ce dont vous êtes responsable. Quelques questions à vous poser, quel que soit votre prestataire :",
+          ],
+          en: [
+            "One point runs through all these texts: it is the dentist, not the agency, who is bound by the code of ethics. Article R.4127-201 of the French public health code states that breaches of these rules fall under the Ordre's disciplinary courts, and the recommendations point out that the practitioner can be held liable for false or inaccurate statements. If a testimonial or a wrong price stays online, it is the dentist who may have to answer for it before the Ordre.",
+            "That leads to a practical conclusion, which is our own reasoning rather than anything written in the rules: a practice must be able to fix its website without waiting for a supplier to find the time. The Ordre's recommendations have been amended three times since 2021 and the Ordre says they may change again; your fees change; associates join and leave. If the agency owns the domain name, the hosting or the code, every correction goes through them, and switching provider can turn into a negotiation.",
+            "That is how we work at Sitekept: the GitHub, Vercel and Hostinger accounts are opened in the practice's name, with no mandatory subscription. You can have a page changed by whoever you choose, us or another provider, or change it yourself if you have the technical skills, without asking anyone's permission. It is not a compliance guarantee: you still need to approve the content and, when in doubt, check with your departmental council. But you stay in a position to correct what you are responsible for. A few questions worth asking, whoever builds your site:",
+          ],
+        },
+        bullets: {
+          fr: [
+            "Le nom de domaine est-il enregistré à votre nom, et non à celui de l'agence ?",
+            "Disposez-vous des identifiants de l'hébergement et du dépôt de code ?",
+            "Qui peut modifier la page Honoraires, et en combien de temps ?",
+            "Pouvez-vous récupérer l'ensemble des textes et des images si vous changez de prestataire ?",
+          ],
+          en: [
+            "Is the domain name registered in your name rather than the agency's?",
+            "Do you have the login details for the hosting and the code repository?",
+            "Who can update the fees page, and how quickly?",
+            "Can you take all your text and images with you if you change provider?",
+          ],
+        },
+      },
+    ],
+    ctaTitle: {
+      fr: "Un site de cabinet dentaire qui vous appartient",
+      en: "A dental practice website you actually own",
+    },
+    ctaDescription: {
+      fr: "Sitekept crée des sites de cabinets dentaires mis en ligne en 48 h, dès 500 €, sur des comptes GitHub, Vercel et Hostinger ouverts à votre nom, sans abonnement imposé. Vous faites corriger le site par qui vous voulez, ou vous-même si vous en avez les compétences.",
+      en: "Sitekept builds dental practice websites that go live in 48 hours, from €500, on GitHub, Vercel and Hostinger accounts opened in your name, with no mandatory subscription. You can have the site corrected by whoever you choose, or do it yourself if you have the skills.",
+    },
+    sources: [
+      {
+        label:
+          "Communication professionnelle des chirurgiens-dentistes : recommandations et explicitations du Conseil national de l'Ordre des chirurgiens-dentistes (version du 19/06/2026) — Ordre national des chirurgiens-dentistes",
+        url: "https://ordre-chirurgiens-dentistes.fr/download/109355",
+      },
+      {
+        label:
+          "Code de déontologie des chirurgiens-dentistes, articles extraits du code de la santé publique (mise à jour janvier 2021) — Ordre national des chirurgiens-dentistes",
+        url: "https://ordre-chirurgiens-dentistes.fr/download/56606",
+      },
+      {
+        label:
+          "La Lettre n° 188, mars 2021 : « Nouveau code de déontologie, un droit positif pour mieux communiquer » — Ordre national des chirurgiens-dentistes",
+        url: "https://ordre-chirurgiens-dentistes.fr/download/166162",
+      },
+      {
+        label:
+          "La Lettre n° 190, juin 2021 : « Communication du chirurgien-dentiste : les recommandations » — Ordre national des chirurgiens-dentistes",
+        url: "https://ordre-chirurgiens-dentistes.fr/download/166157",
+      },
+      {
+        label:
+          "Communiqué de presse n° 45/17 : arrêt dans l'affaire C-339/15 Luc Vanderborght — Cour de justice de l'Union européenne",
+        url: "https://curia.europa.eu/jcms/upload/docs/application/pdf/2017-05/cp170045fr.pdf",
+      },
+    ],
+    relatedLinks: [
+      {
+        href: "/site-internet-dentiste",
+        label: {
+          fr: "Créer le site de votre cabinet dentaire",
+          en: "Get a website for your dental practice",
+        },
+      },
+      {
+        href: "/blog/recuperer-son-site-web-chez-un-prestataire",
+        label: {
+          fr: "Récupérer son site web chez un prestataire",
+          en: "Getting your website back from a provider",
+        },
+      },
+      {
+        href: "/blog/pourquoi-avoir-un-site-qui-nous-appartient-a-100-change-tout",
+        label: {
+          fr: "Pourquoi un site qui vous appartient à 100 % change tout",
+          en: "Why owning 100% of your website changes everything",
         },
       },
     ],
