@@ -9,7 +9,7 @@ import {
   getMetierSlug,
   metierPages,
 } from "@/content/metier-pages";
-import type { SiteLocale } from "@/content/site-content";
+import { blogPosts, type SiteLocale } from "@/content/site-content";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/structured-data";
@@ -17,6 +17,16 @@ import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/structured-data";
 type LinkFn = (frenchPath: string) => string;
 
 const linkClassName = "font-medium text-blue-700 underline underline-offset-4";
+
+/**
+ * Article de blog qui approfondit une page métier (slug FR de la page →
+ * slug FR de l'article). Le lien n'est rendu que si l'article existe, ce qui
+ * permet de déclarer un article avant sa publication.
+ */
+const METIER_GUIDES: Record<string, string> = {
+  "site-internet-restaurant": "site-restaurant-menu-prix-allergenes",
+  "site-internet-dentiste": "site-internet-dentiste-ce-que-l-on-peut-publier",
+};
 const NBSP = " ";
 
 const COPY = {
@@ -76,6 +86,7 @@ const COPY = {
         .
       </>
     ),
+    guideLabel: `Pour aller plus loin${NBSP}:`,
     faqTitle: "Questions fréquentes",
     ctaTitle: "Un devis clair, sous 24h",
     ctaDescription: `Décrivez votre activité et ce que vous attendez du site. Nous revenons vers vous avec un cadre précis${NBSP}: ce qui est inclus, le délai, et le prix.`,
@@ -136,6 +147,7 @@ const COPY = {
         .
       </>
     ),
+    guideLabel: "Further reading:",
     faqTitle: "Frequently asked questions",
     ctaTitle: "A clear quote within 24 hours",
     ctaDescription:
@@ -180,6 +192,7 @@ export function MetierView({
 
   const copy = COPY[locale];
   const href = linkLocalizer(locale);
+  const guide = blogPosts.find((post) => post.slug === METIER_GUIDES[page.slug]);
 
   return (
     <>
@@ -306,6 +319,14 @@ export function MetierView({
             </p>
           ) : null}
           <p className="mt-6 text-sm text-slate-500">{copy.seeAlso(href)}</p>
+          {guide ? (
+            <p className="mt-2 text-sm text-slate-500">
+              {copy.guideLabel}{" "}
+              <Link href={href(`/blog/${guide.slug}`)} className={linkClassName}>
+                {guide.title[locale]}
+              </Link>
+            </p>
+          ) : null}
         </div>
       </section>
 

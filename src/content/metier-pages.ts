@@ -143,7 +143,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "Les soins expliqués, hiérarchisés par besoin",
         detail:
-          "Un patient ne cherche pas « endodontie », il cherche « rage de dents ». Nommez les soins dans ses mots, puis expliquez le terme technique.",
+          "Un patient ne cherche pas « endodontie », il cherche « rage de dents ». Nommez les soins dans ses mots, puis expliquez le terme technique. Les soins qui demandent le plus d'explications, comme les implants ou l'orthodontie, méritent chacun leur propre page de service : le patient qui cherche ce soin a plus de chances d'arriver directement sur la page qui lui répond.",
       },
       {
         title: "La page « première visite »",

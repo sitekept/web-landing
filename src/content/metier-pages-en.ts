@@ -114,7 +114,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
       {
         title: "Treatments explained and organized by need",
         detail:
-          "A patient doesn't search for “endodontics”, they search for “toothache”. Name treatments in their words, then explain the technical term.",
+          "A patient doesn't search for “endodontics”, they search for “toothache”. Name treatments in their words, then explain the technical term. Treatments that need the most explaining, such as implants or orthodontics, each deserve their own service page, so a patient searching for that treatment is more likely to land directly on the page that answers them.",
       },
       {
         title: "A “first visit” page",

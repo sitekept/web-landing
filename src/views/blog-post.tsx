@@ -71,6 +71,7 @@ export function BlogPostView({
         updatedAt={post.updatedAt}
         author={post.author}
         locale={locale}
+        citations={post.sources}
       />
       <BreadcrumbJsonLd
         items={[
@@ -152,6 +153,48 @@ export function BlogPostView({
                 </section>
               );
             })}
+
+            {post.relatedLinks?.length ? (
+              <section className="rounded-md border border-blue-100 bg-white p-8">
+                <h2 className="text-xl font-semibold tracking-tight text-slate-950">
+                  {locale === "fr" ? "Pour aller plus loin" : "Further reading"}
+                </h2>
+                <ul className="mt-4 space-y-3 text-base leading-7">
+                  {post.relatedLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={href(link.href)}
+                        className="font-medium text-blue-700 underline-offset-4 hover:underline"
+                      >
+                        {getLocalizedText(link.label, locale)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+
+            {post.sources?.length ? (
+              <section className="rounded-md border border-slate-200 bg-white p-8">
+                <h2 className="text-xl font-semibold tracking-tight text-slate-950">
+                  Sources
+                </h2>
+                <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-slate-700">
+                  {post.sources.map((source) => (
+                    <li key={source.url}>
+                      <a
+                        href={source.url}
+                        rel="noopener"
+                        target="_blank"
+                        className="text-blue-700 underline-offset-4 hover:underline"
+                      >
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : null}
           </article>
 
           <aside className="space-y-6">

@@ -28,9 +28,9 @@ const NBSP = " ";
 
 const COPY = {
   fr: {
-    metaTitle: "Prix d'un site internet en 2026 | Sitekept",
+    metaTitle: "Prix d'un site vitrine sans abonnement en 2026 | Sitekept",
     metaDescription:
-      "Combien coûte un site internet ? Notre offre à partir de 500\u00a0€ sans abonnement, ce qui est inclus, et les modalités de paiement. Tarifs détaillés.",
+      "Combien coûte un site vitrine\u00a0? Notre offre dès 500\u00a0€ sans abonnement : ce qui est inclus, ce qui ne l'est pas, et les modalités de paiement.",
     breadcrumbHome: "Accueil",
     breadcrumbPage: "Tarifs",
     eyebrow: "Tarifs",
@@ -230,9 +230,9 @@ const COPY = {
     ctaSecondary: "Voir nos réalisations",
   },
   en: {
-    metaTitle: "How much does a website cost in 2026? | Sitekept",
+    metaTitle: "Website cost with no subscription in 2026 | Sitekept",
     metaDescription:
-      "How much does a website cost? Our offer from €500 with no subscription, what is included, and how payment works. Detailed pricing.",
+      "How much does a business website cost? Our offer from €500 with no subscription: what is included, what is not, and how payment works.",
     breadcrumbHome: "Home",
     breadcrumbPage: "Pricing",
     eyebrow: "Pricing",

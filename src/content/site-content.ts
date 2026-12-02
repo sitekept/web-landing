@@ -78,6 +78,26 @@ export interface BlogPost {
   sections: BlogSection[];
   ctaTitle: LocalizedText;
   ctaDescription: LocalizedText;
+  /**
+   * Sources externes citées dans le corps de l'article. Affichées en fin
+   * d'article et reprises dans `citation` du JSON-LD BlogPosting. Seulement
+   * des pages réellement consultées, chacune utilisée dans le texte.
+   */
+  sources?: BlogSource[];
+  /** Liens internes affichés en fin d'article (chemins FR, localisés au rendu). */
+  relatedLinks?: BlogRelatedLink[];
+}
+
+export interface BlogSource {
+  /** Titre de la page et éditeur, tels qu'affichés. */
+  label: string;
+  url: string;
+}
+
+export interface BlogRelatedLink {
+  /** Chemin FR, passé par `linkLocalizer` pour la version anglaise. */
+  href: string;
+  label: LocalizedText;
 }
 
 export interface HomeContent {
@@ -1903,8 +1923,8 @@ export const blogPosts: BlogPost[] = [
       en: "20 SEO checks to run before publishing a website: indexability, canonical tags, titles, speed, structured data. With how to verify each one.",
     },
     intro: {
-      fr: "La plupart des problèmes de référencement ne viennent pas d'un manque d'optimisation, mais d'une erreur de configuration passée inaperçue à la mise en ligne. Un noindex oublié, un canonical qui pointe ailleurs, un sitemap listant des adresses qui redirigent : chacune de ces erreurs suffit à rendre invisible un site par ailleurs bien construit. Cette liste est classée par gravité, et chaque point indique comment le vérifier soi-même.",
-      en: "Most SEO problems don't come from a lack of optimization, but from a configuration error that went unnoticed at launch. A forgotten noindex, a canonical tag pointing elsewhere, a sitemap listing addresses that redirect: any one of these errors is enough to make an otherwise well-built website invisible. This list is ranked by severity, and each point explains how to check it yourself.",
+      fr: "La plupart des problèmes de référencement ne viennent pas d'un manque d'optimisation, mais d'une erreur de configuration passée inaperçue à la mise en ligne. Un noindex oublié, un canonical qui pointe ailleurs, un sitemap listant des adresses qui redirigent : chacune de ces erreurs suffit à rendre invisible un site par ailleurs bien construit. Cette liste est classée par gravité, et chaque point indique comment le vérifier soi-même. Elle sert aussi avant chaque redéploiement important, car une refonte ou une migration peut réintroduire les mêmes erreurs.",
+      en: "Most SEO problems don't come from a lack of optimization, but from a configuration error that went unnoticed at launch. A forgotten noindex, a canonical tag pointing elsewhere, a sitemap listing addresses that redirect: any one of these errors is enough to make an otherwise well-built website invisible. This list is ranked by severity, and each point explains how to check it yourself. It also works as a pre-deployment SEO check whenever you ship a major update, since a redesign or migration can reintroduce the same errors.",
     },
     sections: [
       {
@@ -2092,6 +2112,493 @@ export const blogPosts: BlogPost[] = [
       fr: "Chaque site que nous livrons part avec ces vérifications faites : structure, canonical, sitemap, données structurées et performance. Ce que nous ne promettons pas, c'est une position — personne ne la contrôle.",
       en: "Every website we deliver comes with these checks done: structure, canonical tags, sitemap, structured data and performance. What we don't promise is a ranking position — no one controls that.",
     },
+  },
+  {
+    slug: "site-restaurant-menu-prix-allergenes",
+    enSlug: "restaurant-website-menu-prices-allergens",
+    publishedAt: "2026-11-25",
+    updatedAt: "2026-11-25",
+    author: "Équipe Sitekept",
+    category: {
+      fr: "Métiers",
+      en: "Trades",
+    },
+    title: {
+      fr: "Site de restaurant : menu, prix et allergènes, ce que la réglementation impose vraiment",
+      en: "Restaurant website: menu, prices and allergens, what the rules actually require in France",
+    },
+    excerpt: {
+      fr: "Allergènes, prix, commande en ligne : ce que les règles françaises et européennes imposent au site d'un restaurant, et ce qu'elles n'imposent pas.",
+      en: "Allergens, prices, online ordering: what French and EU rules require from a restaurant website, and what they don't.",
+    },
+    seoTitle: {
+      fr: "Restaurant : menu, prix et allergènes en ligne | Sitekept",
+      en: "Restaurant website: menu, prices, allergens | Sitekept",
+    },
+    seoDescription: {
+      fr: "Les 14 allergènes, l'affichage des prix, la commande en ligne : ce que la réglementation impose au site d'un restaurant en France, et ses limites.",
+      en: "The 14 allergens, price display, online ordering: what French and EU rules require from a restaurant website, and what they leave up to you.",
+    },
+    intro: {
+      fr: "Un client allergique aux fruits à coque consulte votre carte sur son téléphone avant de réserver. Ce qu'il lit sur votre site, il le tient pour vrai. Pourtant, ce que la réglementation exige en ligne n'est pas toujours clair : faut-il publier ses prix, ses allergènes, sa carte complète ? Que change la commande en ligne ? Cet article fait le point sur les textes français et européens, sans jargon, en distinguant ce qui est obligatoire de ce qui relève du bon sens. Il ne remplace pas un avis juridique : pour un cas précis, la DGCCRF et la DDPP de votre département restent les interlocuteurs compétents.",
+      en: "A guest with a tree nut allergy checks your menu on their phone before booking a table. Whatever your website says, they will take at face value. Yet what the rules actually require online is not always obvious: do you have to publish prices, allergens, the full menu? What changes once you take orders online? This article walks through the French and EU rules that apply to restaurants operating in France, in plain language, separating what is mandatory from what is simply good practice. It is not legal advice: for a specific situation, the French consumer protection authorities (the DGCCRF and your local DDPP) are the right people to ask.",
+    },
+    sections: [
+      {
+        id: "regle-europeenne-14-allergenes",
+        title: {
+          fr: "La base : le règlement européen INCO et ses 14 allergènes",
+          en: "The starting point: the EU food information regulation and its 14 allergens",
+        },
+        paragraphs: {
+          fr: [
+            "Tout part du règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires, dit règlement « INCO », applicable depuis le 13 décembre 2014. Son article 9 range parmi les mentions obligatoires tout ingrédient ou auxiliaire technologique énuméré à son annexe II, c'est-à-dire les substances qui provoquent des allergies ou des intolérances.",
+            "Un restaurant est bien concerné. Le règlement définit la « collectivité » comme tout établissement, « tel qu'un restaurant », où des denrées prêtes à être consommées sont préparées dans un cadre professionnel. Et pour les denrées non préemballées, ce qui est le cas d'un plat servi à table, l'article 44 du règlement est clair : l'indication des allergènes est obligatoire, alors que les autres mentions (liste complète des ingrédients, valeurs nutritionnelles…) ne le sont pas, sauf si un État membre l'exige. Le même article laisse chaque pays fixer la manière dont l'information est donnée.",
+            "La liste de l'annexe II est limitative. Les 14 allergènes à connaître sont les suivants.",
+          ],
+          en: [
+            "Everything starts with Regulation (EU) No 1169/2011 on the provision of food information to consumers, usually called the FIC regulation (or “INCO” in France), which has applied since 13 December 2014. Article 9 lists among the mandatory particulars any ingredient or processing aid listed in Annex II, which is the list of substances causing allergies or intolerances.",
+            "Restaurants are squarely in scope. The regulation defines a “mass caterer” as any establishment, explicitly including a restaurant, where food ready for consumption by the final consumer is prepared as part of a business. For non-prepacked food, which covers a dish served at the table, Article 44 is straightforward: allergen information is mandatory, while the other particulars (full ingredient list, nutrition declaration and so on) are not, unless a member state decides otherwise. The same article lets each country set the practical means of providing the information.",
+            "The Annex II list is exhaustive. These are the 14 allergens to know.",
+          ],
+        },
+        bullets: {
+          fr: [
+            "Céréales contenant du gluten",
+            "Crustacés",
+            "Œufs",
+            "Poissons",
+            "Arachides",
+            "Soja",
+            "Lait",
+            "Fruits à coque",
+            "Céleri",
+            "Moutarde",
+            "Graines de sésame",
+            "Anhydride sulfureux et sulfites (au-delà de 10 mg/kg ou 10 mg/l)",
+            "Lupin",
+            "Mollusques",
+          ],
+          en: [
+            "Cereals containing gluten",
+            "Crustaceans",
+            "Eggs",
+            "Fish",
+            "Peanuts",
+            "Soybeans",
+            "Milk",
+            "Tree nuts",
+            "Celery",
+            "Mustard",
+            "Sesame seeds",
+            "Sulphur dioxide and sulphites (above 10 mg/kg or 10 mg/litre)",
+            "Lupin",
+            "Molluscs",
+          ],
+        },
+      },
+      {
+        id: "en-salle-ce-que-la-france-impose",
+        title: {
+          fr: "En salle : ce que la France impose depuis 2015",
+          en: "In the dining room: the French rules since 2015",
+        },
+        paragraphs: {
+          fr: [
+            "La France a précisé les modalités par le décret n° 2015-447 du 17 avril 2015 relatif à l'information des consommateurs sur les allergènes et les denrées alimentaires non préemballées, entré en vigueur le 1er juillet 2015. Pour les lieux où sont proposés des repas à consommer sur place, le décret exige une information écrite, lisible et visible depuis les endroits où le public est admis. Deux options sont possibles : afficher directement les allergènes, ou afficher la manière dont le client peut les consulter. Dans ce second cas, le client doit pouvoir accéder « directement et librement » à une information disponible par écrit. Aujourd'hui, ces règles figurent aux articles R412-12 à R412-16 du Code de la consommation.",
+            "Concrètement, la fiche « Quels allergènes doivent être mentionnés sur un produit alimentaire ? » de Service Public Entreprendre cite comme supports possibles une ardoise, un cahier répertoriant les allergènes des plats servis ou une mention sur la carte. Elle précise aussi qu'il faut nommer les allergènes sans code : on écrit « lécithine de soja », pas « E 322 ». Une réponse orale du serveur ne suffit donc pas à elle seule : l'écrit est la règle.",
+            "Le même décret prévoit que chaque livraison de denrées à un établissement de restauration est accompagnée d'un document indiquant ces allergènes. C'est utile à retenir : votre information client dépend aussi de ce que vos fournisseurs vous transmettent, et elle doit suivre quand vous changez de produit.",
+          ],
+          en: [
+            "France set out the practical rules in Decree No 2015-447 of 17 April 2015 on consumer information about allergens and non-prepacked food, in force since 1 July 2015. Wherever meals are served for consumption on the premises, the decree requires written information, legible and visible from the areas open to the public. There are two options: display the allergen information itself, or display how customers can access it. In the second case, customers must be able to consult written information directly and freely. Today, these rules sit in Articles R412-12 to R412-16 of the French Consumer Code.",
+            "In practice, the French government's business portal (Service Public Entreprendre) gives examples such as a chalkboard, a binder listing the allergens in each dish, or a note on the menu. It also states that allergens must be named in full rather than coded: “soy lecithin”, not “E 322”. A server's verbal answer is therefore not enough on its own; written information is the baseline.",
+            "The same decree requires every food delivery to a restaurant to come with a document stating these allergens. Worth remembering: what you tell guests depends on what your suppliers tell you, and it has to change when a product or supplier changes.",
+          ],
+        },
+      },
+      {
+        id: "commande-en-ligne-vente-a-distance",
+        title: {
+          fr: "Commande en ligne : la vente à distance change la donne",
+          en: "Online ordering: distance selling changes the picture",
+        },
+        paragraphs: {
+          fr: [
+            "Tant que votre site se contente de présenter le restaurant, la question des allergènes se joue surtout en salle. Dès qu'il permet de commander et de payer des plats, vous faites de la vente à distance au sens du règlement INCO, et son article 14 s'applique.",
+            "Cet article prévoit que les informations obligatoires sont disponibles avant la conclusion de l'achat, sur le support de la vente à distance ou par un autre moyen clairement précisé, sans frais supplémentaires pour le client. Elles doivent aussi être fournies au moment de la livraison. Pour les denrées non préemballées, ce qui est le cas de la plupart des plats préparés à la commande, l'article 14 renvoie aux mentions de l'article 44 : autrement dit, les allergènes doivent être accessibles avant que le client valide sa commande, pas seulement sur le ticket glissé dans le sac.",
+            "Un point de vigilance : la fiche de Service Public Entreprendre indique que l'obligation d'affichage des allergènes vise les repas à consommer sur place et ne s'applique pas à la restauration à emporter. Les textes sont pourtant plus nuancés : le règlement INCO (article 44) comme le décret de 2015 visent aussi les denrées emballées sur le lieu de vente à la demande du client, et une commande en ligne reste soumise aux règles européennes de vente à distance. Les régimes se superposent, et c'est précisément le genre de situation où un échange avec la DDPP de votre département vaut mieux qu'une interprétation au hasard.",
+          ],
+          en: [
+            "As long as your website only presents the restaurant, allergen information mostly happens in the dining room. Once guests can order and pay for food on the site, you are selling at a distance under the EU regulation, and its Article 14 applies.",
+            "Article 14 says mandatory information must be available before the purchase is concluded, on the distance selling medium itself or through other clearly identified means, at no extra cost to the customer. It must also be provided at the time of delivery. For non-prepacked food, which covers most dishes cooked to order, Article 14 points back to the Article 44 particulars. In other words, allergens must be visible before the customer confirms the order, not just printed on the receipt slipped into the bag.",
+            "A word of caution: the French business portal states that the allergen display obligation covers meals eaten on the premises and does not apply to takeaway. The underlying texts are more nuanced: both Article 44 of the EU regulation and the 2015 French decree also cover food packed at the point of sale at the customer's request, and online orders remain subject to the EU distance selling rules. The rules overlap, and this is exactly the kind of situation where a quick question to your local DDPP is better than guessing.",
+          ],
+        },
+      },
+      {
+        id: "affichage-des-prix",
+        title: {
+          fr: "Les prix : une obligation d'affichage dans l'établissement",
+          en: "Prices: a display obligation at the restaurant itself",
+        },
+        paragraphs: {
+          fr: [
+            "L'affichage des prix en restauration repose toujours sur l'arrêté du 27 mars 1987 relatif à l'affichage des prix dans les établissements servant des repas, denrées ou boissons à consommer sur place : c'est le texte que cite la fiche « Réglementation dans un bar ou un restaurant » de Service-Public.fr, vérifiée en février 2025.",
+            "Selon cette fiche, le prix des plats et de toutes les boissons doit figurer sur la carte. Le menu et la carte du jour doivent être affichés à l'extérieur pendant le service, ainsi que les prix d'une liste de produits courants (café, bière pression, plat du jour, sandwich…). La mention « prix service compris » s'impose lorsque le service est inclus. L'établissement doit aussi indiquer qu'il sert gratuitement de l'eau potable.",
+            "Ces règles visent l'établissement : la devanture, la salle, la carte remise au client. Elles ne créent pas, à elles seules, une obligation de publier vos prix sur Internet. Mais si vous les publiez, le client s'attend à payer ce qu'il a lu. Une carte en ligne avec les prix de l'an dernier crée au minimum une discussion pénible à l'addition, et au pire un litige.",
+          ],
+          en: [
+            "In France, price display in restaurants is still governed by a ministerial order of 27 March 1987 on price display in establishments serving meals, food or drinks for consumption on the premises. That is the text listed by Service-Public.fr, the official French government information site, on its page about rules for bars and restaurants, last checked in February 2025.",
+            "According to that page, the price of every dish and every drink must appear on the menu. The set menus and the daily menu must be displayed outside during service, along with the prices of a list of everyday items (coffee, draught beer, dish of the day, sandwich and so on). The words “prix service compris” (service included) are required when service is included in the price. Restaurants must also show that they serve drinking water free of charge.",
+            "These rules apply to the premises: the front window, the dining room, the menu handed to the guest. On their own, they do not require you to publish prices online. But if you do, customers expect to pay what they read. An online menu still showing last year's prices leads at best to an awkward conversation when the bill arrives, and at worst to a dispute.",
+          ],
+        },
+      },
+      {
+        id: "ce-que-le-site-n-est-pas-oblige-d-afficher",
+        title: {
+          fr: "Ce que votre site n'est pas obligé d'afficher",
+          en: "What your website does not have to show",
+        },
+        paragraphs: {
+          fr: [
+            "Soyons honnêtes : les textes cités plus haut n'obligent pas un restaurant qui ne vend pas en ligne à publier sa carte, ses prix ou ses allergènes sur son site. Pour un site vitrine sans commande, les obligations « allergènes » et « prix » se jouent dans l'établissement.",
+            "De même, pour un plat servi, le règlement INCO n'impose pas la liste complète des ingrédients ni de tableau nutritionnel : seule l'information sur les allergènes est obligatoire, sauf mesure nationale contraire. Et les traces involontaires (« traces éventuelles de… ») relèvent d'une mention de précaution que Service Public Entreprendre présente comme recommandée mais non obligatoire.",
+            "Pour autant, rien ne vous empêche de publier votre carte, et c'est souvent l'information qu'un client vient chercher. Si vous le faites, faites-le bien : mêmes plats, mêmes prix et mêmes allergènes qu'en salle. Une information en ligne inexacte ne protège personne, elle déplace simplement l'erreur vers le moment où le client a déjà choisi votre restaurant.",
+          ],
+          en: [
+            "To be clear: the texts above do not require a restaurant that does not sell online to publish its menu, prices or allergens on its website. For a simple showcase site with no ordering, the allergen and price obligations apply at the restaurant.",
+            "Likewise, for a dish served at the table, the EU regulation does not require a full ingredient list or a nutrition table: only allergen information is mandatory, unless national rules say otherwise. Precautionary statements about unintended traces (such as “may contain traces of…”) are optional; the French business portal describes them as recommended but not required.",
+            "Still, nothing stops you from publishing your menu, and it is often exactly what a guest is looking for. If you publish it, do it properly: same dishes, same prices and same allergens as in the dining room. Inaccurate information online protects nobody; it just moves the mistake to the moment the guest has already picked your restaurant.",
+          ],
+        },
+      },
+      {
+        id: "garder-la-main-sur-sa-carte",
+        title: {
+          fr: "Pourquoi le restaurateur doit garder la main sur sa carte",
+          en: "Why restaurant owners need to stay in control of their menu",
+        },
+        paragraphs: {
+          fr: [
+            "Une carte change tout le temps : un fournisseur remplace une sauce, le plat du jour bascule, un prix augmente, un dessert passe aux noisettes. Chaque modification peut toucher un allergène ou un prix, et c'est le restaurateur, pas son prestataire web, qui en répond auprès du client et de l'administration.",
+            "C'est pourquoi la vraie question n'est pas seulement « que dois-je afficher ? » mais « combien de temps me faut-il pour corriger une erreur ? ». Si chaque changement passe par un ticket chez une agence, un délai de quelques jours ou un forfait de maintenance, la carte en ligne finit par décrocher de la réalité. Même chose quand votre menu vit uniquement sur une plateforme tierce qui garde la main sur l'affichage : vous dépendez de ses outils et de ses délais pour une information qui vous engage.",
+            "Chez Sitekept, c'est le principe de départ : le site est livré sur des comptes GitHub, Vercel et Hostinger ouverts à votre nom, sans abonnement imposé. Vous détenez tous les accès : vous pouvez faire corriger votre carte, vos prix ou vos allergènes par le prestataire de votre choix, ou les corriger vous-même si vous en avez les compétences, sans dépendre d'un prestataire unique ni d'un forfait. Le site vous appartient, et la responsabilité de ce qu'il affiche aussi : autant garder la main dessus.",
+          ],
+          en: [
+            "A menu changes all the time: a supplier swaps a sauce, the daily special rotates, a price goes up, a dessert switches to hazelnuts. Each change can affect an allergen or a price, and it is the restaurant owner, not the web provider, who answers for it to guests and to the authorities.",
+            "So the real question is not only “what must I display?” but “how long does it take me to fix a mistake?”. If every change means a support ticket with an agency, a few days' wait or a maintenance plan, the online menu drifts away from reality. The same goes for a menu that lives only on a third-party platform that controls how it is shown: you depend on its tools and timelines for information you are accountable for.",
+            "That is Sitekept's starting point: the site is delivered on GitHub, Vercel and Hostinger accounts opened in your name, with no forced subscription. You hold every access: you can have your menu, prices or allergens corrected by whoever you choose, or edit them yourself if you have the skills, without depending on a single provider or a maintenance plan. The website is yours, and so is the responsibility for what it says, so you should stay in control of it.",
+          ],
+        },
+      },
+    ],
+    ctaTitle: {
+      fr: "Un site de restaurant dont vous gardez la carte en main",
+      en: "A restaurant website where you stay in charge of the menu",
+    },
+    ctaDescription: {
+      fr: "Carte, prix, allergènes, horaires : Sitekept crée votre site sur des comptes à votre nom, mis en ligne en 48 h, dès 500 €, sans abonnement imposé.",
+      en: "Menu, prices, allergens, opening hours: Sitekept builds your site on accounts in your name, live in 48 hours, from €500, with no forced subscription.",
+    },
+    sources: [
+      {
+        label:
+          "Règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires — EUR-Lex (Office des publications de l'Union européenne)",
+        url: "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011R1169",
+      },
+      {
+        label:
+          "Décret n° 2015-447 du 17 avril 2015 relatif à l'information des consommateurs sur les allergènes et les denrées alimentaires non préemballées — Journal officiel du 19 avril 2015 (copie FAOLEX, FAO)",
+        url: "https://faolex.fao.org/docs/pdf/fra147954.pdf",
+      },
+      {
+        label:
+          "Quels allergènes doivent être mentionnés sur un produit alimentaire ? — Service Public Entreprendre",
+        url: "https://entreprendre.service-public.gouv.fr/vosdroits/F32192",
+      },
+      {
+        label:
+          "Réglementation dans un bar ou un restaurant (alcool, aliment, hygiène, sécurité) — Service-Public.fr",
+        url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F22387",
+      },
+    ],
+    relatedLinks: [
+      {
+        href: "/site-internet-restaurant",
+        label: {
+          fr: "Notre offre de site internet pour restaurant",
+          en: "Our restaurant website offer",
+        },
+      },
+      {
+        href: "/blog/louer-ou-posseder-son-site-internet",
+        label: {
+          fr: "Louer ou posséder son site internet ?",
+          en: "Rent or own your website?",
+        },
+      },
+      {
+        href: "/tarifs",
+        label: {
+          fr: "Voir les tarifs",
+          en: "See pricing",
+        },
+      },
+    ],
+  },
+  {
+    slug: "site-internet-dentiste-ce-que-l-on-peut-publier",
+    enSlug: "dentist-website-what-you-can-publish",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    author: "Équipe Sitekept",
+    category: {
+      fr: "Santé",
+      en: "Healthcare",
+    },
+    title: {
+      fr: "Site internet de dentiste : ce que vous avez le droit de publier, et ce qui reste interdit",
+      en: "Dentist website in France: what you can publish, and what is still off-limits",
+    },
+    excerpt: {
+      fr: "Depuis le décret de 2020, un dentiste est libre de communiquer en ligne. Ce que le code et l'Ordre autorisent, imposent et interdisent sur votre site.",
+      en: "Since a 2020 decree, French dentists may inform the public online. What the public health code and the Ordre allow, require and still ban on a website.",
+    },
+    seoTitle: {
+      fr: "Dentiste : ce que votre site peut publier | Sitekept",
+      en: "French dentists: what your website can publish | Sitekept",
+    },
+    seoDescription: {
+      fr: "Honoraires obligatoires, témoignages exclus, avant/après déconseillés, référencement payant proscrit : les règles d'un site de dentiste depuis 2020.",
+      en: "Fees you must show, testimonials you can't use, before/after photos to avoid, paid ranking that's banned: French rules for a dentist's website since 2020.",
+    },
+    intro: {
+      fr: "Longtemps, la publicité était interdite de manière générale aux chirurgiens-dentistes, et leur communication très étroitement limitée. Depuis le décret n° 2020-1658 du 22 décembre 2020, publié au Journal officiel le 24 décembre 2020, le chirurgien-dentiste est libre de communiquer, y compris sur un site internet. Libre, mais pas sans règles : le code de la santé publique et les recommandations du Conseil national de l'Ordre fixent ce qu'un site de cabinet peut, doit et ne doit jamais afficher. Voici le point, textes à l'appui. Cet article ne remplace pas l'avis de votre conseil départemental de l'Ordre, qui reste l'interlocuteur à consulter en cas de doute.",
+      en: "For a long time, French dentists were under a general ban on advertising, and what they could say about their practice was tightly restricted. Since decree no. 2020-1658 of 22 December 2020, published in the Journal officiel on 24 December 2020, French dentists are free to communicate with the public, including through a website. Free, but within limits: the French public health code and the recommendations of the national council of the Ordre des chirurgiens-dentistes (the French dental regulator) set out what a practice website may say, what it must say, and what it must never show. This article walks through those French rules, with the texts behind them. It is not legal advice: your departmental council of the Ordre (its local branch) remains the right place to check anything you are unsure about.",
+    },
+    sections: [
+      {
+        id: "ce-qui-a-change",
+        title: {
+          fr: "Ce qui a changé avec le décret du 22 décembre 2020",
+          en: "What changed with the December 2020 decree",
+        },
+        paragraphs: {
+          fr: [
+            "Le point de départ est européen. Dans l'arrêt Vanderborght du 4 mai 2017 (affaire C-339/15), la Cour de justice de l'Union européenne a jugé qu'une interdiction générale et absolue de toute publicité pour des soins dentaires est incompatible avec le droit de l'Union, y compris lorsqu'elle vise le site internet créé par un dentiste. La Cour admettait toutefois que la protection de la santé publique et la dignité de la profession peuvent justifier d'encadrer la forme et les modalités de cette communication.",
+            "En France, le Conseil d'État a publié le 21 juin 2018 un rapport sur les règles d'information et de publicité des professionnels de santé, comme le rappelle l'Ordre dans sa Lettre n° 190. Le décret du 22 décembre 2020 a ensuite réécrit la partie du code de déontologie consacrée à la communication. Selon la Lettre n° 188 de l'Ordre, l'article R.4127-225 supprime la notion de « publicité » personnelle du praticien, mais maintient l'interdiction de toute publicité au profit d'un tiers ou d'une entreprise industrielle ou commerciale.",
+            "Le principe qui encadre tout le reste n'a pas bougé. L'article R.4127-215 du code de la santé publique tient en une phrase : la profession de chirurgien-dentiste ne doit pas être pratiquée comme un commerce. L'article R.4127-215-1 ajoute que la communication est loyale et honnête, et qu'elle tient compte des recommandations du Conseil national de l'Ordre. Ces recommandations, adoptées le 6 mai 2021, ont été modifiées le 9 décembre 2021, le 24 mars 2023 puis le 19 juin 2026.",
+          ],
+          en: [
+            "The starting point is European. In the Vanderborght judgment of 4 May 2017 (case C-339/15), the Court of Justice of the European Union ruled that a general and absolute ban on all advertising of dental care is incompatible with EU law, including where it covers a website set up by a dentist. The Court did accept that protecting public health and the dignity of the profession can justify rules on the form and manner of that communication.",
+            "In France, the Conseil d'État (the country's highest administrative court and government legal adviser) published a report on 21 June 2018 on information and advertising rules for health professionals, as the Ordre recalls in its newsletter La Lettre no. 190. The December 2020 decree then rewrote the communication chapter of the dentists' code of ethics. According to the Ordre's La Lettre no. 188, article R.4127-225 drops the notion of personal advertising by the practitioner but keeps the ban on any advertising that benefits a third party or an industrial or commercial company.",
+            "The principle that frames everything else has not moved. Article R.4127-215 of the French public health code fits in one sentence: dentistry must not be practised as a business. Article R.4127-215-1 adds that communication must be fair and honest, and must take the Ordre's recommendations into account. Those recommendations were adopted on 6 May 2021 and amended on 9 December 2021, 24 March 2023 and 19 June 2026.",
+          ],
+        },
+      },
+      {
+        id: "ce-que-le-site-peut-presenter",
+        title: {
+          fr: "Ce que votre site peut présenter",
+          en: "What your website can show",
+        },
+        paragraphs: {
+          fr: [
+            "L'article R.4127-215-1 autorise le chirurgien-dentiste à communiquer au public, par tout moyen, y compris sur un site internet, des informations de nature à contribuer au libre choix du praticien par le patient : ses compétences et pratiques professionnelles, son parcours et ses conditions d'exercice. Les recommandations de l'Ordre détaillent ce que cela recouvre.",
+            "Deux précisions permettent d'éviter une présentation trompeuse. D'abord, un omnipraticien qui oriente sa pratique ne doit pas laisser croire qu'il est spécialiste : l'Ordre demande des formulations du type « oriente/limite sa pratique aux actes d'orthodontie ». Ensuite, l'Ordre conseille de ne retenir, pour chaque point, que les éléments les plus significatifs, car trop d'informations peuvent rendre l'ensemble incompréhensible. Le praticien reste responsable de ses déclarations et doit pouvoir justifier ses formations, diplômes et fonctions en cas de contentieux.",
+          ],
+          en: [
+            "Article R.4127-215-1 allows a dentist to communicate with the public by any means, including a website, information that helps patients freely choose their practitioner: their skills and professional practice, their career and the conditions in which they work. The Ordre's recommendations spell out what that covers.",
+            'Two details help you avoid a misleading presentation. First, a general dentist who focuses on one type of treatment must not suggest they are a specialist: the Ordre asks for wording along the lines of "focuses / limits their practice to orthodontic treatment" (« oriente/limite sa pratique aux actes d\'orthodontie »). Second, the Ordre advises picking only the most significant items under each heading, because too much information can make the whole page hard to follow. The practitioner remains responsible for every claim and must be able to prove their training, degrees and positions if a dispute arises.',
+          ],
+        },
+        bullets: {
+          fr: [
+            "Identité et coordonnées : noms, prénoms, numéro RPPS, votre photo et éventuellement celle de l'équipe, mentions relatives à la société d'exercice et à l'accessibilité.",
+            "Diplômes, titres et fonctions reconnus par le Conseil national de l'Ordre, dont les trois spécialités : orthopédie dento-faciale, chirurgie orale, médecine bucco-dentaire.",
+            "Formation continue et DPC ; les autres formations non reconnues, à condition de préciser qu'il ne s'agit ni de spécialités ni de diplômes reconnus par l'Ordre.",
+            "Parcours professionnel en synthèse, langues parlées, publications les plus significatives.",
+            "Actes habituellement pratiqués (endodontie, parodontologie, implantologie…), décrits de façon objective et conforme aux données acquises de la science.",
+            "Conditions pratiques : adresse et accès, horaires, modalités de prise de rendez-vous, mode d'exercice, équipe, plateau technique et équipements.",
+          ],
+          en: [
+            "Identity and contact details: names, RPPS number (the French health professional ID), your photo and optionally your team's, details of the practice company and accessibility information.",
+            "Degrees, titles and positions recognised by the Ordre's national council, including the three French dental specialties: orthodontics, oral surgery and special-care dentistry (médecine bucco-dentaire).",
+            "Continuing education; other training not recognised by the Ordre, provided you state that it is neither a specialty nor a degree recognised by the Ordre.",
+            "A short summary of your career, the languages you speak, your most significant publications.",
+            "The treatments you usually provide (endodontics, periodontics, implants…), described objectively and in line with established science.",
+            "Practical details: address and access, opening hours, how to book, how you practise, your team, your equipment and facilities.",
+          ],
+        },
+      },
+      {
+        id: "honoraires",
+        title: {
+          fr: "Les honoraires : une mention obligatoire, pas une option",
+          en: "Fees: a requirement, not an extra",
+        },
+        paragraphs: {
+          fr: [
+            "C'est une obligation écrite dans le code, et non une simple recommandation. L'article R.4127-240 du code de la santé publique prévoit que le chirurgien-dentiste qui présente son activité au public, notamment sur un site internet, doit y inclure une information sur les honoraires pratiqués, les modes de paiement acceptés et les obligations posées par la loi pour permettre l'accès de toute personne à la prévention ou aux soins sans discrimination. Cette information doit être claire, honnête, précise et non comparative.",
+            "La liste des actes dentaires est trop longue pour tout afficher. Les recommandations de l'Ordre préconisent donc de mentionner au moins les honoraires des 5 à 10 prestations les plus pratiquées au cabinet. Le site peut renvoyer vers l'annuaire santé d'ameli.fr pour les actes conventionnés, et doit rappeler les obligations liées à la complémentaire santé solidaire et à l'aide médicale d'État. Les ristournes restent interdites : « 3 implants pour le prix de 2 » ou « -50 % au 10e soin » figurent parmi les exemples cités par l'Ordre.",
+            "Une information sur les honoraires n'est donc pas un bonus : la réglementation l'impose, et il faudra la tenir à jour.",
+          ],
+          en: [
+            "This is an obligation written into the code, not just a recommendation. Article R.4127-240 of the French public health code says that a dentist who presents their practice to the public, in particular on a website, must include information on the fees charged, the payment methods accepted and the legal obligations that guarantee access to prevention or care for everyone without discrimination. That information must be clear, honest, precise and non-comparative.",
+            'The French list of dental procedures is far too long to publish in full, so the Ordre recommends showing at least the fees for the 5 to 10 procedures the practice performs most often. The site can point to the health directory on ameli.fr (the French national health insurance website) for procedures covered by the standard agreement, and must also mention the obligations linked to France\'s means-tested health schemes, the complémentaire santé solidaire and the aide médicale d\'État. Discounts remain banned: "3 implants for the price of 2" or "50% off your 10th visit" are among the examples the Ordre gives.',
+            "In practice, information on your fees is not a nice-to-have: the rules require it, and you will need to update it every time your prices change.",
+          ],
+        },
+      },
+      {
+        id: "ce-qui-reste-interdit",
+        title: {
+          fr: "Ce qui reste interdit, même sur votre propre site",
+          en: "What is still banned, even on your own website",
+        },
+        paragraphs: {
+          fr: [
+            "La liberté de communiquer s'arrête là où la communication devient commerciale, trompeuse ou contraire au secret professionnel. Les recommandations de l'Ordre citent des exemples précis de communications qui pourraient ne pas respecter ces règles.",
+            "Ces règles s'appliquent quel que soit l'auteur du texte. Un modèle de site pensé pour un restaurant ou un artisan, avec son bloc d'avis clients et sa galerie de réalisations, peut poser problème s'il est repris tel quel par un cabinet dentaire.",
+          ],
+          en: [
+            "Freedom to communicate stops where communication becomes commercial, misleading or a breach of patient confidentiality. The Ordre's recommendations give specific examples of communication that may breach these rules.",
+            "These rules apply whoever wrote the text. A template designed for a restaurant or a contractor, with its customer review block and its gallery of past work, can become a problem if a dental practice uses it unchanged.",
+          ],
+        },
+        bullets: {
+          fr: [
+            "Les témoignages de patients et les notations : l'article R.4127-215-1 exclut les témoignages de tiers, et l'Ordre précise qu'une communication loyale ne fait pas appel aux notations.",
+            "Les photos « avant/après » : selon l'Ordre, elles tendraient à suggérer au patient un résultat positif certain.",
+            "Toute comparaison avec d'autres praticiens ou établissements, sur les prix comme sur les pratiques (« moins cher que », « mieux équipés que »).",
+            "Les offres qui incitent à des soins inutiles, du type « une séance d'éclaircissement offerte dès la pose de 4 couronnes ».",
+            "Les liens vers le site d'une société commerciale et la promotion de ses produits, au titre de l'article R.4127-225.",
+            "Tout patient identifiable : même s'il donne son accord, son visage doit être flouté et aucun élément permettant de le reconnaître ne doit apparaître.",
+            "Les formules qui présentent la normale comme exceptionnelle, par exemple une stérilisation « avant-gardiste » qui ne fait que respecter les obligations légales.",
+          ],
+          en: [
+            "Patient testimonials and ratings: article R.4127-215-1 rules out third-party testimonials, and the Ordre adds that fair communication does not rely on ratings.",
+            "Before-and-after photos: according to the Ordre, they tend to suggest to patients that a positive result is guaranteed.",
+            'Any comparison with other dentists or clinics, on price or on practice ("cheaper than", "better equipped than").',
+            "Offers that encourage unnecessary treatment, such as a free whitening session once four crowns are fitted.",
+            "Links to an industrial or commercial company's website and promotion of its products, under article R.4127-225.",
+            "Any identifiable patient: even with their consent, their face must be blurred and nothing that could identify them may appear.",
+            'Wording that presents the standard as exceptional, such as "cutting-edge" sterilisation that simply meets legal requirements.',
+          ],
+        },
+      },
+      {
+        id: "referencement",
+        title: {
+          fr: "Le référencement : une interdiction à connaître",
+          en: "Search rankings: a ban worth knowing about",
+        },
+        paragraphs: {
+          fr: [
+            "L'article R.4127-217 interdit au chirurgien-dentiste d'obtenir, contre paiement ou par tout autre moyen, un référencement numérique faisant apparaître de manière prioritaire les informations le concernant dans les résultats d'une recherche sur internet. Les recommandations de l'Ordre reprennent cette interdiction pour le référencement prioritaire « payant ou non », et la Lettre n° 190 parle de référencement « non naturel ».",
+            "Le texte ne détaille pas chaque outil. Un lien sponsorisé acheté sur un moteur de recherche, ou une option de mise en avant sur un annuaire payant, paraît difficilement compatible avec cette règle ; si vous avez un doute sur une offre précise, posez la question à votre conseil départemental avant de signer. À notre lecture, ce qui reste possible, c'est un site propre, rapide, bien structuré et décrivant honnêtement votre activité, que les moteurs indexent comme n'importe quelle page. Personne ne peut honnêtement vous promettre une position dans Google.",
+            "L'Ordre signale aussi un piège plus discret : des noms de domaine de sites de chirurgiens-dentistes comprenant des termes similaires figurent parmi ses exemples de communication qui pourrait manquer de loyauté.",
+          ],
+          en: [
+            'Article R.4127-217 prohibits a dentist from obtaining, for payment or by any other means, a digital listing that makes information about them appear first in internet search results. The Ordre\'s recommendations restate this ban for priority listings "paid or not", and La Lettre no. 190 describes the banned practice as "non-natural" ranking.',
+            'The text does not go through every tool one by one. A sponsored search ad, or a paid "featured" slot in an online directory, looks hard to reconcile with this rule; if you are unsure about a specific offer, ask your departmental council before signing anything. On our reading, what remains open is a clean, fast, well-structured website that describes your practice honestly and that search engines index like any other page. Nobody can honestly promise you a position on Google.',
+            "The Ordre also flags a less obvious trap: dentists' website domain names using similar terms appear among its examples of communication that may not be fair.",
+          ],
+        },
+      },
+      {
+        id: "proprietaire-du-site",
+        title: {
+          fr: "Le praticien répond du site : il doit en garder les clés",
+          en: "The dentist answers for the site, so the dentist should hold the keys",
+        },
+        paragraphs: {
+          fr: [
+            "Un point ressort de tous ces textes : c'est le chirurgien-dentiste, pas son prestataire, qui est soumis au code de déontologie. L'article R.4127-201 du code de la santé publique précise que les infractions à ces dispositions relèvent de la juridiction disciplinaire de l'Ordre, et les recommandations rappellent que la responsabilité du praticien peut être engagée en cas de déclaration mensongère ou erronée. Si un témoignage ou un tarif erroné reste en ligne, c'est le praticien qui pourra avoir à en répondre devant l'Ordre.",
+            "D'où une conséquence pratique, qui relève de notre analyse et non d'un texte : un cabinet doit pouvoir corriger son site sans attendre la disponibilité d'un prestataire. Les recommandations de l'Ordre ont été modifiées trois fois depuis 2021 et l'Ordre indique qu'elles sont susceptibles d'évoluer ; vos honoraires changent ; un collaborateur arrive ou s'en va. Si le nom de domaine, l'hébergement ou le code appartiennent à l'agence, chaque correction dépend d'elle, et un changement de prestataire peut tourner à la négociation.",
+            "C'est la logique que nous appliquons chez Sitekept : les comptes GitHub, Vercel et Hostinger sont ouverts au nom du cabinet, sans abonnement imposé. Vous pouvez faire modifier une page par qui vous voulez, nous comme un autre prestataire, ou la modifier vous-même si vous en avez les compétences, sans demander d'autorisation à personne. Ce n'est pas une garantie de conformité : le contenu reste à valider par vous et, en cas de doute, par votre conseil départemental. Mais vous restez en mesure de corriger ce dont vous êtes responsable. Quelques questions à vous poser, quel que soit votre prestataire :",
+          ],
+          en: [
+            "One point runs through all these texts: it is the dentist, not the agency, who is bound by the code of ethics. Article R.4127-201 of the French public health code states that breaches of these rules fall under the Ordre's disciplinary courts, and the recommendations point out that the practitioner can be held liable for false or inaccurate statements. If a testimonial or a wrong price stays online, it is the dentist who may have to answer for it before the Ordre.",
+            "That leads to a practical conclusion, which is our own reasoning rather than anything written in the rules: a practice must be able to fix its website without waiting for a supplier to find the time. The Ordre's recommendations have been amended three times since 2021 and the Ordre says they may change again; your fees change; associates join and leave. If the agency owns the domain name, the hosting or the code, every correction goes through them, and switching provider can turn into a negotiation.",
+            "That is how we work at Sitekept: the GitHub, Vercel and Hostinger accounts are opened in the practice's name, with no mandatory subscription. You can have a page changed by whoever you choose, us or another provider, or change it yourself if you have the technical skills, without asking anyone's permission. It is not a compliance guarantee: you still need to approve the content and, when in doubt, check with your departmental council. But you stay in a position to correct what you are responsible for. A few questions worth asking, whoever builds your site:",
+          ],
+        },
+        bullets: {
+          fr: [
+            "Le nom de domaine est-il enregistré à votre nom, et non à celui de l'agence ?",
+            "Disposez-vous des identifiants de l'hébergement et du dépôt de code ?",
+            "Qui peut modifier la page Honoraires, et en combien de temps ?",
+            "Pouvez-vous récupérer l'ensemble des textes et des images si vous changez de prestataire ?",
+          ],
+          en: [
+            "Is the domain name registered in your name rather than the agency's?",
+            "Do you have the login details for the hosting and the code repository?",
+            "Who can update the fees page, and how quickly?",
+            "Can you take all your text and images with you if you change provider?",
+          ],
+        },
+      },
+    ],
+    ctaTitle: {
+      fr: "Un site de cabinet dentaire qui vous appartient",
+      en: "A dental practice website you actually own",
+    },
+    ctaDescription: {
+      fr: "Sitekept crée des sites de cabinets dentaires mis en ligne en 48 h, dès 500 €, sur des comptes GitHub, Vercel et Hostinger ouverts à votre nom, sans abonnement imposé. Vous faites corriger le site par qui vous voulez, ou vous-même si vous en avez les compétences.",
+      en: "Sitekept builds dental practice websites that go live in 48 hours, from €500, on GitHub, Vercel and Hostinger accounts opened in your name, with no mandatory subscription. You can have the site corrected by whoever you choose, or do it yourself if you have the skills.",
+    },
+    sources: [
+      {
+        label:
+          "Communication professionnelle des chirurgiens-dentistes : recommandations et explicitations du Conseil national de l'Ordre des chirurgiens-dentistes (version du 19/06/2026) — Ordre national des chirurgiens-dentistes",
+        url: "https://ordre-chirurgiens-dentistes.fr/download/109355",
+      },
+      {
+        label:
+          "Code de déontologie des chirurgiens-dentistes, articles extraits du code de la santé publique (mise à jour janvier 2021) — Ordre national des chirurgiens-dentistes",
+        url: "https://ordre-chirurgiens-dentistes.fr/download/56606",
+      },
+      {
+        label:
+          "La Lettre n° 188, mars 2021 : « Nouveau code de déontologie, un droit positif pour mieux communiquer » — Ordre national des chirurgiens-dentistes",
+        url: "https://ordre-chirurgiens-dentistes.fr/download/166162",
+      },
+      {
+        label:
+          "La Lettre n° 190, juin 2021 : « Communication du chirurgien-dentiste : les recommandations » — Ordre national des chirurgiens-dentistes",
+        url: "https://ordre-chirurgiens-dentistes.fr/download/166157",
+      },
+      {
+        label:
+          "Communiqué de presse n° 45/17 : arrêt dans l'affaire C-339/15 Luc Vanderborght — Cour de justice de l'Union européenne",
+        url: "https://curia.europa.eu/jcms/upload/docs/application/pdf/2017-05/cp170045fr.pdf",
+      },
+    ],
+    relatedLinks: [
+      {
+        href: "/site-internet-dentiste",
+        label: {
+          fr: "Créer le site de votre cabinet dentaire",
+          en: "Get a website for your dental practice",
+        },
+      },
+      {
+        href: "/blog/recuperer-son-site-web-chez-un-prestataire",
+        label: {
+          fr: "Récupérer son site web chez un prestataire",
+          en: "Getting your website back from a provider",
+        },
+      },
+      {
+        href: "/blog/pourquoi-avoir-un-site-qui-nous-appartient-a-100-change-tout",
+        label: {
+          fr: "Pourquoi un site qui vous appartient à 100 % change tout",
+          en: "Why owning 100% of your website changes everything",
+        },
+      },
+    ],
   },
 ];
 
