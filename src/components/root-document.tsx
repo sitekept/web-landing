@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter, Instrument_Serif } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import "@/app/globals.css";
+import { ProductionAnalytics } from "@/components/production-analytics";
 import type { SiteLocale } from "@/content/site-content";
 import { ENV } from "@/lib/env";
 import { getMessage } from "@/lib/site-messages";
@@ -115,7 +115,7 @@ export function RootDocument({ locale, children }: RootDocumentProps) {
         <Analytics />
       </body>
       {ENV.NEXT_PUBLIC_GA_ID ? (
-        <GoogleAnalytics gaId={ENV.NEXT_PUBLIC_GA_ID} />
+        <ProductionAnalytics gaId={ENV.NEXT_PUBLIC_GA_ID} />
       ) : null}
     </html>
   );
