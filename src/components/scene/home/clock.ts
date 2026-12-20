@@ -1,0 +1,135 @@
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { HomeDom } from "./dom";
+import {
+  CAPTIONS,
+  CAPTION_MOTION,
+  FIRST_STOP,
+  HERO_EXIT,
+  STORY_SCREENS,
+} from "./timeline";
+
+/** Retard du mouvement sur le doigt ou la molette, en secondes. */
+const SCRUB = 0.6;
+
+/** Moment figé, pour les captures. `null` : le défilement reprend la main. */
+export interface Frozen {
+  at: number;
+  finale: number;
+}
+
+/**
+ * L'horloge de l'accueil. Une seule progression, donnée par le défilement et
+ * amortie par GSAP : les textes s'y déplacent, la scène 3D la lit.
+ */
+export interface Clock {
+  at(): number;
+  finale(): number;
+  freeze(moment: Frozen | null): void;
+  dispose(): void;
+}
+
+export function createClock(dom: HomeDom): Clock {
+  gsap.registerPlugin(ScrollTrigger);
+  // La barre d'adresse du mobile qui se replie n'est pas un changement de taille.
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  let story!: gsap.core.Timeline;
+  let finale!: gsap.core.Timeline;
+
+  const context = gsap.context(() => {
+    story = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: dom.story,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: SCRUB,
+      },
+    });
+    // La timeline dure autant d'unités que l'histoire fait d'écrans.
+    story.set({}, {}, STORY_SCREENS);
+
+    const [leave, gone] = HERO_EXIT;
+    story.to(
+      dom.headline,
+      { y: -160, opacity: 0, duration: gone - leave, ease: "power1.in" },
+      leave
+    );
+    story.to(dom.arrow, { autoAlpha: 0, duration: 0.14 }, 0.04);
+
+    for (const [id, { enter, exit }] of Object.entries(CAPTIONS)) {
+      const panel = dom.panels[id as keyof typeof CAPTIONS];
+      const title = panel.querySelector("h2");
+      const line = panel.querySelector("p");
+      const enterFrom = { y: 72, opacity: 0 };
+      const settled = {
+        y: 0,
+        opacity: 1,
+        duration: CAPTION_MOTION.enter,
+        ease: "power2.out",
+        immediateRender: true,
+      };
+      const leaveTo = {
+        y: -56,
+        opacity: 0,
+        duration: CAPTION_MOTION.exit,
+        ease: "power1.in",
+      };
+      story.fromTo(title, enterFrom, settled, enter);
+      story.fromTo(line, enterFrom, settled, enter + CAPTION_MOTION.line);
+      story.to(title, leaveTo, exit);
+      story.to(line, leaveTo, exit + 0.04);
+    }
+
+    finale = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: dom.finale,
+        start: "top bottom",
+        end: "bottom bottom",
+        scrub: SCRUB,
+      },
+    });
+    finale.set({}, {}, 1);
+  });
+
+  // Page ouverte ou rechargée plus bas : on s'y place d'un coup.
+  ScrollTrigger.refresh();
+  for (const timeline of [story, finale]) {
+    const trigger = timeline.scrollTrigger!;
+    trigger.getTween()?.progress(1);
+    timeline.progress(trigger.progress);
+  }
+
+  const toFirstStop = (event: MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const { start, end } = story.scrollTrigger!;
+    window.scrollTo({
+      top: start + ((end - start) * FIRST_STOP) / STORY_SCREENS,
+      behavior: "smooth",
+    });
+  };
+  dom.arrow.addEventListener("click", toFirstStop);
+
+  return {
+    at: () => story.time(),
+    finale: () => finale.progress(),
+    freeze(moment) {
+      for (const timeline of [story, finale]) {
+        const trigger = timeline.scrollTrigger!;
+        trigger.getTween()?.kill();
+        if (moment) trigger.disable(false);
+        else trigger.enable(false);
+      }
+      if (!moment) return;
+      story.time(moment.at);
+      finale.progress(moment.finale);
+    },
+    dispose() {
+      dom.arrow.removeEventListener("click", toFirstStop);
+      context.revert();
+    },
+  };
+}

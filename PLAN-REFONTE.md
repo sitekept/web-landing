@@ -25,9 +25,11 @@ Pages de l'ancien site gardées à la même adresse, avec le nouveau design : `/
 
 | Pour changer | Fichier |
 |---|---|
-| L'accroche du héros (3 propositions, 1 active) | `src/content/accueil.ts` |
+| L'accroche du premier écran | `src/content/accueil.ts` |
 | Les textes de l'accueil | `src/content/accueil.ts` |
 | L'ordre des sections de l'accueil | `src/views/home.tsx` |
+| Le minutage de l'histoire 3D et de ses textes | `src/components/scene/home/timeline.ts` |
+| Les cadrages de la caméra 3D | `src/components/scene/home/camera.ts` |
 | Une section de l'accueil | `src/sections/home/` (un fichier par section) |
 | Une réalisation | `content/realisations/<slug>.json` |
 | Une offre | `content/offres/<nom>.json` |
@@ -47,7 +49,7 @@ src/app/            les routes : quelques lignes chacune
 src/views/          une page = un fichier, pour les deux langues
 src/sections/home/  les sections de l'accueil
 src/components/site/   les pièces communes (en-tête, footer, cartes, FAQ…)
-src/components/scene/  l'emplacement de la 3D
+src/components/scene/  la 3D : accueil, sphère, appareils
 src/lib/content/    lecture et contrôle des fichiers de contenu
 ```
 
@@ -76,40 +78,26 @@ Les schémas exacts sont dans `src/lib/content/schemas.ts`. Un champ manquant ou
 - **Redirections en 301** (`statusCode: 301`) : l'option `permanent` de Next répond 308.
 - Uniquement des outils gratuits et open source.
 
-## Comment la scène 3D se branchera
+## Comment marche la scène 3D de l'accueil
 
-Tout est dans `src/components/scene/`.
+Tout est dans `src/components/scene/home/`. Three.js et GSAP, sans React Three Fiber. Le texte est du vrai HTML, rendu par le serveur ; la 3D passe derrière.
 
-| Fichier | Rôle | État |
-|---|---|---|
-| `scene-placeholder.tsx` | Fond fixe derrière toutes les pages, avec le S du logo à plat | Fait |
-| `scene-slot.tsx` | Charge la scène après la page, dans le navigateur seulement | Fait |
-| `scene.tsx` | **La scène React Three Fiber ira ici** | Vide |
-| `scroll-progress.ts`, `use-scroll-progress.ts` | Progression du défilement, globale et par section | Fait |
-| `scene-anchor.tsx` | Repère au début de chaque section | Posé partout |
+| Fichier | Rôle |
+|---|---|
+| `home-scene.tsx` | Place du canvas, charge la scène une fois la page affichée |
+| `boot.ts` | Vérifie que l'appareil peut l'afficher, sinon version fixe |
+| `engine.ts` | Le moteur unique : une boucle d'image, un canvas |
+| `timeline.ts` | Début et fin de chaque scène et de chaque texte, en écrans de défilement |
+| `camera.ts` | Trajet de la caméra, par clés : un jeu paysage, un jeu portrait |
+| `world.ts` | Place des objets, route du fil |
+| `dom.ts`, `layout.ts` | Mouvement des textes, mesures de la page |
+| `scenes/` | Un fichier par scène, même interface : `prepare`, `update`, `dispose` |
 
-1. `pnpm add three @react-three/fiber`, puis écrire le `<Canvas>` dans `scene.tsx`.
-2. La scène lit la progression à chaque image, sans re-rendre React :
-   ```tsx
-   useFrame(() => {
-     const { global, sections } = getScrollSnapshot();
-     // sections.methode?.progress va de 0 à 1 pendant la traversée de la section
-   });
-   ```
-3. Chaque section de l'accueil a son repère : `hero`, `construire`, `realisations`, `methode`, `contact`. Les autres pages ont au moins `entete`, et presque toutes `contact`.
-4. Activer avec `NEXT_PUBLIC_SCENE=on`. `debug` affiche les valeurs en direct à l'écran.
-
-Points déjà réglés :
-
-- la scène vit dans le layout : elle reste montée quand on change de page ;
-- `three` sera dans un fichier à part, chargé une fois la page affichée : le premier affichage ne change pas ;
-- elle ne se charge pas si le visiteur a demandé moins d'animations ou économise ses données : le S à plat reste ;
-- le fond est fixe et hors du flux : la mise en page ne bouge pas quand la scène arrive ;
-- le tracé du S est dans `src/config/logo.ts` : la scène peut en partir pour dérouler le fil.
-
-À savoir : tout en bas de l'accueil, `contact` s'arrête vers 0,8 car le footer est dessous. Pour refermer le S sur le bouton, viser 0,7 à 0,8, ou utiliser `global`, qui atteint 1.
-
-Panneaux clairs : ils cachent le fond, exprès, pour la lecture. La scène se verra dans le héros, entre les panneaux, dans la méthode et dans l'appel final.
+- **Une seule progression**, celle du défilement. Chaque image s'en déduit : remonter montre les mêmes images que descendre. Le temps réel ne sert qu'à la vie de fond (le fil qui scintille).
+- **Version fixe** si le visiteur demande moins d'animations, économise ses données, n'a pas WebGL ou pas JavaScript : le S en SVG et les textes à la suite.
+- **Couper la 3D** : `NEXT_PUBLIC_SCENE=off`.
+- **Figer un instant** : ouvrir `/?scene-debug`, puis dans la console `__scene.freeze({ at: 5.6, time: 3 })`.
+- Les autres pages gardent le fond fixe de `scene-placeholder.tsx`.
 
 ## Vérifier
 
@@ -123,7 +111,7 @@ Panneaux clairs : ils cachent le fond, exprès, pour la lecture. La scène se ve
 ## Phases suivantes
 
 1. **Décisions et contenus.** Répondre aux questions de `RAPPORT-NUIT.md`, remplir les « À COMPLÉTER », valider l'accroche. Rien de technique ne bloque cette étape.
-2. **Scène 3D, premier fil.** Conçue à part et validée par Joseph avant d'être intégrée. Le S se déroule en un fil lumineux dans le héros. Mesure sur un vrai téléphone moyen avant d'aller plus loin.
-3. **Scène 3D, les objets.** Un objet par section, puis le retour en S sur « Réserver un appel ». Les dessins des quatre panneaux peuvent rester ou laisser la place, un par un.
+2. **Scène 3D, premier fil.** (fait) Conçue à part et validée par Joseph avant d'être intégrée. Le S se déroule en un fil lumineux dans le héros. Mesure sur un vrai téléphone moyen avant d'aller plus loin.
+3. **Scène 3D, les objets.** (en cours : scènes 3 à 7 à finir) Un objet par section, puis le retour en S sur « Réserver un appel ». Les dessins des quatre panneaux peuvent rester ou laisser la place, un par un.
 4. **Offres.** CRM, IA et publicités sont en ligne sur la branche, sur devis. Reste à compléter prix, exemples et preuves.
 5. **Mise en ligne.** Fusion dans `main`, puis suivi de Google Search Console pendant quatre semaines, en particulier l'accueil et `/site-internet-dentiste`.
