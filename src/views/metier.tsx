@@ -89,8 +89,8 @@ const COPY = {
       `Toutes les visites ne se valent pas. Un site efficace pour ${label} répond aux trois situations qui amènent réellement quelqu'un à vous chercher.`,
     mustDoTitle: "Ce que votre site doit faire",
     prepareTitle: "Ce qu'il faut préparer pour tenir le délai",
-    prepareIntro: `Le site est livré en ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés, comptés à partir de la réception de l'acompte et de vos contenus. C'est presque toujours la préparation des éléments ci-dessous, et non le développement, qui détermine la date de mise en ligne.`,
-    prepareNote: "La rédaction complète des textes et les photographies ne sont pas comprises dans le tarif de base.",
+    prepareIntro: `Le site est livré en ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés. C'est presque toujours la préparation des éléments ci-dessous, et non le développement, qui détermine la date de mise en ligne.`,
+    prepareNote: `Les échanges avec vous ont lieu pendant ces ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés. Les pages en plus sont sur devis.`,
     seeAlso: (href: LinkFn, index: number): ReactNode => (
       <>
         Voir aussi{" "}
@@ -118,7 +118,7 @@ const COPY = {
         </Link>
         .
       </>,
-      "Ce tarif couvre la conception, le développement, la mise en ligne et une structure optimisée pour le référencement. Il ne couvre pas la rédaction complète de vos textes, les photographies, ni les fonctionnalités sur mesure (boutique, réservation propre, espace client), qui font l'objet d'un devis séparé.",
+      "Ce tarif couvre la conception, le développement, la mise en ligne et une structure optimisée pour le référencement. Les pages en plus et les fonctionnalités sur mesure (boutique, réservation propre, espace client) font l'objet d'un devis séparé.",
       <>
         Pour suivre vos demandes, vos devis et vos rendez-vous au même endroit,
         le site peut être livré avec{" "}
@@ -152,8 +152,8 @@ const COPY = {
       `Not all visits are equal. An effective website for ${label} covers the three situations that actually lead someone to look for you.`,
     mustDoTitle: "What your website needs to do",
     prepareTitle: "What to prepare to keep to the timeline",
-    prepareIntro: `The website is delivered in ${SITE_DELIVERY_BUSINESS_DAYS} business days, counted from when we receive the deposit and your content. It is almost always the preparation of the items below, not the development work, that determines the launch date.`,
-    prepareNote: "Full copywriting and photography are not included in the base price.",
+    prepareIntro: `The website is delivered in ${SITE_DELIVERY_BUSINESS_DAYS} business days. It is almost always the preparation of the items below, not the development work, that determines the launch date.`,
+    prepareNote: `We work with you during those ${SITE_DELIVERY_BUSINESS_DAYS} business days. Extra pages are quoted separately.`,
     seeAlso: (href: LinkFn, index: number): ReactNode => (
       <>
         See also{" "}
@@ -179,7 +179,7 @@ const COPY = {
         </Link>
         .
       </>,
-      "This price covers design, development, launch and an SEO-friendly structure. It does not cover full copywriting, photography or custom features (an online store, your own booking system, a client portal), which are quoted separately.",
+      "This price covers design, development, launch and an SEO-friendly structure. Extra pages and custom features (an online store, your own booking system, a client portal) are quoted separately.",
       <>
         To track your requests, quotes and appointments in one place, the
         website can come with{" "}

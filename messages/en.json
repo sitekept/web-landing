@@ -49,6 +49,7 @@
     "lastNameRequired": "Enter your last name.",
     "phoneRequired": "Enter your phone number.",
     "phoneInvalid": "This number is not valid. Check the selected country and the number.",
+    "phoneDigits": "This number is not valid: only digits are accepted.",
     "emailRequired": "Enter your email address: we send the confirmation there.",
     "emailInvalid": "This email address is not valid. Example: name@example.com",
     "startsAtRequired": "Choose a time.",

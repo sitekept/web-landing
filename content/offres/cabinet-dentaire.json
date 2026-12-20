@@ -39,8 +39,8 @@
   },
   "delai": {
     "detail": {
-      "fr": "Le délai court à partir de la réception de l'acompte et de vos contenus. C'est presque toujours la préparation des textes et des photos qui fixe la date.",
-      "en": "The clock starts once we have received the deposit and your content. It is almost always the preparation of copy and photos that sets the date."
+      "fr": "C'est presque toujours la préparation des textes et des photos qui fixe la date.",
+      "en": "It is almost always the preparation of copy and photos that sets the date."
     }
   },
   "situations": {
@@ -146,8 +146,8 @@
     ]
   },
   "horsTarif": {
-    "fr": "La rédaction complète des textes, les photographies et les fonctions sur mesure (réservation propre au cabinet, espace patient) ne sont pas comprises dans ce tarif. Elles font l'objet d'un devis séparé.",
-    "en": "Full copywriting, photography and custom features (your own booking system, a patient portal) are not included in this price. They are quoted separately."
+    "fr": "Les pages en plus et les fonctions sur mesure (réservation propre au cabinet, espace patient) font l'objet d'un devis séparé.",
+    "en": "Extra pages and custom features (your own booking system, a patient portal) are quoted separately."
   },
   "faq": [
     {

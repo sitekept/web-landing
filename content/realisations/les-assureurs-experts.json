@@ -16,6 +16,10 @@
     "fr": "Pour un courtier en assurance, on intègre l'IA et on construit des outils internes destinés aux commerciaux.",
     "en": "For an insurance broker, we are integrating AI and building internal tools for the sales team."
   },
+  "metaDescription": {
+    "fr": "Pour un courtier en assurance, on intègre l'IA et on construit des outils internes destinés aux commerciaux. Le chantier est en cours.",
+    "en": "For an insurance broker, we are integrating AI and building internal tools for the sales team. The project is in progress."
+  },
   "contexte": {
     "fr": "Les Assureurs Experts est un courtier en assurance. Le chantier est en cours : on publiera ici ce qui est livré, au fur et à mesure.",
     "en": "Les Assureurs Experts is an insurance broker. The project is in progress: we will publish what is delivered here as we go."

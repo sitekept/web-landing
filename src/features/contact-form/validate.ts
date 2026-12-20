@@ -85,6 +85,7 @@ export function errorText(
     case "lastName":
       return errors.lastNameRequired;
     case "phone":
+      if (code === "digits") return errors.phoneDigits;
       return code === "required" ? errors.phoneRequired : errors.phoneInvalid;
     case "email":
       return code === "required" ? errors.emailRequired : errors.emailInvalid;

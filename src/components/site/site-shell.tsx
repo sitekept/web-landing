@@ -18,7 +18,8 @@ import { getMessage } from "@/lib/site-messages";
  * (`src/app/(site-en)/en/layout.tsx`).
  *
  * Trois plans : la scène, fixe, au fond ; la page, au-dessus ; l'en-tête, fixe,
- * au-dessus de tout.
+ * au-dessus de tout. Sur mobile, la barre WhatsApp, fixe, ferme le bas de
+ * l'écran (sous l'en-tête et son menu).
  */
 export function SiteShell({
   locale,
@@ -72,9 +73,9 @@ export function SiteShell({
         <main id="page" className="min-h-screen">
           {children}
         </main>
-        <WhatsAppFloat locale={locale} />
         <SiteFooter locale={locale} />
       </div>
+      <WhatsAppFloat locale={locale} />
     </HtmlDocument>
   );
 }

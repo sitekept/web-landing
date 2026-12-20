@@ -1,6 +1,12 @@
 "use client";
 
-import { forwardRef, type ComponentProps } from "react";
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  type ChangeEvent,
+  type ComponentProps,
+} from "react";
 import PhoneInput, {
   type Country,
   type FlagProps,
@@ -29,11 +35,32 @@ function CountryFlag({ country }: FlagProps) {
   );
 }
 
+/** Ce qu'un numéro peut contenir à la frappe : chiffres, `+`, espaces, tirets, points, parenthèses. */
+const PHONE_CHARS = /^[\d\s+\-.()]*$/;
+
+/** Prévient le formulaire quand la librairie efface des lettres tapées. */
+const RejectContext = createContext<() => void>(() => {});
+
 // Même habillage que les autres champs. Déclaré hors du composant : recréé à
-// chaque rendu, il ferait perdre le focus.
+// chaque rendu, il ferait perdre le focus. La librairie retire en silence tout
+// ce qui n'est pas un chiffre : la valeur brute est lue avant elle, pour dire
+// au visiteur pourquoi ses lettres ont disparu.
 const PhoneInputControl = forwardRef<HTMLInputElement, ComponentProps<"input">>(
-  function PhoneInputControl({ className, ...props }, ref) {
-    return <input {...props} ref={ref} className={cn(FIELD_CLASS, className)} />;
+  function PhoneInputControl({ className, onChange, ...props }, ref) {
+    const onReject = useContext(RejectContext);
+    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+      const rejected = !PHONE_CHARS.test(event.target.value);
+      onChange?.(event);
+      if (rejected) onReject();
+    };
+    return (
+      <input
+        {...props}
+        ref={ref}
+        onChange={handleChange}
+        className={cn(FIELD_CLASS, className)}
+      />
+    );
   }
 );
 
@@ -52,6 +79,8 @@ interface PhoneFieldProps {
   onChange: (value: string) => void;
   onCountryChange: (country: string) => void;
   onBlur?: () => void;
+  /** Le visiteur a tapé ou collé des lettres, effacées par le champ. */
+  onRejectChars: () => void;
   invalid: boolean;
   describedBy?: string;
   countryLabel: string;
@@ -68,34 +97,41 @@ export function PhoneField({
   onChange,
   onCountryChange,
   onBlur,
+  onRejectChars,
   invalid,
   describedBy,
   countryLabel,
 }: PhoneFieldProps) {
   return (
-    <PhoneInput
-      id={id}
-      name="phone"
-      addInternationalOption={false}
-      defaultCountry={DEFAULT_PHONE_COUNTRY}
-      countryOptionsOrder={[...PRIORITY_COUNTRIES, "|", "..."]}
-      labels={locale === "fr" ? frLabels : enLabels}
-      flagComponent={CountryFlag}
-      inputComponent={PhoneInputControl}
-      countrySelectProps={{ "aria-label": countryLabel }}
-      value={value || undefined}
-      onChange={(next) => onChange(next ?? "")}
-      onCountryChange={(country) => onCountryChange(country ?? "")}
-      onBlur={onBlur}
-      autoComplete="tel"
-      required
-      aria-required="true"
-      aria-invalid={invalid}
-      aria-describedby={describedBy}
-      className={cn(
-        "mt-2 [--PhoneInputCountryFlag-backgroundColor--loading:transparent] [--PhoneInputCountryFlag-borderColor:transparent] [--PhoneInputCountrySelectArrow-opacity:1]",
-        COUNTRY_BOX
-      )}
-    />
+    <RejectContext.Provider value={onRejectChars}>
+      <PhoneInput
+        id={id}
+        name="phone"
+        addInternationalOption={false}
+        defaultCountry={DEFAULT_PHONE_COUNTRY}
+        countryOptionsOrder={[...PRIORITY_COUNTRIES, "|", "..."]}
+        labels={locale === "fr" ? frLabels : enLabels}
+        flagComponent={CountryFlag}
+        inputComponent={PhoneInputControl}
+        countrySelectProps={{ "aria-label": countryLabel }}
+        value={value || undefined}
+        // La librairie rappelle `onChange` sans changement après des lettres
+        // effacées : ignoré, pour garder le message « chiffres seuls ».
+        onChange={(next) => {
+          if ((next ?? "") !== value) onChange(next ?? "");
+        }}
+        onCountryChange={(country) => onCountryChange(country ?? "")}
+        onBlur={onBlur}
+        autoComplete="tel"
+        required
+        aria-required="true"
+        aria-invalid={invalid}
+        aria-describedby={describedBy}
+        className={cn(
+          "mt-2 [--PhoneInputCountryFlag-backgroundColor--loading:transparent] [--PhoneInputCountryFlag-borderColor:transparent] [--PhoneInputCountrySelectArrow-opacity:1]",
+          COUNTRY_BOX
+        )}
+      />
+    </RejectContext.Provider>
   );
 }

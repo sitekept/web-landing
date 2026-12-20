@@ -14,7 +14,7 @@ export function legalNoticeMetadata(locale: SiteLocale): Metadata {
     description:
       locale === "fr"
         ? "Mentions légales du site sitekept.com : éditeur, directeur de la publication, hébergeur et coordonnées de contact."
-        : "Legal notice for sitekept.com: publisher, publication director, hosting provider and contact details.",
+        : "Legal notice for the sitekept.com website: publisher, publication director, hosting provider and contact details.",
     path: "/mentions-legales",
     locale,
   });

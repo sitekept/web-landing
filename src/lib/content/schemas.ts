@@ -52,6 +52,11 @@ export const realisationSchema = z
     /** `false` : le fichier est gardé, la page n'existe pas. */
     publie: z.boolean(),
     resume: texteBilingue,
+    /**
+     * Description pour les moteurs, quand `resume` sort de 110 à 165 signes.
+     * Faite seulement de phrases déjà écrites dans la fiche.
+     */
+    metaDescription: texteBilingue.optional(),
     contexte: texteBilingue,
     construit: z.array(
       z.object({ titre: texteBilingue, texte: texteBilingue }).strict()
