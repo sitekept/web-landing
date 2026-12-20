@@ -49,7 +49,7 @@ export const whatWeBuild: {
         en: "Requests, quotes, calendar, messages: everything in one place, in a tool built around the way you work.",
       },
       link: {
-        href: "/offres/crm-sur-mesure",
+        href: "/services/crm-back-office",
         label: {
           fr: "Voir l'offre CRM sur mesure",
           en: "See the custom CRM offer",
@@ -64,7 +64,7 @@ export const whatWeBuild: {
         en: "We plug it in where it saves time: sorting, summarizing, drafting a reply. Your team stays in charge.",
       },
       link: {
-        href: "/offres/integration-ia",
+        href: "/services/ia-automatisation",
         label: {
           fr: "Voir l'offre IA",
           en: "See the AI offer",
@@ -79,7 +79,7 @@ export const whatWeBuild: {
         en: "We create the campaigns, connect them to your tools and look at which ads bring in real requests.",
       },
       link: {
-        href: "/offres/campagnes-publicitaires",
+        href: "/services/reseaux-sociaux-publicite",
         label: { fr: "Voir l'offre publicité", en: "See the ads offer" },
       },
     },
@@ -91,8 +91,8 @@ export const whatWeBuild: {
         en: "From a practice's website to a web app used every day. Fast, clear, easy to find.",
       },
       link: {
-        href: "/offres",
-        label: { fr: "Voir les offres", en: "See the offers" },
+        href: "/services/site-internet",
+        label: { fr: "Voir l'offre site internet", en: "See the website offer" },
       },
     },
   ],

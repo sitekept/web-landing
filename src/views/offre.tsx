@@ -52,7 +52,17 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
 
   return (
     <>
-      <ServiceJsonLd offre={offre} locale={locale} />
+      <ServiceJsonLd
+        path={href(`${ROUTES.offers}/${offre.slug.fr}`)}
+        name={text(offre.titre)}
+        serviceType={text(offre.nom)}
+        description={text(offre.accroche)}
+        offers={
+          offre.prix
+            ? [{ amount: offre.prix.montant, currency: offre.prix.devise, minimum: true }]
+            : []
+        }
+      />
       <PageHero
         locale={locale}
         title={text(offre.titre)}

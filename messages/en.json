@@ -4,6 +4,9 @@
     "homeAria": "Sitekept, home",
     "main": "Main menu",
     "work": "Our work",
+    "projects": "Projects",
+    "services": "Services",
+    "faq": "FAQ",
     "offers": "Offers",
     "blog": "Blog",
     "pricing": "Pricing",
@@ -47,10 +50,12 @@
     "errorMessage": "Technical error. Please try again or contact us directly by email."
   },
   "footer": {
-    "description": "We build the tools that keep businesses running: CRM, AI, ads, websites and apps.",
+    "description": "We build the tools that keep businesses running: websites, CRM, AI, social media and ads.",
     "site": "The site",
+    "services": "Services",
     "resources": "Offers",
     "legal": "Legal",
+    "conditions": "Terms of sale",
     "terms": "Terms of use",
     "privacy": "Privacy",
     "legalNotice": "Legal notice",
@@ -216,21 +221,23 @@
         "content": "Payment terms:",
         "items": [
           "Prices are quoted in euros, all taxes included",
-          "A 30% deposit is required to start the project",
           "The balance is due upon delivery of the website",
           "Payments can be made by bank transfer or card",
           "Any late payment incurs penalties of 10% per month"
-        ]
+        ],
+        "conditionsNote": {
+          "before": "Prices, turnaround times and payment for each offer are detailed on the ",
+          "link": "Terms of sale",
+          "after": " page."
+        }
       },
       "deliveryTimes": {
         "title": "Delivery times",
         "content": "Delivery commitment:",
         "items": [
-          "Guaranteed delivery within 48 hours for standard business websites",
           "Deadlines start from receipt of deposit and content",
           "Complex projects have specific timelines",
-          "Delays caused by the client are not attributable to Sitekept",
-          "In case of delay on our part, a 5% discount per day is applied"
+          "Delays caused by the client are not attributable to Sitekept"
         ]
       },
       "warranties": {
@@ -357,12 +364,18 @@
     "offers": "The matching offer:"
   },
   "offers": {
-    "metaTitle": "Offers: websites, CRM, AI and ads | Sitekept",
-    "metaDescription": "Sitekept offers: custom CRM, AI integration, ad campaigns and websites, including dental practice websites from €1,000.",
+    "metaTitle": "Offers: websites, CRM, AI, social media and ads | Sitekept",
+    "metaDescription": "Sitekept's four services (website, CRM and back office, AI and automation, social media and ads), the dental practice website and pricing.",
     "title": "Our offers",
-    "lead": "A CRM, AI, ads or a website: each offer has its own page.",
-    "readyTitle": "Where to start",
+    "lead": "Four services, each with its own page. All prices are on the Pricing page.",
+    "readyTitle": "Our four services",
     "see": "See the offer",
+    "seeService": "See the service",
+    "tradeOfferTitle": "An offer by trade",
+    "pricingTitle": "All prices in one place",
+    "pricingText": "Each offer, its price and what it includes: everything is on the Pricing page. Turnaround times and payment are detailed in the Terms of sale.",
+    "pricingLink": "See pricing",
+    "conditionsLink": "Read the terms of sale",
     "customTitle": "Something else in mind?",
     "customText": "An app, an internal tool, a need that fits no box: we talk about it, we give you a quote, you decide.",
     "tradesTitle": "A website for your trade",

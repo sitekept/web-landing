@@ -3,8 +3,10 @@ import { HtmlDocument } from "@/components/html-document";
 import { ScenePlaceholder } from "@/components/scene";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { WhatsAppFloat } from "@/components/site/whatsapp-float";
 import { OrganizationJsonLd } from "@/components/structured-data";
 import { ROUTES } from "@/config/site";
+import { SERVICE_LIST } from "@/content/services";
 import { siteFont } from "@/fonts/site-font";
 import type { SiteLocale } from "@/i18n/locale";
 import { SITE_PATH_MAP, linkLocalizer } from "@/lib/localized-routes";
@@ -15,7 +17,8 @@ import { getMessage } from "@/lib/site-messages";
  * (`src/app/(marketing)/layout.tsx`) et le layout anglais
  * (`src/app/(site-en)/en/layout.tsx`).
  *
- * Deux plans : la scène, fixe, au fond ; la page, au-dessus.
+ * Trois plans : la scène, fixe, au fond ; la page, au-dessus ; l'en-tête, fixe,
+ * au-dessus de tout.
  */
 export function SiteShell({
   locale,
@@ -45,14 +48,20 @@ export function SiteShell({
         locale={locale}
         pathMap={SITE_PATH_MAP}
         home={{ href: href(ROUTES.home), label: t("navigation.homeAria") }}
+        services={SERVICE_LIST.map((service) => ({
+          href: href(service.path),
+          label: service.label[locale],
+          description: service.description[locale],
+        }))}
         links={[
-          { href: href(ROUTES.work), label: t("navigation.work") },
-          { href: href(ROUTES.offers), label: t("navigation.offers") },
+          { href: href(ROUTES.work), label: t("navigation.projects") },
           { href: href(ROUTES.blog), label: t("navigation.blog") },
+          { href: href(ROUTES.pricing), label: t("navigation.pricing") },
         ]}
         book={{ href: href(ROUTES.book), label: t("navigation.book") }}
         labels={{
           main: t("navigation.main"),
+          services: t("navigation.services"),
           openMenu: t("navigation.openMenu"),
           closeMenu: t("navigation.closeMenu"),
           switchLabel: t("navigation.switchLabel"),
@@ -63,6 +72,7 @@ export function SiteShell({
         <main id="page" className="min-h-screen">
           {children}
         </main>
+        <WhatsAppFloat locale={locale} />
         <SiteFooter locale={locale} />
       </div>
     </HtmlDocument>

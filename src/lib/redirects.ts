@@ -30,6 +30,16 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
     source: "/en/dentist-website",
     destination: "/en/offers/dental-practice-website",
   },
+  // Offres devenues des pages service (refonte du 2026-12-20). Un seul saut.
+  { source: "/offres/crm-sur-mesure", destination: "/services/crm-back-office" },
+  { source: "/offres/integration-ia", destination: "/services/ia-automatisation" },
+  {
+    source: "/offres/campagnes-publicitaires",
+    destination: "/services/reseaux-sociaux-publicite",
+  },
+  { source: "/en/offers/custom-crm", destination: "/en/services/crm-back-office" },
+  { source: "/en/offers/ai-integration", destination: "/en/services/ai-automation" },
+  { source: "/en/offers/ad-campaigns", destination: "/en/services/social-media-ads" },
 ];
 
 /**

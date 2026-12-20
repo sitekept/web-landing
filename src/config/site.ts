@@ -1,6 +1,10 @@
+import { CONDITIONS_PATH, PRICING_PATH, SERVICE_PATHS } from "@/content/pricing";
+import type { SiteLocale } from "@/i18n/locale";
+
 /**
  * Coordonnées et réglages du site, au même endroit.
- * Sans dépendance de contenu : importable côté client.
+ * Sans dépendance de contenu : importable côté client (`pricing.ts` est fait de
+ * données pures).
  */
 export const SITE = {
   name: "Sitekept",
@@ -27,9 +31,38 @@ export const ROUTES = {
   offers: "/offres",
   blog: "/blog",
   book: "/reserver-un-appel",
-  pricing: "/tarifs",
+  pricing: PRICING_PATH,
   visibility: "/seo-geo",
+  faq: "/faq",
+  conditions: CONDITIONS_PATH,
   legal: "/mentions-legales",
   privacy: "/privacy",
   terms: "/terms",
+  /** Pages service, par identifiant (`ServiceId` de `src/content/pricing.ts`). */
+  services: SERVICE_PATHS,
 } as const;
+
+/**
+ * WhatsApp. Le numéro vient de `NEXT_PUBLIC_WHATSAPP_NUMBER` (format
+ * international, avec ou sans `+`) et, à défaut, du téléphone du site.
+ */
+const WHATSAPP_NUMBER = (
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || SITE.phone.e164
+).replace(/\D/g, "");
+
+export const WHATSAPP = {
+  /** Chiffres seuls, sans `+` : le format attendu par `wa.me`. */
+  number: WHATSAPP_NUMBER,
+  /** Message d'ouverture, prérempli dans la conversation. */
+  message: {
+    fr: "Bonjour Sitekept, j'ai un projet et j'aimerais en parler.",
+    en: "Hello Sitekept, I have a project and would like to talk about it.",
+  },
+} as const;
+
+/** Lien `https://wa.me/<numéro>` avec le message d'ouverture dans la langue. */
+export function whatsappHref(locale: SiteLocale): string {
+  return `https://wa.me/${WHATSAPP.number}?text=${encodeURIComponent(
+    WHATSAPP.message[locale]
+  )}`;
+}

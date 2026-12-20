@@ -21,16 +21,25 @@ interface PageHeroProps {
   crumbs: Crumb[];
   /** Titre long (articles) : corps plus petit, lignes plus longues. */
   long?: boolean;
+  /** Moins de marge sous l'en-tête : un bloc le suit de près (pages service). */
+  compact?: boolean;
   children?: ReactNode;
 }
 
-/** En-tête des pages intérieures : fil d'Ariane, titre, chapeau, actions. */
+/**
+ * En-tête des pages intérieures : fil d'Ariane, titre, chapeau, actions.
+ *
+ * Le fil d'Ariane est visible, de l'accueil à la page courante (dernier
+ * élément, sans lien, `aria-current="page"`), et doublé de ses données
+ * structurées `BreadcrumbList`.
+ */
 export function PageHero({
   locale,
   title,
   lead,
   crumbs,
   long = false,
+  compact = false,
   children,
 }: PageHeroProps) {
   const href = linkLocalizer(locale);
@@ -39,27 +48,36 @@ export function PageHero({
     ...crumbs,
   ].map((crumb) => ({ ...crumb, path: href(crumb.path) }));
   const parents = trail.slice(0, -1);
+  const current = trail[trail.length - 1];
 
   return (
-    <header className="relative px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-44">
+    <header
+      className={cn(
+        "relative px-5 pt-32 sm:px-8 sm:pt-44",
+        compact ? "pb-10 sm:pb-14" : "pb-16 sm:pb-24"
+      )}
+    >
       <SceneAnchor id="entete" />
       <BreadcrumbJsonLd items={trail} />
       <div className="mx-auto max-w-7xl">
         <nav aria-label={locale === "fr" ? "Fil d'Ariane" : "Breadcrumb"}>
           <ol className="flex flex-wrap items-center gap-x-2 text-base text-mist">
-            {parents.map((crumb, index) => (
+            {parents.map((crumb) => (
               <li key={crumb.path} className="flex items-center gap-2">
-                {index > 0 ? <span aria-hidden="true">/</span> : null}
                 <Link
                   href={crumb.path}
-                  className="inline-block py-2 underline-offset-4 hover:underline"
+                  className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline"
                 >
                   {crumb.name}
                 </Link>
+                <span aria-hidden="true">›</span>
               </li>
             ))}
-            <li aria-current="page" className="sr-only">
-              {trail[trail.length - 1].name}
+            <li
+              aria-current="page"
+              className="max-w-[min(100%,32ch)] truncate font-semibold text-white"
+            >
+              {current.name}
             </li>
           </ol>
         </nav>

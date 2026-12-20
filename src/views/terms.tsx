@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ROUTES } from "@/config/site";
 import type { SiteLocale } from "@/i18n/locale";
+import { linkLocalizer } from "@/lib/localized-routes";
 import { getMessage, getRawMessage } from "@/lib/site-messages";
 import { LegalPage, formatLegalUpdateDate } from "@/views/legal-shared";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -94,6 +96,13 @@ export function TermsView({ locale }: { locale: SiteLocale }) {
                 )
               )}
             </ul>
+            <p>
+              {getMessage(locale, "terms.sections.pricing.conditionsNote.before")}
+              <Link href={linkLocalizer(locale)(ROUTES.conditions)}>
+                {getMessage(locale, "terms.sections.pricing.conditionsNote.link")}
+              </Link>
+              {getMessage(locale, "terms.sections.pricing.conditionsNote.after")}
+            </p>
 
             <h2>
               6. {getMessage(locale, "terms.sections.deliveryTimes.title")}

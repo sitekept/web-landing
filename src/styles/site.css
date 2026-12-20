@@ -101,6 +101,69 @@
     }
   }
 
+  /*
+   * Barre de l'en-tête. Pleine en haut de page ; au défilement, plus
+   * transparente, avec un flou d'arrière-plan. À 72 %, un texte blanc garde un
+   * contraste d'au moins 6:1, même au-dessus d'une feuille claire.
+   */
+  .site-bar {
+    background-color: var(--color-night-raised);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  .site-bar[data-scrolled] {
+    background-color: color-mix(in srgb, var(--color-night-raised) 72%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+
+  /* Sans flou d'arrière-plan, le fond reste presque plein. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-bar[data-scrolled] {
+      background-color: color-mix(in srgb, var(--color-night-raised) 94%, transparent);
+    }
+  }
+
+  /* Panneau du menu déroulant : détaché de la page par une ombre teintée. */
+  .site-menu {
+    box-shadow: 0 28px 60px -24px rgb(6 3 38 / 0.85);
+  }
+
+  /*
+   * Texte libre des contenus (pages service, conditions, FAQ) : paragraphes,
+   * listes, liens. La couleur vient du parent ; dans une feuille claire, les
+   * liens et les puces passent au bleu.
+   */
+  .rich > * + * {
+    margin-top: 1em;
+  }
+
+  .rich ul {
+    list-style: disc;
+    padding-left: 1.35em;
+  }
+
+  .rich li + li {
+    margin-top: 0.4em;
+  }
+
+  .rich li::marker {
+    color: var(--color-sky);
+  }
+
+  .rich a {
+    font-weight: 600;
+    color: white;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .sheet .rich li::marker,
+  .sheet .rich a {
+    color: var(--color-electric);
+  }
+
   /* Lien dans un texte. */
   .link {
     font-weight: 600;
@@ -180,6 +243,26 @@
  * affiche simplement la page, complète et immobile.
  */
 @media (prefers-reduced-motion: no-preference) {
+  .site-bar {
+    transition:
+      background-color 280ms var(--ease-settle),
+      backdrop-filter 280ms var(--ease-settle);
+  }
+
+  /* Flèche de l'accueil : un léger va-et-vient vers le bas. */
+  .scroll-hint-move {
+    animation: scroll-hint 1800ms var(--ease-settle) infinite alternate;
+  }
+
+  @keyframes scroll-hint {
+    from {
+      transform: translateY(-0.2rem);
+    }
+    to {
+      transform: translateY(0.3rem);
+    }
+  }
+
   /* Arrivée du titre : déplacement seul, jamais d'opacité, pour que le texte
      soit peint tout de suite (LCP). */
   .enter {

@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { metierPages } from "@/content/metier-pages";
 import { ROUTES } from "@/config/site";
+import { SERVICE_LIST } from "@/content/services";
 import { getArticles } from "@/lib/content/blog";
 import { getOffres } from "@/lib/content/offres";
 import { getRealisations } from "@/lib/content/realisations";
@@ -36,6 +37,11 @@ interface PageEntry {
 
 const pages: PageEntry[] = [
   { path: ROUTES.home, changeFrequency: "weekly", priority: 1 },
+  ...SERVICE_LIST.map((service) => ({
+    path: service.path,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  })),
   { path: ROUTES.offers, changeFrequency: "monthly", priority: 0.9 },
   ...getOffres().map((offre) => ({
     path: `${ROUTES.offers}/${offre.slug.fr}`,
@@ -64,6 +70,8 @@ const pages: PageEntry[] = [
     priority: 0.7,
   })),
   { path: ROUTES.pricing, changeFrequency: "monthly", priority: 0.7 },
+  { path: ROUTES.faq, changeFrequency: "monthly", priority: 0.6 },
+  { path: ROUTES.conditions, changeFrequency: "yearly", priority: 0.4 },
   { path: ROUTES.visibility, changeFrequency: "monthly", priority: 0.6 },
   { path: ROUTES.privacy, changeFrequency: "yearly", priority: 0.2 },
   { path: ROUTES.terms, changeFrequency: "yearly", priority: 0.2 },

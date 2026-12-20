@@ -1,0 +1,185 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BookCall } from "@/components/site/book-call";
+import { Faq } from "@/components/site/faq";
+import { HowWeBuild } from "@/components/site/how-we-build";
+import { PageHero } from "@/components/site/page-hero";
+import { ReadAlso } from "@/components/site/read-also";
+import { Section, Sheet } from "@/components/site/section";
+import { ServiceBanner } from "@/components/site/service-banner";
+import { ServiceJsonLd, type ServiceJsonLdOffer } from "@/components/structured-data";
+import { ROUTES } from "@/config/site";
+import { OFFERS, type OfferDefinition, type ServiceId } from "@/content/pricing";
+import {
+  SERVICE_LIST,
+  getService,
+  getServiceBySlug,
+  getServiceOfferIds,
+} from "@/content/services";
+import { getServiceContent } from "@/content/services/index";
+import { LeadButton } from "@/features/lead";
+import type { SiteLocale } from "@/i18n/locale";
+import { linkLocalizer } from "@/lib/localized-routes";
+import { buildPageMetadata } from "@/lib/page-metadata";
+import { getMessage } from "@/lib/site-messages";
+
+const COPY = {
+  fr: {
+    next: "À voir ensuite",
+    nextLink: (label: string) => `Découvrir le service ${label}`,
+  },
+  en: {
+    next: "Up next",
+    nextLink: (label: string) => `Discover the ${label} service`,
+  },
+} as const;
+
+export function getServiceStaticParams(locale: SiteLocale) {
+  return SERVICE_LIST.map((service) => ({ service: service.slug[locale] }));
+}
+
+export function serviceMetadata(locale: SiteLocale, slug: string): Metadata {
+  const service = getServiceBySlug(slug, locale);
+  if (!service) return {};
+
+  const content = getServiceContent(service.id, locale);
+
+  return buildPageMetadata({
+    title: content.metaTitle,
+    description: content.metaDescription,
+    path: service.path,
+    locale,
+  });
+}
+
+/** Prix publics d'un service, tirés de `pricing.ts`, pour le JSON-LD. */
+function serviceOffers(id: ServiceId, locale: SiteLocale): ServiceJsonLdOffer[] {
+  return getServiceOfferIds(id).flatMap((offerId) => {
+    const offer: OfferDefinition = OFFERS[offerId];
+    if (offer.amountCents === null) return [];
+
+    return [
+      {
+        name: offer.label[locale],
+        amount: offer.amountCents / 100,
+        currency: "EUR",
+        minimum: offer.fromPrice || offer.minimum,
+        unit:
+          offer.billing === "monthly"
+            ? ("month" as const)
+            : offer.billing === "per-page"
+              ? ("page" as const)
+              : undefined,
+      },
+    ];
+  });
+}
+
+/**
+ * Page d'un service. Composant serveur ; l'ordre des blocs est fixé ici, le
+ * texte vient de `src/content/services/<id>.tsx`.
+ */
+export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string }) {
+  const service = getServiceBySlug(slug, locale);
+  if (!service) notFound();
+
+  const content = getServiceContent(service.id, locale);
+  const next = getService(service.next);
+  const href = linkLocalizer(locale);
+  const t = (key: string) => getMessage(locale, key);
+  const copy = COPY[locale];
+
+  return (
+    <>
+      <ServiceJsonLd
+        path={href(service.path)}
+        name={content.h1}
+        serviceType={service.label[locale]}
+        description={content.metaDescription}
+        offers={serviceOffers(service.id, locale)}
+      />
+      <PageHero
+        locale={locale}
+        compact
+        title={content.h1}
+        crumbs={[
+          { name: t("navigation.services"), path: ROUTES.offers },
+          { name: service.label[locale], path: service.path },
+        ]}
+      />
+
+      <Section id="presentation" className="pt-0 sm:pt-0">
+        <div className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+          <div>
+            <ServiceBanner kind={service.banner} locale={locale} />
+            <LeadButton
+              locale={locale}
+              offerId={service.mainOffer}
+              cta={`service-${service.id}-banniere`}
+              label={t("navigation.book")}
+              large
+              className="mt-6"
+            />
+          </div>
+          <div className="rich max-w-[46ch] text-lead text-mist">{content.lead}</div>
+        </div>
+      </Section>
+
+      <Sheet id="contenu">
+        <div className="mx-auto max-w-(--container-sheet) px-5 py-section sm:px-8">
+          <div className="space-y-20 lg:space-y-28">
+            {content.sections.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                aria-labelledby={`${section.id}-titre`}
+                className="grid scroll-mt-28 gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]"
+              >
+                <h2 id={`${section.id}-titre`} className="max-w-[16ch] text-title">
+                  {section.title}
+                </h2>
+                <div className="rich max-w-[62ch]">{section.body}</div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </Sheet>
+
+      <HowWeBuild locale={locale} />
+
+      <Sheet id="questions">
+        <div className="mx-auto max-w-(--container-sheet) space-y-20 px-5 py-section sm:px-8 lg:space-y-28">
+          {content.proof ? (
+            <section
+              aria-labelledby="preuve-titre"
+              className="rounded-panel bg-ice-deep p-7 sm:p-12"
+            >
+              <h2 id="preuve-titre" className="max-w-[24ch] text-title-sm">
+                {content.proof.title}
+              </h2>
+              <div className="rich mt-5 max-w-[62ch]">{content.proof.body}</div>
+            </section>
+          ) : null}
+
+          <Faq title={t("offers.faq")} items={content.faq} />
+
+          <ReadAlso service={service.id} locale={locale} />
+
+          <p className="text-lead">
+            <span className="font-bold">{copy.next}</span>
+            {locale === "fr" ? " : " : ": "}
+            {next.description[locale]}{" "}
+            <Link href={href(next.path)} className="link">
+              {copy.nextLink(next.label[locale])}
+            </Link>
+          </p>
+        </div>
+      </Sheet>
+
+      <BookCall locale={locale} title={content.closing.title}>
+        {content.closing.body}
+      </BookCall>
+    </>
+  );
+}

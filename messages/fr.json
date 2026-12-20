@@ -4,6 +4,9 @@
     "homeAria": "Sitekept, accueil",
     "main": "Menu principal",
     "work": "Réalisations",
+    "projects": "Projets",
+    "services": "Services",
+    "faq": "FAQ",
     "offers": "Offres",
     "blog": "Blog",
     "pricing": "Tarifs",
@@ -47,10 +50,12 @@
     "errorMessage": "Erreur technique. Contactez-nous directement par email ou réessayez."
   },
   "footer": {
-    "description": "On construit les outils qui font tourner les entreprises : CRM, IA, pubs, sites et applications.",
+    "description": "On construit les outils qui font tourner les entreprises : sites internet, CRM, IA, réseaux sociaux et publicités.",
     "site": "Le site",
+    "services": "Services",
     "resources": "Offres",
-    "legal": "Informations légales",
+    "legal": "Légal",
+    "conditions": "Conditions de vente",
     "terms": "Conditions d'utilisation",
     "privacy": "Confidentialité",
     "legalNotice": "Mentions légales",
@@ -216,21 +221,23 @@
         "content": "Modalités de paiement :",
         "items": [
           "Les tarifs sont indiqués en euros, toutes taxes comprises",
-          "Un acompte de 30 % est requis pour démarrer le projet",
           "Le solde est dû à la livraison du site",
           "Les paiements s'effectuent par virement bancaire ou carte bancaire",
           "Tout retard de paiement entraîne des pénalités de 10 % par mois"
-        ]
+        ],
+        "conditionsNote": {
+          "before": "Les prix, les délais et le paiement de chaque offre sont détaillés sur la page ",
+          "link": "Conditions de vente",
+          "after": "."
+        }
       },
       "deliveryTimes": {
         "title": "Délais de livraison",
         "content": "Engagement de livraison :",
         "items": [
-          "Livraison garantie en 48h pour les sites vitrines standards",
           "Les délais courent à partir de la réception de l'acompte et des contenus",
           "Les projets complexes font l'objet d'un planning spécifique",
-          "Les retards dus au client ne sont pas imputables à Sitekept",
-          "En cas de retard de notre part, une remise de 5 % par jour est appliquée"
+          "Les retards dus au client ne sont pas imputables à Sitekept"
         ]
       },
       "warranties": {
@@ -357,12 +364,18 @@
     "offers": "L'offre correspondante :"
   },
   "offers": {
-    "metaTitle": "Offres : site internet, CRM, IA et pubs | Sitekept",
-    "metaDescription": "Les offres Sitekept : CRM sur mesure, intégration de l'IA, campagnes publicitaires et sites internet, dont le site pour cabinet dentaire dès 1 000 €.",
+    "metaTitle": "Offres : site internet, CRM, IA, réseaux et pubs | Sitekept",
+    "metaDescription": "Les quatre services de Sitekept (site internet, CRM et back-office, IA et automatisation, réseaux sociaux et publicité), le site pour cabinet dentaire et les tarifs.",
     "title": "Nos offres",
-    "lead": "Un CRM, de l'IA, des pubs ou un site : chaque offre a sa page.",
-    "readyTitle": "Par où commencer",
+    "lead": "Quatre services, chacun avec sa page. Les prix sont réunis sur la page Tarifs.",
+    "readyTitle": "Nos quatre services",
     "see": "Voir l'offre",
+    "seeService": "Voir le service",
+    "tradeOfferTitle": "Une offre par métier",
+    "pricingTitle": "Tous les prix au même endroit",
+    "pricingText": "Chaque offre, son prix et ce qu'il comprend : tout est sur la page Tarifs. Le détail des délais et du paiement est dans les Conditions de vente.",
+    "pricingLink": "Voir les tarifs",
+    "conditionsLink": "Lire les conditions de vente",
     "customTitle": "Autre chose en tête ?",
     "customText": "Une application, un outil interne, un besoin qui n'entre dans aucune case : on en parle, on chiffre, vous décidez.",
     "tradesTitle": "Un site pour votre métier",

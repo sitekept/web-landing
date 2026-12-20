@@ -1,6 +1,5 @@
 import type { SiteLocale } from "@/i18n/locale";
 import { ROUTES, SITE } from "@/config/site";
-import type { Offre } from "@/lib/content/offres";
 import type { Realisation } from "@/lib/content/realisations";
 import { absoluteUrl, localizePath } from "@/lib/localized-routes";
 import { getMessage } from "@/lib/site-messages";
@@ -208,17 +207,60 @@ export function BreadcrumbJsonLd({
   return <JsonLd data={data} />;
 }
 
-/** Offre : service proposé, avec son prix de départ quand il est public. */
+/** Une ligne de prix d'un service, au format schema.org. */
+export interface ServiceJsonLdOffer {
+  name?: string;
+  /** Montant en euros (pas en centimes). */
+  amount: number;
+  currency: string;
+  /** Prix « à partir de » ou montant minimum : déclaré en `minPrice`. */
+  minimum?: boolean;
+  /** Prix par mois ou par page ; absent pour un paiement unique. */
+  unit?: "month" | "page";
+}
+
+function offerJsonLd(offer: ServiceJsonLdOffer, url: string) {
+  const amount = offer.amount.toFixed(2);
+  const simple = !offer.minimum && !offer.unit;
+
+  return {
+    "@type": "Offer",
+    url,
+    ...(offer.name ? { name: offer.name } : {}),
+    priceCurrency: offer.currency,
+    ...(simple
+      ? { price: amount }
+      : {
+          priceSpecification: {
+            "@type": offer.unit ? "UnitPriceSpecification" : "PriceSpecification",
+            priceCurrency: offer.currency,
+            ...(offer.minimum ? { minPrice: amount } : { price: amount }),
+            ...(offer.unit === "month" ? { unitCode: "MON" } : {}),
+            ...(offer.unit === "page" ? { unitText: "page" } : {}),
+          },
+        }),
+  };
+}
+
+/**
+ * Service proposé, avec ses prix quand ils sont publics. `path` est le chemin
+ * de la page dans sa langue. Sert aux pages service (prix de
+ * `src/content/pricing.ts`) et à la page d'offre par métier.
+ */
 export function ServiceJsonLd({
-  offre,
-  locale,
+  path,
+  name,
+  serviceType,
+  description,
+  offers = [],
 }: {
-  offre: Offre;
-  locale: SiteLocale;
+  path: string;
+  name: string;
+  serviceType: string;
+  description: string;
+  offers?: ServiceJsonLdOffer[];
 }) {
-  const url = absoluteUrl(
-    localizePath(`${ROUTES.offers}/${offre.slug.fr}`, locale)
-  );
+  const url = absoluteUrl(path);
 
   return (
     <JsonLd
@@ -227,24 +269,13 @@ export function ServiceJsonLd({
         "@type": "Service",
         "@id": `${url}#service`,
         url,
-        name: offre.titre[locale],
-        serviceType: offre.nom[locale],
-        description: offre.accroche[locale],
+        name,
+        serviceType,
+        description,
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: { "@type": "Country", name: "France" },
-        ...(offre.prix
-          ? {
-              offers: {
-                "@type": "Offer",
-                url,
-                priceCurrency: offre.prix.devise,
-                priceSpecification: {
-                  "@type": "PriceSpecification",
-                  minPrice: offre.prix.montant,
-                  priceCurrency: offre.prix.devise,
-                },
-              },
-            }
+        ...(offers.length > 0
+          ? { offers: offers.map((offer) => offerJsonLd(offer, url)) }
           : {}),
       }}
     />
