@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ServiceId } from "@/content/pricing";
 
 /** Dessins de `src/components/site/vignettes`. */
 const illustration = z.enum(["crm", "ia", "pubs", "sites"]);
@@ -124,6 +125,15 @@ export const articleSchema = z
     dateMiseAJour: dateIso,
     auteur: z.string().min(1),
     categorie: z.string().min(1),
+    /** Service du registre (`src/content/services.ts`) dont l'article relève. */
+    service: z.enum([
+      "site-internet",
+      "crm-back-office",
+      "ia-automatisation",
+      "reseaux-sociaux-publicite",
+    ] as const satisfies readonly ServiceId[]),
+    /** Sujets de l'article, identiques en FR et en EN : ils rapprochent les articles proches. */
+    motsCles: z.array(slug).default([]),
     extrait: z.string().min(1),
     seoTitre: z.string().min(1),
     seoDescription: z.string().min(1),
