@@ -88,8 +88,8 @@ const COPY = {
     intentIntro: (label: string) =>
       `Toutes les visites ne se valent pas. Un site efficace pour ${label} répond aux trois situations qui amènent réellement quelqu'un à vous chercher.`,
     mustDoTitle: "Ce que votre site doit faire",
-    prepareTitle: "Ce qu'il faut préparer pour tenir le délai",
-    prepareIntro: `Le site est livré en ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés. C'est presque toujours la préparation des éléments ci-dessous, et non le développement, qui détermine la date de mise en ligne.`,
+    prepareTitle: "Ce qu'il est utile de préparer",
+    prepareIntro: `Le site est livré en ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés. Avoir les éléments ci-dessous sous la main dès le départ laisse ces jours aux échanges et aux ajustements.`,
     prepareNote: `Les échanges avec vous ont lieu pendant ces ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés. Les pages en plus sont sur devis.`,
     seeAlso: (href: LinkFn, index: number): ReactNode => (
       <>
@@ -151,8 +151,8 @@ const COPY = {
     intentIntro: (label: string) =>
       `Not all visits are equal. An effective website for ${label} covers the three situations that actually lead someone to look for you.`,
     mustDoTitle: "What your website needs to do",
-    prepareTitle: "What to prepare to keep to the timeline",
-    prepareIntro: `The website is delivered in ${SITE_DELIVERY_BUSINESS_DAYS} business days. It is almost always the preparation of the items below, not the development work, that determines the launch date.`,
+    prepareTitle: "What is useful to prepare",
+    prepareIntro: `The website is delivered in ${SITE_DELIVERY_BUSINESS_DAYS} business days. Having the items below to hand from the start leaves those days for feedback and adjustments.`,
     prepareNote: `We work with you during those ${SITE_DELIVERY_BUSINESS_DAYS} business days. Extra pages are quoted separately.`,
     seeAlso: (href: LinkFn, index: number): ReactNode => (
       <>

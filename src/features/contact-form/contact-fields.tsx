@@ -42,7 +42,7 @@ function Field({ id, label, optional, hint, error, children }: FieldProps) {
       ) : null}
       {children({ "aria-invalid": Boolean(error), "aria-describedby": describedBy })}
       {error ? (
-        <p id={`${id}-error`} className={ERROR_CLASS}>
+        <p id={`${id}-error`} role="alert" className={ERROR_CLASS}>
           {error}
         </p>
       ) : null}
@@ -188,10 +188,6 @@ export function ContactFields({ copy, form, emailRequired }: ContactFieldsProps)
           />
         )}
       </Field>
-      {/* Lettres effacées à la frappe : annoncé tout de suite aux lecteurs d'écran. */}
-      <p aria-live="assertive" className="sr-only">
-        {errors.phone === "digits" ? error("phone") : ""}
-      </p>
 
       <Field
         id={id("email")}

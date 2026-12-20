@@ -39,8 +39,8 @@
   },
   "delai": {
     "detail": {
-      "fr": "C'est presque toujours la préparation des textes et des photos qui fixe la date.",
-      "en": "It is almost always the preparation of copy and photos that sets the date."
+      "fr": "Les échanges avec vous ont lieu pendant ces jours.",
+      "en": "We work through feedback with you during those days."
     }
   },
   "situations": {
@@ -123,8 +123,8 @@
   },
   "preparation": {
     "titre": {
-      "fr": "Ce qu'il faut préparer pour tenir le délai",
-      "en": "What to prepare to keep to the timeline"
+      "fr": "Ce qu'il est utile de préparer",
+      "en": "What is useful to prepare"
     },
     "elements": [
       {
