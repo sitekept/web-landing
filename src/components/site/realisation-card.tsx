@@ -71,7 +71,7 @@ export function RealisationActions({
       </div>
       <LeadButton
         locale={locale}
-        cta={`realisation:${realisation.slug}`}
+        cta={`realisation-${realisation.slug}`}
         offerId={realisation.offre}
         label={getMessage(locale, "work.likeThis")}
         variant="night"

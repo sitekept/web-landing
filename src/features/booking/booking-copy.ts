@@ -25,6 +25,8 @@ const KEYS = [
   "confirmedWhen",
   "confirmedCall",
   "confirmedMail",
+  "remindersBoth",
+  "remindersHour",
   "pendingTitle",
   "pendingText",
   "workLink",

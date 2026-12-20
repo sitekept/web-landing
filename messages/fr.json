@@ -68,6 +68,7 @@
     "noScriptTitle": "Laissez-nous vos coordonnées",
     "noScriptPhoneHint": "Avec l'indicatif du pays si vous n'êtes pas en France. Exemple : +32 470 12 34 56",
     "noScriptBack": "Revenir au formulaire",
+    "noScriptOffer": "Offre choisie : {offer}",
     "noScriptInvalid": "Votre demande n'est pas partie : un champ obligatoire manque, ou le numéro de téléphone n'est pas valide."
   },
   "footer": {
@@ -501,7 +502,9 @@
     "confirmedTitle": "Rendez-vous confirmé",
     "confirmedWhen": "{date} à {time}",
     "confirmedCall": "On vous appelle au numéro que vous avez donné, par téléphone ou WhatsApp.",
-    "confirmedMail": "Un mail de confirmation arrive à {email}, avec un fichier à ajouter à votre agenda. On vous envoie aussi un rappel la veille, puis 1 heure avant l'appel.",
+    "confirmedMail": "Un mail de confirmation arrive à {email}, avec un fichier à ajouter à votre agenda.",
+    "remindersBoth": "On vous envoie aussi un rappel la veille et un autre 1 heure avant l'appel.",
+    "remindersHour": "On vous envoie aussi un rappel 1 heure avant l'appel.",
     "pendingTitle": "Votre demande est bien arrivée.",
     "pendingText": "La réservation en ligne n'a pas pu enregistrer ce créneau. On vous rappelle pendant les heures ouvrables pour le confirmer avec vous.",
     "workLink": "Voir nos réalisations"

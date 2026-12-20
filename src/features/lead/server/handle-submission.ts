@@ -15,8 +15,13 @@ interface Outcome {
 }
 
 const MAX_BODY_CHARS = 16000;
-const SUBMIT_MAX = 8;
+// Pas plus large que la limite du CRM (5 demandes par adresse IP par 10 minutes).
+const SUBMIT_MAX = 5;
 const SUBMIT_WINDOW_MS = 10 * 60 * 1000;
+// Copies de secours quand le CRM répond 429 (sa limite globale) : un plafond par
+// instance, pour qu'une inondation ne devienne pas une inondation de mails.
+const RATE_LIMITED_MAIL_MAX = 20;
+const RATE_LIMITED_MAIL_WINDOW_MS = 60 * 60 * 1000;
 const MAIL_TIMEOUT_MS = 6000;
 const REPLAY_MS = 10 * 60 * 1000;
 
@@ -78,6 +83,17 @@ function once(key: string | undefined, run: () => Promise<Outcome>) {
   return outcome;
 }
 
+/** Heures des copies de secours envoyées après un 429 du CRM, sur cette instance. */
+let rateLimitedMails: number[] = [];
+
+function allowRateLimitedMail(): boolean {
+  const now = Date.now();
+  rateLimitedMails = rateLimitedMails.filter((time) => now - time < RATE_LIMITED_MAIL_WINDOW_MS);
+  if (rateLimitedMails.length >= RATE_LIMITED_MAIL_MAX) return false;
+  rateLimitedMails.push(now);
+  return true;
+}
+
 function sendNotice(kind: Kind, data: ValidSubmission, crm: CrmRecord) {
   return Promise.race([
     notifyAgency(kind, data, crm),
@@ -114,13 +130,20 @@ async function processSubmission(
     };
   }
 
-  if (crm.status === "rate_limited") return { status: 429, body: { error: "rate_limited" } };
   if (crm.status === "conflict" && kind === "appointment") {
     return { status: 409, body: { error: "slot_taken" } };
   }
 
   let reason = "réponse inattendue du CRM";
   if (crm.status === "unavailable") reason = crm.reason;
+  if (crm.status === "rate_limited") {
+    // Limite globale du CRM : la demande part par mail, dans la limite du plafond.
+    if (!allowRateLimitedMail()) {
+      console.error("CRM : limite de fréquence, plafond des copies de secours atteint");
+      return { status: 429, body: { error: "rate_limited" } };
+    }
+    reason = "limite de fréquence du CRM";
+  }
   if (crm.status === "invalid") {
     const fields = Object.fromEntries(
       crm.fields

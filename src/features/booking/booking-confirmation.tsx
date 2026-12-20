@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CircleCheck } from "lucide-react";
 import { reveal } from "@/features/contact-form/reveal";
 import type { SiteLocale } from "@/i18n/locale";
@@ -22,10 +22,26 @@ interface BookingConfirmationProps {
   result: BookingResult;
 }
 
+const HOUR_MS = 60 * 60 * 1000;
+
+/**
+ * Rappels que le CRM enverra, selon l'écart entre la prise du rendez-vous et
+ * l'appel : celui de la veille seulement au-delà de 24 h, celui d'1 h avant
+ * seulement s'il reste au moins une heure.
+ */
+function reminderText(copy: BookingCopy, startsAt: string, bookedAt: number): string | null {
+  const lead = Date.parse(startsAt) - bookedAt;
+  if (!(lead >= HOUR_MS)) return null;
+  return lead > 24 * HOUR_MS ? copy.remindersBoth : copy.remindersHour;
+}
+
 /** Confirmation affichée à la place du formulaire, sans changer de page. */
 export function BookingConfirmation({ copy, locale, zone, result }: BookingConfirmationProps) {
   const block = useRef<HTMLDivElement>(null);
   const { booked, startsAt, email } = result;
+  // Heure de la réservation : la confirmation s'affiche juste après la réponse du CRM.
+  const [bookedAt] = useState(() => Date.now());
+  const reminders = reminderText(copy, startsAt, bookedAt);
 
   useEffect(() => {
     reveal(block.current, "start");
@@ -52,6 +68,7 @@ export function BookingConfirmation({ copy, locale, zone, result }: BookingConfi
           <p className="mt-8 max-w-[48ch] text-lead font-bold">{copy.confirmedCall}</p>
           <p className="mt-4 max-w-[52ch] break-words">
             {copy.confirmedMail.replace("{email}", email)}
+            {reminders ? ` ${reminders}` : null}
           </p>
         </>
       ) : (
