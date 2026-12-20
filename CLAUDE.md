@@ -120,5 +120,5 @@ src/
 - **Accessibility**: Proper ARIA labels and keyboard navigation
 
 ### Demo templates (removed)
-- The demo templates were removed from this repository on 2026-12-20. They are kept in the separate repository `sitekept/template`.
+- The demo templates were removed from this repository on 2026-12-20. Only part of them lives in the separate repository `sitekept/template`; the full set as it was served here (23 bilingual demos, kit, registry) is preserved in this repository's history under the tag `archive/demos-avant-retrait-2026-12-20`.
 - Their former addresses are redirected with a 301 by `src/lib/redirects.ts`.
