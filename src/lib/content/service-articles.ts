@@ -39,10 +39,9 @@ export function getServiceArticles(
   const service = SERVICE_LIST.find((item) => item.id === serviceId)!;
   const chosen = service.articles.map((key) => resolve(serviceId, key, locale));
 
-  // Les articles classés dans ce service (champ `service`) passent devant :
-  // d'abord ceux du registre, dans son ordre, puis les autres, du plus récent
-  // au plus ancien. La liste du registre complète le bloc avec l'article le
-  // plus proche d'un autre service (CRM, IA, réseaux en ont deux chacun).
+  // Seulement des articles classés dans ce service (champ `service`) : d'abord
+  // ceux du registre, dans son ordre, puis les autres, du plus récent au plus
+  // ancien. Autant d'articles que le registre en nomme (deux ou trois).
   const dedicated = [
     ...chosen.filter((article) => article.service === serviceId),
     ...getArticles(locale).filter(
@@ -51,7 +50,5 @@ export function getServiceArticles(
         !chosen.some((other) => other.key === article.key)
     ),
   ];
-  const others = chosen.filter((article) => article.service !== serviceId);
-
-  return [...dedicated, ...others].slice(0, chosen.length);
+  return dedicated.slice(0, chosen.length);
 }

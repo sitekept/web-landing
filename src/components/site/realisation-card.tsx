@@ -127,7 +127,7 @@ function RealisationCard({
       </div>
       {desktop ? (
         <div className="relative mt-auto pl-7 sm:pl-10 lg:pt-10">
-          <div className="translate-y-3 transition-transform duration-500 ease-bounce group-hover:translate-y-0">
+          <div className="motion-safe:translate-y-3 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-bounce motion-safe:group-hover:translate-y-0">
             <FramedCapture
               capture={desktop}
               locale={locale}
@@ -140,7 +140,7 @@ function RealisationCard({
               capture={mobile}
               locale={locale}
               sizes="200px"
-              className="absolute -bottom-24 left-2 hidden w-44 transition-transform delay-75 duration-500 ease-bounce group-hover:-translate-y-4 sm:block lg:-left-6"
+              className="absolute -bottom-24 left-2 hidden w-44 motion-safe:transition-transform motion-safe:delay-75 motion-safe:duration-500 motion-safe:ease-bounce motion-safe:group-hover:-translate-y-4 sm:block lg:-left-6"
             />
           ) : null}
         </div>

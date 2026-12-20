@@ -14,6 +14,7 @@ const LABEL_KEYS = [
   "email",
   "message",
   "messagePlaceholder",
+  "messageLimit",
   "offer",
   "offerNone",
   "optional",

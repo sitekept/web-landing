@@ -15,7 +15,7 @@ import {
 import "@/components/site/pricing/pricing.css";
 import { ROUTES } from "@/config/site";
 import { PRICING_GUIDES, PRICING_LINKS } from "@/content/maillage";
-import { formatOfferPrice } from "@/content/pricing";
+import { ANNUAL_DISCOUNT, formatOfferPrice, formatPercent } from "@/content/pricing";
 import type { SiteLocale } from "@/i18n/locale";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
@@ -56,7 +56,7 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
         locale={locale}
         compact
         title={copy.h1}
-        lead={copy.lead}
+        lead={copy.lead(formatPercent(ANNUAL_DISCOUNT, locale))}
         crumbs={[{ name: getMessage(locale, "navigation.pricing"), path: ROUTES.pricing }]}
       >
         <PricingIndex locale={locale} />

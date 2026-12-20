@@ -164,7 +164,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
                 sets the scope and the timeline.
               </p>
               <p>
-                The offer is available <strong>{price}</strong> because no two
+                The offer is <strong>priced by quote</strong> because no two
                 projects are alike: sorting emails and setting up a call agent
                 do not take the same work.
               </p>
@@ -231,7 +231,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
         },
         {
           question: "How much does it cost, and why is it quoted?",
-          answer: `The offer is available ${price} because no two projects take the same work. The quote is drawn up after a call; it sets the scope and the timeline of your project.`,
+          answer: `The offer is priced by quote because no two projects take the same work. The quote is drawn up after a call; it sets the scope and the timeline of your project.`,
         },
         {
           question: "Are there costs on top of the quote?",
@@ -248,7 +248,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
         title: "Let's talk about the task that weighs on you.",
         body: (
           <p>
-            AI and automation are available {price}: each project is quoted
+            AI and automation are priced by quote: each project is quoted
             after a call, with its scope and its timeline. Book a call to talk
             it through; we look at your tools and tell you what is worth
             automating, and what is not. See also{" "}

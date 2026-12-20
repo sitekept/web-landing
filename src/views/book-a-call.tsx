@@ -75,7 +75,7 @@ function NoScriptForm({
 
   return (
     <noscript>
-      <style>{"[data-needs-js]{display:none}"}</style>
+      <style>{"[data-needs-js],[data-lead-slots]{display:none}[data-lead-callback]{display:inline}"}</style>
       <form method="post" action="/api/site/leads" className="relative max-w-2xl space-y-6">
         <h2 className="text-title-sm">{t("noScriptTitle")}</h2>
         <input type="hidden" name="locale" value={locale} />
@@ -150,7 +150,16 @@ export function BookACallView({
       <PageHero
         locale={locale}
         title={t("booking.title")}
-        lead={t("booking.lead")}
+        lead={
+          // Chapeau des créneaux ; si la page ne propose que le rappel (sans
+          // JavaScript, ou CRM sans créneau), celui du rappel (`site.css`).
+          <>
+            <span data-lead-slots>{t("booking.lead")}</span>
+            <span data-lead-callback className="hidden">
+              {t("booking.leadCallback")}
+            </span>
+          </>
+        }
         crumbs={[{ name: t("booking.title"), path: ROUTES.book }]}
       />
 

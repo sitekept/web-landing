@@ -34,7 +34,7 @@ const en: typeof fr = {
   eager:
     "We look forward to talking with you about your project. Before we call, here are the questions we'll ask:",
   questions: [
-    "What wastes the most of your time today, or makes you miss customers?",
+    "What wastes most of your time today, or makes you miss customers?",
     "Which tools do you work with: website, spreadsheets, calendar, messaging, CRM?",
     "Which 2 or 3 tools or websites do you like, and what do you like about them?",
     "When do you need it, and what budget do you have in mind?",

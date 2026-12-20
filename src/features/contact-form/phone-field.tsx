@@ -76,7 +76,6 @@ export function PhoneField({
     <PhoneInput
       id={id}
       name="phone"
-      international
       addInternationalOption={false}
       defaultCountry={DEFAULT_PHONE_COUNTRY}
       countryOptionsOrder={[...PRIORITY_COUNTRIES, "|", "..."]}

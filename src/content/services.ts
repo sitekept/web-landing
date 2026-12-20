@@ -30,10 +30,10 @@ export interface ServiceDefinition {
   /** Offre de `pricing.ts` dont le prix résume le service. */
   mainOffer: OfferId;
   /**
-   * Slugs français de `content/blog/fr/` pour le bloc « À lire aussi » : les
-   * articles du service d'abord, puis le plus proche des autres services.
+   * Slugs français de `content/blog/fr/` pour le bloc « À lire aussi » : deux
+   * ou trois articles, tous classés dans ce service (champ `service`).
    */
-  articles: readonly [string, string, string];
+  articles: readonly [string, string] | readonly [string, string, string];
 }
 
 export const SERVICES = {
@@ -70,8 +70,6 @@ export const SERVICES = {
     articles: [
       "quand-passer-a-un-crm",
       "contenu-crm-independant-tpe",
-      // Le plus proche des autres : l'IA reliée au CRM.
-      "ia-concretement-tpe",
     ],
   },
   "ia-automatisation": {
@@ -89,8 +87,6 @@ export const SERVICES = {
     articles: [
       "ia-concretement-tpe",
       "automatiser-sans-perdre-la-main",
-      // Le plus proche des autres : le CRM, que l'IA vient compléter.
-      "quand-passer-a-un-crm",
     ],
   },
   "reseaux-sociaux-publicite": {
@@ -108,8 +104,6 @@ export const SERVICES = {
     articles: [
       "publier-regulierement-sur-les-reseaux",
       "budget-publicite-en-ligne",
-      // Le plus proche des autres : la validation humaine avant publication.
-      "automatiser-sans-perdre-la-main",
     ],
   },
 } as const satisfies Record<ServiceId, ServiceDefinition>;

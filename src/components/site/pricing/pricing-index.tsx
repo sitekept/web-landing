@@ -50,7 +50,7 @@ export function PricingIndex({ locale }: { locale: SiteLocale }) {
                 className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-4 py-3 hover:bg-night-raised lg:h-full lg:flex-col lg:justify-start lg:gap-y-1 lg:px-5 lg:py-5"
               >
                 <span className="text-xl font-extrabold tracking-tight">{item.label}</span>
-                <span className="text-mist">{item.price}</span>
+                <span data-price className="text-mist">{item.price}</span>
               </a>
             </li>
           ))}
