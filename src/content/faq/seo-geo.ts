@@ -165,6 +165,82 @@ export const seoTheme: FaqThemeDefinition = {
       }),
     },
     {
+      // Reprise de la FAQ de la page `/seo-geo`, dite avec la voix « on ».
+      id: "robots-ia",
+      fr: () => ({
+        q: "Faut-il bloquer les robots des IA dans son robots.txt ?",
+        a: [
+          [
+            "C'est un arbitrage, pas une évidence. Les bloquer évite que votre contenu serve à entraîner des modèles, mais vous retire aussi des réponses que ces systèmes produisent, donc d'un canal pour être trouvé. Pour une entreprise qui cherche des clients, l'ouverture est en général le bon choix ; pour un éditeur dont le contenu est le produit, la réponse peut être inverse. Sur le site de Sitekept, on laisse ces robots accéder au contenu, et c'est un choix délibéré, expliqué sur ",
+            link("notre page sur le SEO et le GEO", ROUTES.visibility),
+            ".",
+          ],
+        ],
+      }),
+      en: () => ({
+        q: "Should you block AI crawlers in your robots.txt?",
+        a: [
+          [
+            "It is a trade-off, not a given. Blocking them prevents your content from being reused to train models, but it also removes you from the answers these systems produce, and therefore from a way of being found. For a business looking for customers, staying open is usually the right choice; for a publisher whose content is the product, the answer may be the opposite. On the Sitekept website, we let these crawlers access the content, and that is a deliberate choice, explained on ",
+            link("our SEO and GEO page", ROUTES.visibility),
+            ".",
+          ],
+        ],
+      }),
+    },
+    {
+      id: "geo-remplace",
+      fr: () => ({
+        q: "Le GEO remplace-t-il le référencement classique ?",
+        a: [
+          [
+            "Non, et rien n'indique aujourd'hui que ce sera le cas. Les moteurs de réponse s'appuient eux-mêmes largement sur des index de recherche pour aller chercher leurs sources : un site invisible pour Google a peu de chances d'être cité par une IA. Le GEO est une couche en plus, pas un remplacement. L'article ",
+            link(
+              "ce que recouvrent le SEO et le GEO",
+              article("qu-est-ce-que-le-seo-et-le-geo")
+            ),
+            " reprend les deux notions.",
+          ],
+        ],
+      }),
+      en: () => ({
+        q: "Is GEO replacing traditional SEO?",
+        a: [
+          [
+            "No, and nothing currently suggests that it will. Answer engines themselves rely heavily on search indexes to find their sources: a website that is invisible to Google has little chance of being cited by an AI. GEO is an additional layer, not a replacement. The article ",
+            link(
+              "what SEO and GEO cover",
+              article("qu-est-ce-que-le-seo-et-le-geo")
+            ),
+            " goes over both.",
+          ],
+        ],
+      }),
+    },
+    {
+      id: "delai-resultats",
+      fr: () => ({
+        q: "Combien de temps avant de voir des résultats ?",
+        a: [
+          [
+            "Il n'y a pas de délai garanti. Le positionnement sur des recherches disputées se compte plutôt en mois, et dépend surtout du contenu publié et de sa régularité. Comme le disent les ",
+            link("conditions de vente du SEO / GEO / AEO", conditions("seo-geo")),
+            ", aucune position n'est garantie, et les résultats se voient en général après quelques mois. Méfiez-vous de tout prestataire qui promet une position ou un délai précis : personne ne contrôle l'algorithme.",
+          ],
+        ],
+      }),
+      en: () => ({
+        q: "How long before you see results?",
+        a: [
+          [
+            "There is no guaranteed timeframe. Ranking for competitive searches is usually measured in months, and depends mostly on the content you publish and how consistently you publish it. As the ",
+            link("terms of sale for SEO / GEO / AEO", conditions("seo-geo")),
+            " state, no ranking is guaranteed, and results usually show after a few months. Be wary of any provider who promises a specific position or timeframe: no one controls the algorithm.",
+          ],
+        ],
+      }),
+    },
+    {
       id: "fiche-google",
       fr: () => ({
         q: "Le site remplace-t-il une fiche Google Business ?",

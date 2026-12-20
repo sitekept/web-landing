@@ -9,11 +9,14 @@ import type { FaqThemeDefinition } from "./types";
  * ajouter ni l'interpréter, et renvoie vers cette page :
  *  - `informations-legales` : Mentions légales (`/mentions-legales`), sauf
  *    `droit-applicable`, tirée des Conditions d'utilisation (`/terms`) ;
+ *    l'identité de l'éditeur n'y figure pas tant que les mentions légales ne
+ *    sont pas complètes ;
  *  - `donnees-personnelles` : Politique de confidentialité (`/privacy`).
  *
  * Seule la voix change : les pages disent « nous », la FAQ dit « Sitekept ».
  * Si une page juridique change, la réponse correspondante doit suivre. Ni
- * numéro de téléphone, ni adresse postale, ni ville ne sont recopiés ici.
+ * numéro de téléphone ni adresse postale ne sont recopiés ici ; la ville des
+ * tribunaux compétents l'est, comme sur `/terms`.
  */
 
 export const legalTheme: FaqThemeDefinition = {
@@ -21,37 +24,15 @@ export const legalTheme: FaqThemeDefinition = {
   title: { fr: "Informations légales", en: "Legal information" },
   items: [
     {
-      // Mentions légales, 1. Éditeur du site.
-      id: "editeur",
-      fr: () => ({
-        q: "Qui édite le site sitekept.com ?",
-        a: [
-          [
-            "L'identité de l'éditeur du site sitekept.com figure dans les ",
-            link("mentions légales", ROUTES.legal),
-            " : raison sociale, forme juridique, numéro SIREN / SIRET, numéro de TVA intracommunautaire, siège social et directeur de la publication. On y trouve aussi une adresse e-mail et un numéro de téléphone.",
-          ],
-        ],
-      }),
-      en: () => ({
-        q: "Who publishes the sitekept.com website?",
-        a: [
-          [
-            "The identity of the publisher of sitekept.com is given in the ",
-            link("legal notice", ROUTES.legal),
-            ": company name, legal form, SIREN / SIRET number, EU VAT number, registered office and publication director. It also gives an email address and a phone number.",
-          ],
-        ],
-      }),
-    },
-    {
       // Mentions légales, 2. Hébergement.
       id: "hebergeur",
       fr: () => ({
         q: "Qui héberge le site sitekept.com ?",
         a: [
           [
-            "Le site est hébergé par Vercel Inc. L'adresse de l'hébergeur figure dans les ",
+            "Le site ",
+            link("sitekept.com", ROUTES.home),
+            " est hébergé par Vercel Inc. L'adresse de l'hébergeur figure dans les ",
             link("mentions légales du site", ROUTES.legal),
             ".",
           ],
@@ -61,7 +42,9 @@ export const legalTheme: FaqThemeDefinition = {
         q: "Who hosts the sitekept.com website?",
         a: [
           [
-            "The website is hosted by Vercel Inc. The hosting provider's address is given in the ",
+            "The ",
+            link("sitekept.com", ROUTES.home),
+            " website is hosted by Vercel Inc. The hosting provider's address is given in the ",
             link("site's legal notice", ROUTES.legal),
             ".",
           ],
@@ -117,17 +100,14 @@ export const legalTheme: FaqThemeDefinition = {
       }),
     },
     {
-      // Conditions d'utilisation, 10. Droit applicable (sans la ville).
+      // Conditions d'utilisation, 10. Droit applicable, repris tel quel.
       id: "droit-applicable",
       fr: () => ({
         q: "Quel droit s'applique en cas de litige ?",
         a: [
           [
-            "Les conditions d'utilisation de Sitekept sont régies par le droit français. Les parties s'engagent à tenter une résolution amiable avant toute action judiciaire. Les tribunaux compétents sont désignés dans la ",
-            link(
-              "partie « Droit applicable » des conditions d'utilisation",
-              ROUTES.terms
-            ),
+            "Les conditions d'utilisation de Sitekept sont régies par le droit français. Tout litige est soumis aux tribunaux compétents de Paris. Les parties s'engagent à tenter une résolution amiable avant toute action judiciaire. C'est la partie « Droit applicable » des ",
+            link("conditions d'utilisation", ROUTES.terms),
             ".",
           ],
         ],
@@ -136,8 +116,8 @@ export const legalTheme: FaqThemeDefinition = {
         q: "Which law applies in the event of a dispute?",
         a: [
           [
-            "Sitekept's terms of use are governed by French law. The parties undertake to seek an amicable settlement before taking any legal action. The competent courts are named in the ",
-            link("“Applicable law” section of the terms of use", ROUTES.terms),
+            "Sitekept's terms of use are governed by French law. Any dispute is submitted to the competent courts of Paris. The parties undertake to seek an amicable settlement before taking any legal action. This is the “Applicable law” section of the ",
+            link("terms of use", ROUTES.terms),
             ".",
           ],
         ],

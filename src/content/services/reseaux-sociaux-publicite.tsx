@@ -37,7 +37,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
   const siteHref = href(ROUTES.services["site-internet"]);
   const aiHref = href(ROUTES.services["ia-automatisation"]);
   const adsTermsHref = href(`${ROUTES.conditions}#pubs`);
-  const pricingHref = href(ROUTES.pricing);
+  const pricingHref = href(`${ROUTES.pricing}#reseaux`);
 
   if (locale === "en") {
     return {
@@ -246,8 +246,8 @@ export function getContent(locale: SiteLocale): ServiceContent {
               and paid ads management is {ads}.
             </p>
             <p>
-              Every price is detailed on the{" "}
-              <Link href={pricingHref}>Pricing page</Link>.
+              Each plan and each pack is detailed in{" "}
+              <Link href={pricingHref}>social media and ads pricing</Link>.
             </p>
           </>
         ),
@@ -469,8 +469,8 @@ export function getContent(locale: SiteLocale): ServiceContent {
             sans engagement, et la gestion des pubs à {ads}.
           </p>
           <p>
-            Tous les prix sont détaillés sur la{" "}
-            <Link href={pricingHref}>page Tarifs</Link>.
+            Chaque formule et chaque pack sont détaillés dans{" "}
+            <Link href={pricingHref}>les tarifs des réseaux et des pubs</Link>.
           </p>
         </>
       ),

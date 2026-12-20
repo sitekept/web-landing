@@ -259,8 +259,8 @@ export function getContent(locale: SiteLocale): ServiceContent {
         body: (
           <p>
             The website with its built-in CRM costs {price}: {deposit} when you
-            order, the balance on delivery. All prices are on the{" "}
-            <Link href={href(ROUTES.pricing)}>Pricing page</Link>, and the
+            order, the balance on delivery. Every price is in{" "}
+            <Link href={href(ROUTES.pricing)}>the pricing grid</Link>, and the
             details of the offer in the{" "}
             <Link href={offerTermsPath}>Terms of sale</Link>.
           </p>
@@ -503,8 +503,8 @@ export function getContent(locale: SiteLocale): ServiceContent {
       body: (
         <p>
           Le site avec son CRM intégré est à {price} : {deposit} à la commande,
-          le solde à la livraison. Tous les prix sont sur la{" "}
-          <Link href={href(ROUTES.pricing)}>page Tarifs</Link>, et le détail de
+          le solde à la livraison. Chaque prix figure dans{" "}
+          <Link href={href(ROUTES.pricing)}>la grille tarifaire</Link>, et le détail de
           l&apos;offre dans les{" "}
           <Link href={offerTermsPath}>Conditions de vente</Link>.
         </p>

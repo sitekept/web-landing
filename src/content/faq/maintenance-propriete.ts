@@ -9,7 +9,6 @@ import type { FaqThemeDefinition } from "./types";
 
 const SITE = ROUTES.services["site-internet"];
 const CRM = ROUTES.services["crm-back-office"];
-const SOCIAL = ROUTES.services["reseaux-sociaux-publicite"];
 
 export const maintenanceTheme: FaqThemeDefinition = {
   id: "maintenance",
@@ -21,7 +20,7 @@ export const maintenanceTheme: FaqThemeDefinition = {
         q: "Que comprennent les formules de maintenance ?",
         a: [
           [
-            `Trois formules au choix. Essentiel (${f.maintenanceEssentiel}) : 1 modification par mois et un contrôle du site, sans la maintenance du CRM. Pro (${f.maintenancePro}) : 3 modifications par mois, des sauvegardes, la maintenance du CRM avec une modification du CRM par mois, et un rapport mensuel. Premium (${f.maintenancePremium}) : jusqu'à 5 modifications par mois, la maintenance du CRM avec des améliorations possibles validées au préalable, une réponse prioritaire et un rapport mensuel. Le texte complet est dans les `,
+            `Trois formules au choix. Essentiel (${f.maintenanceEssentiel}) : 1 modification par mois et un contrôle du site, sans la maintenance du CRM. Pro (${f.maintenancePro}) : 3 modifications par mois, des sauvegardes, la maintenance du CRM avec une modification du CRM par mois, et un rapport mensuel. Premium (${f.maintenancePremium}) : jusqu'à 5 modifications par mois, la maintenance du CRM avec des améliorations possibles validées au préalable, une réponse prioritaire et un rapport mensuel ; un nouveau module est sur devis. Le texte complet est dans les `,
             link("conditions de la maintenance", conditions("maintenance")),
             ".",
           ],
@@ -31,7 +30,7 @@ export const maintenanceTheme: FaqThemeDefinition = {
         q: "What do the maintenance plans include?",
         a: [
           [
-            `Three plans to choose from. Essential (${f.maintenanceEssentiel}): 1 change per month and a website check, without CRM maintenance. Pro (${f.maintenancePro}): 3 changes per month, backups, CRM maintenance with one CRM change per month, and a monthly report. Premium (${f.maintenancePremium}): up to 5 changes per month, CRM maintenance with possible improvements approved in advance, priority response and a monthly report. The full text is in the `,
+            `Three plans to choose from. Essential (${f.maintenanceEssentiel}): 1 change per month and a website check, without CRM maintenance. Pro (${f.maintenancePro}): 3 changes per month, backups, CRM maintenance with one CRM change per month, and a monthly report. Premium (${f.maintenancePremium}): up to 5 changes per month, CRM maintenance with possible improvements approved in advance, priority response and a monthly report; a new module is quoted separately. The full text is in the `,
             link("maintenance terms", conditions("maintenance")),
             ".",
           ],
@@ -120,7 +119,7 @@ export const ownershipTheme: FaqThemeDefinition = {
           [
             "Yes. The domain name and the hosting are in your name, and the code is placed in a repository in your name, with the access handed over to you. You can develop the website further, switch providers or host it elsewhere without starting from scratch. On what this changes, read ",
             link(
-              "why having a website that is 100% yours changes everything",
+              "what owning your website outright changes",
               article(
                 "pourquoi-avoir-un-site-qui-nous-appartient-a-100-change-tout"
               )
@@ -245,9 +244,9 @@ export const ownershipTheme: FaqThemeDefinition = {
           [
             "À vous. ",
             link("Le code du CRM et ses données", `${CRM}#propriete`),
-            " vous appartiennent : vos contacts, vos demandes et vos devis restent les vôtres. Les pages Facebook, Instagram et TikTok sont créées pour votre entreprise, et ",
-            link("les comptes pub restent à votre nom", SOCIAL),
-            ". Si la collaboration s'arrête, vous les gardez.",
+            " vous appartiennent : vos contacts, vos demandes et vos devis restent les vôtres. ",
+            link("Les comptes pub restent à votre nom", conditions("pubs")),
+            ", et vous payez les plateformes en direct. Les pages sociales sont vos pages : l'automatisation des réseaux crée vos pages Facebook, Instagram et TikTok, et les packs de contenus comprennent la création de vos pages, offerte.",
           ],
         ],
       }),
@@ -257,9 +256,9 @@ export const ownershipTheme: FaqThemeDefinition = {
           [
             "You do. ",
             link("The CRM's code and its data", `${CRM}#propriete`),
-            " belong to you: your contacts, your requests and your quotes remain yours. The Facebook, Instagram and TikTok pages are created for your business, and ",
-            link("the ad accounts stay in your name", SOCIAL),
-            ". If the collaboration ends, you keep them.",
+            " belong to you: your contacts, your requests and your quotes remain yours. ",
+            link("The ad accounts stay in your name", conditions("pubs")),
+            ", and you pay the platforms directly. The social pages are your pages: social media automation sets up your Facebook, Instagram and TikTok pages, and the content packs include creating your pages, free of charge.",
           ],
         ],
       }),

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookButton } from "@/components/site/book-button";
 import { BookCall } from "@/components/site/book-call";
+import { MetierList } from "@/components/site/metier-list";
 import { PageHero } from "@/components/site/page-hero";
 import { Section, Sheet } from "@/components/site/section";
 import { VIGNETTE_BACKGROUNDS, VIGNETTES } from "@/components/site/vignettes";
 import { ROUTES } from "@/config/site";
-import { getMetierPage, metierPages } from "@/content/metier-pages";
 import { OFFERS, formatOfferPrice } from "@/content/pricing";
 import { SERVICE_LIST } from "@/content/services";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
@@ -147,18 +147,7 @@ export function OffresView({ locale }: { locale: SiteLocale }) {
         <div className="mx-auto max-w-(--container-sheet) px-5 py-section sm:px-8">
           <h2 className="text-title">{t("offers.tradesTitle")}</h2>
           <p className="mt-5 max-w-[54ch] text-lead text-ink-soft">{t("offers.tradesText")}</p>
-          <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
-            {metierPages.map((page) => (
-              <li key={page.slug} className="border-t-2 border-ice-line">
-                <Link
-                  href={href(`/${page.slug}`)}
-                  className="block py-4 text-xl font-bold underline-offset-4 hover:text-electric hover:underline"
-                >
-                  {getMetierPage(page.slug, locale).h1}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <MetierList locale={locale} className="mt-10" />
           <p id="voir-aussi" className="mt-10 font-bold">
             {t("offers.more")}
           </p>

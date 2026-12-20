@@ -56,6 +56,23 @@ const CRM_ANCHORS = {
   en: ["a custom CRM", "a back office connected to the website", "our CRM and back office"],
 } as const;
 
+/**
+ * Ancres vers les Tarifs et les Réalisations, variées de la même façon : une
+ * même phrase ne revient pas sur plus de quatre pages métier.
+ */
+const PREPARE_PRICING_ANCHORS = {
+  fr: ["le tableau des tarifs", "le détail des offres et des prix", "notre grille de prix"],
+  en: ["our pricing overview", "the details of our offers and prices", "our price grid"],
+} as const;
+const PRICE_PRICING_ANCHORS = {
+  fr: ["le comparatif des tarifs", "la grille complète des tarifs", "le détail de chaque tarif"],
+  en: ["the pricing comparison", "the full pricing grid", "the details of each price"],
+} as const;
+const WORK_ANCHORS = {
+  fr: ["nos réalisations", "les sites et outils construits par l'agence", "des projets menés par Sitekept"],
+  en: ["our work", "the websites and tools built by the agency", "projects carried out by Sitekept"],
+} as const;
+
 function pick<T>(items: readonly T[], index: number): T {
   return items[index % items.length];
 }
@@ -77,22 +94,22 @@ const COPY = {
     mustDoTitle: "Ce que votre site doit faire",
     prepareTitle: "Ce qu'il faut préparer pour tenir le délai",
     prepareIntro: `Le site est livré en ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés, comptés à partir de la réception de l'acompte et de vos contenus. C'est presque toujours la préparation des éléments ci-dessous, et non le développement, qui détermine la date de mise en ligne.`,
-    prepareNote: (href: LinkFn): ReactNode => (
+    prepareNote: (href: LinkFn, index: number): ReactNode => (
       <>
         La rédaction complète des textes et les photographies ne sont pas
-        comprises dans le tarif de base&nbsp;; le détail de ce qui est inclus
-        figure sur la{" "}
+        comprises dans le tarif de base&nbsp;; ce qui est inclus est précisé
+        dans{" "}
         <Link href={href(PRICING_PATH)} className={linkClassName}>
-          page tarifs
+          {pick(PREPARE_PRICING_ANCHORS.fr, index)}
         </Link>
         .
       </>
     ),
-    seeAlso: (href: LinkFn): ReactNode => (
+    seeAlso: (href: LinkFn, index: number): ReactNode => (
       <>
         Voir aussi{" "}
         <Link href={href(ROUTES.work)} className={linkClassName}>
-          nos réalisations
+          {pick(WORK_ANCHORS.fr, index)}
         </Link>
         .
       </>
@@ -127,12 +144,12 @@ const COPY = {
         {NBSP}jours ouvrés.
       </>,
     ],
-    priceLink: (href: LinkFn): ReactNode => (
+    priceLink: (href: LinkFn, index: number): ReactNode => (
       <>
         Le détail de ce qui est inclus, les modalités de paiement et la
-        comparaison entre paiement unique et abonnement figurent sur la{" "}
+        comparaison entre paiement unique et abonnement figurent dans{" "}
         <Link href={href(PRICING_PATH)} className={linkClassName}>
-          page tarifs
+          {pick(PRICE_PRICING_ANCHORS.fr, index)}
         </Link>
         .
       </>
@@ -150,21 +167,21 @@ const COPY = {
     mustDoTitle: "What your website needs to do",
     prepareTitle: "What to prepare to keep to the timeline",
     prepareIntro: `The website is delivered in ${SITE_DELIVERY_BUSINESS_DAYS} business days, counted from when we receive the deposit and your content. It is almost always the preparation of the items below, not the development work, that determines the launch date.`,
-    prepareNote: (href: LinkFn): ReactNode => (
+    prepareNote: (href: LinkFn, index: number): ReactNode => (
       <>
         Full copywriting and photography are not included in the base price;
-        the details of what is included are on our{" "}
+        what is included is set out in{" "}
         <Link href={href(PRICING_PATH)} className={linkClassName}>
-          pricing page
+          {pick(PREPARE_PRICING_ANCHORS.en, index)}
         </Link>
         .
       </>
     ),
-    seeAlso: (href: LinkFn): ReactNode => (
+    seeAlso: (href: LinkFn, index: number): ReactNode => (
       <>
         See also{" "}
         <Link href={href(ROUTES.work)} className={linkClassName}>
-          our work
+          {pick(WORK_ANCHORS.en, index)}
         </Link>
         .
       </>
@@ -196,12 +213,12 @@ const COPY = {
         in {SITE_CRM_DELIVERY_BUSINESS_DAYS} business days.
       </>,
     ],
-    priceLink: (href: LinkFn): ReactNode => (
+    priceLink: (href: LinkFn, index: number): ReactNode => (
       <>
         The details of what is included, the payment terms and a comparison
-        between a one-time payment and a subscription are on our{" "}
+        between a one-time payment and a subscription are in{" "}
         <Link href={href(PRICING_PATH)} className={linkClassName}>
-          pricing page
+          {pick(PRICE_PRICING_ANCHORS.en, index)}
         </Link>
         .
       </>
@@ -331,13 +348,13 @@ export function MetierView({
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-ink-soft">{copy.prepareNote(href)}</p>
+          <p className="mt-8 text-ink-soft">{copy.prepareNote(href, pageIndex)}</p>
         </div>
       </section>
 
       <section className="px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl lg:pr-64">
-          <p className="text-base text-ink-soft">{copy.seeAlso(href)}</p>
+          <p className="text-base text-ink-soft">{copy.seeAlso(href, pageIndex)}</p>
           {guide ? (
             <p className="mt-2 text-base text-ink-soft">
               {copy.guideLabel}{" "}
@@ -359,7 +376,7 @@ export function MetierView({
               {paragraph}
             </p>
           ))}
-          <p className="mt-4 text-ink-soft">{copy.priceLink(href)}</p>
+          <p className="mt-4 text-ink-soft">{copy.priceLink(href, pageIndex)}</p>
         </div>
       </section>
 

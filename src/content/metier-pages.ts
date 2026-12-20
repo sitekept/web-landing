@@ -46,7 +46,7 @@ export const metierPages: MetierPage[] = [
     label: "un plombier chauffagiste",
     seoTitle: "Site internet pour plombier : ce qu'il vous faut | Sitekept",
     seoDescription:
-      "Créer un site internet de plombier chauffagiste : ce que cherchent vos clients en urgence, ce que le site doit afficher, et ce qu'il faut préparer.",
+      "Site de plombier chauffagiste : ce que vos clients cherchent en urgence, quoi afficher, quoi préparer.",
     h1: "Site internet pour plombier chauffagiste",
     intro:
       "La plomberie est l'un des rares métiers où le visiteur ne compare pas. Il a une fuite, il cherche un numéro, il appelle le premier qui inspire confiance et qui couvre sa commune. Un site de plombier ne se juge donc pas sur son esthétique, mais sur le temps qu'il faut pour trouver le numéro et comprendre que vous intervenez chez lui.",
@@ -107,7 +107,7 @@ export const metierPages: MetierPage[] = [
     label: "un restaurant",
     seoTitle: "Site internet pour restaurant : l'essentiel | Sitekept",
     seoDescription:
-      "Créer le site d'un restaurant : carte à jour, réservation, horaires et accès. Ce que vos clients cherchent vraiment.",
+      "Site de restaurant : carte à jour, réservation, horaires et accès, ce que vos clients cherchent vraiment.",
     h1: "Site internet pour restaurant",
     intro:
       "Un site de restaurant a trois missions, et une seule vraie difficulté. Les missions : montrer la carte, permettre de réserver, indiquer où et quand vous êtes ouverts. La difficulté : rester à jour. Une carte périmée ou des horaires faux coûtent plus cher qu'une absence de site, parce qu'ils font venir des gens pour rien.",
@@ -229,7 +229,7 @@ export const metierPages: MetierPage[] = [
     label: "une boulangerie",
     seoTitle: "Site internet pour boulangerie | Sitekept",
     seoDescription:
-      "Créer le site d'une boulangerie : horaires et jour de fermeture, gamme, commandes spéciales. Ce que cherchent vos clients.",
+      "Site de boulangerie : horaires et fermeture, gamme, commandes spéciales, ce que vos clients cherchent.",
     h1: "Site internet pour boulangerie",
     intro:
       "Une boulangerie vit de proximité et d'habitude, pas de prospection. Le site n'a donc pas à convaincre : il doit répondre vite à trois questions très concrètes — êtes-vous ouverts maintenant, faites-vous ce que je cherche, et puis-je commander. Le reste est du confort.",
@@ -290,7 +290,7 @@ export const metierPages: MetierPage[] = [
     label: "une pâtisserie",
     seoTitle: "Site internet pour pâtisserie | Sitekept",
     seoDescription:
-      "Créer le site d'une pâtisserie : portfolio de créations, délais et tarifs de commande, gâteaux personnalisés.",
+      "Créer le site d'une pâtisserie : vos créations, délais et tarifs de commande, gâteaux personnalisés.",
     h1: "Site internet pour pâtisserie",
     intro:
       "La pâtisserie ne se vend pas comme le pain. On ne passe pas par hasard commander une pièce montée : on cherche, on compare des photos, on se projette. Le site d'une pâtisserie est donc d'abord un portfolio, et son enjeu principal est de transformer une envie visuelle en commande — avec les délais et les prix affichés avant que la question ne se pose.",
@@ -412,7 +412,7 @@ export const metierPages: MetierPage[] = [
     label: "un réparateur informatique",
     seoTitle: "Site internet pour réparateur informatique | Sitekept",
     seoDescription:
-      "Créer le site d'un réparateur informatique : pannes traitées, tarifs, délais et confidentialité des données.",
+      "Créer le site d'un réparateur informatique : pannes traitées, tarifs, délais, confidentialité des données.",
     h1: "Site internet pour réparateur informatique",
     intro:
       "Confier son ordinateur, c'est confier ses photos, ses documents et ses mots de passe. Le site d'un réparateur informatique a donc un travail que les autres métiers n'ont pas : lever une inquiétude sur la confidentialité, en même temps qu'il rassure sur la compétence et sur le prix. C'est un métier où l'opacité tarifaire est la norme, et où l'afficher suffit à se démarquer.",
@@ -473,7 +473,7 @@ export const metierPages: MetierPage[] = [
     label: "une entreprise de nettoyage",
     seoTitle: "Site internet pour entreprise de nettoyage | Sitekept",
     seoDescription:
-      "Créer le site d'une entreprise de nettoyage : prestations particuliers et professionnels, zone d'intervention, devis.",
+      "Site d'entreprise de nettoyage : prestations pour particuliers et pros, zone d'intervention, devis.",
     h1: "Site internet pour entreprise de nettoyage",
     intro:
       "Le nettoyage est l'un des rares métiers qui s'adresse à deux publics n'ayant presque rien en commun. Un particulier cherche quelqu'un de confiance à qui remettre ses clés ; une entreprise cherche un prestataire capable de tenir un cahier des charges et de facturer proprement. Un site qui mélange les deux perd les deux.",
@@ -595,7 +595,7 @@ export const metierPages: MetierPage[] = [
     label: "un cabinet d'avocat",
     seoTitle: "Site internet pour avocat et cabinet | Sitekept",
     seoDescription:
-      "Créer le site d'un cabinet d'avocat : domaines d'intervention, honoraires, première consultation. Cadre déontologique respecté.",
+      "Site de cabinet d'avocat : domaines, honoraires, première consultation, dans le respect de la déontologie.",
     h1: "Site internet pour cabinet d'avocat",
     intro:
       "Le site d'un avocat n'a pas à vendre, et ne le peut d'ailleurs pas librement : la communication de la profession est encadrée. Ce qu'il doit faire, c'est permettre à quelqu'un qui traverse une difficulté de comprendre si vous traitez son problème, ce que coûtera un premier rendez-vous, et à qui il aura affaire. C'est très différent d'une plaquette institutionnelle.",
@@ -641,7 +641,7 @@ export const metierPages: MetierPage[] = [
       {
         question: "Un avocat a-t-il le droit d'avoir un site internet ?",
         answer:
-          "Oui. La publicité et la sollicitation personnalisée sont autorisées pour les avocats depuis 2014, mais elles restent encadrées : l'information doit être sincère, respecter la dignité de la profession, la confraternité et le secret professionnel, et ne peut comporter ni élément comparatif ni promesse de résultat. Nous construisons le site sur des informations factuelles, et il vous revient de faire valider les contenus au regard des règles de votre barreau.",
+          "Oui. La publicité et la sollicitation personnalisée sont autorisées pour les avocats depuis 2014, mais elles restent encadrées : l'information doit être sincère, respecter la dignité de la profession, la confraternité et le secret professionnel, et ne peut comporter ni élément comparatif ni promesse de résultat. On construit le site sur des informations factuelles, et il vous revient de faire valider les contenus au regard des règles de votre barreau.",
       },
       {
         question: "Peut-on publier ses résultats ou ses affaires gagnées ?",
@@ -656,7 +656,7 @@ export const metierPages: MetierPage[] = [
     label: "une agence immobilière",
     seoTitle: "Site internet pour agence immobilière | Sitekept",
     seoDescription:
-      "Créer le site d'une agence immobilière : estimation en ligne, biens à jour, honoraires affichés, secteurs couverts.",
+      "Créer le site d'une agence immobilière : estimation en ligne, biens à jour, honoraires et secteurs couverts.",
     h1: "Site internet pour agence immobilière",
     intro:
       "Une erreur structure la plupart des sites d'agence : ils sont construits pour les acheteurs, alors que le client à conquérir est le vendeur. Les acheteurs viennent de toute façon par les portails d'annonces. Ce que votre site doit capter, c'est le propriétaire qui se demande ce que vaut son bien — et il commence toujours par une estimation.",

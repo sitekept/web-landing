@@ -29,7 +29,10 @@ export interface ServiceDefinition {
   next: ServiceId;
   /** Offre de `pricing.ts` dont le prix résume le service. */
   mainOffer: OfferId;
-  /** Slugs français de `content/blog/fr/` pour le bloc « À lire aussi ». */
+  /**
+   * Slugs français de `content/blog/fr/` pour le bloc « À lire aussi » : les
+   * articles du service d'abord, puis le plus proche des autres services.
+   */
   articles: readonly [string, string, string];
 }
 
@@ -65,9 +68,10 @@ export const SERVICES = {
     next: "ia-automatisation",
     mainOffer: "site-crm",
     articles: [
-      "recuperer-son-site-web-chez-un-prestataire",
-      "comment-se-passe-la-livraison-d-un-site-web-chez-sitekept",
-      "posseder-son-site-sans-abonnement",
+      "quand-passer-a-un-crm",
+      "contenu-crm-independant-tpe",
+      // Le plus proche des autres : l'IA reliée au CRM.
+      "ia-concretement-tpe",
     ],
   },
   "ia-automatisation": {
@@ -83,9 +87,10 @@ export const SERVICES = {
     next: "reseaux-sociaux-publicite",
     mainOffer: "ia",
     articles: [
-      "site-optimise-seo-geo",
-      "qu-est-ce-que-le-seo-et-le-geo",
-      "site-sans-referencement-peut-devenir-inutile",
+      "ia-concretement-tpe",
+      "automatiser-sans-perdre-la-main",
+      // Le plus proche des autres : le CRM, que l'IA vient compléter.
+      "quand-passer-a-un-crm",
     ],
   },
   "reseaux-sociaux-publicite": {
@@ -101,9 +106,10 @@ export const SERVICES = {
     next: "site-internet",
     mainOffer: "contenus-essentiel",
     articles: [
-      "pourquoi-optimisation-referencement-naturel-importante",
-      "checklist-seo-avant-mise-en-ligne",
-      "site-sans-referencement-peut-devenir-inutile",
+      "publier-regulierement-sur-les-reseaux",
+      "budget-publicite-en-ligne",
+      // Le plus proche des autres : la validation humaine avant publication.
+      "automatiser-sans-perdre-la-main",
     ],
   },
 } as const satisfies Record<ServiceId, ServiceDefinition>;
