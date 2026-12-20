@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookButton } from "@/components/site/book-button";
 import { BookCall } from "@/components/site/book-call";
 import { Faq } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
@@ -10,14 +10,78 @@ import { ToComplete } from "@/components/site/to-complete";
 import { VIGNETTE_BACKGROUNDS, VIGNETTES } from "@/components/site/vignettes";
 import { ServiceJsonLd } from "@/components/structured-data";
 import { ROUTES } from "@/config/site";
+import {
+  DELIVERY_BUSINESS_DAYS,
+  DEPOSIT_RATE,
+  OFFERS,
+  formatOfferPrice,
+  formatPercent,
+} from "@/content/pricing";
+import { getService } from "@/content/services";
+import { LeadButton } from "@/features/lead";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
 import { getArticleByKey } from "@/lib/content/blog";
-import { getOffre, getOffres } from "@/lib/content/offres";
+import { getOffre, getOffres, type Offre } from "@/lib/content/offres";
 import { getRealisation } from "@/lib/content/realisations";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
 import { cn } from "@/lib/utils";
+
+/** Délai de l'offre en jours ouvrés, ou `undefined` s'il n'est pas fixé. */
+function deliveryDays(offre: Offre): number | undefined {
+  return (DELIVERY_BUSINESS_DAYS as Partial<Record<string, number>>)[offre.offre];
+}
+
+function formatDelay(days: number, locale: SiteLocale): string {
+  return locale === "fr" ? `${days}\u00a0jours ouvrés` : `${days} business days`;
+}
+
+/**
+ * Textes du fichier avec les valeurs de `pricing.ts` : `{prix}`, `{delai}` et
+ * `{acompte}`. Aucun montant ni délai n'est écrit dans `content/offres/`.
+ */
+function fillPricing(value: string, offre: Offre, locale: SiteLocale): string {
+  const days = deliveryDays(offre);
+  return value
+    .replaceAll("{prix}", formatOfferPrice(offre.offre, locale))
+    .replaceAll("{delai}", days === undefined ? "" : formatDelay(days, locale))
+    .replaceAll("{acompte}", formatPercent(DEPOSIT_RATE, locale));
+}
+
+/** Phrase de fin de la description : prix et délai de l'offre. */
+function offerSentence(offre: Offre, locale: SiteLocale): string {
+  const days = deliveryDays(offre);
+  const price = formatOfferPrice(offre.offre, locale);
+  if (locale === "fr") {
+    return days === undefined
+      ? `Site ${price}.`
+      : `Site livré en ${formatDelay(days, locale)}, ${price}.`;
+  }
+  return days === undefined
+    ? `Website ${price}.`
+    : `Website delivered in ${formatDelay(days, locale)}, ${price}.`;
+}
+
+const SERVICE_LINE = {
+  fr: (service: ReactNode, pricing: ReactNode) => (
+    <>
+      Tout ce que comprend l&apos;offre est détaillé sur la page {service}, et
+      tous nos prix sont sur la page {pricing}.
+    </>
+  ),
+  en: (service: ReactNode, pricing: ReactNode) => (
+    <>
+      Everything the offer includes is on our {service} page, and all our
+      prices are on the {pricing} page.
+    </>
+  ),
+} satisfies Record<SiteLocale, (service: ReactNode, pricing: ReactNode) => ReactNode>;
+
+const SERVICE_ANCHOR = {
+  fr: "création de site internet",
+  en: "website design",
+} satisfies Record<SiteLocale, string>;
 
 export function getOffreStaticParams(locale: SiteLocale) {
   return getOffres().map((offre) => ({ slug: offre.slug[locale] }));
@@ -29,7 +93,7 @@ export function offreMetadata(locale: SiteLocale, slug: string): Metadata {
 
   return buildPageMetadata({
     title: getLocalizedText(offre.seoTitre, locale),
-    description: getLocalizedText(offre.seoDescription, locale),
+    description: `${getLocalizedText(offre.seoDescription, locale)} ${offerSentence(offre, locale)}`,
     path: `${ROUTES.offers}/${offre.slug.fr}`,
     locale,
   });
@@ -42,7 +106,11 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
   const Vignette = offre.illustration && VIGNETTES[offre.illustration];
   const href = linkLocalizer(locale);
   const t = (key: string) => getMessage(locale, key);
-  const text = (value: { fr: string; en: string }) => getLocalizedText(value, locale);
+  const text = (value: { fr: string; en: string }) =>
+    fillPricing(getLocalizedText(value, locale), offre, locale);
+  const offer = OFFERS[offre.offre];
+  const service = getService(offer.service);
+  const days = deliveryDays(offre);
   const realisations = offre.realisationsLiees
     .map(getRealisation)
     .filter((item) => item !== undefined);
@@ -58,9 +126,9 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
         serviceType={text(offre.nom)}
         description={text(offre.accroche)}
         offers={
-          offre.prix
-            ? [{ amount: offre.prix.montant, currency: offre.prix.devise, minimum: true }]
-            : []
+          offer.amountCents === null
+            ? []
+            : [{ amount: offer.amountCents / 100, currency: "EUR", minimum: offer.fromPrice }]
         }
       />
       <PageHero
@@ -73,7 +141,13 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
         ]}
       >
         <div className="flex flex-wrap gap-3">
-          <BookButton locale={locale} large />
+          <LeadButton
+            locale={locale}
+            cta={`offre-${offre.id}-haut`}
+            offerId={offre.offre}
+            label={t("navigation.book")}
+            large
+          />
         </div>
       </PageHero>
 
@@ -82,22 +156,22 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
           <div className="reveal rounded-panel bg-electric p-7 sm:p-10">
             <h2 className="text-lead font-bold tracking-normal">{t("offers.price")}</h2>
             <p className="mt-2 text-title font-extrabold tracking-tight first-letter:uppercase">
-              {offre.prix ? text(offre.prix.affichage) : t("offers.onQuote")}
+              {offre.prix ? formatOfferPrice(offre.offre, locale) : t("offers.onQuote")}
             </p>
             <p className="mt-5 max-w-[46ch]">
               {offre.prix ? text(offre.prix.detail) : t("offers.onQuoteText")}
             </p>
           </div>
-          {offre.delai ? (
+          {offre.delai && days !== undefined ? (
             <div className="reveal rounded-panel bg-grape p-7 sm:p-10">
               <h2 className="text-lead font-bold tracking-normal">{t("offers.delay")}</h2>
               <p className="mt-2 text-title font-extrabold tracking-tight first-letter:uppercase">
-                {text(offre.delai.affichage)}
+                {t("offers.deliveredIn")} {formatDelay(days, locale)}
               </p>
               <p className="mt-5 max-w-[46ch]">{text(offre.delai.detail)}</p>
             </div>
           ) : null}
-          {!offre.delai && offre.illustration && Vignette ? (
+          {(!offre.delai || days === undefined) && offre.illustration && Vignette ? (
             <div
               className={cn(
                 "reveal rounded-panel p-7 sm:p-10",
@@ -158,13 +232,20 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
               <>
                 <h3 className="mt-10 text-title-sm">{t("offers.notIncluded")}</h3>
                 <p className="mt-3 max-w-[62ch] text-ink-soft">
-                  {text(offre.horsTarif)}{" "}
-                  <Link href={href(ROUTES.pricing)} className="link">
-                    {t("navigation.pricing")}
-                  </Link>
+                  {text(offre.horsTarif)}
                 </p>
               </>
             ) : null}
+            <p className="mt-6 max-w-[62ch] text-ink-soft">
+              {SERVICE_LINE[locale](
+                <Link href={href(service.path)} className="link">
+                  {SERVICE_ANCHOR[locale]}
+                </Link>,
+                <Link href={href(ROUTES.pricing)} className="link">
+                  {t("navigation.pricing")}
+                </Link>
+              )}
+            </p>
           </div>
         </div>
       </Sheet>

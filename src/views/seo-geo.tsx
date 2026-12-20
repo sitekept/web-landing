@@ -7,6 +7,7 @@ import { Sheet } from "@/components/site/section";
 import { ROUTES } from "@/config/site";
 import { getLocalizedText, getLocalizedValue, type SiteLocale } from "@/i18n/locale";
 import { seoGeoPageContent } from "@/content/site-content";
+import { PRICING_PATH, SERVICE_PATHS, formatOfferPrice } from "@/content/pricing";
 import { getArticleByKey } from "@/lib/content/blog";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { linkLocalizer } from "@/lib/localized-routes";
@@ -167,10 +168,15 @@ const COPY = {
           blog
         </Link>{" "}
         détaille chacun de ces sujets, et la{" "}
-        <Link href={href("/tarifs")} className={linkClassName}>
+        <Link href={href(PRICING_PATH)} className={linkClassName}>
           page tarifs
         </Link>{" "}
-        précise ce qui est inclus dans un site livré.
+        précise ce qui est inclus dans un site livré. Le suivi SEO / GEO / AEO
+        est proposé à {formatOfferPrice("seo-geo", "fr")}, en complément de{" "}
+        <Link href={href(SERVICE_PATHS["site-internet"])} className={linkClassName}>
+          votre site internet
+        </Link>
+        .
       </>
     ),
   },
@@ -312,10 +318,15 @@ const COPY = {
           blog
         </Link>{" "}
         covers each of these topics in detail, and our{" "}
-        <Link href={href("/tarifs")} className={linkClassName}>
+        <Link href={href(PRICING_PATH)} className={linkClassName}>
           pricing page
         </Link>{" "}
-        explains what is included in every website we deliver.
+        explains what is included in every website we deliver. SEO / GEO / AEO
+        follow-up is {formatOfferPrice("seo-geo", "en")}, alongside{" "}
+        <Link href={href(SERVICE_PATHS["site-internet"])} className={linkClassName}>
+          your website
+        </Link>
+        .
       </>
     ),
   },

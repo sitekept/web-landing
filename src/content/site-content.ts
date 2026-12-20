@@ -1,11 +1,5 @@
 import type { LocalizedText, SiteLocale } from "@/i18n/locale";
 
-export interface FaqItem {
-  id: string;
-  question: LocalizedText;
-  answer: LocalizedText;
-}
-
 export interface SeoGeoPageContent {
   eyebrow: LocalizedText;
   title: LocalizedText;
@@ -17,75 +11,6 @@ export interface SeoGeoPageContent {
   optimizationParagraphs: Record<SiteLocale, string[]>;
   secondaryCta: LocalizedText;
 }
-
-export const faqItems: FaqItem[] = [
-  {
-    id: "subscription",
-    question: {
-      fr: "Est-ce qu'il y a un abonnement obligatoire ?",
-      en: "Is a subscription mandatory?",
-    },
-    answer: {
-      fr: "Non. L'offre est pensée pour vendre un site, pas une dépendance. Les frais incompressibles comme l'hébergement ou le domaine peuvent exister selon le contexte, mais Sitekept n'impose pas un abonnement mensuel pour conserver votre site.",
-      en: "No. The offer is designed to sell a website, not a dependency. Unavoidable costs such as hosting or the domain name may apply depending on the context, but Sitekept doesn't require a monthly subscription to keep your website.",
-    },
-  },
-  {
-    id: "ownership",
-    question: {
-      fr: "Est-ce que je possède vraiment le site ?",
-      en: "Do I really own the website?",
-    },
-    answer: {
-      fr: "Oui. Le site, sa structure et ses contenus vous appartiennent. Nous livrons un actif que vous pouvez garder, faire évoluer et reprendre sans blocage artificiel.",
-      en: "Yes. The website, its structure and its content belong to you. We deliver an asset you can keep, develop further and take over without any artificial roadblocks.",
-    },
-  },
-  {
-    id: "launch",
-    question: {
-      fr: "Qui gère la mise en ligne ?",
-      en: "Who handles the launch?",
-    },
-    answer: {
-      fr: "Sitekept gère le déploiement, la configuration du domaine et la mise en ligne. Le but est que vous n'ayez pas à manipuler la partie technique.",
-      en: "Sitekept handles deployment, domain name configuration and the launch. The goal is that you never have to deal with the technical side.",
-    },
-  },
-  {
-    id: "domain",
-    question: {
-      fr: "Le nom de domaine est-il inclus ?",
-      en: "Is the domain included?",
-    },
-    answer: {
-      fr: "Oui, le nom de domaine est offert pendant la première année sur l'offre d'entrée. Nous cadrons ensuite avec vous le renouvellement et la gestion future.",
-      en: "Yes, the domain name is free for the first year with the entry offer. We then work out renewal and future management with you.",
-    },
-  },
-  {
-    id: "timing",
-    question: {
-      fr: "Combien de temps faut-il pour être en ligne ?",
-      en: "How long does it take to go live?",
-    },
-    answer: {
-      fr: "Pour les projets qui entrent dans le cadre de l'offre, la promesse commerciale reste une mise en ligne en 48h. Si le besoin dépasse ce cadre, nous vous l'annonçons avant de démarrer.",
-      en: "For projects that fit within the offer, the commercial promise remains a 48-hour launch. If your needs go beyond that scope, we tell you before we start.",
-    },
-  },
-  {
-    id: "seo-geo",
-    question: {
-      fr: "Le site est-il vraiment pensé pour la visibilité SEO et GEO ?",
-      en: "Is the website really designed for SEO and GEO visibility?",
-    },
-    answer: {
-      fr: "Oui. Nous structurons les pages pour charger vite, être claires pour Google et rester faciles à citer dans les interfaces IA. Le SEO et le GEO sont des bénéfices intégrés à l'offre, pas une option ajoutée ensuite.",
-      en: "Yes. We structure pages to load fast, be clear to Google and stay easy to cite in AI interfaces. SEO and GEO are benefits built into the offer, not an option added afterward.",
-    },
-  },
-];
 
 export const seoGeoPageContent: SeoGeoPageContent = {
   eyebrow: {

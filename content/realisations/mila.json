@@ -112,6 +112,10 @@
       }
     }
   ],
+  "services": [
+    "ia-automatisation"
+  ],
+  "offre": "ia",
   "video": null,
   "aCompleter": []
 }

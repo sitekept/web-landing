@@ -74,6 +74,10 @@
       }
     }
   ],
+  "services": [
+    "site-internet"
+  ],
+  "offre": "site",
   "video": null,
   "aCompleter": [
     "Chiffres (demandes reçues, inscriptions), s'ils existent.",

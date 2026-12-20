@@ -153,9 +153,11 @@
       }
     }
   ],
-  "offresLiees": [
-    "crm-sur-mesure"
+  "services": [
+    "site-internet",
+    "crm-back-office"
   ],
+  "offre": "site-crm",
   "video": null,
   "aCompleter": [
     "Captures du CRM avec des données fictives (les écrans réels montrent des clients).",

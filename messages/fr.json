@@ -361,7 +361,8 @@
     "building": "Ce qu'on construit",
     "figures": "En chiffres",
     "next": "Projet suivant :",
-    "offers": "L'offre correspondante :"
+    "services": "Services utilisés :",
+    "likeThis": "Je veux un projet comme ça"
   },
   "offers": {
     "metaTitle": "Offres : site internet, CRM, IA, réseaux et pubs | Sitekept",
@@ -384,6 +385,7 @@
     "faqTitle": "Questions sur nos sites",
     "price": "Prix",
     "delay": "Délai",
+    "deliveredIn": "livré en",
     "notIncluded": "Ce qui n'est pas compris",
     "faq": "Questions fréquentes",
     "relatedWork": "Dans nos réalisations",

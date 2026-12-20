@@ -18,8 +18,8 @@
     "en": "Website for dentists and dental practices | Sitekept"
   },
   "seoDescription": {
-    "fr": "Créer le site d'un cabinet dentaire : rassurer avant la première visite, structurer les soins, faciliter la prise de rendez-vous. Site livré en 48h dès 1 000 €.",
-    "en": "A website for a dental practice: reassure patients before their first visit, organize treatments clearly, make booking easy. Delivered in 48 hours from €1,000."
+    "fr": "Créer le site d'un cabinet dentaire : rassurer avant la première visite, structurer les soins, faciliter la prise de rendez-vous.",
+    "en": "A website for a dental practice: reassure patients before their first visit, organize treatments clearly, make booking easy."
   },
   "accroche": {
     "fr": "Un site qui rassure vos patients avant leur première visite, et qui les mène droit à la prise de rendez-vous.",
@@ -30,23 +30,14 @@
     "en": "A dental practice's website doesn't sell: it reassures. Some of your future patients arrive with genuine anxiety, sometimes long-standing. What they look for online before picking up the phone is what the practice looks like, who will see them and how a first visit works."
   },
   "illustration": "sites",
+  "offre": "site",
   "prix": {
-    "montant": 1000,
-    "devise": "EUR",
-    "affichage": {
-      "fr": "dès 1 000 €",
-      "en": "from €1,000"
-    },
     "detail": {
-      "fr": "Paiement unique pour un site vitrine essentiel. Pas d'abonnement à payer pour que le site reste en ligne. Le nom de domaine est offert la première année. Suivi en option à 35 € par mois.",
-      "en": "One-time payment for an essential business website. No subscription to pay to keep the website online. The domain name is free for the first year. Optional ongoing support at €35 a month."
+      "fr": "Paiement unique : un acompte de {acompte} à la commande, le solde à la livraison. Pas d'abonnement à payer pour que le site reste en ligne. Le nom de domaine et l'hébergement sont à votre nom. La maintenance est en option.",
+      "en": "One-time payment: a {acompte} deposit when you order, the balance on delivery. No subscription to pay to keep the website online. The domain name and the hosting are in your name. Maintenance is optional."
     }
   },
   "delai": {
-    "affichage": {
-      "fr": "en ligne en 48 h",
-      "en": "live in 48 hours"
-    },
     "detail": {
       "fr": "Le délai court à partir de la réception de l'acompte et de vos contenus. C'est presque toujours la préparation des textes et des photos qui fixe la date.",
       "en": "The clock starts once we have received the deposit and your content. It is almost always the preparation of copy and photos that sets the date."
@@ -132,8 +123,8 @@
   },
   "preparation": {
     "titre": {
-      "fr": "Ce qu'il faut préparer pour tenir les 48 h",
-      "en": "What to prepare to meet the 48-hour deadline"
+      "fr": "Ce qu'il faut préparer pour tenir le délai",
+      "en": "What to prepare to keep to the timeline"
     },
     "elements": [
       {
@@ -185,8 +176,8 @@
         "en": "How much does a website for a dental practice cost?"
       },
       "reponse": {
-        "fr": "Le site vitrine essentiel coûte 1 000 €. C'est un paiement unique : 30 % d'acompte pour démarrer, le solde à la livraison. Le suivi est en option, à 35 € par mois. Les fonctions sur mesure sont chiffrées à part.",
-        "en": "The essential business website costs €1,000. It is a one-time payment: a 30% deposit to start, and the balance on delivery. Ongoing support is optional, at €35 a month. Custom features are quoted separately."
+        "fr": "Le site internet est proposé {prix}, livré en {delai}. C'est un paiement unique : un acompte de {acompte} à la commande, le solde à la livraison. La maintenance est en option, et les fonctions sur mesure sont chiffrées à part. Tous les prix sont sur la page Tarifs.",
+        "en": "The website is priced {prix} and delivered in {delai}. It is a one-time payment: a {acompte} deposit when you order, the balance on delivery. Maintenance is optional, and custom features are quoted separately. All prices are on the Pricing page."
       }
     },
     {
@@ -210,7 +201,6 @@
     "checklist-seo-avant-mise-en-ligne"
   ],
   "aCompleter": [
-    "Confirmer le délai (48 h) avant la mise en ligne.",
     "Aucun cabinet dentaire livré n'est connu : ajouter une réalisation dès qu'il y en a une."
   ]
 }

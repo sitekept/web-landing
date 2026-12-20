@@ -4,13 +4,12 @@ import { notFound } from "next/navigation";
 import { BookCall } from "@/components/site/book-call";
 import { FramedCapture } from "@/components/site/framed-capture";
 import { PageHero } from "@/components/site/page-hero";
-import { StatusPill } from "@/components/site/realisation-card";
+import { RealisationActions, StatusPill } from "@/components/site/realisation-card";
 import { Sheet } from "@/components/site/section";
 import { ToComplete } from "@/components/site/to-complete";
 import { RealisationJsonLd } from "@/components/structured-data";
 import { ROUTES } from "@/config/site";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
-import { getOffres } from "@/lib/content/offres";
 import { getRealisation, getRealisations } from "@/lib/content/realisations";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -50,7 +49,6 @@ export function RealisationView({
   const href = linkLocalizer(locale);
   const all = getRealisations();
   const next = all[(all.findIndex((item) => item.slug === slug) + 1) % all.length];
-  const offres = getOffres().filter((offre) => realisation.offresLiees.includes(offre.id));
   const [cover, ...otherDesktop] = realisation.captures.filter(
     (item) => item.cadre === "ordinateur"
   );
@@ -183,22 +181,10 @@ export function RealisationView({
             <ToComplete items={realisation.aCompleter} />
           </div>
 
-          {offres.length > 0 ? (
-            <p className="mt-16 text-lead">
-              {t("work.offers")}{" "}
-              {offres.map((offre, index) => (
-                <span key={offre.id}>
-                  {index > 0 ? ", " : null}
-                  <Link href={href(`${ROUTES.offers}/${offre.slug.fr}`)} className="link">
-                    {text(offre.nom)}
-                  </Link>
-                </span>
-              ))}
-            </p>
-          ) : null}
+          <RealisationActions realisation={realisation} locale={locale} className="mt-16" />
 
           {next.slug !== slug ? (
-            <p className={offres.length > 0 ? "mt-4 text-lead" : "mt-16 text-lead"}>
+            <p className="mt-12 text-lead">
               {t("work.next")}{" "}
               <Link href={href(`${ROUTES.work}/${next.slug}`)} className="link">
                 {text(next.titre)}

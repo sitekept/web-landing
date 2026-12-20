@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { BookButton } from "@/components/site/book-button";
 import { BookCall } from "@/components/site/book-call";
 import { Faq } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
@@ -14,10 +13,21 @@ import {
   getMetierSlug,
   metierPages,
 } from "@/content/metier-pages";
+import {
+  DEPOSIT_RATE,
+  PRICING_PATH,
+  SERVICE_PATHS,
+  SITE_CRM_DELIVERY_BUSINESS_DAYS,
+  SITE_DELIVERY_BUSINESS_DAYS,
+  formatOfferPrice,
+  formatPercent,
+} from "@/content/pricing";
+import { LeadButton } from "@/features/lead";
 import { type SiteLocale } from "@/i18n/locale";
 import { getArticleByKey } from "@/lib/content/blog";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { linkLocalizer } from "@/lib/localized-routes";
+import { getMessage } from "@/lib/site-messages";
 
 type LinkFn = (frenchPath: string) => string;
 
@@ -33,6 +43,31 @@ const METIER_GUIDES: Record<string, string> = {
 };
 const NBSP = " ";
 
+/**
+ * Ancres des liens vers les pages service, variées d'une page métier à
+ * l'autre (choisies par la position de la page dans la liste).
+ */
+const SITE_ANCHORS = {
+  fr: ["notre offre de site internet", "la page Création de site internet", "notre page Site internet"],
+  en: ["our website offer", "our website design page", "our Website page"],
+} as const;
+const CRM_ANCHORS = {
+  fr: ["un CRM sur mesure", "un back-office relié au site", "notre CRM et back-office"],
+  en: ["a custom CRM", "a back office connected to the website", "our CRM and back office"],
+} as const;
+
+function pick<T>(items: readonly T[], index: number): T {
+  return items[index % items.length];
+}
+
+/** Phrase ajoutée à la description de chaque page : délai et prix du site. */
+function siteOfferSentence(locale: SiteLocale): string {
+  const price = formatOfferPrice("site", locale);
+  return locale === "fr"
+    ? `Site livré en ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés, ${price}.`
+    : `Website delivered in ${SITE_DELIVERY_BUSINESS_DAYS} business days, ${price}.`;
+}
+
 const COPY = {
   fr: {
     breadcrumbOffers: "Offres",
@@ -40,15 +75,14 @@ const COPY = {
     intentIntro: (label: string) =>
       `Toutes les visites ne se valent pas. Un site efficace pour ${label} répond aux trois situations qui amènent réellement quelqu'un à vous chercher.`,
     mustDoTitle: "Ce que votre site doit faire",
-    prepareTitle: "Ce qu'il faut préparer pour tenir les 48h",
-    prepareIntro:
-      "Le délai court à partir de la réception de l'acompte et de vos contenus. C'est presque toujours la préparation des éléments ci-dessous, et non le développement, qui détermine la date de mise en ligne.",
+    prepareTitle: "Ce qu'il faut préparer pour tenir le délai",
+    prepareIntro: `Le site est livré en ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés, comptés à partir de la réception de l'acompte et de vos contenus. C'est presque toujours la préparation des éléments ci-dessous, et non le développement, qui détermine la date de mise en ligne.`,
     prepareNote: (href: LinkFn): ReactNode => (
       <>
         La rédaction complète des textes et les photographies ne sont pas
         comprises dans le tarif de base&nbsp;; le détail de ce qui est inclus
         figure sur la{" "}
-        <Link href={href("/tarifs")} className={linkClassName}>
+        <Link href={href(PRICING_PATH)} className={linkClassName}>
           page tarifs
         </Link>
         .
@@ -65,15 +99,39 @@ const COPY = {
     ),
     priceTitle: (label: string) =>
       `Combien coûte un site pour ${label}${NBSP}?`,
-    priceParagraphs: [
-      `Le site vitrine essentiel est à 1${NBSP}000${NBSP}€. C'est un paiement unique${NBSP}: il n'y a pas d'abonnement à régler pour que le site reste en ligne, et le nom de domaine est offert la première année. Un suivi est proposé en option, à 35${NBSP}€ par mois.`,
+    priceParagraphs: (href: LinkFn, index: number): ReactNode[] => [
+      <>
+        Le site internet est proposé {formatOfferPrice("site", "fr")}, livré
+        en {SITE_DELIVERY_BUSINESS_DAYS}
+        {NBSP}jours ouvrés. C&apos;est un paiement unique, avec{" "}
+        {formatPercent(DEPOSIT_RATE, "fr")} à la commande et le solde à la
+        livraison{NBSP}: il n&apos;y a pas d&apos;abonnement à régler pour que le
+        site reste en ligne. Le nom de domaine et l&apos;hébergement sont à
+        votre nom. La maintenance est en option, à partir de{" "}
+        {formatOfferPrice("maintenance-essentiel", "fr")}. Tout est détaillé
+        sur{" "}
+        <Link href={href(SERVICE_PATHS["site-internet"])} className={linkClassName}>
+          {pick(SITE_ANCHORS.fr, index)}
+        </Link>
+        .
+      </>,
       "Ce tarif couvre la conception, le développement, la mise en ligne et une structure optimisée pour le référencement. Il ne couvre pas la rédaction complète de vos textes, les photographies, ni les fonctionnalités sur mesure — boutique, réservation propre, espace client — qui font l'objet d'un devis séparé.",
+      <>
+        Pour suivre vos demandes, vos devis et vos rendez-vous au même endroit,
+        le site peut être livré avec{" "}
+        <Link href={href(SERVICE_PATHS["crm-back-office"])} className={linkClassName}>
+          {pick(CRM_ANCHORS.fr, index)}
+        </Link>
+        {NBSP}: le site{NBSP}+ CRM est à {formatOfferPrice("site-crm", "fr")}, livré
+        en {SITE_CRM_DELIVERY_BUSINESS_DAYS}
+        {NBSP}jours ouvrés.
+      </>,
     ],
     priceLink: (href: LinkFn): ReactNode => (
       <>
         Le détail de ce qui est inclus, les modalités de paiement et la
         comparaison entre paiement unique et abonnement figurent sur la{" "}
-        <Link href={href("/tarifs")} className={linkClassName}>
+        <Link href={href(PRICING_PATH)} className={linkClassName}>
           page tarifs
         </Link>
         .
@@ -81,8 +139,8 @@ const COPY = {
     ),
     guideLabel: `Pour aller plus loin${NBSP}:`,
     faqTitle: "Questions fréquentes",
-    ctaTitle: "Un devis clair, sous 24h",
-    ctaDescription: `Décrivez votre activité et ce que vous attendez du site. Nous revenons vers vous avec un cadre précis${NBSP}: ce qui est inclus, le délai, et le prix.`,
+    ctaTitle: "Parlons de votre site",
+    ctaDescription: `Réservez un appel${NBSP}: décrivez votre activité et ce que vous attendez du site. On revient vers vous avec un cadre précis${NBSP}: ce qui est inclus, le délai et le prix.`,
   },
   en: {
     breadcrumbOffers: "Offers",
@@ -90,14 +148,13 @@ const COPY = {
     intentIntro: (label: string) =>
       `Not all visits are equal. An effective website for ${label} covers the three situations that actually lead someone to look for you.`,
     mustDoTitle: "What your website needs to do",
-    prepareTitle: "What to prepare to meet the 48-hour deadline",
-    prepareIntro:
-      "The clock starts once we have received the deposit and your content. It is almost always the preparation of the items below, not the development work, that determines the launch date.",
+    prepareTitle: "What to prepare to keep to the timeline",
+    prepareIntro: `The website is delivered in ${SITE_DELIVERY_BUSINESS_DAYS} business days, counted from when we receive the deposit and your content. It is almost always the preparation of the items below, not the development work, that determines the launch date.`,
     prepareNote: (href: LinkFn): ReactNode => (
       <>
         Full copywriting and photography are not included in the base price;
         the details of what is included are on our{" "}
-        <Link href={href("/tarifs")} className={linkClassName}>
+        <Link href={href(PRICING_PATH)} className={linkClassName}>
           pricing page
         </Link>
         .
@@ -114,15 +171,36 @@ const COPY = {
     ),
     priceTitle: (label: string) =>
       `How much does a website for ${label} cost?`,
-    priceParagraphs: [
-      "The essential business website costs €1,000. It is a one-time payment: there is no subscription to pay to keep the website online, and the domain name is free for the first year. Ongoing support is available as an option, at €35 a month.",
+    priceParagraphs: (href: LinkFn, index: number): ReactNode[] => [
+      <>
+        The website is priced {formatOfferPrice("site", "en")} and delivered in{" "}
+        {SITE_DELIVERY_BUSINESS_DAYS} business days. It is a one-time payment,
+        with {formatPercent(DEPOSIT_RATE, "en")} when you order and the balance
+        on delivery: there is no subscription to pay to keep the website online.
+        The domain name and the hosting are in your name. Maintenance is
+        optional, from {formatOfferPrice("maintenance-essentiel", "en")}. The
+        details are on{" "}
+        <Link href={href(SERVICE_PATHS["site-internet"])} className={linkClassName}>
+          {pick(SITE_ANCHORS.en, index)}
+        </Link>
+        .
+      </>,
       "This price covers design, development, launch and an SEO-friendly structure. It does not cover full copywriting, photography or custom features — an online store, your own booking system, a client portal — which are quoted separately.",
+      <>
+        To track your requests, quotes and appointments in one place, the
+        website can come with{" "}
+        <Link href={href(SERVICE_PATHS["crm-back-office"])} className={linkClassName}>
+          {pick(CRM_ANCHORS.en, index)}
+        </Link>
+        : the website{NBSP}+ CRM is {formatOfferPrice("site-crm", "en")}, delivered
+        in {SITE_CRM_DELIVERY_BUSINESS_DAYS} business days.
+      </>,
     ],
     priceLink: (href: LinkFn): ReactNode => (
       <>
         The details of what is included, the payment terms and a comparison
         between a one-time payment and a subscription are on our{" "}
-        <Link href={href("/tarifs")} className={linkClassName}>
+        <Link href={href(PRICING_PATH)} className={linkClassName}>
           pricing page
         </Link>
         .
@@ -130,9 +208,9 @@ const COPY = {
     ),
     guideLabel: "Further reading:",
     faqTitle: "Frequently asked questions",
-    ctaTitle: "A clear quote within 24 hours",
+    ctaTitle: "Let's talk about your website",
     ctaDescription:
-      "Tell us about your business and what you expect from your website. We will get back to you with a precise outline: what is included, the timeline and the price.",
+      "Book a call: tell us about your business and what you expect from your website. We will come back to you with a precise outline: what is included, the timeline and the price.",
   },
 };
 
@@ -152,7 +230,7 @@ export function metierMetadata(locale: SiteLocale, urlSlug: string): Metadata {
 
   return buildPageMetadata({
     title: page.seoTitle,
-    description: page.seoDescription,
+    description: `${page.seoDescription} ${siteOfferSentence(locale)}`,
     path: `/${page.slug}`,
     locale,
   });
@@ -175,6 +253,7 @@ export function MetierView({
   const href = linkLocalizer(locale);
   const guideKey = METIER_GUIDES[page.slug];
   const guide = guideKey ? getArticleByKey(guideKey, locale) : undefined;
+  const pageIndex = metierPages.findIndex((item) => item.slug === page.slug);
 
   return (
     <>
@@ -188,7 +267,12 @@ export function MetierView({
         ]}
       >
         <div className="flex flex-wrap gap-3">
-          <BookButton locale={locale} />
+          <LeadButton
+            locale={locale}
+            cta={`metier-${page.slug}`}
+            offerId="site"
+            label={getMessage(locale, "navigation.book")}
+          />
         </div>
       </PageHero>
       <Sheet className="py-12 sm:py-16">
@@ -270,8 +354,8 @@ export function MetierView({
           <h2 className="max-w-[24ch] text-title">
             {copy.priceTitle(page.label)}
           </h2>
-          {copy.priceParagraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-ink-soft">
+          {copy.priceParagraphs(href, pageIndex).map((paragraph, index) => (
+            <p key={index} className="mt-4 text-ink-soft">
               {paragraph}
             </p>
           ))}
