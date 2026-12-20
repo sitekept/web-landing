@@ -1,40 +1,54 @@
-import type { SiteLocale } from "@/content/site-content";
+import type { SiteLocale } from "@/i18n/locale";
+import { ROUTES, SITE } from "@/config/site";
+import type { Offre } from "@/lib/content/offres";
+import type { Realisation } from "@/lib/content/realisations";
 import { absoluteUrl, localizePath } from "@/lib/localized-routes";
+import { getMessage } from "@/lib/site-messages";
 import { SITE_URL } from "@/lib/site-url";
 
 const ORGANIZATION_COPY = {
   fr: {
-    description:
-      "Sitekept conçoit et livre des sites professionnels en 48 h, sans abonnement imposé, avec déploiement inclus et optimisation SEO.",
-    priceRange: "À partir de 500 €",
-    serviceType: [
-      "Création de site internet",
-      "Site vitrine",
-      "Refonte de site web",
-      "Optimisation SEO",
+    knowsAbout: [
+      "CRM sur mesure",
+      "Intégration de l'intelligence artificielle",
+      "Publicité en ligne",
+      "Création de sites internet",
+      "Applications web",
     ],
     inLanguage: "fr-FR",
   },
   en: {
-    description:
-      "Sitekept designs and delivers professional websites in 48 hours, with no mandatory subscription, deployment included and SEO built in.",
-    priceRange: "From €500",
-    serviceType: [
+    knowsAbout: [
+      "Custom CRM",
+      "Artificial intelligence integration",
+      "Online advertising",
       "Website design",
-      "Business website",
-      "Website redesign",
-      "SEO optimization",
+      "Web applications",
     ],
     inLanguage: "en-US",
   },
 } as const;
 
 /**
+ * `<` échappé : un texte de contenu ne peut pas fermer la balise `<script>`.
+ */
+function JsonLd({ data }: { data: object }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
+    />
+  );
+}
+
+/**
  * Données structurées de l'entité éditrice.
  *
  * Règle appliquée ici : aucune donnée non vérifiable n'est déclarée. Les
  * coordonnées proviennent du footer et des pages légales
- * (src/components/footer.tsx, messages/fr.json).
+ * (src/config/site.ts, messages/fr.json).
  *
  * Volontairement ABSENTS, faute de donnée disponible aujourd'hui :
  *  - `address` : la raison sociale, la forme juridique, le SIREN et l'adresse
@@ -53,7 +67,7 @@ export function OrganizationJsonLd({ locale }: { locale: SiteLocale }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
+        "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: "Sitekept",
         url: SITE_URL,
@@ -61,17 +75,18 @@ export function OrganizationJsonLd({ locale }: { locale: SiteLocale }) {
           "@type": "ImageObject",
           url: `${SITE_URL}/logo-sitekept-rond.webp`,
         },
-        image: `${SITE_URL}/opengraph-image`,
-        description: copy.description,
-        email: "sitekept@gmail.com",
-        telephone: "+33651179925",
-        priceRange: copy.priceRange,
-        areaServed: {
-          "@type": "Country",
-          name: "France",
+        description: getMessage(locale, "metadata.description"),
+        email: SITE.email,
+        telephone: SITE.phone.e164,
+        knowsAbout: copy.knowsAbout,
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: SITE.email,
+          telephone: SITE.phone.e164,
+          url: absoluteUrl(localizePath(ROUTES.book, locale)),
+          availableLanguage: ["fr", "en"],
         },
-        availableLanguage: ["fr", "en"],
-        serviceType: copy.serviceType,
       },
       {
         "@type": "WebSite",
@@ -84,12 +99,7 @@ export function OrganizationJsonLd({ locale }: { locale: SiteLocale }) {
     ],
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+  return <JsonLd data={data} />;
 }
 
 interface BlogPostingJsonLdProps {
@@ -103,6 +113,8 @@ interface BlogPostingJsonLdProps {
   locale: string;
   /** Sources externes citées dans l'article (propriété `citation`). */
   citations?: { label: string; url: string }[];
+  /** Image de l'article, sous `public/`. */
+  image?: string;
 }
 
 /**
@@ -119,6 +131,7 @@ export function BlogPostingJsonLd({
   author,
   locale,
   citations,
+  image,
 }: BlogPostingJsonLdProps) {
   const url = absoluteUrl(path);
 
@@ -135,7 +148,7 @@ export function BlogPostingJsonLd({
     inLanguage: locale === "fr" ? "fr-FR" : "en-US",
     author: { "@type": "Organization", name: author, url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#organization` },
-    image: `${SITE_URL}/opengraph-image`,
+    image: `${SITE_URL}${image ?? "/opengraph-image"}`,
     ...(citations?.length
       ? {
           citation: citations.map((source) => ({
@@ -147,12 +160,7 @@ export function BlogPostingJsonLd({
       : {}),
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+  return <JsonLd data={data} />;
 }
 
 /**
@@ -174,12 +182,7 @@ export function FaqJsonLd({
     })),
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+  return <JsonLd data={data} />;
 }
 
 /**
@@ -202,10 +205,87 @@ export function BreadcrumbJsonLd({
     })),
   };
 
+  return <JsonLd data={data} />;
+}
+
+/** Offre : service proposé, avec son prix de départ quand il est public. */
+export function ServiceJsonLd({
+  offre,
+  locale,
+}: {
+  offre: Offre;
+  locale: SiteLocale;
+}) {
+  const url = absoluteUrl(
+    localizePath(`${ROUTES.offers}/${offre.slug.fr}`, locale)
+  );
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${url}#service`,
+        url,
+        name: offre.titre[locale],
+        serviceType: offre.nom[locale],
+        description: offre.accroche[locale],
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: { "@type": "Country", name: "France" },
+        ...(offre.prix
+          ? {
+              offers: {
+                "@type": "Offer",
+                url,
+                priceCurrency: offre.prix.devise,
+                priceSpecification: {
+                  "@type": "PriceSpecification",
+                  minPrice: offre.prix.montant,
+                  priceCurrency: offre.prix.devise,
+                },
+              },
+            }
+          : {}),
+      }}
+    />
+  );
+}
+
+/** Réalisation : œuvre créée par Sitekept. */
+export function RealisationJsonLd({
+  realisation,
+  locale,
+}: {
+  realisation: Realisation;
+  locale: SiteLocale;
+}) {
+  const url = absoluteUrl(
+    localizePath(`${ROUTES.work}/${realisation.slug}`, locale)
+  );
+
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "@id": `${url}#projet`,
+        url,
+        name: realisation.titre[locale],
+        description: realisation.resume[locale],
+        genre: realisation.type[locale],
+        creativeWorkStatus: getMessage(
+          locale,
+          realisation.statut === "En cours" ? "work.inProgress" : "work.delivered"
+        ),
+        creator: { "@id": `${SITE_URL}/#organization` },
+        // Projet en cours : le lien mène au site du client, pas au projet.
+        ...(realisation.statut === "Livré"
+          ? { sameAs: realisation.liens.map((lien) => lien.url) }
+          : {}),
+        ...(realisation.captures.length > 0
+          ? { image: realisation.captures.map((item) => `${SITE_URL}${item.src}`) }
+          : {}),
+      }}
     />
   );
 }

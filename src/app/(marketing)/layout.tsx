@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { buildRootMetadata, rootViewport } from "@/components/root-document";
-import { SiteShell } from "@/components/site-shell";
+import { buildRootMetadata, rootViewport } from "@/lib/root-metadata";
+import { SiteShell } from "@/components/site/site-shell";
 
 /** Layout racine du site commercial en français, servi sans préfixe. */
 export const metadata = buildRootMetadata("fr");

@@ -1,0 +1,51 @@
+/*
+ * Jetons du site commercial. Les teintes viennent du logo, mesurées sur le S :
+ * bleu électrique en haut, violet au milieu, bleu nuit au pied. L'or est celui
+ * des cheveux du Vegeta du footer : il est réservé au bouton « Réserver un
+ * appel », pour qu'il n'y ait jamais de doute sur l'action principale.
+ *
+ * Changer le site de couleur = changer ces lignes.
+ */
+@theme {
+  --color-night: #130a52;
+  --color-night-raised: #1d1272;
+  --color-night-line: #3a2fa0;
+  --color-mist: #cbceff;
+
+  --color-electric: #1f50f4;
+  --color-grape: #7336f5;
+  --color-sky: #a9c4ff;
+
+  --color-ice: #eef1ff;
+  --color-ice-deep: #dde3ff;
+  --color-ice-line: #c3ccfb;
+  --color-ink: #130a52;
+  --color-ink-soft: #453f7d;
+
+  --color-gold: #ffd23f;
+  --color-gold-deep: #f2b900;
+
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-lead--line-height: 1.45;
+  --text-title-sm: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-title-sm--line-height: 1.12;
+  --text-title: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --text-title--line-height: 1.02;
+  --text-hero: clamp(2.5rem, 1.45rem + 4.5vw, 5.5rem);
+  --text-hero--line-height: 0.98;
+  --text-giant: clamp(2.875rem, 0.95rem + 8.2vw, 9rem);
+  --text-giant--line-height: 0.92;
+
+  /* Largeur des en-têtes (80rem) plus leurs marges latérales. */
+  --container-sheet: 84rem;
+
+  --radius-panel: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  --radius-inset: 1.25rem;
+
+  --spacing-section: clamp(5rem, 3rem + 9vw, 11rem);
+
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}

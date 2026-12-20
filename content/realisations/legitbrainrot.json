@@ -1,0 +1,42 @@
+{
+  "titre": {
+    "fr": "LegitBrainrot",
+    "en": "LegitBrainrot"
+  },
+  "client": "LegitBrainrot",
+  "type": {
+    "fr": "Site internet",
+    "en": "Website"
+  },
+  "statut": "Livré",
+  "ordre": 12,
+  "aLaUne": false,
+  "publie": false,
+  "resume": {
+    "fr": "Plateforme d'accès à des serveurs Roblox privés avec modération professionnelle, offrant une expérience de jeu sécurisée et un parcours d'achat simple.",
+    "en": "Platform providing access to private Roblox servers with professional moderation, offering a secure gaming experience and a simple purchase process."
+  },
+  "contexte": {
+    "fr": "Plateforme d'accès à des serveurs Roblox privés avec modération professionnelle, offrant une expérience de jeu sécurisée et un parcours d'achat simple.",
+    "en": "Platform providing access to private Roblox servers with professional moderation, offering a secure gaming experience and a simple purchase process."
+  },
+  "construit": [],
+  "chiffres": [],
+  "captures": [],
+  "liens": [
+    {
+      "url": "https://www.legitbrainrot.com",
+      "label": {
+        "fr": "Voir LegitBrainrot",
+        "en": "Visit LegitBrainrot"
+      }
+    }
+  ],
+  "video": null,
+  "aCompleter": [
+    "Fiche non publiée : passer « publie » à true pour l'afficher.",
+    "Section « construit » à écrire.",
+    "Capture à refaire : celle de l'ancien site était cassée.",
+    "Texte repris de l'ancien site, à relire."
+  ]
+}

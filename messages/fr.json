@@ -1,298 +1,79 @@
 {
   "navigation": {
     "home": "Accueil",
-    "templates": "Templates",
+    "homeAria": "Sitekept, accueil",
+    "main": "Menu principal",
+    "work": "Réalisations",
+    "offers": "Offres",
+    "blog": "Blog",
+    "pricing": "Tarifs",
+    "templates": "Modèles de sites",
     "visibility": "SEO / GEO",
-    "faq": "FAQ",
-    "services": "Services",
-    "ourWork": "Nos créations",
-    "contact": "Contact",
-    "start": "Demander un devis",
+    "book": "Réserver un appel",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
-    "pricing": "Tarifs"
+    "skip": "Aller au contenu",
+    "switchLabel": "EN",
+    "switchAria": "Read this page in English"
   },
-  "hero": {
-    "tagline": "Livraison express. Performance maximale. Résultats garantis.",
-    "title": "Le Site Web Pour Tous",
-    "titleHighlight": "en 48h",
-    "description": "Fini l'attente ! Nous créons des sites web haute performance qui convertissent vos visiteurs en clients. Design moderne, technologie de pointe, résultats immédiats.",
-    "offer": "Nom de domaine offert la 1ère année • Déploiement gratuit",
-    "cta": "Lancer Mon Projet",
-    "stats": {
-      "time": "48h",
-      "guaranteed": "Mise en ligne garantie",
-      "satisfaction": "99%",
-      "clients": "Clients satisfaits",
-      "sitesCount": "500+",
-      "sites": "Sites créés"
-    }
-  },
-  "valueProposition": {
-    "title": "Pourquoi Choisir Sitekept ?",
-    "subtitle": "Nous ne sommes pas une agence comme les autres. Nous sommes vos partenaires pour un succès digital immédiat, sans compromis sur la qualité.",
-    "features": {
-      "express": {
-        "title": "Livraison Express 48h",
-        "description": "Votre site en ligne en 48h chrono ! Pas de délais interminables, que des résultats concrets et rapides."
-      },
-      "quality": {
-        "title": "Qualité Professionnelle",
-        "description": "Sites robustes et évolutifs dès le premier jour. Sécurité, performance et fiabilité garanties."
-      },
-      "technology": {
-        "title": "Technologies de Pointe",
-        "description": "Next.js, TypeScript, Tailwind CSS - nous utilisons les meilleures technologies pour des performances optimales."
-      },
-      "conversion": {
-        "title": "Conçu pour Convertir",
-        "description": "Chaque élément est pensé pour transformer vos visiteurs en clients. Design persuasif et expérience utilisateur optimisée."
-      },
-      "scalable": {
-        "title": "Évolutif et Puissant",
-        "description": "Votre site grandit avec votre business. De la startup à l'entreprise, nous anticipons votre croissance."
-      },
-      "experts": {
-        "title": "Équipe d'experts",
-        "description": "Développeurs et designers seniors avec des centaines de projets réussis. Votre succès est notre priorité."
-      }
-    }
-  },
-  "services": {
-    "title": "Notre Spécialité Premium",
-    "subtitle": "Sites Vitrines",
-    "subtitleHighlight": "Haute Performance",
-    "description": "Nous créons des sites vitrines qui transforment vos visiteurs en clients. Chaque projet est conçu pour maximiser votre impact digital et votre croissance.",
-    "features": {
-      "customDesign": "Design sur mesure",
-      "customDesignDesc": "Interface unique qui reflète votre identité de marque",
-      "seoOptimization": "Optimisation SEO avancée",
-      "seoOptimizationDesc": "Meilleur classement Google pour plus de visibilité",
-      "loadingSpeed": "Vitesse de chargement éclair",
-      "loadingSpeedDesc": "Site ultra-rapide qui retient vos visiteurs",
-      "conversionRate": "Taux de conversion optimisé",
-      "conversionRateDesc": "Plus de visiteurs transformés en clients",
-      "responsive": "Responsive parfait",
-      "responsiveDesc": "Affichage parfait sur tous les appareils",
-      "exclusiveFeatures": "Fonctionnalités exclusives",
-      "exclusiveFeaturesDesc": "Outils avancés pour vous démarquer",
-      "prioritySupport": "Support prioritaire",
-      "prioritySupportDesc": "Assistance rapide quand vous en avez besoin",
-      "performanceAnalysis": "Analyse des performances",
-      "performanceAnalysisDesc": "Suivi détaillé de vos résultats"
-    },
-    "pricing": {
-      "essential": {
-        "title": "Site Vitrine Essentiel",
-        "subtitle": "Parfait pour démarrer votre présence digitale",
-        "launch": "Tarif de lancement",
-        "originalPrice": "600€",
-        "price": "500€",
-        "included": "Tout inclus • Domaine offert 1 an",
-        "cta": "Démarrer Maintenant"
-      },
-      "advanced": {
-        "title": "Fonctionnalités Avancées",
-        "subtitle": "Pour des besoins spécifiques et complexes",
-        "custom": "Sur Devis Personnalisé",
-        "bespoke": "Sur Mesure",
-        "pricing": "Tarif selon complexité technique",
-        "cta": "Devis Gratuit"
-      }
-    },
-    "advancedFeatures": {
-      "emailIntegration": "Intégration Email",
-      "emailIntegrationDesc": "Formulaires et notifications automatisées",
-      "database": "Base de Données",
-      "databaseDesc": "Gestion de contenu dynamique et stockage",
-      "automation": "Automatisation",
-      "automationDesc": "Processus métier automatisés sur mesure",
-      "externalIntegrations": "Intégrations Externes",
-      "externalIntegrationsDesc": "Connexion avec vos outils existants"
-    },
-    "trustSignals": "✅ Consultation gratuite • ✅ Devis sous 24h • ✅ Satisfaction garantie"
-  },
-  "portfolio": {
-    "title": "Découvrez notre travail",
-    "subtitle": "Explorez nos réalisations récentes et nos templates prêts à l'emploi",
-    "realizations": {
-      "title": "Nos réalisations",
-      "description": "Découvrez nos projets récents : sites web, applications et solutions sur mesure qui ont transformé la présence digitale de nos clients.",
-      "cta": "Voir nos réalisations"
-    },
-    "templates": {
-      "title": "Templates prêts à l'emploi",
-      "description": "Vous ne savez pas par où commencer ? Explorez nos templates professionnels conçus pour différents secteurs d'activité.",
-      "cta": "Parcourir les templates"
-    },
-    "finalCta": "Prêt à concrétiser votre projet ? Parlons-en !",
-    "startNow": "Commencer maintenant"
-  },
-  "cta": {
-    "title": "Prêt à dominer votre marché en ligne ?",
-    "subtitle": "Votre Succès Digital",
-    "subtitleHighlight": "Commence Maintenant",
-    "description": "Stop aux excuses ! Pendant que vos concurrents hésitent, prenez l'avantage avec un site web qui performe dès le premier jour. Votre croissance ne peut plus attendre.",
-    "mainCta": "Je Lance Mon Projet Maintenant",
-    "callCta": "Appel Stratégique Gratuit",
-    "stats": {
-      "free": "Gratuit",
-      "consultation": "Consultation & Stratégie",
-      "time": "48h",
-      "guaranteed": "Mise en ligne garantie",
-      "yourSite": "Votre Site",
-      "ownership": "Vous appartient à 100%"
-    },
-    "guarantees": "Sans engagement • Déploiement gratuit • Nom de domaine offert la 1ère année • Propriété complète du site"
+  "bookCall": {
+    "title": "Dites-nous ce qui vous fait perdre du temps.",
+    "text": "Un appel pour comprendre votre activité, et vous dire ce qu'on construirait."
   },
   "contact": {
-    "title": "Contactez-nous pour concevoir votre site",
-    "subtitle": "Expliquez votre activité, votre objectif et le style souhaité. Nous revenons vers vous avec un cadre simple : prix, périmètre et mise en ligne.",
-    "formTitle": "Parlons de votre projet",
-    "commitmentTitle": "Notre engagement",
-    "commitments": [
-      "Réponse rapide pendant les heures ouvrables",
-      "Cadre clair sur le prix d'entrée et la mise en ligne",
-      "Déploiement et mise en ligne pris en charge par Sitekept",
-      "Aucun flou inutile, aucun abonnement imposé"
-    ]
+    "formTitle": "Laissez-nous vos coordonnées",
+    "nextTitle": "Ce qui se passe ensuite",
+    "next": [
+      "On lit votre message et on vous rappelle pendant les heures ouvrables.",
+      "On vous pose des questions sur votre activité et sur les outils que vous utilisez déjà.",
+      "On vous dit ce qu'on construirait, et on vous envoie un devis."
+    ],
+    "directTitle": "Vous préférez écrire ou appeler ?",
+    "slot": "Choisir un créneau"
   },
   "contactForm": {
-    "title": "Recevez votre devis",
+    "title": "Laissez-nous vos coordonnées",
     "name": "Nom",
     "namePlaceholder": "Votre nom complet",
     "email": "Email",
     "emailPlaceholder": "votre@email.com",
     "phone": "Téléphone",
     "phoneInvalid": "Numéro invalide. Choisissez votre pays et vérifiez le numéro, indicatif compris.",
-    "project": "Décrivez votre projet",
-    "projectPlaceholder": "Parlez-nous de votre activité, de votre objectif, de votre secteur et du style de site recherché...",
+    "project": "Que voulez-vous améliorer ?",
+    "projectPlaceholder": "Votre activité, ce qui vous fait perdre du temps, les outils que vous utilisez aujourd'hui…",
     "required": "*",
     "submitting": "Envoi en cours...",
-    "submit": "Demander un devis",
+    "submit": "Réserver un appel",
     "successMessage": "Merci, votre demande est bien arrivée ! Jetez un œil à votre boîte mail : nous vous y avons préparé quelque chose. Pensez à vérifier vos spams.",
     "errorMessage": "Erreur technique. Contactez-nous directement par email ou réessayez."
   },
   "footer": {
-    "description": "Sites professionnels rapides à lancer, transparents à acheter et entièrement détenus par le client.",
-    "brandMeta": "SEO, GEO, lancement rapide",
-    "navigation": "Navigation",
-    "resources": "Ressources",
-    "blog": "Blog",
-    "faq": "FAQ",
-    "visibility": "SEO / GEO",
-    "quote": "Demander un devis",
-    "legal": "Légal",
+    "description": "On construit les outils qui font tourner les entreprises : CRM, IA, pubs, sites et applications.",
+    "site": "Le site",
+    "resources": "Sites internet",
+    "legal": "Informations légales",
     "terms": "Conditions d'utilisation",
     "privacy": "Confidentialité",
     "legalNotice": "Mentions légales",
     "copyright": "© 2026 Sitekept. Tous droits réservés."
   },
-  "seo": {
-    "title": "Sitekept - Sites Web Haute Performance en 48h",
-    "description": "Créez votre site web professionnel en 48h chrono ! Sites vitrines, e-commerce, applications sur mesure. Technologies de pointe, design moderne, résultats garantis. Votre succès digital commence maintenant.",
-    "keywords": "création site web, développement web rapide, site internet professionnel, e-commerce, Next.js, agence web, site vitrine, application web, SEO, design moderne"
-  },
   "metadata": {
-    "title": "Création de site internet dès 500 € | Sitekept",
-    "description": "Agence web spécialisée PME et artisans : votre site professionnel livré en 48h, sans abonnement, 100 % à vous. Devis gratuit en 24h.",
-    "keywords": "site professionnel 48h, création site rapide, site sans abonnement, site 100 % propriétaire, déploiement inclus, SEO GEO, site vitrine PME, site indépendant",
+    "title": "Sitekept | CRM, IA, pubs, sites et applications sur mesure",
+    "description": "Sitekept construit les outils qui font tourner votre business : CRM sur mesure, intégration de l'IA, publicités, sites internet et applications.",
     "authors": "Équipe Sitekept",
     "creator": "Sitekept",
     "publisher": "Sitekept",
     "openGraph": {
-      "title": "Création de site internet dès 500 € | Sitekept",
-      "description": "Un site pro à partir de 500 €, livré vite, déployé par Sitekept, optimisé SEO + GEO et entièrement détenu par le client.",
+      "title": "Sitekept | CRM, IA, pubs, sites et applications sur mesure",
+      "description": "Sitekept construit les outils qui font tourner votre business : CRM sur mesure, intégration de l'IA, publicités, sites internet et applications.",
       "siteName": "Sitekept"
     },
     "twitter": {
-      "title": "Création de site internet dès 500 € | Sitekept",
-      "description": "Site professionnel rapide à lancer, transparent à acheter et conçu pour la visibilité.",
+      "title": "Sitekept | CRM, IA, pubs, sites et applications sur mesure",
+      "description": "Sitekept construit les outils qui font tourner votre business : CRM sur mesure, intégration de l'IA, publicités, sites internet et applications.",
       "creator": "@sitekept"
     },
     "appleMobileWebAppTitle": "Sitekept"
-  },
-  "realization": {
-    "title": "Nos réalisations",
-    "description": "Découvrez nos projets récents qui ont transformé la présence digitale de nos clients. Chaque réalisation reflète notre engagement pour l'excellence et notre expertise technique.",
-    "buttons": {
-      "startProject": "Démarrer votre projet",
-      "viewTemplates": "Voir nos templates"
-    },
-    "cta": "Discuter d'un projet similaire",
-    "projects": {
-      "iaformaplus": {
-        "name": "IAFormaPlus",
-        "description": "Plateforme de formation en intelligence artificielle avec système de gestion des cours, suivi des progressions et certification automatisée. Interface moderne et expérience utilisateur optimale."
-      },
-      "orhakerem": {
-        "name": "Orhakerem",
-        "description": "Site vitrine élégant pour cabinet d'avocat, mettant en valeur l'expertise juridique avec un design professionnel et une navigation intuitive pour les clients potentiels."
-      },
-      "balinjera": {
-        "name": "Balinjera",
-        "description": "Site vitrine bilingue pour restaurant éthiopien casher à Tel Aviv, avec identité visuelle marquée, navigation RTL/LTR et pages dédiées aux événements et au blog."
-      },
-      "pinckit": {
-        "name": "PinckIt",
-        "description": "Application web de gestion collaborative permettant aux équipes de planifier, suivre et optimiser leurs projets avec des outils visuels innovants et des tableaux de bord personnalisés."
-      },
-      "flowcycleaccounting": {
-        "name": "FlowCycleAccounting",
-        "description": "Plateforme moderne de comptabilité et de gestion pour les propriétaires et gestionnaires immobiliers, avec un suivi simplifié des finances."
-      },
-      "mathintegral": {
-        "name": "MathIntegral",
-        "description": "Marketplace éducatif dédié aux exercices et solutions mathématiques manuscrits, avec intégration d’IA pour la transcription en texte."
-      },
-      "etsruni": {
-        "name": "ETS RUNI",
-        "description": "Site vitrine multilingue pour importateur et distributeur de spiritueux au Maroc, avec identité de marque soignée et catalogue structuré par catégories."
-      },
-      "legitbrainrot": {
-        "name": "LegitBrainrot",
-        "description": "Plateforme d'accès à des serveurs Roblox privés avec modération professionnelle, offrant une expérience de jeu sécurisée et un parcours d'achat simple."
-      },
-      "comizglobal": {
-        "name": "ComizGlobal",
-        "description": "Plateforme de sourcing international mettant en relation les entreprises avec des fabricants vérifiés, avec un suivi de la chaîne d'approvisionnement de la vérification usine à la livraison finale."
-      },
-      "bismuthcpa": {
-        "name": "BismuthCPA",
-        "description": "Site vitrine pour cabinet comptable, présentant les services de tenue de livres, conseils financiers et préparation fiscale destinés aux petites entreprises et gestionnaires immobiliers."
-      },
-      "lesassureursexperts": {
-        "name": "Les assureurs experts",
-        "description": "Site vitrine pour courtier en mutuelle et assurances, avec présentation claire des offres et parcours de mise en relation simplifié."
-      }
-    }
-  },
-  "template": {
-    "title": "Templates Prêts à l'Emploi",
-    "description": "Explorez notre collection de templates professionnels conçus pour différents secteurs d'activité. Chaque template est optimisé pour la conversion et peut être personnalisé selon vos besoins.",
-    "buttons": {
-      "chooseTemplate": "Choisir un template",
-      "viewRealizations": "Voir nos réalisations"
-    },
-    "cta": "Obtenir ce template",
-    "templates": {
-      "bakery": {
-        "name": "Template Boulangerie",
-        "description": "Template élégant conçu spécialement pour les boulangeries artisanales. Met en valeur vos créations avec une galerie photo appétissante, système de commande en ligne et présentation de vos horaires."
-      },
-      "florist": {
-        "name": "Template Fleuriste",
-        "description": "Design frais et coloré pour les fleuristes. Catalogue de bouquets avec filtres, système de réservation pour événements et intégration avec les réseaux sociaux pour partager vos créations."
-      },
-      "computerRepair": {
-        "name": "Template Réparation Ordinateur",
-        "description": "Interface moderne pour les services de réparation informatique. Système de prise de rendez-vous, suivi des réparations en temps réel et section FAQ détaillée pour les problèmes courants."
-      },
-      "pastryShop": {
-        "name": "Template Pâtisserie",
-        "description": "Vitrine gourmande pour pâtisseries haut de gamme. Présentation raffinée de vos créations, système de précommande pour les événements et blog intégré pour partager vos recettes et actualités."
-      }
-    }
   },
   "privacy": {
     "title": "Politique de confidentialité",
@@ -555,5 +336,69 @@
         "phone": "Téléphone : +33 6 51 17 99 25"
       }
     }
+  },
+  "home": {
+    "seeWork": "Voir les réalisations"
+  },
+  "work": {
+    "metaTitle": "Réalisations : CRM, IA, sites et applications | Sitekept",
+    "metaDescription": "Les projets construits par Sitekept : CRM et back-office de 45Beach et Or HaKerem, site IAFormaplus, outils IA des Assureurs Experts, application Mila.",
+    "title": "Ce qu'on a construit",
+    "lead": "Des outils en service, utilisés par de vraies équipes. Et un chantier en cours.",
+    "listTitle": "Liste des projets",
+    "delivered": "Livré",
+    "inProgress": "En cours",
+    "client": "Client",
+    "type": "Type de projet",
+    "status": "Statut",
+    "built": "Ce qu'on a construit",
+    "building": "Ce qu'on construit",
+    "figures": "En chiffres",
+    "next": "Projet suivant :"
+  },
+  "offers": {
+    "metaTitle": "Offres : site internet, CRM, IA et pubs | Sitekept",
+    "metaDescription": "Les offres Sitekept : site pour cabinet dentaire dès 500 €, sites par métier, et outils sur mesure (CRM, intégration de l'IA, publicités, applications).",
+    "title": "Nos offres",
+    "lead": "Des offres cadrées quand le besoin est connu. Du sur-mesure pour le reste.",
+    "readyTitle": "Prêtes à démarrer",
+    "see": "Voir l'offre",
+    "customTitle": "Sur mesure",
+    "customText": "CRM, intégration de l'IA, publicités, applications : chaque projet part de votre activité. On en parle, on chiffre, vous décidez.",
+    "tradesTitle": "Un site pour votre métier",
+    "tradesText": "Pour chaque métier : ce que cherchent vos clients, ce que le site doit montrer, ce qu'il faut préparer.",
+    "more": "Voir aussi :",
+    "faqTitle": "Questions sur nos sites",
+    "price": "Prix",
+    "delay": "Délai",
+    "notIncluded": "Ce qui n'est pas compris",
+    "demo": "Voir la démo",
+    "faq": "Questions fréquentes",
+    "relatedWork": "Des projets livrés",
+    "relatedArticles": "À lire sur le sujet"
+  },
+  "blog": {
+    "metaTitle": "Blog Sitekept | Guides création de site et SEO",
+    "metaDescription": "Nos guides pour créer, posséder et référencer votre site web : prix, propriété du code, SEO et visibilité dans les réponses IA.",
+    "title": "Le blog",
+    "lead": "Des guides pour comprendre avant d'acheter : prix, propriété du code, référencement, règles de votre métier.",
+    "listTitle": "Tous les articles",
+    "published": "Publié le",
+    "updated": "mis à jour le",
+    "toc": "Dans cet article",
+    "links": "Pour aller plus loin",
+    "sources": "Sources",
+    "related": "À lire aussi",
+    "all": "Tous les articles"
+  },
+  "booking": {
+    "metaTitle": "Réserver un appel | Sitekept",
+    "metaDescription": "Parlez de votre projet avec Sitekept : CRM, IA, publicités, site ou application. Laissez vos coordonnées, on vous rappelle pendant les heures ouvrables.",
+    "title": "Réserver un appel",
+    "lead": "Décrivez-nous votre activité en quelques lignes. On vous rappelle, et on vous dit ce qu'on construirait."
+  },
+  "notFound": {
+    "title": "Cette page n'existe pas",
+    "text": "L'adresse a peut-être une faute de frappe. Tout le reste est là."
   }
 }

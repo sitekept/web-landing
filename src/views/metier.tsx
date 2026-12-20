@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { BookButton } from "@/components/site/book-button";
+import { BookCall } from "@/components/site/book-call";
+import { Faq } from "@/components/site/faq";
+import { PageHero } from "@/components/site/page-hero";
+import { Sheet } from "@/components/site/section";
+import { ROUTES } from "@/config/site";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 import {
   findMetierPageBySlug,
   getMetierSlug,
   metierPages,
 } from "@/content/metier-pages";
-import { blogPosts, type SiteLocale } from "@/content/site-content";
+import { type SiteLocale } from "@/i18n/locale";
+import { getArticleByKey } from "@/lib/content/blog";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { linkLocalizer } from "@/lib/localized-routes";
-import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/structured-data";
 
 type LinkFn = (frenchPath: string) => string;
 
-const linkClassName = "font-medium text-blue-700 underline underline-offset-4";
+const linkClassName = "link";
 
 /**
  * Article de blog qui approfondit une page métier (slug FR de la page →
@@ -25,16 +30,12 @@ const linkClassName = "font-medium text-blue-700 underline underline-offset-4";
  */
 const METIER_GUIDES: Record<string, string> = {
   "site-internet-restaurant": "site-restaurant-menu-prix-allergenes",
-  "site-internet-dentiste": "site-internet-dentiste-ce-que-l-on-peut-publier",
 };
 const NBSP = " ";
 
 const COPY = {
   fr: {
-    breadcrumbHome: "Accueil",
-    breadcrumbTemplates: "Modèles de sites",
-    eyebrow: "Site internet par métier",
-    quote: "Demander un devis",
+    breadcrumbOffers: "Offres",
     seeDemo: "Voir la démo",
     intentTitle: "Ce que cherchent vos clients, et dans quel état d'esprit",
     intentIntro: (label: string) =>
@@ -64,7 +65,7 @@ const COPY = {
           tous les modèles par métier
         </Link>{" "}
         et{" "}
-        <Link href={href("/realization")} className={linkClassName}>
+        <Link href={href(ROUTES.work)} className={linkClassName}>
           nos réalisations
         </Link>
         .
@@ -92,10 +93,7 @@ const COPY = {
     ctaDescription: `Décrivez votre activité et ce que vous attendez du site. Nous revenons vers vous avec un cadre précis${NBSP}: ce qui est inclus, le délai, et le prix.`,
   },
   en: {
-    breadcrumbHome: "Home",
-    breadcrumbTemplates: "Website templates",
-    eyebrow: "Websites by trade",
-    quote: "Request a quote",
+    breadcrumbOffers: "Offers",
     seeDemo: "View the demo",
     intentTitle: "What your customers are looking for, and the mindset they are in",
     intentIntro: (label: string) =>
@@ -125,7 +123,7 @@ const COPY = {
           all our templates by trade
         </Link>{" "}
         and{" "}
-        <Link href={href("/realization")} className={linkClassName}>
+        <Link href={href(ROUTES.work)} className={linkClassName}>
           our work
         </Link>
         .
@@ -192,56 +190,40 @@ export function MetierView({
 
   const copy = COPY[locale];
   const href = linkLocalizer(locale);
-  const guide = blogPosts.find((post) => post.slug === METIER_GUIDES[page.slug]);
+  const guideKey = METIER_GUIDES[page.slug];
+  const guide = guideKey ? getArticleByKey(guideKey, locale) : undefined;
 
   return (
     <>
-      <BreadcrumbJsonLd
-        items={[
-          { name: copy.breadcrumbHome, path: href("/") },
-          { name: copy.breadcrumbTemplates, path: href("/templates") },
-          { name: page.h1, path: href(`/${page.slug}`) },
+      <PageHero
+        locale={locale}
+        title={page.h1}
+        lead={page.intro}
+        crumbs={[
+          { name: copy.breadcrumbOffers, path: ROUTES.offers },
+          { name: page.h1, path: `/${page.slug}` },
         ]}
-      />
-      <FaqJsonLd items={page.faq} />
-
-      <section className="bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] px-6 pb-16 pt-28 sm:pt-32 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-700">
-            {copy.eyebrow}
-          </p>
-          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-            {page.h1}
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-slate-600">{page.intro}</p>
-
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button asChild className="bg-blue-600 hover:bg-blue-700">
-              <Link href={href("/#contact")}>
-                {copy.quote}
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href={href(`/${page.demoSlug}`)}>
-                {copy.seeDemo}
-              </Link>
-            </Button>
-          </div>
+      >
+        <div className="flex flex-wrap gap-3">
+          <BookButton locale={locale} />
+          <Link href={href(`/${page.demoSlug}`)} className="btn btn-quiet">
+            {copy.seeDemo}
+          </Link>
         </div>
-      </section>
+      </PageHero>
+      <Sheet className="py-12 sm:py-16">
 
-      <section className="bg-white px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.intentTitle}
           </h2>
-          <p className="mt-4 text-slate-600">{copy.intentIntro(page.label)}</p>
+          <p className="mt-4 text-ink-soft">{copy.intentIntro(page.label)}</p>
           <ul className="mt-8 space-y-5">
             {page.searchIntent.map((item) => (
               <li
                 key={item}
-                className="border-l-2 border-blue-100 pl-5 text-slate-700"
+                className="border-l-2 border-ice-line pl-5 text-ink-soft"
               >
                 {item}
               </li>
@@ -250,134 +232,102 @@ export function MetierView({
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.mustDoTitle}
           </h2>
           <dl className="mt-10 space-y-8">
             {page.siteMustDo.map((item) => (
               <div key={item.title}>
-                <dt className="text-lg font-semibold text-slate-900">
+                <dt className="text-xl font-bold text-ink">
                   {item.title}
                 </dt>
-                <dd className="mt-2 text-slate-600">{item.detail}</dd>
+                <dd className="mt-2 text-ink-soft">{item.detail}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.prepareTitle}
           </h2>
-          <p className="mt-4 text-slate-600">{copy.prepareIntro}</p>
+          <p className="mt-4 text-ink-soft">{copy.prepareIntro}</p>
           <ul className="mt-8 space-y-3">
             {page.toPrepare.map((item) => (
-              <li key={item} className="flex gap-3 text-slate-700">
+              <li key={item} className="flex gap-3 text-ink-soft">
                 <Check
-                  className="mt-1 h-4 w-4 shrink-0 text-blue-600"
+                  className="mt-1 h-4 w-4 shrink-0 text-electric"
                   aria-hidden="true"
                 />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-slate-600">{copy.prepareNote(href)}</p>
+          <p className="mt-8 text-ink-soft">{copy.prepareNote(href)}</p>
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.templateTitle(page.label)}
           </h2>
-          <p className="mt-4 text-slate-600">
+          <p className="mt-4 text-ink-soft">
             {copy.templateIntro}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild variant="outline">
-              <Link href={href(`/${page.demoSlug}`)}>
+            <Link href={href(`/${page.demoSlug}`)} className="btn btn-ice">
                 {page.demoName}
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Link>
-            </Button>
             {page.secondaryDemo ? (
-              <Button asChild variant="outline">
-                <Link href={href(`/${page.secondaryDemo.slug}`)}>
+              <Link href={href(`/${page.secondaryDemo.slug}`)} className="btn btn-ice">
                   {page.secondaryDemo.name}
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                 </Link>
-              </Button>
             ) : null}
           </div>
           {page.secondaryDemo ? (
-            <p className="mt-4 text-sm text-slate-600">
+            <p className="mt-4 text-base text-ink-soft">
               {page.secondaryDemo.note}
             </p>
           ) : null}
-          <p className="mt-6 text-sm text-slate-500">{copy.seeAlso(href)}</p>
+          <p className="mt-6 text-base text-ink-soft">{copy.seeAlso(href)}</p>
           {guide ? (
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-base text-ink-soft">
               {copy.guideLabel}{" "}
-              <Link href={href(`/blog/${guide.slug}`)} className={linkClassName}>
-                {guide.title[locale]}
+              <Link href={href(`/blog/${guide.key}`)} className={linkClassName}>
+                {guide.titre}
               </Link>
             </p>
           ) : null}
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.priceTitle(page.label)}
           </h2>
           {copy.priceParagraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-slate-600">
+            <p key={paragraph} className="mt-4 text-ink-soft">
               {paragraph}
             </p>
           ))}
-          <p className="mt-4 text-slate-600">{copy.priceLink(href)}</p>
+          <p className="mt-4 text-ink-soft">{copy.priceLink(href)}</p>
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
-            {copy.faqTitle}
-          </h2>
-          <dl className="mt-10 space-y-8">
-            {page.faq.map((item) => (
-              <div key={item.question}>
-                <dt className="text-lg font-semibold text-slate-900">
-                  {item.question}
-                </dt>
-                <dd className="mt-2 text-slate-600">{item.answer}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <Faq title={copy.faqTitle} items={page.faq} />
         </div>
       </section>
 
-      <section className="bg-slate-900 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-white">
-            {copy.ctaTitle}
-          </h2>
-          <p className="mt-4 text-lg text-slate-300">{copy.ctaDescription}</p>
-          <div className="mt-8">
-            <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
-              <Link href={href("/#contact")}>
-                {copy.quote}
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      </Sheet>
+      <BookCall locale={locale} title={copy.ctaTitle} text={copy.ctaDescription} />
     </>
   );
 }

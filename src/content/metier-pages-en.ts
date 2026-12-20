@@ -90,67 +90,6 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
       },
     ],
   },
-  "site-internet-dentiste": {
-    slug: "dentist-website",
-    label: "a dental practice",
-    demoName: "Dental practice demo",
-    seoTitle: "Website for dentists and dental practices | Sitekept",
-    seoDescription:
-      "A website for a dental practice: reassure patients before their first visit, organize treatments clearly, make booking easy. Delivered in 48 hours from €500.",
-    h1: "Website for dental practices",
-    intro:
-      "A dental practice's website doesn't sell: it reassures. Some of your future patients arrive with genuine anxiety, sometimes long-standing. What they look for online before picking up the phone is what the practice looks like, who will see them and how a first visit works.",
-    searchIntent: [
-      "Pain: the visitor wants an appointment quickly and looks first at your availability and your address.",
-      "A change of dentist: a move, or their previous dentist retiring. They compare practices on the welcome, the team and the opening hours.",
-      "Cosmetic treatment or an implant: a long process and a high cost. They read, compare and come back several times before getting in touch.",
-    ],
-    siteMustDo: [
-      {
-        title: "A way to book an appointment on every page",
-        detail:
-          "Whether it is a phone number, a form or a link to your booking platform, no one should ever have to go back to the home page to find it.",
-      },
-      {
-        title: "Treatments explained and organized by need",
-        detail:
-          "A patient doesn't search for “endodontics”, they search for “toothache”. Name treatments in their words, then explain the technical term. Treatments that need the most explaining, such as implants or orthodontics, each deserve their own service page, so a patient searching for that treatment is more likely to land directly on the page that answers them.",
-      },
-      {
-        title: "A “first visit” page",
-        detail:
-          "How long it takes, how it goes, what to bring, how payment works. This is the page that eases the most anxiety, and almost no practice has one.",
-      },
-      {
-        title: "The team, with faces",
-        detail:
-          "Knowing who will see you changes how you feel about the appointment. Real photos, not stock portraits.",
-      },
-      {
-        title: "Access and parking",
-        detail:
-          "Floor, elevator, wheelchair access, public transportation, where to park. Trivial details for you, decisive for a patient coming for the first time or with reduced mobility.",
-      },
-    ],
-    toPrepare: [
-      "The list of treatments you offer, and those you don't",
-      "Photos of the practice and the team",
-      "Your hours and how patients book appointments",
-      "Practical information on access and parking",
-    ],
-    faq: [
-      {
-        question: "What can a dental practice's website say?",
-        answer:
-          "Dentists' communication is regulated by their code of ethics and by the French Public Health Code. Informing the public is allowed; advertising that compares or promises a result is not. We build the website on factual information — treatments, team, access, how appointments work — and it is up to you to have the content checked against your obligations to the Ordre (the French dental board).",
-      },
-      {
-        question: "Do I need an online booking module?",
-        answer:
-          "If you already use a booking platform, the website should link to it clearly from every page: that is included in the business website. Developing a booking system specific to your practice, on the other hand, is a custom feature, quoted separately.",
-      },
-    ],
-  },
   "site-internet-restaurant": {
     slug: "restaurant-website",
     label: "a restaurant",

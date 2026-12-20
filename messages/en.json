@@ -1,298 +1,79 @@
 {
   "navigation": {
     "home": "Home",
-    "templates": "Templates",
+    "homeAria": "Sitekept, home",
+    "main": "Main menu",
+    "work": "Our work",
+    "offers": "Offers",
+    "blog": "Blog",
+    "pricing": "Pricing",
+    "templates": "Website templates",
     "visibility": "SEO / GEO",
-    "faq": "FAQ",
-    "services": "Services",
-    "ourWork": "Our work",
-    "contact": "Contact",
-    "start": "Request a quote",
+    "book": "Book a call",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "pricing": "Pricing"
+    "skip": "Skip to content",
+    "switchLabel": "FR",
+    "switchAria": "Lire cette page en français"
   },
-  "hero": {
-    "tagline": "Express delivery. Maximum performance. Guaranteed results.",
-    "title": "Your Professional Website",
-    "titleHighlight": "in 48h",
-    "description": "No more waiting! We create high-performance websites that convert your visitors into customers. Modern design, cutting-edge technology, immediate results.",
-    "offer": "Free domain for the 1st year • Free deployment",
-    "cta": "Launch My Project",
-    "stats": {
-      "time": "48h",
-      "guaranteed": "Guaranteed online",
-      "satisfaction": "99%",
-      "clients": "Satisfied clients",
-      "sitesCount": "500+",
-      "sites": "Websites created"
-    }
-  },
-  "valueProposition": {
-    "title": "Why Choose Sitekept?",
-    "subtitle": "We're not just another agency. We're your partners for immediate digital success, without compromising on quality.",
-    "features": {
-      "express": {
-        "title": "Express Delivery 48h",
-        "description": "Your site online in 48 hours flat! No endless delays, just concrete and fast results."
-      },
-      "quality": {
-        "title": "Professional Quality",
-        "description": "Robust and scalable sites from day one. Security, performance and reliability guaranteed."
-      },
-      "technology": {
-        "title": "Cutting-edge Technology",
-        "description": "Next.js, TypeScript, Tailwind CSS - we use the best technologies for optimal performance."
-      },
-      "conversion": {
-        "title": "Built to Convert",
-        "description": "Every element is designed to turn your visitors into customers. Persuasive design and optimized user experience."
-      },
-      "scalable": {
-        "title": "Scalable & Powerful",
-        "description": "Your site grows with your business. From startup to enterprise, we anticipate your growth."
-      },
-      "experts": {
-        "title": "Expert Team",
-        "description": "Senior developers and designers with hundreds of successful projects. Your success is our priority."
-      }
-    }
-  },
-  "services": {
-    "title": "Our Premium Specialty",
-    "subtitle": "Showcase Websites",
-    "subtitleHighlight": "High Performance",
-    "description": "We create showcase websites that transform your visitors into customers. Each project is designed to maximize your digital impact and growth.",
-    "features": {
-      "customDesign": "Custom design",
-      "customDesignDesc": "Unique interface that reflects your brand identity",
-      "seoOptimization": "Advanced SEO optimization",
-      "seoOptimizationDesc": "Better Google ranking for more visibility",
-      "loadingSpeed": "Lightning-fast loading speed",
-      "loadingSpeedDesc": "Ultra-fast site that retains your visitors",
-      "conversionRate": "Optimized conversion rate",
-      "conversionRateDesc": "More visitors converted into customers",
-      "responsive": "Perfect responsive design",
-      "responsiveDesc": "Perfect display on all devices",
-      "exclusiveFeatures": "Exclusive features",
-      "exclusiveFeaturesDesc": "Advanced tools to make you stand out",
-      "prioritySupport": "Priority support",
-      "prioritySupportDesc": "Fast assistance when you need it",
-      "performanceAnalysis": "Performance analysis",
-      "performanceAnalysisDesc": "Detailed tracking of your results"
-    },
-    "pricing": {
-      "essential": {
-        "title": "Essential Showcase Website",
-        "subtitle": "Perfect to start your digital presence",
-        "launch": "Launch pricing",
-        "originalPrice": "600€",
-        "price": "500€",
-        "included": "All inclusive • Free domain for 1 year",
-        "cta": "Start Now"
-      },
-      "advanced": {
-        "title": "Advanced Features",
-        "subtitle": "For specific and complex needs",
-        "custom": "Custom Quote",
-        "bespoke": "Bespoke",
-        "pricing": "Pricing according to technical complexity",
-        "cta": "Free Quote"
-      }
-    },
-    "advancedFeatures": {
-      "emailIntegration": "Email Integration",
-      "emailIntegrationDesc": "Forms and automated notifications",
-      "database": "Database",
-      "databaseDesc": "Dynamic content management and storage",
-      "automation": "Automation",
-      "automationDesc": "Custom automated business processes",
-      "externalIntegrations": "External Integrations",
-      "externalIntegrationsDesc": "Connection with your existing tools"
-    },
-    "trustSignals": "✅ Free consultation • ✅ Quote within 24h • ✅ Satisfaction guaranteed"
-  },
-  "portfolio": {
-    "title": "Discover our work",
-    "subtitle": "Explore our recent projects and our ready-to-use templates",
-    "realizations": {
-      "title": "Our work",
-      "description": "Discover our recent projects: websites, applications and custom solutions that have transformed our clients' online presence.",
-      "cta": "See our work"
-    },
-    "templates": {
-      "title": "Ready-made templates",
-      "description": "Not sure where to start? Explore our professional templates designed for different industries.",
-      "cta": "Browse the templates"
-    },
-    "finalCta": "Ready to bring your project to life? Let's talk!",
-    "startNow": "Start now"
-  },
-  "cta": {
-    "title": "Ready to dominate your online market?",
-    "subtitle": "Your Digital Success",
-    "subtitleHighlight": "Starts Now",
-    "description": "Stop making excuses! While your competitors hesitate, take the lead with a website that performs from day one. Your growth can't wait any longer.",
-    "mainCta": "Launch My Project Now",
-    "callCta": "Free Strategic Call",
-    "stats": {
-      "free": "Free",
-      "consultation": "Consultation & Strategy",
-      "time": "48h",
-      "guaranteed": "Guaranteed online",
-      "yourSite": "Your Website",
-      "ownership": "100% yours"
-    },
-    "guarantees": "No commitment • Free deployment • Free domain for the 1st year • Complete website ownership"
+  "bookCall": {
+    "title": "Tell us what is wasting your time.",
+    "text": "One call to understand your business and tell you what we would build."
   },
   "contact": {
-    "title": "Contact us to design your website",
-    "subtitle": "Tell us about your business, your goal and the style you have in mind. We'll get back to you with a simple outline: price, scope and launch.",
-    "formTitle": "Let's talk about your project",
-    "commitmentTitle": "Our commitment",
-    "commitments": [
-      "Quick replies during business hours",
-      "Clear terms on the starting price and the launch",
-      "Deployment and launch handled by Sitekept",
-      "No unnecessary vagueness and no mandatory subscription"
-    ]
+    "formTitle": "Leave us your details",
+    "nextTitle": "What happens next",
+    "next": [
+      "We read your message and call you back during business hours.",
+      "We ask about your business and the tools you already use.",
+      "We tell you what we would build, and send you a quote."
+    ],
+    "directTitle": "Prefer to write or call?",
+    "slot": "Choose a time slot"
   },
   "contactForm": {
-    "title": "Get your quote",
+    "title": "Leave us your details",
     "name": "Name",
     "namePlaceholder": "Your full name",
     "email": "Email",
     "emailPlaceholder": "your@email.com",
     "phone": "Phone",
     "phoneInvalid": "Invalid number. Select your country and check the number, including the country code.",
-    "project": "Describe your project",
-    "projectPlaceholder": "Tell us about your business, your goal, your industry and the style of website you are looking for...",
+    "project": "What do you want to improve?",
+    "projectPlaceholder": "Your business, what is wasting your time, the tools you use today…",
     "required": "*",
     "submitting": "Sending...",
-    "submit": "Request a quote",
+    "submit": "Book a call",
     "successMessage": "Thank you, your request has arrived! Check your inbox: we've prepared something for you. Be sure to check your spam folder too.",
     "errorMessage": "Technical error. Please try again or contact us directly by email."
   },
   "footer": {
-    "description": "Professional websites that are quick to launch, transparent to buy and fully owned by the client.",
-    "brandMeta": "SEO, GEO, fast launch",
-    "navigation": "Navigation",
-    "resources": "Resources",
-    "blog": "Blog",
-    "faq": "FAQ",
-    "visibility": "SEO / GEO",
-    "quote": "Request a quote",
+    "description": "We build the tools that keep businesses running: CRM, AI, ads, websites and apps.",
+    "site": "The site",
+    "resources": "Websites",
     "legal": "Legal",
     "terms": "Terms of use",
     "privacy": "Privacy",
     "legalNotice": "Legal notice",
     "copyright": "© 2026 Sitekept. All rights reserved."
   },
-  "seo": {
-    "title": "Sitekept - High Performance Websites in 48h",
-    "description": "Create your professional website in 48h flat! Showcase sites, e-commerce, custom applications. Cutting-edge technologies, modern design, guaranteed results. Your digital success starts now.",
-    "keywords": "website creation, fast web development, professional website, e-commerce, Next.js, web agency, showcase site, web application, SEO, modern design"
-  },
   "metadata": {
-    "title": "Website design from €500 | Sitekept",
-    "description": "Web agency for small businesses and tradespeople: your professional website delivered in 48 hours, with no subscription and 100% yours. Free quote within 24 hours.",
-    "keywords": "professional website in 48 hours, fast website creation, website without subscription, 100% owned website, deployment included, SEO GEO, small business website, freelancer website",
+    "title": "Sitekept | Custom CRM, AI, ads, websites and apps",
+    "description": "Sitekept builds the tools that run your business: custom CRM, AI integration, advertising, websites and web apps.",
     "authors": "Sitekept team",
     "creator": "Sitekept",
     "publisher": "Sitekept",
     "openGraph": {
-      "title": "Website design from €500 | Sitekept",
-      "description": "A professional website from €500, delivered fast, deployed by Sitekept, optimized for SEO + GEO and fully owned by the client.",
+      "title": "Sitekept | Custom CRM, AI, ads, websites and apps",
+      "description": "Sitekept builds the tools that run your business: custom CRM, AI integration, advertising, websites and web apps.",
       "siteName": "Sitekept"
     },
     "twitter": {
-      "title": "Website design from €500 | Sitekept",
-      "description": "A professional website that is quick to launch, transparent to buy and designed for visibility.",
+      "title": "Sitekept | Custom CRM, AI, ads, websites and apps",
+      "description": "Sitekept builds the tools that run your business: custom CRM, AI integration, advertising, websites and web apps.",
       "creator": "@sitekept"
     },
     "appleMobileWebAppTitle": "Sitekept"
-  },
-  "realization": {
-    "title": "Our work",
-    "description": "Discover our recent projects that have transformed our clients' online presence. Each one reflects our commitment to excellence and our technical expertise.",
-    "buttons": {
-      "startProject": "Start your project",
-      "viewTemplates": "See our templates"
-    },
-    "cta": "Discuss a similar project",
-    "projects": {
-      "iaformaplus": {
-        "name": "IAFormaPlus",
-        "description": "Artificial intelligence training platform with a course management system, progress tracking and automated certification. A modern interface and an optimal user experience."
-      },
-      "orhakerem": {
-        "name": "Orhakerem",
-        "description": "Elegant business website for a law firm, showcasing its legal expertise with a professional design and intuitive navigation for prospective clients."
-      },
-      "balinjera": {
-        "name": "Balinjera",
-        "description": "Bilingual business website for a kosher Ethiopian restaurant in Tel Aviv, with a distinctive visual identity, RTL/LTR navigation and dedicated pages for events and the blog."
-      },
-      "pinckit": {
-        "name": "PinckIt",
-        "description": "Collaborative management web application that lets teams plan, track and optimize their projects with innovative visual tools and customized dashboards."
-      },
-      "flowcycleaccounting": {
-        "name": "FlowCycleAccounting",
-        "description": "Modern accounting and management platform for property owners and managers, with simplified financial tracking."
-      },
-      "mathintegral": {
-        "name": "MathIntegral",
-        "description": "Educational marketplace dedicated to handwritten math exercises and solutions, with AI integration to transcribe handwriting into text."
-      },
-      "etsruni": {
-        "name": "ETS RUNI",
-        "description": "Multilingual business website for a spirits importer and distributor in Morocco, with polished branding and a catalog organized by category."
-      },
-      "legitbrainrot": {
-        "name": "LegitBrainrot",
-        "description": "Platform providing access to private Roblox servers with professional moderation, offering a secure gaming experience and a simple purchase process."
-      },
-      "comizglobal": {
-        "name": "ComizGlobal",
-        "description": "International sourcing platform connecting businesses with verified manufacturers, with supply chain tracking from factory verification to final delivery."
-      },
-      "bismuthcpa": {
-        "name": "BismuthCPA",
-        "description": "Business website for an accounting firm, presenting bookkeeping, financial advisory and tax preparation services for small businesses and property managers."
-      },
-      "lesassureursexperts": {
-        "name": "Les assureurs experts",
-        "description": "Business website for a health and general insurance broker, with a clear presentation of the offers and a simplified way to get in touch."
-      }
-    }
-  },
-  "template": {
-    "title": "Ready-to-Use Templates",
-    "description": "Explore our collection of professional templates designed for different business sectors. Each template is optimized for conversion and can be customized to your needs.",
-    "buttons": {
-      "chooseTemplate": "Choose a template",
-      "viewRealizations": "View our realizations"
-    },
-    "cta": "Get this template",
-    "templates": {
-      "bakery": {
-        "name": "Bakery Template",
-        "description": "Elegant template specially designed for artisan bakeries. Showcases your creations with a mouth-watering photo gallery, online ordering system and opening hours display."
-      },
-      "florist": {
-        "name": "Florist Template",
-        "description": "Fresh and colorful design for florists. Bouquet catalog with filters, event booking system and social media integration to share your creations."
-      },
-      "computerRepair": {
-        "name": "Computer Repair Template",
-        "description": "Modern interface for computer repair services. Appointment scheduling system, real-time repair tracking and detailed FAQ section for common issues."
-      },
-      "pastryShop": {
-        "name": "Pastry Shop Template",
-        "description": "Gourmet showcase for high-end pastry shops. Refined presentation of your creations, pre-order system for events and integrated blog to share your recipes and news."
-      }
-    }
   },
   "privacy": {
     "title": "Privacy policy",
@@ -555,5 +336,69 @@
         "phone": "Phone: +33 6 51 17 99 25"
       }
     }
+  },
+  "home": {
+    "seeWork": "See our work"
+  },
+  "work": {
+    "metaTitle": "Our work: CRM, AI, websites and apps | Sitekept",
+    "metaDescription": "Projects built by Sitekept: the 45Beach and Or HaKerem CRM and back office, the IAFormaplus website, AI tools for Les Assureurs Experts, the Mila app.",
+    "title": "What we have built",
+    "lead": "Tools in service, used by real teams. And one project in progress.",
+    "listTitle": "Project list",
+    "delivered": "Delivered",
+    "inProgress": "In progress",
+    "client": "Client",
+    "type": "Project type",
+    "status": "Status",
+    "built": "What we built",
+    "building": "What we are building",
+    "figures": "In figures",
+    "next": "Next project:"
+  },
+  "offers": {
+    "metaTitle": "Offers: websites, CRM, AI and ads | Sitekept",
+    "metaDescription": "Sitekept offers: dental practice websites from €500, websites by trade, and custom tools (CRM, AI integration, advertising, apps).",
+    "title": "Our offers",
+    "lead": "Fixed offers when the need is well known. Custom work for everything else.",
+    "readyTitle": "Ready to start",
+    "see": "See the offer",
+    "customTitle": "Custom work",
+    "customText": "CRM, AI integration, advertising, apps: each project starts from your business. We talk, we quote, you decide.",
+    "tradesTitle": "A website for your trade",
+    "tradesText": "For each trade: what your customers look for, what the website must show, what to prepare.",
+    "more": "See also:",
+    "faqTitle": "Questions about our websites",
+    "price": "Price",
+    "delay": "Turnaround",
+    "notIncluded": "What is not included",
+    "demo": "View the demo",
+    "faq": "Frequently asked questions",
+    "relatedWork": "Delivered projects",
+    "relatedArticles": "Further reading"
+  },
+  "blog": {
+    "metaTitle": "Sitekept blog | Guides to building a website and SEO",
+    "metaDescription": "Our guides to building, owning and ranking your website: pricing, code ownership, SEO and visibility in AI answers.",
+    "title": "The blog",
+    "lead": "Guides to help you understand before you buy: pricing, code ownership, search visibility, the rules of your trade.",
+    "listTitle": "All articles",
+    "published": "Published",
+    "updated": "updated",
+    "toc": "In this article",
+    "links": "Further reading",
+    "sources": "Sources",
+    "related": "Also worth reading",
+    "all": "All articles"
+  },
+  "booking": {
+    "metaTitle": "Book a call | Sitekept",
+    "metaDescription": "Talk about your project with Sitekept: CRM, AI, advertising, website or app. Leave your details and we will call you back during business hours.",
+    "title": "Book a call",
+    "lead": "Describe your business in a few lines. We call you back and tell you what we would build."
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "text": "There may be a typo in the address. Everything else is here."
   }
 }

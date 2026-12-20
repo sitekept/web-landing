@@ -5,7 +5,7 @@ import { Resend } from "resend";
 import { isValidPhoneNumber, parsePhoneNumberFromString } from "libphonenumber-js";
 import * as z from "zod";
 import { ENV } from "@/lib/env";
-import type { SiteLocale } from "@/content/site-content";
+import type { SiteLocale } from "@/i18n/locale";
 import { buildConfirmationEmail } from "./confirmation-email";
 
 const ERRORS = {

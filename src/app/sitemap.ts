@@ -1,6 +1,9 @@
 import { MetadataRoute } from "next";
-import { blogPosts } from "@/content/site-content";
 import { metierPages } from "@/content/metier-pages";
+import { ROUTES } from "@/config/site";
+import { getArticles } from "@/lib/content/blog";
+import { getOffres } from "@/lib/content/offres";
+import { getRealisations } from "@/lib/content/realisations";
 import {
   absoluteUrl,
   getLanguageAlternates,
@@ -34,28 +37,40 @@ interface PageEntry {
 }
 
 const pages: PageEntry[] = [
-  { path: "/", changeFrequency: "weekly", priority: 1 },
-  { path: "/templates", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/tarifs", changeFrequency: "monthly", priority: 0.9 },
+  { path: ROUTES.home, changeFrequency: "weekly", priority: 1 },
+  { path: ROUTES.offers, changeFrequency: "monthly", priority: 0.9 },
+  ...getOffres().map((offre) => ({
+    path: `${ROUTES.offers}/${offre.slug.fr}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  })),
+  { path: ROUTES.work, changeFrequency: "monthly", priority: 0.9 },
+  ...getRealisations().map((realisation) => ({
+    path: `${ROUTES.work}/${realisation.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  })),
+  { path: ROUTES.book, changeFrequency: "yearly", priority: 0.8 },
+  { path: ROUTES.blog, changeFrequency: "weekly", priority: 0.8 },
+  ...getArticles("fr").map((article) => ({
+    path: `${ROUTES.blog}/${article.key}`,
+    lastModified: new Date(article.dateMiseAJour),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  })),
   // Pages métier : cible « site internet {métier} », longue traîne à forte
   // intention commerciale.
   ...metierPages.map((page) => ({
     path: `/${page.slug}`,
     changeFrequency: "monthly" as const,
-    priority: 0.85,
-  })),
-  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/seo-geo", changeFrequency: "monthly", priority: 0.75 },
-  ...blogPosts.map((post) => ({
-    path: `/blog/${post.slug}`,
-    lastModified: new Date(post.updatedAt),
-    changeFrequency: "monthly" as const,
     priority: 0.7,
   })),
-  { path: "/realization", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/mentions-legales", changeFrequency: "yearly", priority: 0.2 },
+  { path: ROUTES.pricing, changeFrequency: "monthly", priority: 0.7 },
+  { path: ROUTES.templates, changeFrequency: "monthly", priority: 0.6 },
+  { path: ROUTES.visibility, changeFrequency: "monthly", priority: 0.6 },
+  { path: ROUTES.privacy, changeFrequency: "yearly", priority: 0.2 },
+  { path: ROUTES.terms, changeFrequency: "yearly", priority: 0.2 },
+  { path: ROUTES.legal, changeFrequency: "yearly", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,7 +1,7 @@
-import { RealizationView, realizationMetadata } from "@/views/realization";
+import { RealisationsView, realisationsMetadata } from "@/views/realisations";
 
-export const metadata = realizationMetadata("en");
+export const metadata = realisationsMetadata("en");
 
-export default function Page() {
-  return <RealizationView locale="en" />;
+export default function WorkPage() {
+  return <RealisationsView locale="en" />;
 }

@@ -1,0 +1,61 @@
+import type { ReactNode } from "react";
+import { SceneAnchor } from "@/components/scene";
+import { cn } from "@/lib/utils";
+
+interface SectionProps {
+  /** Nom de la section : ancre de l'URL (`#methode`) et repère de la scène 3D. */
+  id: string;
+  children: ReactNode;
+  className?: string;
+  /** Classes de la colonne intérieure. */
+  innerClassName?: string;
+  "aria-labelledby"?: string;
+}
+
+/**
+ * Section de page. Transparente : le fond commun (et demain la scène 3D) reste
+ * visible derrière. Pose elle-même le point d'ancrage de la scène : ajouter,
+ * déplacer ou retirer une section ne demande rien d'autre.
+ */
+export function Section({
+  id,
+  children,
+  className,
+  innerClassName,
+  ...aria
+}: SectionProps) {
+  return (
+    <section
+      id={id}
+      className={cn("relative scroll-mt-20 px-5 py-section sm:px-8", className)}
+      {...aria}
+    >
+      <SceneAnchor id={id} />
+      <div className={cn("mx-auto max-w-7xl", innerClassName)}>{children}</div>
+    </section>
+  );
+}
+
+/** Feuille claire pour les textes longs : articles, pages légales, guides. */
+export function Sheet({
+  id = "contenu",
+  children,
+  className,
+}: {
+  id?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      id={id}
+      className={cn(
+        "sheet relative scroll-mt-20 overflow-clip rounded-panel bg-ice text-ink",
+        className
+      )}
+    >
+      <SceneAnchor id={id} />
+      {children}
+    </div>
+  );
+}

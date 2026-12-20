@@ -1,95 +1,55 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { ProjectCard } from "@/app/_components/project-card";
-import { getLocalizedValue, type SiteLocale } from "@/content/site-content";
 import { publicTemplates } from "@/content/templates/registry";
+import { getLocalizedValue, type SiteLocale } from "@/i18n/locale";
 import { linkLocalizer } from "@/lib/localized-routes";
 
-interface TemplatesShowcaseProps {
-  locale: SiteLocale;
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-  ctaText: string;
-  sectionId?: string;
-  limit?: number;
-  showViewAll?: boolean;
-  viewAllLabel?: string;
-}
-
+/** Galerie des modèles de sites, chacun ouvrant sa démo. */
 export function TemplatesShowcase({
   locale,
-  eyebrow,
   title,
   description,
-  ctaText,
-  sectionId,
-  limit,
-  showViewAll = false,
-  viewAllLabel,
-}: TemplatesShowcaseProps) {
+}: {
+  locale: SiteLocale;
+  title: string;
+  description: string;
+}) {
   const href = linkLocalizer(locale);
-  const templates = publicTemplates.slice(0, limit ?? publicTemplates.length);
 
   return (
-    <section
-      id={sectionId}
-      className="bg-slate-50 px-6 py-20 sm:py-24 lg:px-8"
-    >
+    <section className="px-5 py-12 sm:px-8 sm:py-16">
       <div className="mx-auto max-w-7xl">
-        {title ? (
-          <div className="mx-auto max-w-3xl text-center">
-            {eyebrow ? (
-              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-700">
-                {eyebrow}
-              </p>
-            ) : null}
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-              {title}
-            </h2>
-            {description ? (
-              <p className="mt-4 text-lg leading-8 text-slate-600">
-                {description}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
-
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2 xl:grid-cols-4">
-          {templates.map((template) => {
+        <h2 className="max-w-[24ch] text-title">{title}</h2>
+        <p className="mt-5 max-w-[62ch] text-lead text-ink-soft">{description}</p>
+        <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {publicTemplates.map((template) => {
             const copy = getLocalizedValue(template.gallery.copy, locale);
 
             return (
-              <ProjectCard
-                locale={locale}
-                key={template.slug}
-                name={copy.name}
-                url={href(`/${template.slug}`)}
-                description={copy.description}
-                screenshot={template.gallery.screenshot}
-                category="template"
-                ctaText={ctaText}
-                ctaLink={href("/#contact")}
-              />
+              <li key={template.slug} className="group relative">
+                <div className="aspect-[16/9] overflow-hidden rounded-inset bg-ice-deep">
+                  <Image
+                    src={template.gallery.screenshot}
+                    alt=""
+                    width={1600}
+                    height={827}
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 92vw"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-settle group-hover:scale-[1.03]"
+                  />
+                </div>
+                <h3 className="mt-5 text-title-sm">
+                  <Link
+                    href={href(`/${template.slug}`)}
+                    className="after:absolute after:inset-0 group-hover:text-electric"
+                  >
+                    {copy.name}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-ink-soft">{copy.description}</p>
+              </li>
             );
           })}
-        </div>
-
-        {showViewAll && viewAllLabel ? (
-          <div className="mt-10 text-center">
-            <Button
-              asChild
-              variant="outline"
-              className="border-blue-200 bg-white text-slate-900 hover:bg-blue-50"
-            >
-              <Link href={href("/templates")}>
-                {viewAllLabel}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        ) : null}
+        </ul>
       </div>
     </section>
   );

@@ -1,0 +1,64 @@
+{
+  "titre": {
+    "fr": "Les Assureurs Experts",
+    "en": "Les Assureurs Experts"
+  },
+  "client": "Les Assureurs Experts",
+  "type": {
+    "fr": "IA et outils internes",
+    "en": "AI and internal tools"
+  },
+  "statut": "En cours",
+  "ordre": 3,
+  "aLaUne": true,
+  "publie": true,
+  "resume": {
+    "fr": "Pour un courtier en assurance, on intègre l'IA et on construit des outils internes destinés aux commerciaux.",
+    "en": "For an insurance broker, we are integrating AI and building internal tools for the sales team."
+  },
+  "contexte": {
+    "fr": "Les Assureurs Experts est un courtier en assurance. Le chantier est en cours : on publiera ici ce qui est livré, au fur et à mesure.",
+    "en": "Les Assureurs Experts is an insurance broker. The project is in progress: we will publish what is delivered here as we go."
+  },
+  "construit": [
+    {
+      "titre": {
+        "fr": "Intégration de l'IA",
+        "en": "AI integration"
+      },
+      "texte": {
+        "fr": "L'IA est branchée sur le travail quotidien de l'équipe, pas ajoutée à côté.",
+        "en": "AI is wired into the team's daily work, not bolted on beside it."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Outils internes pour les commerciaux",
+        "en": "Internal tools for the sales team"
+      },
+      "texte": {
+        "fr": "Des outils construits pour la façon dont les commerciaux travaillent déjà.",
+        "en": "Tools built around the way the sales team already works."
+      }
+    }
+  ],
+  "chiffres": [],
+  "captures": [],
+  "illustration": "ia",
+  "liens": [
+    {
+      "url": "https://lesassureursexperts.fr",
+      "label": {
+        "fr": "Voir le site du client",
+        "en": "Visit the client's website"
+      }
+    }
+  ],
+  "video": null,
+  "aCompleter": [
+    "Captures : celle du dépôt est cassée, et le site en ligne porte un décor de Noël en ce moment.",
+    "Liste précise des outils livrés et de ceux qui restent.",
+    "Chiffres, une fois le projet livré.",
+    "Accord écrit du client pour être cité."
+  ]
+}

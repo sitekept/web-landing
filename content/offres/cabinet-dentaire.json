@@ -1,0 +1,236 @@
+{
+  "slug": {
+    "fr": "site-cabinet-dentaire",
+    "en": "dental-practice-website"
+  },
+  "nom": {
+    "fr": "Site pour cabinet dentaire",
+    "en": "Dental practice website"
+  },
+  "ordre": 1,
+  "publie": true,
+  "titre": {
+    "fr": "Site pour cabinet dentaire",
+    "en": "Websites for dental practices"
+  },
+  "seoTitre": {
+    "fr": "Site internet pour dentiste et cabinet dentaire | Sitekept",
+    "en": "Website for dentists and dental practices | Sitekept"
+  },
+  "seoDescription": {
+    "fr": "Créer le site d'un cabinet dentaire : rassurer avant la première visite, structurer les soins, faciliter la prise de rendez-vous. Site livré en 48h dès 500 €.",
+    "en": "A website for a dental practice: reassure patients before their first visit, organize treatments clearly, make booking easy. Delivered in 48 hours from €500."
+  },
+  "accroche": {
+    "fr": "Un site qui rassure vos patients avant leur première visite, et qui les mène droit à la prise de rendez-vous.",
+    "en": "A website that reassures patients before their first visit and takes them straight to booking an appointment."
+  },
+  "introduction": {
+    "fr": "Le site d'un cabinet dentaire ne vend pas : il rassure. Une partie de vos futurs patients arrive avec une appréhension réelle, parfois ancienne. Ce qu'ils cherchent en ligne avant de décrocher leur téléphone, c'est de savoir à quoi ressemble le cabinet, qui les recevra, et comment se passe une première visite.",
+    "en": "A dental practice's website doesn't sell: it reassures. Some of your future patients arrive with genuine anxiety, sometimes long-standing. What they look for online before picking up the phone is what the practice looks like, who will see them and how a first visit works."
+  },
+  "prix": {
+    "montant": 500,
+    "devise": "EUR",
+    "affichage": {
+      "fr": "dès 500 €",
+      "en": "from €500"
+    },
+    "detail": {
+      "fr": "Paiement unique pour un site vitrine essentiel, en tarif de lancement au lieu de 600 €. Pas d'abonnement à payer pour que le site reste en ligne. Le nom de domaine est offert la première année.",
+      "en": "One-time payment for an essential business website, at our launch price instead of €600. No subscription to pay to keep the website online. The domain name is free for the first year."
+    }
+  },
+  "delai": {
+    "affichage": {
+      "fr": "en ligne en 48 h",
+      "en": "live in 48 hours"
+    },
+    "detail": {
+      "fr": "Le délai court à partir de la réception de l'acompte et de vos contenus. C'est presque toujours la préparation des textes et des photos qui fixe la date.",
+      "en": "The clock starts once we have received the deposit and your content. It is almost always the preparation of copy and photos that sets the date."
+    }
+  },
+  "situations": {
+    "titre": {
+      "fr": "Ce que cherchent vos patients, et dans quel état d'esprit",
+      "en": "What your patients are looking for, and the mindset they are in"
+    },
+    "elements": [
+      {
+        "fr": "Une douleur : le visiteur cherche un rendez-vous rapide et regarde d'abord vos disponibilités et votre adresse.",
+        "en": "Pain: the visitor wants an appointment quickly and looks first at your availability and your address."
+      },
+      {
+        "fr": "Un changement de praticien : déménagement, départ à la retraite du précédent. Il compare les cabinets sur l'accueil, l'équipe et les horaires.",
+        "en": "A change of dentist: a move, or their previous dentist retiring. They compare practices on the welcome, the team and the opening hours."
+      },
+      {
+        "fr": "Un soin esthétique ou un implant : parcours long, montant élevé. Il lit, compare, revient plusieurs fois avant de prendre contact.",
+        "en": "Cosmetic treatment or an implant: a long process and a high cost. They read, compare and come back several times before getting in touch."
+      }
+    ]
+  },
+  "fonctionnalites": {
+    "titre": {
+      "fr": "Ce que votre site doit faire",
+      "en": "What your website needs to do"
+    },
+    "elements": [
+      {
+        "titre": {
+          "fr": "Une entrée de prise de rendez-vous sur chaque page",
+          "en": "A way to book an appointment on every page"
+        },
+        "texte": {
+          "fr": "Que ce soit un numéro, un formulaire ou un lien vers votre plateforme de réservation, il ne doit jamais falloir revenir à l'accueil pour le trouver.",
+          "en": "Whether it is a phone number, a form or a link to your booking platform, no one should ever have to go back to the home page to find it."
+        }
+      },
+      {
+        "titre": {
+          "fr": "Les soins expliqués, hiérarchisés par besoin",
+          "en": "Treatments explained and organized by need"
+        },
+        "texte": {
+          "fr": "Un patient ne cherche pas « endodontie », il cherche « rage de dents ». Nommez les soins dans ses mots, puis expliquez le terme technique. Les soins qui demandent le plus d'explications, comme les implants ou l'orthodontie, méritent chacun leur propre page de service : le patient qui cherche ce soin a plus de chances d'arriver directement sur la page qui lui répond.",
+          "en": "A patient doesn't search for “endodontics”, they search for “toothache”. Name treatments in their words, then explain the technical term. Treatments that need the most explaining, such as implants or orthodontics, each deserve their own service page, so a patient searching for that treatment is more likely to land directly on the page that answers them."
+        }
+      },
+      {
+        "titre": {
+          "fr": "La page « première visite »",
+          "en": "A “first visit” page"
+        },
+        "texte": {
+          "fr": "Durée, déroulé, ce qu'il faut apporter, comment se passe le règlement. C'est la page qui lève le plus d'anxiété, et presque aucun cabinet ne la propose.",
+          "en": "How long it takes, how it goes, what to bring, how payment works. This is the page that eases the most anxiety, and almost no practice has one."
+        }
+      },
+      {
+        "titre": {
+          "fr": "L'équipe, avec des visages",
+          "en": "The team, with faces"
+        },
+        "texte": {
+          "fr": "Savoir qui vous recevra change le rapport à la consultation. Des photos réelles, pas des portraits de banque d'images.",
+          "en": "Knowing who will see you changes how you feel about the appointment. Real photos, not stock portraits."
+        }
+      },
+      {
+        "titre": {
+          "fr": "L'accès et le stationnement",
+          "en": "Access and parking"
+        },
+        "texte": {
+          "fr": "Étage, ascenseur, accessibilité, transports, où se garer. Des informations triviales pour vous, décisives pour un patient qui vient pour la première fois ou avec une mobilité réduite.",
+          "en": "Floor, elevator, wheelchair access, public transportation, where to park. Trivial details for you, decisive for a patient coming for the first time or with reduced mobility."
+        }
+      }
+    ]
+  },
+  "preparation": {
+    "titre": {
+      "fr": "Ce qu'il faut préparer pour tenir les 48 h",
+      "en": "What to prepare to meet the 48-hour deadline"
+    },
+    "elements": [
+      {
+        "fr": "La liste des soins proposés, et ceux que vous ne faites pas",
+        "en": "The list of treatments you offer, and those you don't"
+      },
+      {
+        "fr": "Les photos du cabinet et de l'équipe",
+        "en": "Photos of the practice and the team"
+      },
+      {
+        "fr": "Vos horaires et votre mode de prise de rendez-vous",
+        "en": "Your hours and how patients book appointments"
+      },
+      {
+        "fr": "Les informations pratiques d'accès et de stationnement",
+        "en": "Practical information on access and parking"
+      }
+    ]
+  },
+  "horsTarif": {
+    "fr": "La rédaction complète des textes, les photographies et les fonctions sur mesure (réservation propre au cabinet, espace patient) ne sont pas comprises dans ce tarif. Elles font l'objet d'un devis séparé.",
+    "en": "Full copywriting, photography and custom features (your own booking system, a patient portal) are not included in this price. They are quoted separately."
+  },
+  "demo": {
+    "chemin": "/dentiste",
+    "titre": {
+      "fr": "Parcourez un modèle de cabinet dentaire",
+      "en": "Browse a dental practice template"
+    },
+    "texte": {
+      "fr": "On adapte une base construite autour des besoins réels du métier. C'est ce qui rend le tarif et le délai possibles. C'est une démonstration publique, avec des coordonnées fictives.",
+      "en": "We adapt a template built around the real needs of the trade. That is what makes the price and the turnaround possible. It is a public demo, with fictitious contact details."
+    },
+    "capture": {
+      "src": "/template/dentiste.webp",
+      "largeur": 1600,
+      "hauteur": 827,
+      "cadre": "ordinateur",
+      "alt": {
+        "fr": "Modèle de site pour cabinet dentaire",
+        "en": "Dental practice website template"
+      }
+    }
+  },
+  "faq": [
+    {
+      "question": {
+        "fr": "Que peut-on écrire sur le site d'un cabinet dentaire ?",
+        "en": "What can a dental practice's website say?"
+      },
+      "reponse": {
+        "fr": "La communication des chirurgiens-dentistes est encadrée par le code de déontologie et le code de la santé publique. L'information au public est autorisée, la publicité comparative ou promettant un résultat ne l'est pas. Nous construisons le site sur des informations factuelles — soins, équipe, accès, déroulé des consultations — et il vous revient de faire valider les contenus au regard de vos obligations ordinales.",
+        "en": "Dentists' communication is regulated by their code of ethics and by the French Public Health Code. Informing the public is allowed; advertising that compares or promises a result is not. We build the website on factual information — treatments, team, access, how appointments work — and it is up to you to have the content checked against your obligations to the Ordre (the French dental board)."
+      }
+    },
+    {
+      "question": {
+        "fr": "Faut-il un module de prise de rendez-vous en ligne ?",
+        "en": "Do I need an online booking module?"
+      },
+      "reponse": {
+        "fr": "Si vous utilisez déjà une plateforme de réservation, le site doit y renvoyer clairement depuis chaque page : c'est inclus dans le site vitrine. Développer un système de réservation propre au cabinet est en revanche une fonctionnalité sur mesure, chiffrée séparément.",
+        "en": "If you already use a booking platform, the website should link to it clearly from every page: that is included in the business website. Developing a booking system specific to your practice, on the other hand, is a custom feature, quoted separately."
+      }
+    },
+    {
+      "question": {
+        "fr": "Combien coûte un site pour un cabinet dentaire ?",
+        "en": "How much does a website for a dental practice cost?"
+      },
+      "reponse": {
+        "fr": "Le site vitrine essentiel coûte 500 € en tarif de lancement, au lieu de 600 €. C'est un paiement unique : 30 % d'acompte pour démarrer, le solde à la livraison. Les fonctions sur mesure sont chiffrées à part.",
+        "en": "The essential business website costs €500 at our launch price, instead of €600. It is a one-time payment: a 30% deposit to start, and the balance on delivery. Custom features are quoted separately."
+      }
+    },
+    {
+      "question": {
+        "fr": "Le site m'appartient-il ?",
+        "en": "Do I own the website?"
+      },
+      "reponse": {
+        "fr": "Oui. Le code est placé dans un dépôt à votre nom et les accès vous sont remis. Vous pouvez faire évoluer le site, changer de prestataire ou l'héberger ailleurs sans repartir de zéro.",
+        "en": "Yes. The code is placed in a repository in your name and the access credentials are handed over to you. You can update the website, switch providers or host it elsewhere without starting from scratch."
+      }
+    }
+  ],
+  "realisationsLiees": [
+    "iaformaplus",
+    "45beach-or-hakerem"
+  ],
+  "articlesLies": [
+    "site-internet-dentiste-ce-que-l-on-peut-publier",
+    "louer-ou-posseder-son-site-internet",
+    "checklist-seo-avant-mise-en-ligne"
+  ],
+  "aCompleter": [
+    "Confirmer le prix (500 €) et le délai (48 h) avant la mise en ligne.",
+    "Aucun cabinet dentaire livré n'est connu : ajouter une réalisation dès qu'il y en a une."
+  ]
+}

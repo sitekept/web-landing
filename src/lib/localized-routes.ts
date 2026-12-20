@@ -1,24 +1,37 @@
-import { blogPosts, type SiteLocale } from "@/content/site-content";
+import type { SiteLocale } from "@/i18n/locale";
 import { metierPages } from "@/content/metier-pages";
 import { metierPagesEn } from "@/content/metier-pages-en";
 import { publicTemplates } from "@/content/templates/registry";
+import { getArticleByKey, getArticles } from "@/lib/content/blog";
+import { getOffres } from "@/lib/content/offres";
+import { getRealisations } from "@/lib/content/realisations";
 import { SITE_URL } from "@/lib/site-url";
 import { STATIC_PATH_MAP, localizeHref, type PathMap } from "@/lib/i18n-paths";
 
 /**
- * Table complète français → anglais : pages fixes, articles, pages métier et
- * démos de templates. Chaque article et chaque page métier porte son slug
- * anglais dans le contenu ; chaque template public a une entrée `/<slug>` →
- * `/en/<slug>` (tous sont bilingues).
- *
- * Cette table sert aux liens et au sélecteur de langue, jamais au sitemap ni
- * aux hreflang du site, qui ne parcourent que leurs propres listes de pages
- * (les démos sont `noindex`, voir `src/app/sitemap.ts`).
+ * Pages du site, français → anglais : pages fixes, réalisations, offres,
+ * articles et pages métier. Construite depuis `content/` : un fichier ajouté y
+ * entre tout seul. C'est la table transmise au sélecteur de langue.
  */
-export const PATH_MAP: PathMap = {
+export const SITE_PATH_MAP: PathMap = {
   ...STATIC_PATH_MAP,
   ...Object.fromEntries(
-    blogPosts.map((post) => [`/blog/${post.slug}`, `/en/blog/${post.enSlug}`])
+    getRealisations().map(({ slug }) => [
+      `/realisations/${slug}`,
+      `/en/our-work/${slug}`,
+    ])
+  ),
+  ...Object.fromEntries(
+    getOffres().map(({ slug }) => [
+      `/offres/${slug.fr}`,
+      `/en/offers/${slug.en}`,
+    ])
+  ),
+  ...Object.fromEntries(
+    getArticles("fr").map(({ key }) => [
+      `/blog/${key}`,
+      `/en/blog/${getArticleByKey(key, "en")!.slug}`,
+    ])
   ),
   ...Object.fromEntries(
     metierPages.map((page) => [
@@ -26,6 +39,16 @@ export const PATH_MAP: PathMap = {
       `/en/${metierPagesEn[page.slug].slug}`,
     ])
   ),
+};
+
+/**
+ * Table complète : les pages du site, plus les démos de templates (toutes
+ * bilingues). Elle sert aux liens, jamais au sitemap ni aux hreflang, qui ne
+ * parcourent que leurs propres listes de pages (les démos sont `noindex`, voir
+ * `src/app/sitemap.ts`).
+ */
+export const PATH_MAP: PathMap = {
+  ...SITE_PATH_MAP,
   ...Object.fromEntries(
     publicTemplates.map((template) => [
       `/${template.slug}`,

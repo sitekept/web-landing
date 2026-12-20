@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Minus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import type { SiteLocale } from "@/content/site-content";
+import { BookCall } from "@/components/site/book-call";
+import { Faq } from "@/components/site/faq";
+import { PageHero } from "@/components/site/page-hero";
+import { Sheet } from "@/components/site/section";
+import { ROUTES } from "@/config/site";
+import { Check, Minus } from "lucide-react";
+import type { SiteLocale } from "@/i18n/locale";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { linkLocalizer } from "@/lib/localized-routes";
-import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/structured-data";
 
 /**
  * Toutes les données de cette page proviennent des conditions réelles du site
@@ -31,9 +34,7 @@ const COPY = {
     metaTitle: "Prix d'un site vitrine sans abonnement en 2026 | Sitekept",
     metaDescription:
       "Combien coûte un site vitrine\u00a0? Notre offre dès 500\u00a0€ sans abonnement : ce qui est inclus, ce qui ne l'est pas, et les modalités de paiement.",
-    breadcrumbHome: "Accueil",
     breadcrumbPage: "Tarifs",
-    eyebrow: "Tarifs",
     title: `Combien coûte un site internet professionnel${NBSP}?`,
     intro: `Un site vitrine complet à partir de 500${NBSP}€, sans abonnement imposé, livré en 48h et transféré à votre nom. Cette page détaille ce que le prix couvre, ce qu'il ne couvre pas, et comment se déroule le paiement.`,
     plansTitle: "Nos deux formules",
@@ -226,16 +227,12 @@ const COPY = {
     ],
     ctaTitle: "Un devis clair, sous 24h",
     ctaDescription: `Décrivez votre activité et votre objectif. Nous revenons vers vous avec un cadre simple${NBSP}: ce qui est faisable, à quel prix, et dans quel délai.`,
-    ctaPrimary: "Demander un devis",
-    ctaSecondary: "Voir nos réalisations",
   },
   en: {
     metaTitle: "Website cost with no subscription in 2026 | Sitekept",
     metaDescription:
       "How much does a business website cost? Our offer from €500 with no subscription: what is included, what is not, and how payment works.",
-    breadcrumbHome: "Home",
     breadcrumbPage: "Pricing",
-    eyebrow: "Pricing",
     title: "How much does a professional website cost?",
     intro:
       "A complete business website from €500, with no mandatory subscription, delivered in 48 hours and transferred to your name. This page explains what the price covers, what it does not cover, and how payment works.",
@@ -437,8 +434,6 @@ const COPY = {
     ctaTitle: "A clear quote within 24 hours",
     ctaDescription:
       "Tell us about your business and your goal. We will get back to you with a simple outline: what is feasible, at what price, and in what timeframe.",
-    ctaPrimary: "Request a quote",
-    ctaSecondary: "See our work",
   },
 };
 
@@ -459,100 +454,79 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
 
   return (
     <>
-      <BreadcrumbJsonLd
-        items={[
-          { name: copy.breadcrumbHome, path: href("/") },
-          { name: copy.breadcrumbPage, path: href("/tarifs") },
-        ]}
+      <PageHero
+        locale={locale}
+        long
+        title={copy.title}
+        lead={copy.intro}
+        crumbs={[{ name: copy.breadcrumbPage, path: ROUTES.pricing }]}
       />
-      <FaqJsonLd items={copy.faq} />
+      <Sheet className="py-12 sm:py-16">
 
-      <section className="bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] px-6 pb-16 pt-28 sm:pt-32 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-700">
-            {copy.eyebrow}
-          </p>
-          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-            {copy.title}
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-slate-600">{copy.intro}</p>
-        </div>
-      </section>
-
-      <section className="bg-white px-6 pb-20 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.plansTitle}
           </h2>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            <div className="rounded-xl border-2 border-blue-200 bg-white p-8 shadow-sm">
-              <p className="text-sm font-semibold uppercase tracking-widest text-blue-700">
+            <div className="rounded-panel bg-electric p-7 text-white sm:p-10">
+              <p className="font-bold">
                 {copy.essential.badge}
               </p>
-              <h3 className="mt-3 text-2xl font-bold text-slate-950">
+              <h3 className="mt-3 text-title-sm">
                 {copy.essential.name}
               </h3>
-              <p className="mt-2 text-slate-600">{copy.essential.description}</p>
+              <p className="mt-2">{copy.essential.description}</p>
               <p className="mt-6 flex items-baseline gap-3">
-                <span className="text-4xl font-bold text-slate-950">
+                <span className="text-hero font-extrabold tracking-tight">
                   {copy.essential.price}
                 </span>
-                <span className="text-lg text-slate-400 line-through">
+                <span className="text-lg line-through opacity-80">
                   {copy.essential.oldPrice}
                 </span>
               </p>
-              <p className="mt-1 text-sm text-slate-500">{copy.essential.note}</p>
-              <Button asChild className="mt-8 w-full bg-blue-600 hover:bg-blue-700">
-                <Link href={href("/#contact")}>
+              <p className="mt-1 text-base">{copy.essential.note}</p>
+              <Link href={href(ROUTES.book)} className="btn btn-gold mt-8 w-full">
                   {copy.essential.cta}
-                  <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
-              </Button>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-8">
-              <p className="text-sm font-semibold uppercase tracking-widest text-slate-500">
+            <div className="rounded-panel bg-ice-deep p-7 sm:p-10">
+              <p className="font-bold">
                 {copy.advanced.badge}
               </p>
-              <h3 className="mt-3 text-2xl font-bold text-slate-950">
+              <h3 className="mt-3 text-title-sm">
                 {copy.advanced.name}
               </h3>
-              <p className="mt-2 text-slate-600">{copy.advanced.description}</p>
-              <p className="mt-6 text-4xl font-bold text-slate-950">
+              <p className="mt-2 text-ink-soft">{copy.advanced.description}</p>
+              <p className="mt-6 text-hero font-extrabold tracking-tight">
                 {copy.advanced.price}
               </p>
-              <p className="mt-1 text-sm text-slate-500">{copy.advanced.note}</p>
-              <Button
-                asChild
-                variant="outline"
-                className="mt-8 w-full border-slate-300"
-              >
-                <Link href={href("/#contact")}>
+              <p className="mt-1 text-base text-ink-soft">{copy.advanced.note}</p>
+              <Link href={href(ROUTES.book)} className="btn btn-night mt-8 w-full">
                   {copy.advanced.cta}
-                  <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
-              </Button>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.includedTitle}
           </h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">
+              <h3 className="text-xl font-bold text-ink">
                 {copy.includedLabel}
               </h3>
               <ul className="mt-4 space-y-3">
                 {copy.included.map((item) => (
-                  <li key={item} className="flex gap-3 text-slate-700">
+                  <li key={item} className="flex gap-3 text-ink-soft">
                     <Check
-                      className="mt-1 h-4 w-4 shrink-0 text-blue-600"
+                      className="mt-1 h-4 w-4 shrink-0 text-electric"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -561,21 +535,21 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
               </ul>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">
+              <h3 className="text-xl font-bold text-ink">
                 {copy.notIncludedLabel}
               </h3>
               <ul className="mt-4 space-y-3">
                 {copy.notIncluded.map((item) => (
-                  <li key={item} className="flex gap-3 text-slate-600">
+                  <li key={item} className="flex gap-3 text-ink-soft">
                     <Minus
-                      className="mt-1 h-4 w-4 shrink-0 text-slate-400"
+                      className="mt-1 h-4 w-4 shrink-0 text-ink-soft"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-sm text-slate-500">
+              <p className="mt-6 text-base text-ink-soft">
                 {copy.notIncludedNote}
               </p>
             </div>
@@ -583,191 +557,155 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.factorsTitle}
           </h2>
-          <p className="mt-4 max-w-3xl text-slate-600">{copy.factorsIntro}</p>
+          <p className="mt-4 max-w-3xl text-ink-soft">{copy.factorsIntro}</p>
 
           <dl className="mt-10 space-y-6">
             {copy.factors.map((item) => (
               <div
                 key={item.factor}
-                className="border-l-2 border-blue-100 pl-5"
+                className="border-l-2 border-ice-line pl-5"
               >
-                <dt className="text-lg font-semibold text-slate-900">
+                <dt className="text-xl font-bold text-ink">
                   {item.factor}
                 </dt>
-                <dd className="mt-2 text-slate-600">{item.detail}</dd>
+                <dd className="mt-2 text-ink-soft">{item.detail}</dd>
               </div>
             ))}
           </dl>
 
-          <p className="mt-8 max-w-3xl text-slate-600">{copy.factorsOutro}</p>
+          <p className="mt-8 max-w-3xl text-ink-soft">{copy.factorsOutro}</p>
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.approachesTitle}
           </h2>
-          <p className="mt-4 max-w-3xl text-slate-600">{copy.approachesIntro}</p>
+          <p className="mt-4 max-w-3xl text-ink-soft">{copy.approachesIntro}</p>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {copy.approaches.map((item) => (
               <div
                 key={item.name}
-                className="rounded-lg border border-slate-200 bg-white p-6"
+                className="rounded-inset bg-ice-deep p-6"
               >
-                <h3 className="text-lg font-semibold text-slate-900">
+                <h3 className="text-xl font-bold text-ink">
                   {item.name}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-blue-700">
+                <p className="mt-1 text-base font-medium text-electric">
                   {item.cost}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                <p className="mt-3 text-base leading-relaxed text-ink-soft">
                   {item.reality}
                 </p>
               </div>
             ))}
           </div>
 
-          <p className="mt-8 max-w-3xl text-sm text-slate-500">
+          <p className="mt-8 max-w-3xl text-base text-ink-soft">
             {copy.approachesNote}
           </p>
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.fiveYearTitle}
           </h2>
           {copy.fiveYearParagraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-slate-600">
+            <p key={paragraph} className="mt-4 text-ink-soft">
               {paragraph}
             </p>
           ))}
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.modelsTitle}
           </h2>
-          <p className="mt-4 max-w-3xl text-slate-600">{copy.modelsIntro}</p>
+          <p className="mt-4 max-w-3xl text-ink-soft">{copy.modelsIntro}</p>
 
           <div className="mt-10 overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[640px] border-collapse text-left text-base">
               <thead>
-                <tr className="border-b border-slate-200">
-                  <th className="pb-3 pr-4 font-semibold text-slate-900">
+                <tr className="border-b border-ice-line">
+                  <th className="pb-3 pr-4 font-semibold text-ink">
                     {copy.modelsHeaders.model}
                   </th>
-                  <th className="pb-3 pr-4 font-semibold text-slate-900">
+                  <th className="pb-3 pr-4 font-semibold text-ink">
                     {copy.modelsHeaders.payment}
                   </th>
-                  <th className="pb-3 pr-4 font-semibold text-slate-900">
+                  <th className="pb-3 pr-4 font-semibold text-ink">
                     {copy.modelsHeaders.ownership}
                   </th>
-                  <th className="pb-3 font-semibold text-slate-900">
+                  <th className="pb-3 font-semibold text-ink">
                     {copy.modelsHeaders.leaving}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {copy.models.map((row) => (
-                  <tr key={row.model} className="border-b border-slate-100">
-                    <td className="py-4 pr-4 font-medium text-slate-900">
+                  <tr key={row.model} className="border-b border-ice-line">
+                    <td className="py-4 pr-4 font-medium text-ink">
                       {row.model}
                     </td>
-                    <td className="py-4 pr-4 text-slate-600">{row.payment}</td>
-                    <td className="py-4 pr-4 text-slate-600">
+                    <td className="py-4 pr-4 text-ink-soft">{row.payment}</td>
+                    <td className="py-4 pr-4 text-ink-soft">
                       {row.ownership}
                     </td>
-                    <td className="py-4 text-slate-600">{row.leaving}</td>
+                    <td className="py-4 text-ink-soft">{row.leaving}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <p className="mt-6 text-sm text-slate-500">{copy.modelsNote}</p>
+          <p className="mt-6 text-base text-ink-soft">{copy.modelsNote}</p>
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.questionsTitle}
           </h2>
-          <p className="mt-4 text-slate-600">{copy.questionsIntro}</p>
+          <p className="mt-4 text-ink-soft">{copy.questionsIntro}</p>
 
           <ol className="mt-8 space-y-4">
             {copy.questions.map((question, index) => (
               <li key={question} className="flex gap-4">
                 <span
-                  className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-700"
+                  className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-ice-deep text-base font-semibold text-electric"
                   aria-hidden="true"
                 >
                   {index + 1}
                 </span>
-                <span className="text-slate-700">{question}</span>
+                <span className="text-ink-soft">{question}</span>
               </li>
             ))}
           </ol>
 
-          <p className="mt-8 text-slate-600">{copy.questionsOutro}</p>
+          <p className="mt-8 text-ink-soft">{copy.questionsOutro}</p>
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
-            {copy.faqTitle}
-          </h2>
-          <dl className="mt-10 space-y-8">
-            {copy.faq.map((item) => (
-              <div key={item.question}>
-                <dt className="text-lg font-semibold text-slate-900">
-                  {item.question}
-                </dt>
-                <dd className="mt-2 leading-7 text-slate-600">{item.answer}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <Faq title={copy.faqTitle} items={copy.faq} />
         </div>
       </section>
 
-      <section className="bg-slate-900 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-white">
-            {copy.ctaTitle}
-          </h2>
-          <p className="mt-4 text-lg leading-8 text-slate-300">
-            {copy.ctaDescription}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700">
-              <Link href={href("/#contact")}>
-                {copy.ctaPrimary}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-slate-600 bg-transparent text-white hover:bg-slate-800"
-            >
-              <Link href={href("/realization")}>{copy.ctaSecondary}</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      </Sheet>
+      <BookCall locale={locale} title={copy.ctaTitle} text={copy.ctaDescription} />
     </>
   );
 }

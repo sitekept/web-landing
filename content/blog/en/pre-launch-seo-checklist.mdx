@@ -1,0 +1,84 @@
+---
+titre: 'SEO checklist: 20 things to check before launching a website'
+articleFr: checklist-seo-avant-mise-en-ligne
+datePublication: '2026-08-12'
+dateMiseAJour: '2026-08-12'
+auteur: Équipe Sitekept
+categorie: SEO
+extrait: 'The checks to run before launch, ranked by severity, with the command or tool you can use to verify each one.'
+seoTitre: 'Pre-launch SEO checklist: 20 points | Sitekept'
+seoDescription: '20 SEO checks to run before publishing a website: indexability, canonical tags, titles, speed, structured data. With how to verify each one.'
+introduction: 'Most SEO problems don''t come from a lack of optimization, but from a configuration error that went unnoticed at launch. A forgotten noindex, a canonical tag pointing elsewhere, a sitemap listing addresses that redirect: any one of these errors is enough to make an otherwise well-built website invisible. This list is ranked by severity, and each point explains how to check it yourself. It also works as a pre-deployment SEO check whenever you ship a major update, since a redesign or migration can reintroduce the same errors.'
+appelTitre: A website delivered with these points already in place
+appelTexte: 'Every website we deliver comes with these checks done: structure, canonical tags, sitemap, structured data and performance. What we don''t promise is a ranking position — no one controls that.'
+---
+
+## The five blocking issues — check these first
+
+If any one of these five points fails, nothing else has any effect. They account for the overwhelming majority of websites that “don't show up on Google” despite decent content.
+
+The most insidious is the first. A noindex tag left in place after a staging phase makes the website completely invisible, without any alert to flag it. Check it on launch day, then again a week later.
+
+- No leftover noindex tag. Check the source code of several pages and the X-Robots-Tag HTTP header, which does not appear in the HTML.
+- The robots.txt file doesn't block anything essential. Open yourdomain.com/robots.txt: a forgotten Disallow: / blocks the entire website.
+- Only one version of the domain responds. Test with and without www, over http and https: three of the four must redirect to the fourth with a permanent 301 or 308, never a 302 or 307.
+- Canonical tags point to the address actually served. A canonical tag that designates a URL that redirects sends Google a contradictory signal.
+- The website is served over HTTPS with a valid certificate, and no resource is loaded over HTTP.
+
+## Structure and content — six points
+
+Once the website is accessible, these checks determine how it will be understood and presented in the results. They are checked page by page, starting with the pages that matter commercially.
+
+Uniqueness is the common thread: two pages that share the same title are two pages that Google will treat as duplicates, and it will pick only one of them.
+
+- Every page has a unique title, under 60 characters, containing the term it aims to be found for.
+- Every page has a unique meta description, under 155 characters. It doesn't influence rankings, but it determines the click-through rate.
+- Only one h1 tag per page, describing the actual content rather than the brand name.
+- The heading hierarchy doesn't skip levels: no h3 directly under an h1.
+- Every image has a descriptive alt attribute, or an empty alt if it is purely decorative.
+- No essential information — prices, menu, opening hours — is locked inside an image or a PDF.
+
+## Technical setup and crawling — five points
+
+These points determine Google's ability to discover your pages and how quickly it will do so. They matter especially for a new website, which has no history to rely on.
+
+One point deserves special attention: a sitemap is only useful if it is accurate. A sitemap containing addresses that redirect or return an error is treated as unreliable, and Google eventually stops checking it.
+
+- The sitemap.xml file exists, contains only addresses that return a 200, and all of them on the canonical version of the domain.
+- The sitemap is declared in the robots.txt file and submitted in Search Console.
+- Every indexable page receives at least one link from another page on the website. A page that is in the sitemap but has no incoming links is an orphan page.
+- Internal links are genuine \<a href\> tags. A button that navigates with JavaScript is invisible to search engines.
+- Pages that don't exist return a real 404 code, not a home page disguised as an error.
+
+## Performance and structured data — four points
+
+Speed affects rankings, but above all it affects bounce rate: a visitor who waits too long leaves before seeing the page. Structured data doesn't directly improve your position, but it determines whether you get rich results in search.
+
+A useful clarification: Core Web Vitals are measured on real visitors. A new website doesn't have any yet, so it won't appear in any field report until it has had several weeks of traffic. Lab tools give an indication, not a measurement.
+
+- Images are served in a modern format, properly sized, and the one displayed first is loaded with priority.
+- Pages are cached whenever their content allows it. A no-store directive on a static page forces the server to rebuild it on every visit.
+- Structured data markup describes the organization, and articles carry a publication date and an author.
+- A social sharing image is defined, and the Open Graph tags point to absolute URLs.
+
+## The tools for checking, all free
+
+None of these checks requires a subscription to a paid tool. The following four are enough to cover the whole list, and they are the ones professionals use for most of their day-to-day work.
+
+Google Search Console is the source of truth on indexing: it alone tells you which pages are actually indexed and why the others are not. Its URL Inspection tool lets you see a page exactly as Google receives it, which no other tool can do.
+
+The page source, one right-click away in any browser, lets you check the title, description and canonical tags and the structured data. It is the simplest tool and the most underused.
+
+Google's Rich Results Test validates structured data and flags missing properties. Finally, PageSpeed Insights gives an indication of performance, bearing in mind that its lab scores are not real Core Web Vitals.
+
+One last method, very effective and often forgotten: look at your website in a private browsing window, on a phone, over a mobile connection. Many problems a visitor can see are not visible from a developer's workstation.
+
+## After launch
+
+The checklist doesn't stop at publication. Two steps determine whether you will be able to tell if the website is working, and fix it quickly if it isn't.
+
+The first is to open a Search Console account and submit the sitemap the same day. It is the only place where you will see what Google has actually indexed, and why it has left certain pages out.
+
+The second is to define what counts as a conversion — a form submission, a phone call — and to measure it from day one. Analytics tools don't apply conversions retroactively: every week without tracking is a week of data lost for good.
+
+Finally, if this is a redesign rather than a new website, check one last time that every old address redirects to its equivalent. It is the leading cause of traffic drops after a migration, and the easiest to avoid.

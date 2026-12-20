@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-  getBlogPostBySlug,
-  getLocalizedText,
-  getLocalizedValue,
-  seoGeoPageContent,
-  type SiteLocale,
-} from "@/content/site-content";
+import { BookCall } from "@/components/site/book-call";
+import { Faq } from "@/components/site/faq";
+import { PageHero } from "@/components/site/page-hero";
+import { Sheet } from "@/components/site/section";
+import { ROUTES } from "@/config/site";
+import { getLocalizedText, getLocalizedValue, type SiteLocale } from "@/i18n/locale";
+import { seoGeoPageContent } from "@/content/site-content";
+import { getArticleByKey } from "@/lib/content/blog";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { linkLocalizer } from "@/lib/localized-routes";
-import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/structured-data";
 
 /**
  * Page pilier SEO/GEO.
@@ -26,14 +24,13 @@ import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/structured-data";
 
 type LinkFn = (frenchPath: string) => string;
 
-const linkClassName = "font-medium text-blue-700 underline underline-offset-4";
+const linkClassName = "link";
 
 const COPY = {
   fr: {
     metaTitle: "SEO et GEO : rendre votre site visible | Sitekept",
     metaDescription:
       "Comment un site devient visible sur Google et dans les réponses IA : structure, contenu, vitesse. Nos sites sont optimisés dès la livraison.",
-    breadcrumbHome: "Accueil",
     breadcrumbPage: "SEO et GEO",
     seoVsGeo: [
       {
@@ -181,7 +178,6 @@ const COPY = {
     metaTitle: "SEO and GEO: making your website visible | Sitekept",
     metaDescription:
       "How a website becomes visible on Google and in AI answers: structure, content, speed. Our websites are optimized from day one.",
-    breadcrumbHome: "Home",
     breadcrumbPage: "SEO and GEO",
     seoVsGeo: [
       {
@@ -339,42 +335,30 @@ export function seoGeoMetadata(locale: SiteLocale): Metadata {
 export function SeoGeoView({ locale }: { locale: SiteLocale }) {
   const copy = COPY[locale];
   const href = linkLocalizer(locale);
-  const seoArticle = getBlogPostBySlug(
-    "pourquoi-optimisation-referencement-naturel-importante"
+  const seoArticle = getArticleByKey(
+    "pourquoi-optimisation-referencement-naturel-importante",
+    "fr"
   );
-  const visibilityArticle = getBlogPostBySlug("site-optimise-seo-geo");
+  const visibilityArticle = getArticleByKey("site-optimise-seo-geo", "fr");
 
   return (
     <>
-      <BreadcrumbJsonLd
-        items={[
-          { name: copy.breadcrumbHome, path: href("/") },
-          { name: copy.breadcrumbPage, path: href("/seo-geo") },
-        ]}
+      <PageHero
+        locale={locale}
+        long
+        title={getLocalizedText(seoGeoPageContent.title, locale)}
+        lead={getLocalizedText(seoGeoPageContent.intro, locale)}
+        crumbs={[{ name: copy.breadcrumbPage, path: ROUTES.visibility }]}
       />
-      <FaqJsonLd items={copy.faq} />
+      <Sheet className="py-12 sm:py-16">
 
-      <section className="bg-[linear-gradient(180deg,#eff6ff_0%,#ffffff_100%)] px-6 pb-14 pt-28 sm:pt-32 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-700">
-            {getLocalizedText(seoGeoPageContent.eyebrow, locale)}
-          </p>
-          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-            {getLocalizedText(seoGeoPageContent.title, locale)}
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-slate-600">
-            {getLocalizedText(seoGeoPageContent.intro, locale)}
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-white px-6 pb-20 lg:px-8">
-        <div className="mx-auto max-w-4xl space-y-10">
-          <section className="rounded-md border border-blue-100 bg-slate-50 p-8">
-            <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64 space-y-10">
+          <section className="rounded-panel bg-ice-deep p-7 sm:p-10">
+            <h2 className="text-title-sm">
               {getLocalizedText(seoGeoPageContent.importanceTitle, locale)}
             </h2>
-            <div className="mt-5 space-y-4 text-base leading-8 text-slate-700">
+            <div className="mt-5 space-y-4 text-base leading-8 text-ink-soft">
               {getLocalizedValue(seoGeoPageContent.importanceParagraphs, locale).map(
                 (paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -382,24 +366,17 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
               )}
             </div>
             {seoArticle ? (
-              <Button
-                asChild
-                variant="outline"
-                className="mt-6 border-blue-200 bg-white text-slate-900 hover:bg-blue-50"
-              >
-                <Link href={href(`/blog/${seoArticle.slug}`)}>
+              <Link href={href(`/blog/${seoArticle.slug}`)} className="btn btn-night mt-6">
                   {getLocalizedText(seoGeoPageContent.primaryCta, locale)}
-                  <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
-              </Button>
             ) : null}
           </section>
 
-          <section className="rounded-md border border-blue-100 bg-slate-50 p-8">
-            <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
+          <section className="rounded-panel bg-ice-deep p-7 sm:p-10">
+            <h2 className="text-title-sm">
               {getLocalizedText(seoGeoPageContent.optimizationTitle, locale)}
             </h2>
-            <div className="mt-5 space-y-4 text-base leading-8 text-slate-700">
+            <div className="mt-5 space-y-4 text-base leading-8 text-ink-soft">
               {getLocalizedValue(seoGeoPageContent.optimizationParagraphs, locale).map(
                 (paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -407,66 +384,59 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
               )}
             </div>
             {visibilityArticle ? (
-              <Button
-                asChild
-                variant="outline"
-                className="mt-6 border-blue-200 bg-white text-slate-900 hover:bg-blue-50"
-              >
-                <Link href={href(`/blog/${visibilityArticle.slug}`)}>
+              <Link href={href(`/blog/${visibilityArticle.slug}`)} className="btn btn-night mt-6">
                   {getLocalizedText(seoGeoPageContent.secondaryCta, locale)}
-                  <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
-              </Button>
             ) : null}
           </section>
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.differenceTitle}
           </h2>
-          <p className="mt-4 text-slate-600">{copy.differenceIntro}</p>
+          <p className="mt-4 text-ink-soft">{copy.differenceIntro}</p>
 
           <div className="mt-10 overflow-x-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[640px] border-collapse text-left text-base">
               <thead>
-                <tr className="border-b border-slate-300">
-                  <th className="pb-3 pr-4 font-semibold text-slate-900"></th>
-                  <th className="pb-3 pr-4 font-semibold text-slate-900">
+                <tr className="border-b border-ice-line">
+                  <th className="pb-3 pr-4 font-semibold text-ink"></th>
+                  <th className="pb-3 pr-4 font-semibold text-ink">
                     {copy.tableSeo}
                   </th>
-                  <th className="pb-3 font-semibold text-slate-900">
+                  <th className="pb-3 font-semibold text-ink">
                     {copy.tableGeo}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {copy.seoVsGeo.map((row) => (
-                  <tr key={row.aspect} className="border-b border-slate-200">
-                    <td className="py-4 pr-4 font-medium text-slate-900">
+                  <tr key={row.aspect} className="border-b border-ice-line">
+                    <td className="py-4 pr-4 font-medium text-ink">
                       {row.aspect}
                     </td>
-                    <td className="py-4 pr-4 text-slate-600">{row.seo}</td>
-                    <td className="py-4 text-slate-600">{row.geo}</td>
+                    <td className="py-4 pr-4 text-ink-soft">{row.seo}</td>
+                    <td className="py-4 text-ink-soft">{row.geo}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <p className="mt-8 text-slate-600">{copy.differenceOutro}</p>
+          <p className="mt-8 text-ink-soft">{copy.differenceOutro}</p>
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.howTitle}
           </h2>
           {copy.howParagraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-slate-600">
+            <p key={paragraph} className="mt-4 text-ink-soft">
               {paragraph}
             </p>
           ))}
@@ -474,81 +444,71 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
             {copy.conditions.map((condition) => (
               <li
                 key={condition.title}
-                className="border-l-2 border-blue-100 pl-5"
+                className="border-l-2 border-ice-line pl-5"
               >
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-ink">
                   {condition.title}
                 </span>{" "}
-                <span className="text-slate-700">{condition.detail}</span>
+                <span className="text-ink-soft">{condition.detail}</span>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.rulesTitle}
           </h2>
-          <p className="mt-4 text-slate-600">{copy.rulesIntro}</p>
+          <p className="mt-4 text-ink-soft">{copy.rulesIntro}</p>
           <dl className="mt-10 space-y-8">
             {copy.citable.map((item) => (
               <div key={item.title}>
-                <dt className="text-lg font-semibold text-slate-900">
+                <dt className="text-xl font-bold text-ink">
                   {item.title}
                 </dt>
-                <dd className="mt-2 text-slate-600">{item.detail}</dd>
+                <dd className="mt-2 text-ink-soft">{item.detail}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.unchangedTitle}
           </h2>
           {copy.unchangedParagraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-slate-600">
+            <p key={paragraph} className="mt-4 text-ink-soft">
               {paragraph}
             </p>
           ))}
         </div>
       </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <h2 className="max-w-[24ch] text-title">
             {copy.deliveryTitle}
           </h2>
           {copy.deliveryParagraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-slate-600">
+            <p key={paragraph} className="mt-4 text-ink-soft">
               {paragraph}
             </p>
           ))}
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-8">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-950">
-            {copy.faqTitle}
-          </h2>
-          <dl className="mt-10 space-y-8">
-            {copy.faq.map((item) => (
-              <div key={item.question}>
-                <dt className="text-lg font-semibold text-slate-900">
-                  {item.question}
-                </dt>
-                <dd className="mt-2 text-slate-600">{item.answer}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-10 text-slate-600">{copy.closing(href)}</p>
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-7xl lg:pr-64">
+          <Faq title={copy.faqTitle} items={copy.faq} />
+          <p className="mt-12 text-ink-soft">{copy.closing(href)}</p>
         </div>
       </section>
+      </Sheet>
+      <BookCall locale={locale} />
     </>
   );
 }

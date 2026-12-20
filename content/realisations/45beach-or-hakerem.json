@@ -1,0 +1,163 @@
+{
+  "titre": {
+    "fr": "45Beach et Or HaKerem",
+    "en": "45Beach and Or HaKerem"
+  },
+  "client": "45Beach / Or HaKerem",
+  "type": {
+    "fr": "Sites, CRM et back-office",
+    "en": "Websites, CRM and back office"
+  },
+  "statut": "Livré",
+  "ordre": 1,
+  "aLaUne": true,
+  "publie": true,
+  "resume": {
+    "fr": "Deux marques d'hébergement à Tel Aviv, deux sites, et un seul outil derrière pour suivre les demandes, les devis, le calendrier et les messages.",
+    "en": "Two hospitality brands in Tel Aviv, two websites, and a single tool behind them to track requests, quotes, the calendar and messages."
+  },
+  "contexte": {
+    "fr": "45Beach loue des appartements au 45 rue HaYarkon, à Tel Aviv, et accueille des événements sur sa terrasse. Or HaKerem reçoit rue Hakovshim, dans le quartier de Kerem HaTeimanim. Les deux marques ont chacune leur site, en français, en anglais et en hébreu, et sont gérées depuis le même back-office.",
+    "en": "45Beach rents apartments at 45 HaYarkon Street in Tel Aviv and hosts events on its terrace. Or HaKerem welcomes guests on Hakovshim Street, in the Kerem HaTeimanim neighborhood. Each brand has its own website, in French, English and Hebrew, and both are run from the same back office."
+  },
+  "construit": [
+    {
+      "titre": {
+        "fr": "Deux sites trilingues",
+        "en": "Two trilingual websites"
+      },
+      "texte": {
+        "fr": "Un site par marque, en français, en anglais et en hébreu, avec la lecture de droite à gauche.",
+        "en": "One website per brand, in French, English and Hebrew, with right-to-left reading."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Un CRM fait maison",
+        "en": "An in-house CRM"
+      },
+      "texte": {
+        "fr": "Les demandes des deux marques arrivent au même endroit et se suivent jusqu'au devis.",
+        "en": "Requests from both brands arrive in one place and are followed through to the quote."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Devis et calendrier",
+        "en": "Quotes and calendar"
+      },
+      "texte": {
+        "fr": "Les devis se préparent et se suivent dans l'outil, et le calendrier montre ce qui est pris et ce qui reste libre.",
+        "en": "Quotes are prepared and tracked in the tool, and the calendar shows what is booked and what is still free."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Une boîte de réception unifiée",
+        "en": "A unified inbox"
+      },
+      "texte": {
+        "fr": "Les conversations avec les clients se lisent et se traitent dans le back-office.",
+        "en": "Conversations with customers are read and handled in the back office."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Une visite 3D au scroll",
+        "en": "A scroll-driven 3D tour"
+      },
+      "texte": {
+        "fr": "Un logement se visite en 3D en faisant défiler la page.",
+        "en": "One of the properties can be toured in 3D by scrolling the page."
+      }
+    }
+  ],
+  "chiffres": [
+    {
+      "valeur": "2",
+      "libelle": {
+        "fr": "marques gérées dans le même outil",
+        "en": "brands managed in the same tool"
+      }
+    },
+    {
+      "valeur": "3",
+      "libelle": {
+        "fr": "langues par site",
+        "en": "languages per website"
+      }
+    },
+    {
+      "valeur": "10",
+      "libelle": {
+        "fr": "appartements présentés sur le site 45Beach",
+        "en": "apartments featured on the 45Beach website"
+      }
+    }
+  ],
+  "captures": [
+    {
+      "src": "/realisations/45beach-accueil.webp",
+      "largeur": 1800,
+      "hauteur": 1125,
+      "cadre": "ordinateur",
+      "alt": {
+        "fr": "Page d'accueil du site 45Beach",
+        "en": "45Beach website home page"
+      }
+    },
+    {
+      "src": "/realisations/45beach-appartements.webp",
+      "largeur": 1800,
+      "hauteur": 1125,
+      "cadre": "ordinateur",
+      "alt": {
+        "fr": "Page des appartements du site 45Beach",
+        "en": "Apartments page of the 45Beach website"
+      }
+    },
+    {
+      "src": "/realisations/or-hakerem-accueil.webp",
+      "largeur": 1800,
+      "hauteur": 1125,
+      "cadre": "ordinateur",
+      "alt": {
+        "fr": "Page d'accueil du site Or HaKerem",
+        "en": "Or HaKerem website home page"
+      }
+    },
+    {
+      "src": "/realisations/45beach-mobile.webp",
+      "largeur": 780,
+      "hauteur": 1688,
+      "cadre": "mobile",
+      "alt": {
+        "fr": "Le site 45Beach sur téléphone",
+        "en": "The 45Beach website on a phone"
+      }
+    }
+  ],
+  "liens": [
+    {
+      "url": "https://www.45beach.com",
+      "label": {
+        "fr": "Voir le site 45Beach",
+        "en": "Visit the 45Beach website"
+      }
+    },
+    {
+      "url": "https://www.orhakerem.com",
+      "label": {
+        "fr": "Voir le site Or HaKerem",
+        "en": "Visit the Or HaKerem website"
+      }
+    }
+  ],
+  "video": null,
+  "aCompleter": [
+    "Captures du CRM avec des données fictives (les écrans réels montrent des clients).",
+    "Lien, capture ou vidéo de la visite 3D au scroll.",
+    "Chiffres d'usage du CRM (demandes traitées, temps gagné), s'ils existent.",
+    "Accord écrit du client pour être cité."
+  ]
+}

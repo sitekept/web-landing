@@ -1,0 +1,42 @@
+{
+  "titre": {
+    "fr": "BismuthCPA",
+    "en": "BismuthCPA"
+  },
+  "client": "BismuthCPA",
+  "type": {
+    "fr": "Site internet",
+    "en": "Website"
+  },
+  "statut": "Livré",
+  "ordre": 14,
+  "aLaUne": false,
+  "publie": false,
+  "resume": {
+    "fr": "Site vitrine pour cabinet comptable, présentant les services de tenue de livres, conseils financiers et préparation fiscale destinés aux petites entreprises et gestionnaires immobiliers.",
+    "en": "Business website for an accounting firm, presenting bookkeeping, financial advisory and tax preparation services for small businesses and property managers."
+  },
+  "contexte": {
+    "fr": "Site vitrine pour cabinet comptable, présentant les services de tenue de livres, conseils financiers et préparation fiscale destinés aux petites entreprises et gestionnaires immobiliers.",
+    "en": "Business website for an accounting firm, presenting bookkeeping, financial advisory and tax preparation services for small businesses and property managers."
+  },
+  "construit": [],
+  "chiffres": [],
+  "captures": [],
+  "liens": [
+    {
+      "url": "https://www.bismuthcpa.com",
+      "label": {
+        "fr": "Voir BismuthCPA",
+        "en": "Visit BismuthCPA"
+      }
+    }
+  ],
+  "video": null,
+  "aCompleter": [
+    "Fiche non publiée : passer « publie » à true pour l'afficher.",
+    "Section « construit » à écrire.",
+    "Capture à refaire : celle de l'ancien site était cassée.",
+    "Texte repris de l'ancien site, à relire."
+  ]
+}

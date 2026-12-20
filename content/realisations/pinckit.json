@@ -1,0 +1,52 @@
+{
+  "titre": {
+    "fr": "PinckIt",
+    "en": "PinckIt"
+  },
+  "client": "PinckIt",
+  "type": {
+    "fr": "Application",
+    "en": "App"
+  },
+  "statut": "Livré",
+  "ordre": 11,
+  "aLaUne": false,
+  "publie": false,
+  "resume": {
+    "fr": "Une application pour explorer les vidéos food autour de soi.",
+    "en": "An app for exploring food videos near you."
+  },
+  "contexte": {
+    "fr": "Une application pour explorer les vidéos food autour de soi.",
+    "en": "An app for exploring food videos near you."
+  },
+  "construit": [],
+  "chiffres": [],
+  "captures": [
+    {
+      "src": "/realisations/pinckit-accueil.webp",
+      "largeur": 1809,
+      "hauteur": 941,
+      "cadre": "ordinateur",
+      "alt": {
+        "fr": "Page d'accueil de PinckIt",
+        "en": "PinckIt home page"
+      }
+    }
+  ],
+  "liens": [
+    {
+      "url": "https://pinckit.com",
+      "label": {
+        "fr": "Voir PinckIt",
+        "en": "Visit PinckIt"
+      }
+    }
+  ],
+  "video": null,
+  "aCompleter": [
+    "Fiche non publiée : passer « publie » à true pour l'afficher.",
+    "Section « construit » à écrire.",
+    "L'ancien texte (gestion de projets d'équipe) ne correspondait pas à la capture : résumé à valider."
+  ]
+}

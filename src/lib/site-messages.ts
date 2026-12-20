@@ -1,6 +1,6 @@
 import enMessages from "../../messages/en.json";
 import frMessages from "../../messages/fr.json";
-import type { SiteLocale } from "@/content/site-content";
+import type { SiteLocale } from "@/i18n/locale";
 
 type MessageValue =
   | string

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "../styles/site-tokens.css";
+@import "../styles/site.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -110,44 +112,6 @@
       transform: translateX(
         calc((-100% - var(--tpl-marquee-gap, 1rem)) * var(--tpl-marquee-dir, 1))
       );
-    }
-  }
-}
-
-/*
- * Galerie du hero de l'accueil (`src/app/_components/hero-gallery.tsx`) :
- * chaque piste contient sa liste deux fois et translate de -50 %, d'où une
- * boucle sans saut. Les deux colonnes desktop vont en sens opposés.
- */
-@theme inline {
-  --animate-hero-up: hero-up 45s linear infinite;
-  --animate-hero-down: hero-down 55s linear infinite;
-  --animate-hero-x: hero-x 50s linear infinite;
-
-  @keyframes hero-up {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(-50%);
-    }
-  }
-
-  @keyframes hero-down {
-    from {
-      transform: translateY(-50%);
-    }
-    to {
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes hero-x {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
     }
   }
 }

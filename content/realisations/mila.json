@@ -1,0 +1,117 @@
+{
+  "titre": {
+    "fr": "Mila",
+    "en": "Mila"
+  },
+  "client": "Projet Sitekept",
+  "type": {
+    "fr": "Application web",
+    "en": "Web app"
+  },
+  "statut": "Livré",
+  "ordre": 4,
+  "aLaUne": true,
+  "publie": true,
+  "resume": {
+    "fr": "Une application pour apprendre du vocabulaire et préparer les examens AMIRNET et YAEL. Elle existe, elle tourne, et on ne la vend pas.",
+    "en": "An app for learning vocabulary and preparing for the AMIRNET and YAEL exams. It exists, it runs, and we are not selling it."
+  },
+  "contexte": {
+    "fr": "AMIRNET et YAEL sont deux examens de langue demandés par les universités israéliennes. Mila sert à s'y préparer, depuis un téléphone ou un ordinateur.",
+    "en": "AMIRNET and YAEL are two language exams required by Israeli universities. Mila helps people prepare for them, on a phone or a computer."
+  },
+  "construit": [
+    {
+      "titre": {
+        "fr": "Cartes mémo et répétition espacée",
+        "en": "Flashcards and spaced repetition"
+      },
+      "texte": {
+        "fr": "L'application fait revenir chaque mot au bon moment, avant qu'il soit oublié.",
+        "en": "The app brings each word back at the right time, before it is forgotten."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Quiz écrit et choix multiple",
+        "en": "Written quiz and multiple choice"
+      },
+      "texte": {
+        "fr": "Deux façons de vérifier qu'un mot est vraiment su.",
+        "en": "Two ways to check that a word is really known."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Examens blancs",
+        "en": "Mock exams"
+      },
+      "texte": {
+        "fr": "Des examens blancs AMIRNET et YAEL au format officiel.",
+        "en": "AMIRNET and YAEL mock exams in the official format."
+      }
+    },
+    {
+      "titre": {
+        "fr": "Listes personnalisées",
+        "en": "Custom lists"
+      },
+      "texte": {
+        "fr": "Chacun crée ses propres listes de mots.",
+        "en": "Everyone can create their own word lists."
+      }
+    }
+  ],
+  "chiffres": [
+    {
+      "valeur": "≈ 100",
+      "libelle": {
+        "fr": "utilisateurs",
+        "en": "users"
+      }
+    }
+  ],
+  "captures": [
+    {
+      "src": "/realisations/mila-accueil.webp",
+      "largeur": 1800,
+      "hauteur": 1125,
+      "cadre": "ordinateur",
+      "alt": {
+        "fr": "Écran d'accueil de l'application Mila",
+        "en": "Home screen of the Mila app"
+      }
+    },
+    {
+      "src": "/realisations/mila-bibliotheque.webp",
+      "largeur": 1800,
+      "hauteur": 1125,
+      "cadre": "ordinateur",
+      "alt": {
+        "fr": "Bibliothèque de mots dans Mila",
+        "en": "Word library in Mila"
+      }
+    },
+    {
+      "src": "/realisations/mila-mobile.webp",
+      "largeur": 780,
+      "hauteur": 1688,
+      "cadre": "mobile",
+      "alt": {
+        "fr": "Mila sur téléphone",
+        "en": "Mila on a phone"
+      }
+    }
+  ],
+  "liens": [
+    {
+      "url": "https://aj-words.vercel.app",
+      "label": {
+        "fr": "Ouvrir Mila",
+        "en": "Open Mila"
+      }
+    }
+  ],
+  "video": null,
+  "aCompleter": []
+}

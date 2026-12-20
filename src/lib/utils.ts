@@ -22,9 +22,16 @@ const twMerge = extendTailwindMerge({
         "tpl-xl",
         "tpl-2xl",
         "tpl-3xl",
+        // Site commercial (`src/styles/site-tokens.css`).
+        "body",
+        "lead",
+        "title-sm",
+        "title",
+        "hero",
+        "giant",
       ],
       // `rounded-tpl`, `rounded-tpl-pill`.
-      radius: ["tpl", "tpl-pill"],
+      radius: ["tpl", "tpl-pill", "panel", "inset"],
       // `shadow-tpl-sm`, `shadow-tpl-lg`.
       shadow: ["tpl-sm", "tpl-lg"],
       // `leading-tpl-display`, `leading-tpl-body`.
@@ -34,7 +41,7 @@ const twMerge = extendTailwindMerge({
       // `max-w-tpl-measure`.
       container: ["tpl-measure"],
       // `py-tpl-section` et autres espacements.
-      spacing: ["tpl-section"],
+      spacing: ["tpl-section", "section"],
     },
   },
 });

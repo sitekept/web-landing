@@ -1,4 +1,4 @@
-import type { SiteLocale } from "@/content/site-content";
+import type { SiteLocale } from "@/i18n/locale";
 import { STATIC_PATH_MAP, localizeHref } from "@/lib/i18n-paths";
 import { SITE_URL } from "@/lib/site-url";
 
@@ -9,16 +9,16 @@ const fr = {
   eager:
     "Nous sommes impatients d'échanger avec vous sur votre projet. Avant de vous appeler, voici les questions que nous allons vous poser :",
   questions: [
-    "Quel est l'objectif n°1 de votre site : être trouvé sur Google, recevoir des demandes de devis, prendre des réservations, vendre en ligne ?",
-    "Avez-vous déjà un nom de domaine, un logo, des photos ou un site actuel à remplacer ?",
-    "Quels sont 2 ou 3 sites que vous aimez (concurrents ou non), et qu'est-ce qui vous plaît chez eux ?",
-    "Pour quand souhaitez-vous être en ligne, et quel budget avez-vous en tête ?",
+    "Qu'est-ce qui vous fait perdre le plus de temps aujourd'hui, ou vous fait rater des clients ?",
+    "Avec quels outils travaillez-vous : site, tableurs, agenda, messagerie, CRM ?",
+    "Quels sont 2 ou 3 outils ou sites que vous aimez, et qu'est-ce qui vous plaît chez eux ?",
+    "Pour quand en avez-vous besoin, et quel budget avez-vous en tête ?",
   ],
   prepare:
     "Y réfléchir quelques minutes nous permettra d'aller droit au but et de vous proposer un prix clair dès notre premier échange.",
   answersBefore: "Vous avez déjà les réponses ? Envoyez-les à",
   answersAfter: ", nous gagnerons du temps.",
-  meanwhile: "En attendant, découvrez les sites que nous avons livrés :",
+  meanwhile: "En attendant, découvrez ce que nous avons construit :",
   cta: "Voir nos réalisations",
   noReply:
     "Cet email est envoyé automatiquement, merci de ne pas y répondre directement.",
@@ -34,16 +34,16 @@ const en: typeof fr = {
   eager:
     "We look forward to talking with you about your project. Before we call, here are the questions we'll ask:",
   questions: [
-    "What is the number one goal of your website: being found on Google, receiving quote requests, taking bookings, or selling online?",
-    "Do you already have a domain name, a logo, photos, or an existing website to replace?",
-    "Which 2 or 3 websites do you like (competitors or not), and what do you like about them?",
-    "When would you like to be online, and what budget do you have in mind?",
+    "What wastes the most of your time today, or makes you miss customers?",
+    "Which tools do you work with: website, spreadsheets, calendar, messaging, CRM?",
+    "Which 2 or 3 tools or websites do you like, and what do you like about them?",
+    "When do you need it, and what budget do you have in mind?",
   ],
   prepare:
     "Taking a few minutes to think them over will let us get straight to the point and give you a clear price on our very first call.",
   answersBefore: "Already have the answers? Send them to",
   answersAfter: ", and we'll save time.",
-  meanwhile: "In the meantime, take a look at the websites we've delivered:",
+  meanwhile: "In the meantime, take a look at what we've built:",
   cta: "See our work",
   noReply:
     "This email was sent automatically. Please do not reply to it directly.",
@@ -67,7 +67,7 @@ export function buildConfirmationEmail(
 ) {
   const t = COPY[locale];
   const realizationUrl = `${SITE_URL}${localizeHref(
-    "/realization",
+    "/realisations",
     locale,
     STATIC_PATH_MAP
   )}`;

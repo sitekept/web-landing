@@ -1,27 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import {
-  blogPageCopy,
-  blogPosts,
-  getLocalizedText,
-  type SiteLocale,
-} from "@/content/site-content";
-import { buildPageMetadata } from "@/lib/page-metadata";
+import { BookCall } from "@/components/site/book-call";
+import { PageHero } from "@/components/site/page-hero";
+import { Sheet } from "@/components/site/section";
+import { ROUTES } from "@/config/site";
+import type { SiteLocale } from "@/i18n/locale";
+import { getArticles } from "@/lib/content/blog";
+import { formatDate } from "@/lib/format-date";
 import { linkLocalizer } from "@/lib/localized-routes";
+import { buildPageMetadata } from "@/lib/page-metadata";
+import { getMessage } from "@/lib/site-messages";
 
 export function blogIndexMetadata(locale: SiteLocale): Metadata {
   return buildPageMetadata({
-    title:
-      locale === "fr"
-        ? "Blog Sitekept | Guides création de site et SEO"
-        : "Sitekept blog | Guides to building a website and SEO",
-    description:
-      locale === "fr"
-        ? "Nos guides pour créer, posséder et référencer votre site web : prix, propriété du code, SEO et visibilité dans les réponses IA."
-        : "Our guides to building, owning and ranking your website: pricing, code ownership, SEO and visibility in AI answers.",
-    path: "/blog",
+    title: getMessage(locale, "blog.metaTitle"),
+    description: getMessage(locale, "blog.metaDescription"),
+    path: ROUTES.blog,
     locale,
   });
 }
@@ -31,50 +25,45 @@ export function BlogIndexView({ locale }: { locale: SiteLocale }) {
 
   return (
     <>
-      <section className="bg-[linear-gradient(180deg,#eef2ff_0%,#ffffff_100%)] px-6 pb-16 pt-28 sm:pt-32 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-blue-700">
-            {getLocalizedText(blogPageCopy.eyebrow, locale)}
-          </p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
-            {getLocalizedText(blogPageCopy.title, locale)}
-          </h1>
-          <p className="mt-5 text-lg leading-8 text-slate-600">
-            {getLocalizedText(blogPageCopy.description, locale)}
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-white px-6 pb-20 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
-          {blogPosts.map((post) => (
-            <article
-              key={post.slug}
-              className="rounded-md border border-blue-100 bg-slate-50 p-8 shadow-sm"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-blue-700">
-                {getLocalizedText(post.category, locale)}
-              </p>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-slate-950">
-                {getLocalizedText(post.title, locale)}
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-slate-600">
-                {getLocalizedText(post.excerpt, locale)}
-              </p>
-              <Button
-                asChild
-                variant="outline"
-                className="mt-6 border-blue-200 bg-white text-slate-900 hover:bg-blue-50"
+      <PageHero
+        locale={locale}
+        title={getMessage(locale, "blog.title")}
+        lead={getMessage(locale, "blog.lead")}
+        crumbs={[{ name: getMessage(locale, "navigation.blog"), path: ROUTES.blog }]}
+      />
+      <Sheet id="articles">
+        <div className="mx-auto max-w-(--container-sheet) px-5 py-section sm:px-8">
+          <h2 className="sr-only">{getMessage(locale, "blog.listTitle")}</h2>
+          <ul>
+            {getArticles(locale).map((article) => (
+              <li
+                key={article.slug}
+                className="group relative grid gap-x-12 gap-y-3 border-t-2 border-ice-line py-9 last:border-b-2 lg:grid-cols-[13rem_minmax(0,1fr)] lg:py-11"
               >
-                <Link href={href(`/blog/${post.slug}`)}>
-                  {locale === "fr" ? "Lire la page" : "Read the article"}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </article>
-          ))}
+                <p className="text-ink-soft">
+                  <span className="font-bold text-ink">{article.categorie}</span>
+                  <br />
+                  <time dateTime={article.datePublication}>
+                    {formatDate(article.datePublication, locale)}
+                  </time>
+                </p>
+                <div>
+                  <h3 className="max-w-[26ch] text-title-sm transition-colors group-hover:text-electric sm:text-[2.25rem]">
+                    <Link
+                      href={href(`${ROUTES.blog}/${article.key}`)}
+                      className="after:absolute after:inset-0"
+                    >
+                      {article.titre}
+                    </Link>
+                  </h3>
+                  <p className="mt-4 max-w-[62ch] text-ink-soft">{article.extrait}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      </Sheet>
+      <BookCall locale={locale} />
     </>
   );
 }

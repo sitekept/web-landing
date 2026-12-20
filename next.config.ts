@@ -1,12 +1,16 @@
 import type { NextConfig } from "next";
 // Import relatif : Next ne résout pas l'alias `@/` dans `next.config.ts`.
 import { demoNoindexHeaders } from "./src/lib/public-template-routes";
+import { legacyRedirects } from "./src/lib/redirects";
 
 const nextConfig: NextConfig = {
+  // Articles, offres et réalisations sont lus dans `content/` : le dossier doit
+  // suivre le serveur sur Vercel, où l'action du formulaire charge les pages.
+  outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   images: {
     // AVIF puis WebP : sans cette ligne, next/image ne sert que du WebP.
     // L'AVIF pèse environ 20 à 30 % de moins à qualité équivalente, ce qui
-    // compte sur /templates et /realization, qui affichent 9 à 13 captures.
+    // compte sur /templates et /realisations, qui affichent 9 à 13 captures.
     formats: ["image/avif", "image/webp"],
     // Valeurs par défaut de Next (16 à 384) plus 192, 320, 448 et 512. 512 : entre 384 et
     // le premier `deviceSizes` (640) next/image n'avait aucune variante, et une
@@ -29,6 +33,9 @@ const nextConfig: NextConfig = {
   // middleware, qui coûtait un bundle Edge sur chaque requête du site.
   async headers() {
     return demoNoindexHeaders();
+  },
+  async redirects() {
+    return legacyRedirects();
   },
 };
 

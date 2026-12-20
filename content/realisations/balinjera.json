@@ -1,0 +1,52 @@
+{
+  "titre": {
+    "fr": "Balinjera",
+    "en": "Balinjera"
+  },
+  "client": "Balinjera",
+  "type": {
+    "fr": "Site internet",
+    "en": "Website"
+  },
+  "statut": "Livré",
+  "ordre": 10,
+  "aLaUne": false,
+  "publie": false,
+  "resume": {
+    "fr": "Site vitrine bilingue pour restaurant éthiopien casher à Tel Aviv, avec identité visuelle marquée, navigation RTL/LTR et pages dédiées aux événements et au blog.",
+    "en": "Bilingual business website for a kosher Ethiopian restaurant in Tel Aviv, with a distinctive visual identity, RTL/LTR navigation and dedicated pages for events and the blog."
+  },
+  "contexte": {
+    "fr": "Site vitrine bilingue pour restaurant éthiopien casher à Tel Aviv, avec identité visuelle marquée, navigation RTL/LTR et pages dédiées aux événements et au blog.",
+    "en": "Bilingual business website for a kosher Ethiopian restaurant in Tel Aviv, with a distinctive visual identity, RTL/LTR navigation and dedicated pages for events and the blog."
+  },
+  "construit": [],
+  "chiffres": [],
+  "captures": [
+    {
+      "src": "/realisations/balinjera-accueil.webp",
+      "largeur": 1840,
+      "hauteur": 945,
+      "cadre": "ordinateur",
+      "alt": {
+        "fr": "Page d'accueil de Balinjera",
+        "en": "Balinjera home page"
+      }
+    }
+  ],
+  "liens": [
+    {
+      "url": "https://www.balinjera.com",
+      "label": {
+        "fr": "Voir Balinjera",
+        "en": "Visit Balinjera"
+      }
+    }
+  ],
+  "video": null,
+  "aCompleter": [
+    "Fiche non publiée : passer « publie » à true pour l'afficher.",
+    "Section « construit » à écrire.",
+    "Texte repris de l'ancien site, à relire."
+  ]
+}

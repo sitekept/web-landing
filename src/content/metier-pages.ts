@@ -18,7 +18,7 @@
  */
 
 import { metierPagesEn } from "@/content/metier-pages-en";
-import type { SiteLocale } from "@/content/site-content";
+import type { SiteLocale } from "@/i18n/locale";
 import type { PublicTemplateSlug } from "@/content/templates/registry";
 
 export interface MetierFaq {
@@ -114,70 +114,6 @@ export const metierPages: MetierPage[] = [
         question: "Faut-il afficher ses tarifs sur un site de plomberie ?",
         answer:
           "Rarement au détail, car chaque chantier diffère. En revanche, afficher un tarif de déplacement, une fourchette pour les interventions courantes ou la gratuité du devis rassure et filtre les demandes hors budget avant l'appel.",
-      },
-    ],
-  },
-  {
-    slug: "site-internet-dentiste",
-    metier: "dentiste",
-    label: "un cabinet dentaire",
-    demoSlug: "dentiste",
-    demoName: "Démo cabinet dentaire",
-    seoTitle: "Site internet pour dentiste et cabinet dentaire | Sitekept",
-    seoDescription:
-      "Créer le site d'un cabinet dentaire : rassurer avant la première visite, structurer les soins, faciliter la prise de rendez-vous. Site livré en 48h dès 500\u00a0€.",
-    h1: "Site internet pour cabinet dentaire",
-    intro:
-      "Le site d'un cabinet dentaire ne vend pas : il rassure. Une partie de vos futurs patients arrive avec une appréhension réelle, parfois ancienne. Ce qu'ils cherchent en ligne avant de décrocher leur téléphone, c'est de savoir à quoi ressemble le cabinet, qui les recevra, et comment se passe une première visite.",
-    searchIntent: [
-      "Une douleur : le visiteur cherche un rendez-vous rapide et regarde d'abord vos disponibilités et votre adresse.",
-      "Un changement de praticien : déménagement, départ à la retraite du précédent. Il compare les cabinets sur l'accueil, l'équipe et les horaires.",
-      "Un soin esthétique ou un implant : parcours long, montant élevé. Il lit, compare, revient plusieurs fois avant de prendre contact.",
-    ],
-    siteMustDo: [
-      {
-        title: "Une entrée de prise de rendez-vous sur chaque page",
-        detail:
-          "Que ce soit un numéro, un formulaire ou un lien vers votre plateforme de réservation, il ne doit jamais falloir revenir à l'accueil pour le trouver.",
-      },
-      {
-        title: "Les soins expliqués, hiérarchisés par besoin",
-        detail:
-          "Un patient ne cherche pas « endodontie », il cherche « rage de dents ». Nommez les soins dans ses mots, puis expliquez le terme technique. Les soins qui demandent le plus d'explications, comme les implants ou l'orthodontie, méritent chacun leur propre page de service : le patient qui cherche ce soin a plus de chances d'arriver directement sur la page qui lui répond.",
-      },
-      {
-        title: "La page « première visite »",
-        detail:
-          "Durée, déroulé, ce qu'il faut apporter, comment se passe le règlement. C'est la page qui lève le plus d'anxiété, et presque aucun cabinet ne la propose.",
-      },
-      {
-        title: "L'équipe, avec des visages",
-        detail:
-          "Savoir qui vous recevra change le rapport à la consultation. Des photos réelles, pas des portraits de banque d'images.",
-      },
-      {
-        title: "L'accès et le stationnement",
-        detail:
-          "Étage, ascenseur, accessibilité, transports, où se garer. Des informations triviales pour vous, décisives pour un patient qui vient pour la première fois ou avec une mobilité réduite.",
-      },
-    ],
-    toPrepare: [
-      "La liste des soins proposés, et ceux que vous ne faites pas",
-      "Les photos du cabinet et de l'équipe",
-      "Vos horaires et votre mode de prise de rendez-vous",
-      "Les informations pratiques d'accès et de stationnement",
-    ],
-    faq: [
-      {
-        question:
-          "Que peut-on écrire sur le site d'un cabinet dentaire ?",
-        answer:
-          "La communication des chirurgiens-dentistes est encadrée par le code de déontologie et le code de la santé publique. L'information au public est autorisée, la publicité comparative ou promettant un résultat ne l'est pas. Nous construisons le site sur des informations factuelles — soins, équipe, accès, déroulé des consultations — et il vous revient de faire valider les contenus au regard de vos obligations ordinales.",
-      },
-      {
-        question: "Faut-il un module de prise de rendez-vous en ligne ?",
-        answer:
-          "Si vous utilisez déjà une plateforme de réservation, le site doit y renvoyer clairement depuis chaque page : c'est inclus dans le site vitrine. Développer un système de réservation propre au cabinet est en revanche une fonctionnalité sur mesure, chiffrée séparément.",
       },
     ],
   },

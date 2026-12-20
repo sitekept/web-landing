@@ -1,0 +1,255 @@
+/*
+ * Styles du site commercial qui ne s'écrivent pas en utilitaires : mouvements
+ * et texte long. Tout est borné par `.site`, la coquille des pages
+ * commerciales : les démos de templates ne sont pas touchées.
+ */
+@layer components {
+  .site {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: white;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .site :is(h1, h2, h3) {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .site p {
+    text-wrap: pretty;
+  }
+
+  .site :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  .sheet :focus-visible {
+    outline-color: var(--color-electric);
+  }
+
+  /* Boutons : ils s'écrasent un peu quand on appuie, puis reprennent leur forme. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 3.25rem;
+    padding: 0.7em 1.5em;
+    border-radius: 999px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      transform 320ms var(--ease-bounce),
+      background-color 160ms linear;
+  }
+
+  .btn-lg {
+    min-height: 4.25rem;
+    padding-inline: 2em;
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  }
+
+  .btn-gold {
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  .btn-night {
+    background-color: var(--color-night);
+    color: white;
+  }
+
+  .btn-quiet {
+    background-color: var(--color-night-line);
+    color: white;
+  }
+
+  .btn-ice {
+    background-color: var(--color-ice-deep);
+    color: var(--color-ink);
+  }
+
+  .btn:active {
+    transform: scale(1.04, 0.92);
+    transition-duration: 80ms;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      transform: scale(1.03);
+    }
+
+    .btn:hover:active {
+      transform: scale(1.04, 0.92);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--color-gold-deep);
+    }
+
+    .btn-night:hover,
+    .btn-quiet:hover {
+      background-color: var(--color-electric);
+    }
+
+    .btn-ice:hover {
+      background-color: var(--color-ice-line);
+    }
+  }
+
+  /* Lien dans un texte. */
+  .link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .sheet .link {
+    color: var(--color-electric);
+  }
+
+  /* Corps d'article (MDX). */
+  .prose-article {
+    max-width: 42rem;
+  }
+
+  .prose-article > * + * {
+    margin-top: 1.25em;
+  }
+
+  .prose-article h2 {
+    margin-top: 2.2em;
+    font-size: var(--text-title-sm);
+    line-height: 1.12;
+    scroll-margin-top: 6rem;
+  }
+
+  .prose-article h3 {
+    margin-top: 1.8em;
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+
+  .prose-article > h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose-article h2 + *,
+  .prose-article h3 + * {
+    margin-top: 0.8em;
+  }
+
+  .prose-article :is(ul, ol) {
+    padding-left: 1.35em;
+  }
+
+  .prose-article ul {
+    list-style: disc;
+  }
+
+  .prose-article ol {
+    list-style: decimal;
+  }
+
+  .prose-article li::marker {
+    color: var(--color-electric);
+    font-weight: 700;
+  }
+
+  .prose-article li + li {
+    margin-top: 0.5em;
+  }
+
+  .prose-article a {
+    font-weight: 600;
+    color: var(--color-electric);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/*
+ * Mouvements. Tous en CSS, sans JavaScript. Les apparitions au défilement
+ * utilisent `animation-timeline: view()` : un navigateur qui ne la connaît pas
+ * affiche simplement la page, complète et immobile.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Arrivée du titre : déplacement seul, jamais d'opacité, pour que le texte
+     soit peint tout de suite (LCP). */
+  .enter {
+    animation: site-enter 900ms var(--ease-settle) backwards;
+    animation-delay: calc(var(--enter-order, 0) * 90ms);
+  }
+
+  @keyframes site-enter {
+    from {
+      transform: translateY(1.5rem);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: site-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    @keyframes site-reveal {
+      from {
+        opacity: 0.15;
+        transform: translateY(3.5rem) scale(0.97);
+      }
+    }
+
+    /* Vignettes : un seul geste chacune, quand le panneau passe à l'écran. */
+    .vignette-move {
+      animation: var(--vignette) linear both;
+      animation-timeline: view(block);
+      animation-range: entry 60% cover 50%;
+      transform-box: fill-box;
+      transform-origin: var(--vignette-origin, center);
+    }
+  }
+
+  @keyframes vignette-card {
+    from {
+      transform: translate(-118px, 34px) rotate(-5deg);
+    }
+    70% {
+      transform: translate(4px, -10px) rotate(3deg);
+    }
+  }
+
+  @keyframes vignette-pop {
+    from {
+      transform: scale(0.2);
+    }
+    75% {
+      transform: scale(1.08, 0.95);
+    }
+  }
+
+  @keyframes vignette-grow {
+    from {
+      transform: scaleY(0.15);
+    }
+    80% {
+      transform: scaleY(1.06);
+    }
+  }
+
+  @keyframes vignette-slide {
+    from {
+      transform: translateX(90px) rotate(8deg);
+    }
+    80% {
+      transform: translateX(-6px) rotate(-1deg);
+    }
+  }
+}

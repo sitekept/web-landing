@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { forwardRef, useEffect, useState, type ComponentProps } from "react";
 import PhoneInput, {
   type Country,
   type FlagProps,
@@ -10,7 +10,7 @@ import frLabels from "react-phone-number-input/locale/fr.json";
 import { isSupportedCountry } from "libphonenumber-js";
 import "react-phone-number-input/style.css";
 import { Input } from "@/components/ui/input";
-import type { SiteLocale } from "@/content/site-content";
+import type { SiteLocale } from "@/i18n/locale";
 import { getVisitorCountry } from "./contact-form.action";
 
 const FALLBACK_COUNTRY: Country = "FR";
@@ -34,6 +34,20 @@ function getBrowserCountry() {
   const region = navigator.language.split("-")[1]?.toUpperCase();
   return region && isSupportedCountry(region) ? region : undefined;
 }
+
+// Même habillage que les autres champs. Déclaré hors du composant : recréé à
+// chaque rendu, il ferait perdre le focus.
+const PhoneInputControl = forwardRef<HTMLInputElement, ComponentProps<"input">>(
+  function PhoneInputControl(props, ref) {
+    return (
+      <Input
+        {...props}
+        ref={ref}
+        className="h-auto min-h-14 rounded-inset border-2 border-ice-line bg-white px-5 py-3 text-lg text-ink shadow-none md:text-lg"
+      />
+    );
+  }
+);
 
 interface PhoneFieldProps {
   locale: SiteLocale;
@@ -87,14 +101,14 @@ export function PhoneField({
       countryOptionsOrder={[...PRIORITY_COUNTRIES, "|", "..."]}
       labels={locale === "fr" ? frLabels : enLabels}
       flagComponent={CountryFlag}
-      inputComponent={Input}
+      inputComponent={PhoneInputControl}
       value={value}
       onChange={onChange}
       autoComplete="tel"
       required
       aria-invalid={invalid}
       aria-describedby={describedBy}
-      className="mt-1 [--PhoneInputCountryFlag-borderColor:transparent] [--PhoneInputCountryFlag-backgroundColor--loading:transparent]"
+      className="mt-2 [--PhoneInputCountryFlag-borderColor:transparent] [--PhoneInputCountryFlag-backgroundColor--loading:transparent]"
     />
   );
 }

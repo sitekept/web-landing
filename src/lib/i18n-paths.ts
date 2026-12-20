@@ -1,11 +1,11 @@
-import type { SiteLocale } from "@/content/site-content";
+import type { SiteLocale } from "@/i18n/locale";
 
 /**
  * Correspondance des chemins français → anglais.
  *
  * Fichier sans dépendance de contenu : il peut être importé par des composants
  * client (navigation) sans embarquer les articles du blog dans le bundle. La
- * table complète, articles et pages métier compris, est construite côté
+ * table complète, articles, offres et réalisations compris, est construite côté
  * serveur dans src/lib/localized-routes.ts et transmise en prop.
  *
  * Le français reste servi à la racine, sans préfixe : aucune URL existante ne
@@ -18,7 +18,9 @@ export const STATIC_PATH_MAP: PathMap = {
   "/": "/en",
   "/templates": "/en/templates",
   "/tarifs": "/en/pricing",
-  "/realization": "/en/our-work",
+  "/realisations": "/en/our-work",
+  "/offres": "/en/offers",
+  "/reserver-un-appel": "/en/book-a-call",
   "/blog": "/en/blog",
   "/seo-geo": "/en/seo-geo",
   "/privacy": "/en/privacy",
