@@ -12,8 +12,13 @@ import { ROUTES } from "@/config/site";
 import { blogCrossLinks } from "@/content/maillage";
 import { getService } from "@/content/services";
 import type { SiteLocale } from "@/i18n/locale";
-import { getArticle, getArticles, getRelatedArticles } from "@/lib/content/blog";
+import {
+  getArticle,
+  getArticles,
+  getRelatedArticles,
+} from "@/lib/content/blog";
 import { getHeadings } from "@/lib/content/headings";
+import { typo } from "@/lib/typo";
 import { formatDate } from "@/lib/format-date";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -24,7 +29,11 @@ import { getMessage, getRawMessage } from "@/lib/site-messages";
  * `blog.serviceLink.<service>`, choisie d'après la clé de l'article (djb2), pour
  * que chaque article garde la même phrase, en français comme en anglais.
  */
-function serviceLinkKey(service: string, articleKey: string, locale: SiteLocale): string {
+function serviceLinkKey(
+  service: string,
+  articleKey: string,
+  locale: SiteLocale
+): string {
   const base = `blog.serviceLink.${service}`;
   const variants = Object.keys(getRawMessage(locale, base)).sort();
   let hash = 5381;
@@ -79,7 +88,9 @@ export function BlogPostView({
   const liens = article.liens.filter((lien) => !shown.has(lien.href));
   // Thème de FAQ et section des Conditions du service de l'article, puis les
   // Réalisations : la formulation tourne d'un article à l'autre.
-  const byKey = getArticles("fr").map((other) => other.key).sort();
+  const byKey = getArticles("fr")
+    .map((other) => other.key)
+    .sort();
   const sameService = getArticles("fr")
     .filter((other) => other.service === article.service)
     .map((other) => other.key)
@@ -138,7 +149,9 @@ export function BlogPostView({
       <Sheet>
         <div className="mx-auto grid max-w-(--container-sheet) gap-x-16 gap-y-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,1fr)_19rem]">
           <article className="min-w-0">
-            <p className="max-w-[46rem] text-lead font-medium">{article.introduction}</p>
+            <p className="max-w-[46rem] text-lead font-medium">
+              {article.introduction}
+            </p>
             {article.image ? (
               <Image
                 src={article.image.src}
@@ -169,8 +182,14 @@ export function BlogPostView({
                 {
                   title: t("blog.links"),
                   links: [
-                    ...liens.map((lien) => ({ to: lien.href, label: lien.label })),
-                    ...crossLinks.map((link) => ({ to: link.to, label: link.label[locale] })),
+                    ...liens.map((lien) => ({
+                      to: lien.href,
+                      label: lien.label,
+                    })),
+                    ...crossLinks.map((link) => ({
+                      to: link.to,
+                      label: link.label[locale],
+                    })),
                   ],
                 },
               ]}
@@ -199,7 +218,7 @@ export function BlogPostView({
 
           <nav
             aria-labelledby="sommaire"
-            className="order-first lg:order-none lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8.5rem)] lg:self-start lg:overflow-y-auto"
+            className="order-first lg:sticky lg:top-28 lg:order-none lg:max-h-[calc(100dvh-8.5rem)] lg:self-start lg:overflow-y-auto"
           >
             <h2 id="sommaire" className="text-lg">
               {t("blog.toc")}
@@ -211,7 +230,7 @@ export function BlogPostView({
                     href={`#${heading.id}`}
                     className="flex min-h-11 items-center py-1.5 underline-offset-4 hover:text-electric hover:underline"
                   >
-                    {heading.title}
+                    {typo(heading.title, locale)}
                   </a>
                 </li>
               ))}
@@ -241,7 +260,11 @@ export function BlogPostView({
           </Link>
         </section>
       </Sheet>
-      <BookCall locale={locale} title={article.appelTitre} text={article.appelTexte} />
+      <BookCall
+        locale={locale}
+        title={typo(article.appelTitre, locale)}
+        text={typo(article.appelTexte, locale)}
+      />
     </>
   );
 }
