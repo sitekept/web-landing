@@ -132,7 +132,7 @@ const COPY = {
         </Link>
         .
       </>,
-      "Ce tarif couvre la conception, le développement, la mise en ligne et une structure optimisée pour le référencement. Il ne couvre pas la rédaction complète de vos textes, les photographies, ni les fonctionnalités sur mesure — boutique, réservation propre, espace client — qui font l'objet d'un devis séparé.",
+      "Ce tarif couvre la conception, le développement, la mise en ligne et une structure optimisée pour le référencement. Il ne couvre pas la rédaction complète de vos textes, les photographies, ni les fonctionnalités sur mesure (boutique, réservation propre, espace client), qui font l'objet d'un devis séparé.",
       <>
         Pour suivre vos demandes, vos devis et vos rendez-vous au même endroit,
         le site peut être livré avec{" "}
@@ -202,7 +202,7 @@ const COPY = {
         </Link>
         .
       </>,
-      "This price covers design, development, launch and an SEO-friendly structure. It does not cover full copywriting, photography or custom features — an online store, your own booking system, a client portal — which are quoted separately.",
+      "This price covers design, development, launch and an SEO-friendly structure. It does not cover full copywriting, photography or custom features (an online store, your own booking system, a client portal), which are quoted separately.",
       <>
         To track your requests, quotes and appointments in one place, the
         website can come with{" "}
