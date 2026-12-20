@@ -10,7 +10,8 @@ export const PRICING_COPY_FR = {
   metaDescription: (site: string, siteCrm: string) =>
     `Les prix de Sitekept : site internet ${site}, site + CRM ${siteCrm}, maintenance, SEO / GEO, réseaux sociaux et pubs. Au mois ou à l'année.`,
   h1: "Tarifs",
-  lead: "Tous les prix, au même endroit. Un site se paie une fois ; la maintenance, le SEO et les réseaux sont des abonnements sans engagement, au mois ou à l'année.",
+  lead: (annualDiscount: string) =>
+    `Tous les prix, au même endroit. Un site se paie une fois. La maintenance, le SEO et les publications sur les réseaux sont des abonnements : au mois, sans engagement, ou à l'année, payée en une fois avec ${annualDiscount} de remise. L'automatisation des réseaux se paie une seule fois.`,
 
   indexLabel: "Sommaire des tarifs",
   indexItems: {

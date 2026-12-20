@@ -67,6 +67,7 @@ function PriceLine({ parts, large }: { parts: OfferPriceParts; large: boolean })
         <span className="block text-base font-semibold">{parts.prefix}</span>
       ) : null}
       <span
+        data-price
         className={cn(
           "whitespace-nowrap font-extrabold tracking-tight",
           large ? "text-title" : "text-title-sm"

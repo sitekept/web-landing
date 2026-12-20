@@ -96,7 +96,8 @@ export function BookingPanel({ copy, booking }: BookingPanelProps) {
   }
 
   return (
-    <section aria-labelledby="rappel-titre" className="max-w-2xl">
+    // `data-booking-callback` : le chapeau de la page passe à celui du rappel (`site.css`).
+    <section data-booking-callback aria-labelledby="rappel-titre" className="max-w-2xl">
       <h2 id="rappel-titre" className="text-title-sm">
         {booking.callbackTitle}
       </h2>

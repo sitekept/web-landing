@@ -60,10 +60,6 @@ const CRM_ANCHORS = {
  * Ancres vers les Tarifs et les Réalisations, variées de la même façon : une
  * même phrase ne revient pas sur plus de quatre pages métier.
  */
-const PREPARE_PRICING_ANCHORS = {
-  fr: ["le tableau des tarifs", "le détail des offres et des prix", "notre grille de prix"],
-  en: ["our pricing overview", "the details of our offers and prices", "our price grid"],
-} as const;
 const PRICE_PRICING_ANCHORS = {
   fr: ["le comparatif des tarifs", "la grille complète des tarifs", "le détail de chaque tarif"],
   en: ["the pricing comparison", "the full pricing grid", "the details of each price"],
@@ -94,17 +90,7 @@ const COPY = {
     mustDoTitle: "Ce que votre site doit faire",
     prepareTitle: "Ce qu'il faut préparer pour tenir le délai",
     prepareIntro: `Le site est livré en ${SITE_DELIVERY_BUSINESS_DAYS}${NBSP}jours ouvrés, comptés à partir de la réception de l'acompte et de vos contenus. C'est presque toujours la préparation des éléments ci-dessous, et non le développement, qui détermine la date de mise en ligne.`,
-    prepareNote: (href: LinkFn, index: number): ReactNode => (
-      <>
-        La rédaction complète des textes et les photographies ne sont pas
-        comprises dans le tarif de base&nbsp;; ce qui est inclus est précisé
-        dans{" "}
-        <Link href={href(PRICING_PATH)} className={linkClassName}>
-          {pick(PREPARE_PRICING_ANCHORS.fr, index)}
-        </Link>
-        .
-      </>
-    ),
+    prepareNote: "La rédaction complète des textes et les photographies ne sont pas comprises dans le tarif de base.",
     seeAlso: (href: LinkFn, index: number): ReactNode => (
       <>
         Voir aussi{" "}
@@ -167,16 +153,7 @@ const COPY = {
     mustDoTitle: "What your website needs to do",
     prepareTitle: "What to prepare to keep to the timeline",
     prepareIntro: `The website is delivered in ${SITE_DELIVERY_BUSINESS_DAYS} business days, counted from when we receive the deposit and your content. It is almost always the preparation of the items below, not the development work, that determines the launch date.`,
-    prepareNote: (href: LinkFn, index: number): ReactNode => (
-      <>
-        Full copywriting and photography are not included in the base price;
-        what is included is set out in{" "}
-        <Link href={href(PRICING_PATH)} className={linkClassName}>
-          {pick(PREPARE_PRICING_ANCHORS.en, index)}
-        </Link>
-        .
-      </>
-    ),
+    prepareNote: "Full copywriting and photography are not included in the base price.",
     seeAlso: (href: LinkFn, index: number): ReactNode => (
       <>
         See also{" "}
@@ -348,7 +325,7 @@ export function MetierView({
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-ink-soft">{copy.prepareNote(href, pageIndex)}</p>
+          <p className="mt-8 text-ink-soft">{copy.prepareNote}</p>
         </div>
       </section>
 

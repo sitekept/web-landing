@@ -19,7 +19,7 @@ import {
   SERVICE_WORK_LINK,
   faqTheme,
 } from "@/content/maillage";
-import { OFFERS, type OfferDefinition, type ServiceId } from "@/content/pricing";
+import { OFFERS, type OfferDefinition, type OfferId, type ServiceId } from "@/content/pricing";
 import {
   SERVICE_LIST,
   getService,
@@ -64,6 +64,12 @@ export function serviceMetadata(locale: SiteLocale, slug: string): Metadata {
 }
 
 /** Prix publics d'un service, tirés de `pricing.ts`, pour le JSON-LD. */
+/** Offre du bouton de bannière : la seule du service, ou aucune. */
+function bannerOfferId(id: ServiceId): OfferId | undefined {
+  const offerIds = getServiceOfferIds(id);
+  return offerIds.length === 1 ? offerIds[0] : undefined;
+}
+
 function serviceOffers(id: ServiceId, locale: SiteLocale): ServiceJsonLdOffer[] {
   return getServiceOfferIds(id).flatMap((offerId) => {
     const offer: OfferDefinition = OFFERS[offerId];
@@ -147,7 +153,8 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
             <ServiceBanner kind={service.banner} locale={locale} />
             <LeadButton
               locale={locale}
-              offerId={service.mainOffer}
+              // Une offre n'est présélectionnée que si le service n'en a qu'une.
+              offerId={bannerOfferId(service.id)}
               cta={`service-${service.id}-banniere`}
               label={t("navigation.book")}
               large

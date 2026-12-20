@@ -159,7 +159,7 @@ export function OffresView({ locale }: { locale: SiteLocale }) {
               [ROUTES.visibility, t("navigation.visibility")],
             ].map(([path, label]) => (
               <li key={path}>
-                <Link href={href(path)} className="link inline-flex min-h-11 items-center">
+                <Link href={href(path)} className="link inline-flex min-h-11 min-w-11 items-center">
                   {label}
                 </Link>
               </li>

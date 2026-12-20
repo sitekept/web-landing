@@ -29,7 +29,7 @@ export function WhatsAppFloat({ locale }: { locale: SiteLocale }) {
         rel="noopener noreferrer"
         aria-label={LABEL[locale]}
         data-whatsapp-float
-        className="pointer-events-auto absolute bottom-[calc(0.75rem+env(safe-area-inset-bottom))] right-[calc(0.75rem+env(safe-area-inset-right))] flex size-14 items-center justify-center rounded-full bg-electric text-white ring-2 ring-white/70 active:scale-95 data-covering:invisible data-covering:scale-75 data-covering:opacity-0 motion-safe:transition-[opacity,scale,visibility] motion-safe:duration-200 motion-safe:ease-settle"
+        className="pointer-events-auto absolute bottom-[calc(0.75rem+env(safe-area-inset-bottom))] right-[calc(0.75rem+env(safe-area-inset-right))] flex size-14 items-center justify-center rounded-full bg-electric text-white ring-2 ring-white/70 motion-safe:active:scale-95 data-covering:invisible motion-safe:data-covering:scale-75 data-covering:opacity-0 motion-safe:transition-[opacity,scale,visibility] motion-safe:duration-200 motion-safe:ease-settle"
       >
         <MessageCircle aria-hidden="true" className="size-7" />
       </a>

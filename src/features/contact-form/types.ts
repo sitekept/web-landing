@@ -38,6 +38,8 @@ export interface FormCopy {
     email: string;
     message: string;
     messagePlaceholder: string;
+    /** Annonce de la limite du texte libre ; `{max}` est remplacé par la limite. */
+    messageLimit: string;
     offer: string;
     offerNone: string;
     optional: string;

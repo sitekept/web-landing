@@ -6,7 +6,8 @@ export const PRICING_COPY_EN: PricingCopy = {
   metaDescription: (site, siteCrm) =>
     `Sitekept prices: website ${site}, website + CRM ${siteCrm}, maintenance, SEO / GEO, social media and ads. Billed monthly or yearly.`,
   h1: "Pricing",
-  lead: "Every price, in one place. A website is paid once; maintenance, SEO and social media are subscriptions with no commitment, billed monthly or yearly.",
+  lead: (annualDiscount) =>
+    `Every price, in one place. A website is paid once. Maintenance, SEO and social media posts are subscriptions: monthly with no commitment, or yearly, paid in one go with ${annualDiscount} off. Social media automation is paid once.`,
 
   indexLabel: "Pricing contents",
   indexItems: {

@@ -50,6 +50,31 @@ function Field({ id, label, optional, hint, error, children }: FieldProps) {
   );
 }
 
+/**
+ * Compteur discret sous le texte libre : un texte collé au-delà de la limite
+ * est coupé par `maxLength`, le compteur le montre. Les lecteurs d'écran
+ * l'entendent seulement quand la limite est atteinte (`aria-live`).
+ */
+function MessageCounter({ copy, length }: { copy: FormCopy; length: number }) {
+  const format = new Intl.NumberFormat(copy.locale === "fr" ? "fr-FR" : "en-GB");
+  const max = format.format(LIMITS.message);
+  const atLimit = length >= LIMITS.message;
+
+  return (
+    <div className="-mt-4">
+      <p
+        aria-hidden="true"
+        className={`text-right text-base tabular-nums ${atLimit ? "font-semibold text-ink" : "text-ink-soft"}`}
+      >
+        {format.format(length)} / {max}
+      </p>
+      <p aria-live="polite" className="sr-only">
+        {atLimit ? copy.labels.messageLimit.replace("{max}", max) : ""}
+      </p>
+    </div>
+  );
+}
+
 interface ContactFieldsProps {
   copy: FormCopy;
   form: ContactFormState;
@@ -89,20 +114,35 @@ export function ContactFields({ copy, form, emailRequired }: ContactFieldsProps)
           {labels.offer}
           <span className="font-normal text-ink-soft"> ({labels.optional})</span>
         </label>
-        <select
-          id={id("offer")}
-          name="offer"
-          value={values.offer}
-          onChange={(event) => setField("offer", event.target.value)}
-          className={`${FIELD_CLASS} mt-2`}
-        >
-          <option value="">{labels.offerNone}</option>
-          {copy.offers.map((offer) => (
-            <option key={offer.id} value={offer.id}>
-              {offer.label}
-            </option>
-          ))}
-        </select>
+        {/* `appearance-none` : sans lui, Safari ignore la hauteur d'un `<select>`. La flèche est dessinée à part. */}
+        <div className="relative mt-2">
+          <select
+            id={id("offer")}
+            name="offer"
+            value={values.offer}
+            onChange={(event) => setField("offer", event.target.value)}
+            className={`${FIELD_CLASS} cursor-pointer appearance-none pr-12`}
+          >
+            <option value="">{labels.offerNone}</option>
+            {copy.offers.map((offer) => (
+              <option key={offer.id} value={offer.id}>
+                {offer.label}
+              </option>
+            ))}
+          </select>
+          <svg
+            viewBox="0 0 12 8"
+            aria-hidden="true"
+            className="pointer-events-none absolute right-4 top-1/2 h-2 w-3 -translate-y-1/2 text-ink"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M1.5 1.5 6 6l4.5-4.5" />
+          </svg>
+        </div>
       </div>
 
       <div className="grid gap-6 min-[30rem]:grid-cols-2">
@@ -195,6 +235,7 @@ export function ContactFields({ copy, form, emailRequired }: ContactFieldsProps)
           />
         )}
       </Field>
+      <MessageCounter copy={copy} length={values.message.length} />
     </div>
   );
 }

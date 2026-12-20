@@ -101,6 +101,19 @@
     }
   }
 
+  /* Réglage « réduire les animations » : ni échelle ni transition de forme, la couleur seule change. */
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: background-color 160ms linear;
+    }
+
+    .btn:active,
+    .btn:hover,
+    .btn:hover:active {
+      transform: none;
+    }
+  }
+
   /*
    * Barre de l'en-tête. Pleine en haut de page ; au défilement, plus
    * transparente, avec un flou d'arrière-plan. À 72 %, un texte blanc garde un
@@ -358,6 +371,19 @@
  * Bouton WhatsApp flottant : masqué sur la page de réservation (le formulaire
  * occupe l'écran) et tant qu'une fenêtre de formulaire est ouverte.
  */
+/*
+ * Page de réservation sans créneau proposé (CRM indisponible ou vide) : le
+ * chapeau des créneaux laisse place à celui du rappel. Sans JavaScript, la même
+ * bascule est faite par le `<noscript>` du formulaire de rappel.
+ */
+html:has([data-booking-callback]) [data-lead-slots] {
+  display: none;
+}
+
+html:has([data-booking-callback]) [data-lead-callback] {
+  display: inline;
+}
+
 html:has([data-no-whatsapp]) [data-whatsapp-float],
 html:has(dialog[open]) [data-whatsapp-float] {
   display: none;

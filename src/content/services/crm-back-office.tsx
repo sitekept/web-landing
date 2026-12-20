@@ -145,7 +145,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
                 It all starts with a call. To prepare for it, have at hand the
                 tools you use today (even an Excel file), a customer&apos;s
                 journey from the request to the end, the people who will use the
-                tool, and what wastes the most of your time.
+                tool, and what wastes most of your time.
               </p>
             </>
           ),

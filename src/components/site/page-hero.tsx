@@ -16,7 +16,7 @@ interface PageHeroProps {
   locale: SiteLocale;
   /** Unique `<h1>` de la page. */
   title: string;
-  lead?: string;
+  lead?: ReactNode;
   /** De la première page sous l'accueil jusqu'à la page courante. */
   crumbs: Crumb[];
   /** Titre long (articles) : corps plus petit, lignes plus longues. */
@@ -66,7 +66,7 @@ export function PageHero({
               <li key={crumb.path} className="flex items-center gap-2">
                 <Link
                   href={crumb.path}
-                  className="inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-4 hover:text-white hover:underline"
                 >
                   {crumb.name}
                 </Link>
