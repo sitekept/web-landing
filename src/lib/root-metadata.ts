@@ -6,8 +6,9 @@ import { getMessage } from "@/lib/site-messages";
 import { SITE_URL } from "@/lib/site-url";
 
 /**
- * Métadonnées communes à toutes les racines. Séparées du document HTML pour
- * qu'un layout puisse les utiliser sans charger les polices des démos.
+ * Métadonnées communes aux layouts racines (site FR, site EN, projets).
+ * Séparées du document HTML (`root-document.tsx`) pour qu'un layout puisse les
+ * utiliser sans importer le document et ses polices.
  */
 export const rootViewport: Viewport = {
   width: "device-width",

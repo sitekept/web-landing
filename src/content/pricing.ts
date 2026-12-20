@@ -102,6 +102,11 @@ export interface OfferDefinition {
   minimum: boolean;
   /** Paiement annuel possible, avec la remise `ANNUAL_DISCOUNT`. */
   annualAllowed: boolean;
+  /**
+   * Prix payé une fois affiché avec « une fois » / « one-off », pour ne pas le
+   * confondre avec un abonnement voisin (automatisation des réseaux).
+   */
+  oneOff?: boolean;
   service: ServiceId;
   conditionsAnchor: ConditionsAnchor;
 }
@@ -194,6 +199,7 @@ export const OFFERS = {
     fromPrice: false,
     minimum: false,
     annualAllowed: false,
+    oneOff: true,
     service: "reseaux-sociaux-publicite",
     conditionsAnchor: "reseaux",
   },
@@ -554,6 +560,7 @@ const PRICE_WORDS = {
   fr: {
     from: "à partir de",
     quote: "sur devis",
+    oneOff: "une fois",
     perPage: "par page",
     perMonth: "/mois",
     perYear: "/an",
@@ -561,7 +568,8 @@ const PRICE_WORDS = {
   },
   en: {
     from: "from",
-    quote: "on quote",
+    quote: "quote-based",
+    oneOff: "one-off",
     perPage: "per page",
     perMonth: "/month",
     perYear: "/year",
@@ -607,6 +615,7 @@ export function offerPriceParts(
       return {
         ...(offer.fromPrice ? { prefix: words.from } : {}),
         amount: formatEuro(amount, locale),
+        ...(offer.oneOff ? { suffix: words.oneOff } : {}),
       };
     case "per-page":
       return { amount: formatEuro(amount, locale), suffix: words.perPage };
@@ -647,10 +656,12 @@ export function formatOfferPrice(
   const amount = offer.amountCents;
 
   switch (offer.billing) {
-    case "once":
-      return offer.fromPrice
+    case "once": {
+      const once = offer.fromPrice
         ? `${words.from} ${formatEuro(amount, locale)}`
         : formatEuro(amount, locale);
+      return offer.oneOff ? `${once} ${words.oneOff}` : once;
+    }
     case "per-page":
       return `${formatEuro(amount, locale)} ${words.perPage}`;
     case "monthly": {

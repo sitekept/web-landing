@@ -164,7 +164,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
                 <li>The visuals for the ads are included.</li>
               </ul>
               <p>
-                We guarantee no result: we commit to the management, which means
+                We don&apos;t guarantee results: we commit to the management, which means
                 preparing the ads, following them and adjusting them. It is all
                 written down in the{" "}
                 <Link href={adsTermsHref}>terms for paid ads management</Link>.
@@ -241,7 +241,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
         body: (
           <>
             <p>
-              Social media automation costs {automation}, paid once. The content
+              Social media automation costs {automation}. The content
               packs are {essential}, {pro} and {premium}, with no commitment,
               and paid ads management is {ads}.
             </p>
@@ -465,8 +465,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
       body: (
         <>
           <p>
-            L&apos;automatisation des réseaux coûte {automation}, payée une
-            fois. Les packs de contenus sont à {essential}, {pro} et {premium},
+            L&apos;automatisation des réseaux coûte {automation}. Les packs de contenus sont à {essential}, {pro} et {premium},
             sans engagement, et la gestion des pubs à {ads}.
           </p>
           <p>

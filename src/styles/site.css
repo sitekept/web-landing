@@ -292,6 +292,14 @@
       animation-range: entry 0% entry 70%;
     }
 
+    /*
+     * Titre visé par une ancre : posé d'emblée, sinon le navigateur calcule la
+     * destination avec le titre encore décalé de 5rem et l'arrête sous l'en-tête.
+     */
+    .reveal:target {
+      animation: none;
+    }
+
     /* Sans fondu : le bloc monte et se pose, le texte reste net et contrasté. */
     @keyframes site-reveal {
       from {
@@ -343,5 +351,25 @@
     80% {
       transform: translateX(-6px) rotate(-1deg);
     }
+  }
+}
+
+/*
+ * Bouton WhatsApp flottant : masqué sur la page de réservation (le formulaire
+ * occupe l'écran) et tant qu'une fenêtre de formulaire est ouverte.
+ */
+html:has([data-no-whatsapp]) [data-whatsapp-float],
+html:has(dialog[open]) [data-whatsapp-float] {
+  display: none;
+}
+
+/*
+ * Arrivée par une ancre (`#…`) : le titre visé s'arrête sous l'en-tête collant
+ * au lieu de passer dessous. Dans `@layer base` : un `scroll-mt-*` posé sur
+ * l'élément garde la main.
+ */
+@layer base {
+  [id] {
+    scroll-margin-top: 7rem;
   }
 }

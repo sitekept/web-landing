@@ -37,7 +37,7 @@ export function WhatWeBuild({ locale }: { locale: SiteLocale }) {
               <div>
                 <h3 className="text-title">{getLocalizedText(item.title, locale)}</h3>
                 <p className="mt-4 max-w-[40ch]">{getLocalizedText(item.text, locale)}</p>
-                <Link href={href(item.link.href)} className="link mt-5 inline-block py-1">
+                <Link href={href(item.link.href)} className="link mt-5 inline-flex min-h-12 items-center">
                   {getLocalizedText(item.link.label, locale)}
                 </Link>
               </div>

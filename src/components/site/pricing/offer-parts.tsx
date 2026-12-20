@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Check, X } from "lucide-react";
+import { ROUTES } from "@/config/site";
 import {
   OFFERS,
   SERVICE_PATHS,
@@ -143,6 +144,10 @@ export function OfferActions({
   const copy = getPricingCopy(locale);
   const offer: OfferDefinition = OFFERS[id];
   const href = linkLocalizer(locale);
+  const action =
+    offer.billing === "quote" ? getMessage(locale, "navigation.book") : copy.choose;
+  // Le SEO / GEO / AEO a sa propre page ; les autres offres mènent à leur service.
+  const learnMorePath = id === "seo-geo" ? ROUTES.visibility : SERVICE_PATHS[offer.service];
 
   return (
     <div className={cn("flex flex-col items-start gap-1", className)}>
@@ -150,15 +155,12 @@ export function OfferActions({
         locale={locale}
         cta={CTA_ORIGIN}
         offerId={id}
-        label={
-          offer.billing === "quote"
-            ? getMessage(locale, "navigation.book")
-            : copy.choose
-        }
+        label={action}
+        accessibleLabel={copy.actionFor(action, offer.label[locale])}
         className="w-full px-4"
       />
       <Link
-        href={href(SERVICE_PATHS[offer.service])}
+        href={href(learnMorePath)}
         className="link inline-flex min-h-11 items-center"
       >
         {copy.learnMore}

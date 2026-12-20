@@ -6,10 +6,15 @@ import { useEffect } from "react";
 const DESKTOP = "(min-width: 48rem)";
 /** Marge gardée autour du bouton flottant, en pixels. */
 const MARGIN = 8;
+/** Ce que le bouton flottant ne doit jamais recouvrir : actions et champs. */
+const WATCHED =
+  'main .btn, main input:not([type="hidden"]), main textarea, main select, main button[type="submit"]';
 
 /**
  * Efface le bouton WhatsApp flottant tant qu'il passerait sur un bouton
- * d'action de la page (`main .btn`), pour ne jamais gêner un clic.
+ * d'action ou un champ de formulaire de la page (`WATCHED`), pour ne jamais
+ * gêner un clic ou une saisie. Sur la page de réservation et quand une fenêtre
+ * de formulaire est ouverte, il est masqué en CSS (`site.css`).
  *
  * Un `IntersectionObserver` dont la zone d'observation est réduite au rectangle
  * du bouton flottant : aucun calcul pendant le défilement. Ne rend rien ; pose
@@ -54,8 +59,8 @@ export function WhatsAppFloatGuard() {
         },
         { rootMargin: `-${top}px 0px 0px -${left}px` }
       );
-      for (const button of document.querySelectorAll("main .btn")) {
-        observer.observe(button);
+      for (const target of document.querySelectorAll(WATCHED)) {
+        if (!target.classList.contains("sr-only")) observer.observe(target);
       }
     };
 

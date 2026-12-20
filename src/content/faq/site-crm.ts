@@ -87,7 +87,7 @@ export const siteTheme: FaqThemeDefinition = {
     {
       id: "qualite",
       fr: (f) => ({
-        q: `Un site à ${f.siteAmount} est-il de moins bonne qualité ?`,
+        q: `Un site à partir de ${f.siteAmount} est-il de moins bonne qualité ?`,
         a: [
           [
             "Le prix vient de la méthode, pas d'un travail bâclé. On part de bases éprouvées et adaptées à chaque métier plutôt que de redessiner chaque écran depuis une page blanche. Ce qui n'est pas couvert, on le dit : la production éditoriale, les photos et les fonctionnalités sur mesure ne sont pas comprises dans ce tarif. Pour juger sur pièces, regardez ",
@@ -97,7 +97,7 @@ export const siteTheme: FaqThemeDefinition = {
         ],
       }),
       en: (f) => ({
-        q: `Is a ${f.siteAmount} website lower in quality?`,
+        q: `Is a website from ${f.siteAmount} lower in quality?`,
         a: [
           [
             "The price comes from the method, not from cutting corners. We start from proven foundations adapted to each trade rather than redesigning every screen from a blank page. Where we cover less, we say so: content production, photos and custom features are not included in this price. To judge for yourself, take a look at ",
@@ -146,7 +146,7 @@ export const siteTheme: FaqThemeDefinition = {
         q: "Can 3D be added to the website?",
         a: [
           [
-            `Yes. Immersive 3D costs ${f.threeD}. Each 3D page has at most 3 3D models and 5 animations between them, as set out in the `,
+            `Yes. Immersive 3D costs ${f.threeD}. Each 3D page has up to three 3D models and five animations between them, as set out in the `,
             link("terms for immersive 3D", conditions("3d")),
             ".",
           ],

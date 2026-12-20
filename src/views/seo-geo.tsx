@@ -17,7 +17,7 @@ import { linkLocalizer } from "@/lib/localized-routes";
  *
  * Prudence rédactionnelle assumée : aucun moteur de réponse ne publie ses
  * critères de sélection des sources. Tout ce qui est affirmé ici porte sur des
- * mécaniques observables — exploration, indexation, citation — et les limites
+ * mécaniques observables (exploration, indexation, citation) et les limites
  * de ce que l'on sait sont dites explicitement. Une agence qui vend du GEO en
  * prétendant connaître l'algorithme se disqualifie auprès des lecteurs
  * avertis.
@@ -91,12 +91,12 @@ const COPY = {
       {
         question: "Quelle est la différence entre le SEO et le GEO ?",
         answer:
-          "Le SEO vise à faire apparaître votre page dans une liste de résultats, où l'utilisateur choisit ensuite sur quoi cliquer. Le GEO — generative engine optimization — vise à être cité dans une réponse rédigée par une intelligence artificielle, qui ne propose que quelques sources. Les deux reposent largement sur les mêmes fondations techniques : un site explorable, rapide, clairement structuré. Le GEO y ajoute une exigence de formulation, parce qu'un passage doit pouvoir être extrait et compris hors de son contexte.",
+          "Le SEO vise à faire apparaître votre page dans une liste de résultats, où l'utilisateur choisit ensuite sur quoi cliquer. Le GEO (generative engine optimization) vise à être cité dans une réponse rédigée par une intelligence artificielle, qui ne propose que quelques sources. Les deux reposent largement sur les mêmes fondations techniques : un site explorable, rapide, clairement structuré. Le GEO y ajoute une exigence de formulation, parce qu'un passage doit pouvoir être extrait et compris hors de son contexte.",
       },
       {
         question: "Faut-il bloquer les robots des IA dans son robots.txt ?",
         answer:
-          "C'est un arbitrage, pas une évidence. Les bloquer protège votre contenu d'être réutilisé pour entraîner des modèles, mais vous retire aussi des réponses que ces systèmes produisent — donc d'un canal d'acquisition. Pour une entreprise qui cherche des clients, l'ouverture est généralement le bon choix. Pour un éditeur dont le contenu est le produit, la réponse peut être inverse. Le site de Sitekept laisse ces robots accéder au contenu, et c'est un choix délibéré.",
+          "C'est un arbitrage, pas une évidence. Les bloquer protège votre contenu d'être réutilisé pour entraîner des modèles, mais vous retire aussi des réponses que ces systèmes produisent, donc d'un canal d'acquisition. Pour une entreprise qui cherche des clients, l'ouverture est généralement le bon choix. Pour un éditeur dont le contenu est le produit, la réponse peut être inverse. Le site de Sitekept laisse ces robots accéder au contenu, et c'est un choix délibéré.",
       },
       {
         question: "Le GEO remplace-t-il le référencement classique ?",
@@ -106,14 +106,14 @@ const COPY = {
       {
         question: "Combien de temps avant de voir des résultats ?",
         answer:
-          "Les corrections techniques — indexation, vitesse, structure — produisent leurs effets en quelques semaines. Le positionnement sur des requêtes concurrentielles se compte en mois, et dépend surtout du contenu publié et de sa régularité. Méfiez-vous de tout prestataire qui promet une position ou un délai précis : personne ne contrôle l'algorithme, et personne ne peut garantir un classement.",
+          "Les corrections techniques (indexation, vitesse, structure) produisent leurs effets en quelques semaines. Le positionnement sur des requêtes concurrentielles se compte en mois, et dépend surtout du contenu publié et de sa régularité. Méfiez-vous de tout prestataire qui promet une position ou un délai précis : personne ne contrôle l'algorithme, et personne ne peut garantir un classement.",
       },
     ],
     differenceTitle: "SEO et GEO\u00a0: quelle différence, concrètement",
     differenceIntro: (
       <>
-        Le SEO consiste à apparaître dans une liste de résultats. Le GEO —
-        <em> generative engine optimization</em> — consiste à être cité dans
+        Le SEO consiste à apparaître dans une liste de résultats. Le GEO (
+        <em>generative engine optimization</em>) consiste à être cité dans
         une réponse rédigée par une intelligence artificielle. La distinction
         paraît mince&nbsp;; elle change pourtant la façon d&apos;écrire une
         page.
@@ -147,7 +147,7 @@ const COPY = {
     ],
     rulesTitle: "Six règles pour rendre une page citable",
     rulesIntro:
-      "Elles ne relèvent d'aucune astuce technique. Ce sont des principes de rédaction, applicables à n'importe quel site, et qui améliorent aussi la lisibilité pour les humains — ce qui reste, au passage, le meilleur indicateur.",
+      "Elles ne relèvent d'aucune astuce technique. Ce sont des principes de rédaction, applicables à n'importe quel site, et qui améliorent aussi la lisibilité pour les humains, ce qui reste, au passage, le meilleur indicateur.",
     unchangedTitle: "Ce qui n'a pas changé",
     unchangedParagraphs: [
       "L'arrivée des moteurs de réponse n'a rendu obsolète aucun fondamental. Elle les a plutôt rendus plus déterminants, parce qu'un site mal construit est écarté plus tôt dans la chaîne.",
@@ -155,10 +155,10 @@ const COPY = {
       "Autrement dit\u00a0: il n'existe pas de raccourci GEO qui dispenserait du travail SEO. Un site invisible pour Google a très peu de chances d'être cité par une intelligence artificielle, puisque celle-ci s'appuie largement sur les mêmes index.",
     ],
     deliveryTitle:
-      "Ce que nous faisons à la livraison, et ce que nous ne promettons pas",
+      "Ce qu'on fait à la livraison, et ce qu'on ne promet pas",
     deliveryParagraphs: [
       "Chaque site livré part avec les fondations en place\u00a0: une structure de titres cohérente, des balises title et description propres à chaque page, une adresse canonique unique, un sitemap et un fichier robots.txt corrects, des données structurées décrivant l'activité, des images optimisées et un rendu rapide.",
-      "Ce que nous ne promettons pas, en revanche\u00a0: une position dans les résultats, un délai pour l'obtenir, ou une citation par tel ou tel assistant. Personne ne contrôle ces classements, et un prestataire qui les garantit vend une certitude qu'il ne possède pas. Ce qui se garantit, c'est la qualité des fondations — le reste dépend du contenu publié ensuite, et de sa régularité.",
+      "Ce qu'on ne promet pas, en revanche\u00a0: une position dans les résultats, un délai pour l'obtenir, ou une citation par tel ou tel assistant. Personne ne contrôle ces classements, et un prestataire qui les garantit vend une certitude qu'il ne possède pas. Ce qui se garantit, c'est la qualité des fondations\u00a0; le reste dépend du contenu publié ensuite, et de sa régularité.",
     ],
     faqTitle: "Questions fréquentes sur le SEO et le GEO",
     closing: (href: LinkFn) => (
@@ -243,12 +243,12 @@ const COPY = {
       {
         question: "What is the difference between SEO and GEO?",
         answer:
-          "SEO aims to get your page into a list of results, where the user then chooses what to click. GEO — generative engine optimization — aims to get you cited in an answer written by artificial intelligence, which offers only a handful of sources. Both rely largely on the same technical foundations: a website that is crawlable, fast and clearly structured. GEO adds a requirement on wording, because a passage must be extractable and understandable out of context.",
+          "SEO aims to get your page into a list of results, where the user then chooses what to click. GEO (generative engine optimization) aims to get you cited in an answer written by artificial intelligence, which offers only a handful of sources. Both rely largely on the same technical foundations: a website that is crawlable, fast and clearly structured. GEO adds a requirement on wording, because a passage must be extractable and understandable out of context.",
       },
       {
         question: "Should you block AI crawlers in your robots.txt?",
         answer:
-          "It is a trade-off, not a given. Blocking them prevents your content from being reused to train models, but it also removes you from the answers these systems produce — and therefore from an acquisition channel. For a business looking for customers, staying open is usually the right choice. For a publisher whose content is the product, the answer may be the opposite. The Sitekept website lets these crawlers access its content, and that is a deliberate choice.",
+          "It is a trade-off, not a given. Blocking them prevents your content from being reused to train models, but it also removes you from the answers these systems produce, and therefore from an acquisition channel. For a business looking for customers, staying open is usually the right choice. For a publisher whose content is the product, the answer may be the opposite. The Sitekept website lets these crawlers access its content, and that is a deliberate choice.",
       },
       {
         question: "Is GEO replacing traditional SEO?",
@@ -258,14 +258,14 @@ const COPY = {
       {
         question: "How long before you see results?",
         answer:
-          "Technical fixes — indexing, speed, structure — take effect within a few weeks. Ranking for competitive queries takes months, and depends mostly on the content you publish and how consistently you publish it. Be wary of any provider who promises a specific position or timeframe: no one controls the algorithm, and no one can guarantee a ranking.",
+          "Technical fixes (indexing, speed, structure) take effect within a few weeks. Ranking for competitive queries takes months, and depends mostly on the content you publish and how consistently you publish it. Be wary of any provider who promises a specific position or timeframe: no one controls the algorithm, and no one can guarantee a ranking.",
       },
     ],
     differenceTitle: "SEO and GEO: what is the difference, in practice?",
     differenceIntro: (
       <>
-        SEO is about appearing in a list of results. GEO —{" "}
-        <em>generative engine optimization</em> — is about being cited in an
+        SEO is about appearing in a list of results. GEO (
+        <em>generative engine optimization</em>) is about being cited in an
         answer written by artificial intelligence. The distinction may seem
         slight, yet it changes the way a page should be written.
       </>
@@ -298,7 +298,7 @@ const COPY = {
     ],
     rulesTitle: "Six rules for making a page citable",
     rulesIntro:
-      "None of them is a technical trick. They are writing principles that apply to any website and also make it easier for humans to read — which, incidentally, remains the best indicator.",
+      "None of them is a technical trick. They are writing principles that apply to any website and also make it easier for humans to read, which, incidentally, remains the best indicator.",
     unchangedTitle: "What hasn't changed",
     unchangedParagraphs: [
       "The arrival of answer engines has not made any of the fundamentals obsolete. If anything, it has made them more decisive, because a poorly built website is ruled out earlier in the chain.",
@@ -308,7 +308,7 @@ const COPY = {
     deliveryTitle: "What we do at delivery, and what we don't promise",
     deliveryParagraphs: [
       "Every website we deliver comes with the foundations in place: a consistent heading structure, a unique title and description tag for each page, a single canonical URL, a correct sitemap and robots.txt file, structured data describing the business, optimized images and fast rendering.",
-      "What we do not promise, on the other hand, is a position in the results, a timeframe for reaching it, or a citation by any particular assistant. No one controls these rankings, and a provider who guarantees them is selling a certainty they do not have. What can be guaranteed is the quality of the foundations — the rest depends on the content you publish afterwards, and how consistently you publish it.",
+      "What we do not promise, on the other hand, is a position in the results, a timeframe for reaching it, or a citation by any particular assistant. No one controls these rankings, and a provider who guarantees them is selling a certainty they do not have. What can be guaranteed is the quality of the foundations; the rest depends on the content you publish afterwards, and how consistently you publish it.",
     ],
     faqTitle: "Frequently asked questions about SEO and GEO",
     closing: (href: LinkFn) => (

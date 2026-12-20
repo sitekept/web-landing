@@ -43,6 +43,11 @@ export interface LeadButtonProps {
   cta: string;
   /** Texte visible du bouton. */
   label: string;
+  /**
+   * Nom accessible, quand plusieurs boutons de la page portent le même texte.
+   * Il commence par le texte visible : « Choisir cette offre : Maintenance Pro ».
+   */
+  accessibleLabel?: string;
   /** Offre visée, quand le bouton en concerne une. */
   offerId?: OfferId;
   variant?: LeadButtonVariant;
@@ -88,6 +93,7 @@ export function LeadButton({
   locale,
   cta,
   label,
+  accessibleLabel,
   offerId,
   variant = "gold",
   large = false,
@@ -99,6 +105,7 @@ export function LeadButton({
       offerId={offerId}
       cta={cta}
       label={label}
+      accessibleLabel={accessibleLabel}
       className={cn("btn", VARIANT_CLASS[variant], large && "btn-lg", className)}
       copy={getFormCopy(locale)}
       dialog={getDialogCopy(locale)}

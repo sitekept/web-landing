@@ -60,7 +60,6 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
 
       <SitesSection locale={locale} />
 
-      {/* La marge basse laisse la pastille du sélecteur finir sa course dans ce bloc. */}
       <div className="pricing-billing pb-16">
         <BillingSwitch locale={locale} />
         <MaintenanceAndSeo locale={locale} />

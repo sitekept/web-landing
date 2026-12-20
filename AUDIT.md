@@ -1,3 +1,5 @@
+> **2026-12-20** : ce document décrit un état antérieur du site. La prise de rendez-vous passe désormais par le CRM Sitekept (créneaux libres proposés sur `/reserver-un-appel`), sans Calendly, Cal.com ni `NEXT_PUBLIC_BOOKING_URL`.
+
 # Audit SiteKept — Front-end & Positionnement
 
 _Réalisé le 2026-08-10. Périmètre : 69 routes App Router, `src/content/site-content.ts`,
@@ -191,7 +193,8 @@ route entière en 500 en production.
 - Ajouter au moins 2–3 témoignages clients réels avec nom/entreprise sur la home.
 - Afficher 3–4 vignettes de réalisations directement sur la home, avant le premier clic.
 - Ajouter un second canal de conversion visible dans le corps de page (tél. cliquable,
-  Calendly/RDV) en plus du formulaire.
+  prise de rendez-vous) en plus du formulaire. Depuis, la prise de rendez-vous passe par
+  le CRM Sitekept sur `/reserver-un-appel`.
 - Supprimer le doublon du trust strip ou le différencier du contenu de la carte hero.
 - ~~Trancher et uniformiser la graphie de marque (« Sitekept » vs « SiteKept »)~~ : **traité** en
   phase 7 (`ac0a101`, `d8acaaa`).

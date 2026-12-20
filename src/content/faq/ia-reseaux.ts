@@ -149,7 +149,7 @@ export const socialTheme: FaqThemeDefinition = {
         q: "Quelle différence entre l'automatisation des réseaux et les packs de contenus ?",
         a: [
           [
-            `Tout tient à une question : qui crée les contenus ? Avec l'automatisation (${f.automation}, payée une fois), vous créez et on installe une interface de publication, une IA avec validation humaine, mise en place en ${f.socialDays} avec ${f.freeMonths} mois de maintenance offerts. Avec les packs, l'agence prépare vos posts chaque mois. Dans les deux cas, rien ne part sans votre validation : le détail est dans les `,
+            `Tout tient à une question : qui crée les contenus ? Avec l'automatisation (${f.automation}), vous créez et on installe une interface de publication, une IA avec validation humaine, mise en place en ${f.socialDays} avec ${f.freeMonths} mois de maintenance offerts. Avec les packs, l'agence prépare vos posts chaque mois. Dans les deux cas, rien ne part sans votre validation : le détail est dans les `,
             link("conditions des réseaux sociaux", conditions("reseaux")),
             ".",
           ],
@@ -159,7 +159,7 @@ export const socialTheme: FaqThemeDefinition = {
         q: "What is the difference between social media automation and the content packs?",
         a: [
           [
-            `It comes down to one question: who creates the content? With automation (${f.automation}, paid once), you create and we set up a publishing interface, AI with human approval, in place within ${f.socialDays} with ${f.freeMonths} months of maintenance free. With the packs, the agency prepares your posts every month. Either way, nothing goes out without your approval: the details are in the `,
+            `It comes down to one question: who creates the content? With automation (${f.automation}), you create and we set up a publishing interface, AI with human approval, in place within ${f.socialDays} with ${f.freeMonths} months of maintenance free. With the packs, the agency prepares your posts every month. Either way, nothing goes out without your approval: the details are in the `,
             link("social media terms", conditions("reseaux")),
             ".",
           ],

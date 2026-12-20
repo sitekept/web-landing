@@ -22,7 +22,6 @@ import { LeadButton } from "@/features/lead";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
 import { getArticleByKey } from "@/lib/content/blog";
 import { getOffre, getOffres, type Offre } from "@/lib/content/offres";
-import { getRealisation } from "@/lib/content/realisations";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
@@ -111,9 +110,6 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
   const offer = OFFERS[offre.offre];
   const service = getService(offer.service);
   const days = deliveryDays(offre);
-  const realisations = offre.realisationsLiees
-    .map(getRealisation)
-    .filter((item) => item !== undefined);
   const articles = offre.articlesLies
     .map((key) => getArticleByKey(key, locale))
     .filter((item) => item !== undefined);
@@ -274,23 +270,17 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
                 </ul>
               </div>
             ) : null}
-            {realisations.length > 0 ? (
-              <div>
-                <h2 className="text-title-sm">{t("offers.relatedWork")}</h2>
-                <ul className="mt-5 space-y-3">
-                  {realisations.map((realisation) => (
-                    <li key={realisation.slug}>
-                      <Link
-                        href={href(`${ROUTES.work}/${realisation.slug}`)}
-                        className="link"
-                      >
-                        {text(realisation.titre)}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            {/* Aucun nom de client ici : un renvoi vers la page Réalisations. */}
+            <div>
+              <h2 className="text-title-sm">{t("offers.relatedWork")}</h2>
+              <p className="mt-5">{t("offers.relatedWorkText")}</p>
+              <Link
+                href={href(ROUTES.work)}
+                className="link mt-2 inline-flex min-h-11 items-center"
+              >
+                {t("offers.relatedWorkLink")}
+              </Link>
+            </div>
           </div>
           <div className="mt-16">
             <ToComplete items={offre.aCompleter} />

@@ -20,9 +20,9 @@ interface ArticleJsonLdProps {
 }
 
 /**
- * `BlogPosting` d'un article du blog. Mêmes propriétés que `BlogPostingJsonLd`
- * (`src/components/structured-data.tsx`), plus `articleSection` (le service de
- * l'article). `<` échappé : un texte ne peut pas fermer la
+ * `BlogPosting` d'un article du blog, avec `articleSection` (le service de
+ * l'article). `datePublished` et `author` sont requis par Google pour les
+ * résultats enrichis d'article. `<` échappé : un texte ne peut pas fermer la
  * balise `<script>`.
  */
 export function ArticleJsonLd({

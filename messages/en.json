@@ -19,7 +19,7 @@
     "switchAria": "Lire cette page en français"
   },
   "bookCall": {
-    "title": "Tell us what is wasting your time.",
+    "title": "Let's talk about what is wasting your time.",
     "text": "One call to understand your business and tell you what we would build."
   },
   "contact": {
@@ -210,8 +210,7 @@
           "Design and development of business websites",
           "SEO and performance optimization",
           "Hosting and technical maintenance",
-          "Customer support and updates",
-          "Domain name (free for the first year)"
+          "Customer support and updates"
         ]
       },
       "clientObligations": {
@@ -410,16 +409,17 @@
     "notIncluded": "What is not included",
     "faq": "Frequently asked questions",
     "relatedWork": "From our work",
+    "relatedWorkText": "Delivered projects, with what was built for each one: websites, CRMs and custom tools.",
+    "relatedWorkLink": "See our work",
     "relatedArticles": "Further reading",
-    "onQuote": "on quote",
-    "onQuoteText": "We look at your needs on a call, we give you a quote, you decide."
+    "onQuote": "quote-based",
+    "onQuoteText": "Priced on request after a call: we look at your needs, we give you a quote, you decide."
   },
   "blog": {
     "metaTitle": "Sitekept blog | Guides to building a website and SEO",
     "metaDescription": "Our guides to building, owning and ranking your website: pricing, code ownership, SEO and visibility in AI answers.",
     "title": "The blog",
     "lead": "Guides to help you understand before you buy: pricing, code ownership, search visibility, the rules of your trade.",
-    "listTitle": "All articles",
     "published": "Published",
     "updated": "updated",
     "toc": "In this article",
@@ -433,24 +433,47 @@
     "seeService": "See the {service} page",
     "serviceLink": {
       "site-internet": {
-        "before": "To turn this into your own project, ",
-        "anchor": "see how we design and deliver a website in your name",
-        "after": "."
+        "1": {
+          "before": "To turn this into your own project, ",
+          "anchor": "see how we design and deliver a website in your name",
+          "after": "."
+        },
+        "2": {
+          "before": "If you are planning your own website, ",
+          "anchor": "find out how we build it, on accounts in your name",
+          "after": "."
+        },
+        "3": {
+          "before": "To see what this looks like for your business, ",
+          "anchor": "take a look at what a Sitekept website includes",
+          "after": "."
+        },
+        "4": {
+          "before": "Want to apply this to your business? ",
+          "anchor": "See how we build your website, step by step",
+          "after": "."
+        }
       },
       "crm-back-office": {
-        "before": "If this touches how you follow up with clients, ",
-        "anchor": "see the CRM we build around your business",
-        "after": "."
+        "1": {
+          "before": "If this touches how you follow up with clients, ",
+          "anchor": "see the CRM we build around your business",
+          "after": "."
+        }
       },
       "ia-automatisation": {
-        "before": "To take this further in your business, ",
-        "anchor": "see what AI can take on inside your tools",
-        "after": "."
+        "1": {
+          "before": "To take this further in your business, ",
+          "anchor": "see what AI can take on inside your tools",
+          "after": "."
+        }
       },
       "reseaux-sociaux-publicite": {
-        "before": "If you want to be seen beyond your website, ",
-        "anchor": "see how we prepare and track your posts and ads",
-        "after": "."
+        "1": {
+          "before": "If you want to be seen beyond your website, ",
+          "anchor": "see how we prepare and track your posts and ads",
+          "after": "."
+        }
       }
     }
   },

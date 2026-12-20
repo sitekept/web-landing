@@ -71,7 +71,7 @@ function getFrenchContent(): ConditionsContent {
   return {
     metaTitle: "Conditions de vente | Sitekept",
     metaDescription:
-      "Conditions de vente de Sitekept : délais en jours ouvrés, paiement, contenu des offres site, CRM, maintenance, SEO, réseaux sociaux et publicités.",
+      "Conditions de vente de Sitekept : délais en jours ouvrés, paiement, contenu des offres site, CRM, maintenance, SEO, réseaux sociaux et publicités.",
     h1: "Conditions de vente",
     intro: (
       <p>
@@ -102,7 +102,7 @@ function getFrenchContent(): ConditionsContent {
         body: (
           <>
             <p>
-              Le site compte 5 pages : accueil, services, à propos, contact et
+              Le site compte 5 pages&nbsp;: accueil, services, à propos, contact et
               une page de votre choix. Il est livré en{" "}
               <strong>{frDays(SITE_DELIVERY_BUSINESS_DAYS)}</strong>.
             </p>
@@ -112,20 +112,20 @@ function getFrenchContent(): ConditionsContent {
               modification est sur devis. Les pages en plus sont aussi sur
               devis.
             </p>
-            <p>Si vous partez de zéro, ces étapes sont comprises :</p>
+            <p>Si vous partez de zéro, ces étapes sont comprises&nbsp;:</p>
             <ul>
-              <li>l&apos;aide pour trouver le nom de domaine ;</li>
+              <li>l&apos;aide pour trouver le nom de domaine&nbsp;;</li>
               <li>
                 les démarches d&apos;achat du domaine, qui est payé par vous et
-                enregistré à votre nom ;
+                enregistré à votre nom&nbsp;;
               </li>
-              <li>la création du logo ;</li>
-              <li>l&apos;aide pour la direction artistique ;</li>
+              <li>la création du logo&nbsp;;</li>
+              <li>l&apos;aide pour la direction artistique&nbsp;;</li>
               <li>la mise en ligne, jusqu&apos;en production.</li>
             </ul>
             <p>
               L&apos;hébergement est à votre nom. L&apos;offre gratuite de
-              l&apos;hébergeur suffit souvent ; sinon, il est payé par vous. Le
+              l&apos;hébergeur suffit souvent&nbsp;; sinon, il est payé par vous. Le
               site vous appartient. Le détail de l&apos;offre est sur la page{" "}
               <Link href={href(SERVICE_PATHS["site-internet"])}>
                 création de site internet
@@ -143,16 +143,16 @@ function getFrenchContent(): ConditionsContent {
             <p>
               Le site et son CRM sont livrés en{" "}
               <strong>{frDays(SITE_CRM_DELIVERY_BUSINESS_DAYS)}</strong>. Les
-              échanges avec vous ont lieu pendant la réalisation ; après la
+              échanges avec vous ont lieu pendant la réalisation&nbsp;; après la
               livraison, les modifications sont sur devis.
             </p>
-            <p>Sont compris 6 modules :</p>
+            <p>Sont compris 6 modules&nbsp;:</p>
             <ul>
-              <li>contacts et leads ;</li>
-              <li>demandes du formulaire ;</li>
-              <li>devis ;</li>
-              <li>agenda des rendez-vous ;</li>
-              <li>tableau de bord ;</li>
+              <li>contacts et leads&nbsp;;</li>
+              <li>demandes du formulaire&nbsp;;</li>
+              <li>devis&nbsp;;</li>
+              <li>agenda des rendez-vous&nbsp;;</li>
+              <li>tableau de bord&nbsp;;</li>
               <li>relances par mail.</li>
             </ul>
             <p>
@@ -163,7 +163,7 @@ function getFrenchContent(): ConditionsContent {
               factures, etc.) est sur devis.
             </p>
             <p>
-              Le CRM est en principe installé sur un sous-domaine de votre site ;
+              Le CRM est en principe installé sur un sous-domaine de votre site&nbsp;;
               un autre domaine est à votre charge. Le code et les données vous
               appartiennent. Pour voir ce qu&apos;un CRM peut faire, consultez la
               page{" "}
@@ -206,20 +206,20 @@ function getFrenchContent(): ConditionsContent {
         title: "Maintenance (optionnelle)",
         body: (
           <>
-            <p>Trois formules au choix :</p>
+            <p>Trois formules au choix&nbsp;:</p>
             <ul>
               <li>
-                <strong>Essentiel, {price("maintenance-essentiel")}</strong> :
+                <strong>Essentiel, {price("maintenance-essentiel")}</strong>&nbsp;:
                 1 modification par mois et un contrôle du site. Cette formule ne
                 couvre pas la maintenance du CRM.
               </li>
               <li>
-                <strong>Pro, {price("maintenance-pro")}</strong> : 3
+                <strong>Pro, {price("maintenance-pro")}</strong>&nbsp;: 3
                 modifications par mois, des sauvegardes, la maintenance du CRM
                 avec une modification du CRM par mois, et un rapport mensuel.
               </li>
               <li>
-                <strong>Premium, {price("maintenance-premium")}</strong> :
+                <strong>Premium, {price("maintenance-premium")}</strong>&nbsp;:
                 jusqu&apos;à 5 modifications par mois, la maintenance du CRM avec
                 des améliorations possibles validées au préalable, une réponse
                 prioritaire et un rapport mensuel. Un nouveau module est sur
@@ -227,7 +227,7 @@ function getFrenchContent(): ConditionsContent {
               </li>
             </ul>
             <p>
-              Une modification, c&apos;est un changement sur une page existante :
+              Une modification, c&apos;est un changement sur une page existante&nbsp;:
               un texte, une image, un prix, un horaire. Une nouvelle page ou une
               nouvelle fonctionnalité est sur devis. Les modifications non
               utilisées dans le mois sont perdues.
@@ -250,9 +250,10 @@ function getFrenchContent(): ConditionsContent {
             </p>
             <p>
               Aucune position n&apos;est garantie, ni sur Google ni dans les
-              réponses des IA : on s&apos;engage sur le travail fourni. Il
-              n&apos;y a pas de durée minimum ; les résultats se voient en
-              général après quelques mois.
+              réponses des IA&nbsp;: on s&apos;engage sur le travail fourni. Il
+              n&apos;y a pas de durée minimum, sauf si vous avez choisi le
+              paiement annuel&nbsp;; les résultats se voient en général après
+              quelques mois.
             </p>
           </>
         ),
@@ -264,29 +265,29 @@ function getFrenchContent(): ConditionsContent {
           <>
             <p>
               <strong>
-                Automatisation ({price("reseaux-automatisation")}, une fois)
-              </strong>{" "}
-              : mise en place en {frDays(SOCIAL_AUTOMATION_SETUP_BUSINESS_DAYS)}.
+                Automatisation ({price("reseaux-automatisation")})
+              </strong>
+              &nbsp;: mise en place en {frDays(SOCIAL_AUTOMATION_SETUP_BUSINESS_DAYS)}.
               On crée vos pages Facebook, Instagram et TikTok, et une interface
-              de publication : IA avec validation humaine, chaque contenu et
+              de publication&nbsp;: IA avec validation humaine, chaque contenu et
               chaque publication étant validés avant de partir.{" "}
               {SOCIAL_AUTOMATION_FREE_MAINTENANCE_MONTHS} mois de maintenance de
               l&apos;outil sont offerts, sauf si vous l&apos;avez modifié
               vous-même.
             </p>
-            <p>Packs de contenus créés par l&apos;agence :</p>
+            <p>Packs de contenus créés par l&apos;agence&nbsp;:</p>
             <ul>
               <li>
-                <strong>Essentiel, {price("contenus-essentiel")}</strong> : 10
+                <strong>Essentiel, {price("contenus-essentiel")}</strong>&nbsp;: 10
                 posts par mois, soit 1 tous les 3 jours, chaque post étant repris
                 en story.
               </li>
               <li>
-                <strong>Pro, {price("contenus-pro")}</strong> : 15 posts par
+                <strong>Pro, {price("contenus-pro")}</strong>&nbsp;: 15 posts par
                 mois, des stories et un rapport mensuel.
               </li>
               <li>
-                <strong>Premium, {price("contenus-premium")}</strong> : 20 posts
+                <strong>Premium, {price("contenus-premium")}</strong>&nbsp;: 20 posts
                 par mois, des stories, les réponses aux commentaires, un rapport
                 mensuel et un traitement prioritaire.
               </li>
@@ -294,8 +295,8 @@ function getFrenchContent(): ConditionsContent {
             <p>
               Un post, c&apos;est un visuel et son texte, que vous validez avant
               publication. Les posts non utilisés dans le mois sont perdus. Les
-              packs sont sans engagement, et le budget pub n&apos;est jamais
-              compris.
+              packs sont sans engagement, sauf si vous avez choisi le paiement
+              annuel, et le budget pub n&apos;est jamais compris.
             </p>
           </>
         ),
@@ -307,7 +308,7 @@ function getFrenchContent(): ConditionsContent {
           <>
             <p>
               La gestion coûte {price("pubs")}, ou {adsRate} du budget pub si ce
-              montant est plus élevé. Exemple : pour{" "}
+              montant est plus élevé. Exemple&nbsp;: pour{" "}
               {formatEuro(ADS_EXAMPLE_BUDGET_CENTS, "fr")} de budget pub sur le
               mois, la gestion coûte{" "}
               {formatEuro(adsMonthlyFeeCents(ADS_EXAMPLE_BUDGET_CENTS), "fr")}{" "}
@@ -319,7 +320,7 @@ function getFrenchContent(): ConditionsContent {
               plateformes en direct. Les visuels des pubs sont compris.
             </p>
             <p>
-              Aucun résultat n&apos;est garanti : on s&apos;engage sur la
+              Aucun résultat n&apos;est garanti&nbsp;: on s&apos;engage sur la
               gestion.
             </p>
           </>
@@ -337,8 +338,8 @@ function getFrenchContent(): ConditionsContent {
               la gestion des pubs.
             </p>
             <p>
-              Exemple : le SEO / GEO / AEO à {price("seo-geo")} revient à{" "}
-              {formatEuro(exampleMonthly * 12, "fr")} sur douze mois ; en
+              Exemple&nbsp;: le SEO / GEO / AEO à {price("seo-geo")} revient à{" "}
+              {formatEuro(exampleMonthly * 12, "fr")} sur douze mois&nbsp;; en
               paiement annuel, il revient à{" "}
               {formatEuro(annualTotalCents(exampleMonthly), "fr")} pour
               l&apos;année.
@@ -467,7 +468,7 @@ function getEnglishContent(): ConditionsContent {
         title: `Immersive 3D (${price("3d")})`,
         body: (
           <p>
-            Each 3D page has at most 3 3D models and 5 animations between them.
+            Each 3D page has up to three 3D models and five animations between them.
           </p>
         ),
       },
@@ -534,8 +535,8 @@ function getEnglishContent(): ConditionsContent {
             </p>
             <p>
               No ranking is guaranteed, neither on Google nor in AI answers: we
-              commit to the work. There is no minimum term; results usually
-              show after a few months.
+              commit to the work. There is no minimum term, unless you chose
+              annual payment; results usually show after a few months.
             </p>
           </>
         ),
@@ -547,7 +548,7 @@ function getEnglishContent(): ConditionsContent {
           <>
             <p>
               <strong>
-                Automation ({price("reseaux-automatisation")}, one-off)
+                Automation ({price("reseaux-automatisation")})
               </strong>
               : set up in {enDays(SOCIAL_AUTOMATION_SETUP_BUSINESS_DAYS)}. We
               create your Facebook, Instagram and TikTok pages, plus a
@@ -576,7 +577,8 @@ function getEnglishContent(): ConditionsContent {
             <p>
               A post means one visual and its text, which you approve before it
               is published. Posts not used within the month are lost. The packs
-              have no commitment, and the ad budget is never included.
+              have no commitment, unless you chose annual payment, and the ad
+              budget is never included.
             </p>
           </>
         ),

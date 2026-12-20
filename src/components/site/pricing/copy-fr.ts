@@ -28,6 +28,7 @@ export const PRICING_COPY_FR = {
   choose: "Choisir cette offre",
   learnMore: "En savoir plus",
   learnMoreAbout: (offer: string) => ` sur l'offre ${offer}`,
+  actionFor: (action: string, offer: string) => `${action} : ${offer}`,
   included: "inclus",
   notIncluded: "non inclus",
   featureColumn: "Ce qui est compris",
@@ -101,7 +102,6 @@ export const PRICING_COPY_FR = {
     title: "Réseaux sociaux",
     automation: {
       title: "Automatisation : vous créez vos contenus",
-      once: "Payé une fois",
       setup: (days: string) => `Mise en place en ${days}`,
       includes: (months: number) => [
         "Vos pages Facebook, Instagram et TikTok créées",

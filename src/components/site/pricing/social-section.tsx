@@ -35,7 +35,7 @@ export function SocialSection({ locale }: { locale: SiteLocale }) {
           tone="night"
           heading={<h3 className="max-w-[22ch] text-title-sm">{automation.title}</h3>}
           includes={automation.includes(SOCIAL_AUTOMATION_FREE_MAINTENANCE_MONTHS)}
-          priceNote={`${automation.once}. ${automation.setup(
+          priceNote={`${automation.setup(
             businessDays(SOCIAL_AUTOMATION_SETUP_BUSINESS_DAYS, locale)
           )}.`}
         />

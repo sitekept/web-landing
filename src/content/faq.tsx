@@ -23,10 +23,9 @@ export type { FaqItem, FaqPageContent, FaqTheme } from "./faq/types";
  * `#<thème>-<question>` est la même en français et en anglais.
  *
  * Quatre sources :
- *  - la FAQ qui existait déjà sur le site (`faqItems` de `site-content.ts` et
- *    la FAQ de la page Tarifs), sans ce qui n'a plus cours : le délai, le
- *    suivi, le nom de domaine offert et l'acompte ont été réécrits d'après les
- *    Conditions de vente ;
+ *  - l'ancienne FAQ du site et celle de la page Tarifs, sans ce qui n'a plus
+ *    cours : le délai, le suivi, le nom de domaine offert et l'acompte ont été
+ *    réécrits d'après les Conditions de vente ;
  *  - les Conditions de vente (`src/content/conditions-de-vente.tsx`) ;
  *  - les pages juridiques (mentions légales, confidentialité, conditions
  *    d'utilisation), reprises sans rien y ajouter : voir `faq/juridique.ts` ;
