@@ -368,10 +368,6 @@
 }
 
 /*
- * Bouton WhatsApp flottant : masqué sur la page de réservation (le formulaire
- * occupe l'écran) et tant qu'une fenêtre de formulaire est ouverte.
- */
-/*
  * Page de réservation sans créneau proposé (CRM indisponible ou vide) : le
  * chapeau des créneaux laisse place à celui du rappel. Sans JavaScript, la même
  * bascule est faite par le `<noscript>` du formulaire de rappel.
@@ -382,6 +378,31 @@ html:has([data-booking-callback]) [data-lead-slots] {
 
 html:has([data-booking-callback]) [data-lead-callback] {
   display: inline;
+}
+
+/*
+ * Barre WhatsApp du bas de l'écran (mobile, sous `md`) : hauteur fixe, rendue
+ * en marge basse à la page pour que le pied de page reste atteignable. Masquée
+ * sur la page de réservation (le formulaire occupe l'écran, et la page perd
+ * aussi sa marge) et tant qu'une fenêtre de formulaire est ouverte.
+ */
+.whatsapp-bar {
+  box-sizing: border-box;
+  height: calc(var(--whatsapp-bar) + env(safe-area-inset-bottom));
+}
+
+.site {
+  --whatsapp-bar: 4rem;
+}
+
+@media (width < 48rem) {
+  body.site {
+    padding-bottom: calc(var(--whatsapp-bar) + env(safe-area-inset-bottom));
+  }
+
+  html:has([data-no-whatsapp]) body.site {
+    padding-bottom: 0;
+  }
 }
 
 html:has([data-no-whatsapp]) [data-whatsapp-float],
@@ -397,5 +418,31 @@ html:has(dialog[open]) [data-whatsapp-float] {
 @layer base {
   [id] {
     scroll-margin-top: 7rem;
+  }
+}
+
+/*
+ * Réglage « réduire les animations » : aucune animation ni transition sur le
+ * site commercial (rotations et déplacements compris), défilement sans
+ * glissement. Les durées sont ramenées à presque zéro plutôt qu'à `none` : les
+ * états d'arrivée (ouvert, fermé, visible) sont atteints tout de suite et les
+ * événements de fin d'animation restent émis.
+ */
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.site) {
+    scroll-behavior: auto !important;
+  }
+
+  .site,
+  .site *,
+  .site *::before,
+  .site *::after,
+  .site ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
   }
 }

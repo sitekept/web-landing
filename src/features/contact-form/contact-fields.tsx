@@ -181,12 +181,17 @@ export function ContactFields({ copy, form, emailRequired }: ContactFieldsProps)
             onChange={(value) => setField("phone", value)}
             onCountryChange={(country) => setField("phoneCountry", country)}
             onBlur={() => blurField("phone", emailRequired)}
+            onRejectChars={form.rejectPhoneChars}
             invalid={aria["aria-invalid"]}
             describedBy={aria["aria-describedby"]}
             countryLabel={labels.phoneCountry}
           />
         )}
       </Field>
+      {/* Lettres effacées à la frappe : annoncé tout de suite aux lecteurs d'écran. */}
+      <p aria-live="assertive" className="sr-only">
+        {errors.phone === "digits" ? error("phone") : ""}
+      </p>
 
       <Field
         id={id("email")}

@@ -90,7 +90,7 @@ export const siteTheme: FaqThemeDefinition = {
         q: `Un site à partir de ${f.siteAmount} est-il de moins bonne qualité ?`,
         a: [
           [
-            "Le prix vient de la méthode, pas d'un travail bâclé. On part de bases éprouvées et adaptées à chaque métier plutôt que de redessiner chaque écran depuis une page blanche. Ce qui n'est pas couvert, on le dit : la production éditoriale, les photos et les fonctionnalités sur mesure ne sont pas comprises dans ce tarif. Pour juger sur pièces, regardez ",
+            "Le prix vient de la méthode, pas d'un travail bâclé. On part de bases éprouvées et adaptées à chaque métier plutôt que de redessiner chaque écran depuis une page blanche. Ce qui sort du tarif, on le dit : les pages en plus et les fonctionnalités sur mesure font l'objet d'un devis. Pour juger sur pièces, regardez ",
             link("les réalisations", ROUTES.work),
             ".",
           ],
@@ -100,7 +100,7 @@ export const siteTheme: FaqThemeDefinition = {
         q: `Is a website from ${f.siteAmount} lower in quality?`,
         a: [
           [
-            "The price comes from the method, not from cutting corners. We start from proven foundations adapted to each trade rather than redesigning every screen from a blank page. Where we cover less, we say so: content production, photos and custom features are not included in this price. To judge for yourself, take a look at ",
+            "The price comes from the method, not from cutting corners. We start from proven foundations adapted to each trade rather than redesigning every screen from a blank page. Where something falls outside the price, we say so: extra pages and custom features are quoted separately. To judge for yourself, take a look at ",
             link("a few of our projects", ROUTES.work),
             ".",
           ],

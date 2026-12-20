@@ -16,7 +16,7 @@ export function termsMetadata(locale: SiteLocale): Metadata {
     description:
       locale === "fr"
         ? "Conditions d'utilisation des services Sitekept : prestations, tarifs, propriété intellectuelle, délais de livraison et garanties."
-        : "Terms of use for Sitekept services: services, pricing, intellectual property, delivery times and warranties.",
+        : "Terms of use for the services offered by Sitekept: services, pricing, intellectual property, delivery times and warranties.",
     path: "/terms",
     locale,
   });

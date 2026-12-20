@@ -26,6 +26,7 @@ const ERROR_KEYS = [
   "lastNameRequired",
   "phoneRequired",
   "phoneInvalid",
+  "phoneDigits",
   "emailRequired",
   "emailInvalid",
   "startsAtRequired",

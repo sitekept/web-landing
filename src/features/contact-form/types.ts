@@ -9,7 +9,8 @@ export type FieldName =
   | "message"
   | "startsAt";
 
-export type FieldErrorCode = "required" | "invalid" | "tooLong" | "chars";
+/** `digits` : des lettres tapées dans le téléphone, que le champ a effacées. */
+export type FieldErrorCode = "required" | "invalid" | "tooLong" | "chars" | "digits";
 
 export type FieldErrors = Partial<Record<FieldName, FieldErrorCode>>;
 
@@ -50,6 +51,7 @@ export interface FormCopy {
     lastNameRequired: string;
     phoneRequired: string;
     phoneInvalid: string;
+    phoneDigits: string;
     emailRequired: string;
     emailInvalid: string;
     startsAtRequired: string;

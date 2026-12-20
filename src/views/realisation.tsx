@@ -30,7 +30,7 @@ export function realisationMetadata(locale: SiteLocale, slug: string): Metadata 
 
   return buildPageMetadata({
     title: `${title} | ${type} | Sitekept`,
-    description: getLocalizedText(realisation.resume, locale),
+    description: getLocalizedText(realisation.metaDescription ?? realisation.resume, locale),
     path: `${ROUTES.work}/${slug}`,
     locale,
   });
