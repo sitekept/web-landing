@@ -6,12 +6,12 @@
  * `getPricingCopy` (`copy.ts`).
  */
 export const PRICING_COPY_FR = {
-  metaTitle: "Tarifs : site, CRM, maintenance, SEO, réseaux | Sitekept",
+  metaTitle: "Tarifs : site, CRM, maintenance, SEO, réseaux | Sitekept",
   metaDescription: (site: string, siteCrm: string) =>
-    `Les prix de Sitekept : site internet ${site}, site + CRM ${siteCrm}, maintenance, SEO / GEO, réseaux sociaux et pubs. Au mois ou à l'année.`,
+    `Les prix de Sitekept : site internet ${site}, site + CRM ${siteCrm}, maintenance, SEO / GEO, réseaux sociaux et pubs. Au mois ou à l'année.`,
   h1: "Tarifs",
   lead: (annualDiscount: string) =>
-    `Tous les prix, au même endroit. Un site se paie une fois. La maintenance, le SEO et les publications sur les réseaux sont des abonnements : au mois, sans engagement, ou à l'année, payée en une fois avec ${annualDiscount} de remise. L'automatisation des réseaux se paie une seule fois.`,
+    `Tous les prix, au même endroit. Un site se paie une fois. La maintenance, le SEO et les publications sur les réseaux sont des abonnements : au mois, sans engagement, ou à l'année, payée en une fois avec ${annualDiscount} de remise. L'automatisation des réseaux se paie une seule fois.`,
 
   indexLabel: "Sommaire des tarifs",
   indexItems: {
@@ -22,7 +22,7 @@ export const PRICING_COPY_FR = {
     pubs: "Pubs payantes",
   },
   conditionsLine: {
-    before: "Les délais, le paiement et le détail de chaque offre :",
+    before: "Les délais, le paiement et le détail de chaque offre :",
     link: "lire les Conditions de vente",
   },
 
@@ -47,7 +47,7 @@ export const PRICING_COPY_FR = {
     payment: (deposit: string) =>
       `Paiement des sites et du CRM : ${deposit} à la commande, le solde à la livraison.`,
     paymentLink: "Le paiement",
-    examplesSummary: "IA et sur-mesure : des exemples de ce qu'on met en place",
+    examplesSummary: "IA et sur-mesure : des exemples de ce qu'on met en place",
     examples: [
       "des agents WhatsApp",
       "des agents d'appel configurables",
@@ -65,12 +65,12 @@ export const PRICING_COPY_FR = {
   },
 
   billing: {
-    title: "Abonnements : au mois ou à l'année",
+    title: "Abonnements : au mois ou à l'année",
     legend: "Paiement des abonnements",
     monthly: "Mensuel",
     annual: (discount: string) => `Annuel −${discount}`,
     help: (discount: string) =>
-      `En annuel, vous payez l'année en une fois, avec ${discount} de remise. Cela vaut pour la maintenance, le SEO / GEO / AEO et les packs de contenus ; pas pour les pubs, l'automatisation des réseaux ni les sites.`,
+      `En annuel, vous payez l'année en une fois, avec ${discount} de remise. Cela vaut pour la maintenance, le SEO / GEO / AEO et les packs de contenus ; pas pour les pubs, l'automatisation des réseaux ni les sites.`,
     link: "Le paiement annuel",
     equivalent: (perMonth: string) => `soit ${perMonth}, payé en une fois`,
   },
@@ -81,7 +81,7 @@ export const PRICING_COPY_FR = {
     caption:
       "Les trois formules de maintenance, ligne par ligne. Chaque formule reprend tout ce que contient la précédente.",
     notes: [
-      "Une modification, c'est un changement sur une page existante : un texte, une image, un prix, un horaire. Une nouvelle page ou une nouvelle fonctionnalité est sur devis.",
+      "Une modification, c'est un changement sur une page existante : un texte, une image, un prix, un horaire. Une nouvelle page ou une nouvelle fonctionnalité est sur devis.",
       "Les modifications non utilisées dans le mois sont perdues. La formule Essentiel ne couvre pas la maintenance du CRM.",
     ],
     link: "La maintenance",
@@ -95,19 +95,19 @@ export const PRICING_COPY_FR = {
       "Une page ou un article optimisé par mois",
       "Rapport mensuel",
     ],
-    note: "Aucune position n'est garantie, ni sur Google ni dans les réponses des IA : on s'engage sur le travail fourni. Il n'y a pas de durée minimum.",
+    note: "Aucune position n'est garantie, ni sur Google ni dans les réponses des IA : on s'engage sur le travail fourni. Il n'y a pas de durée minimum.",
     link: "Le SEO / GEO / AEO",
   },
 
   reseaux: {
     title: "Réseaux sociaux",
     automation: {
-      title: "Automatisation : vous créez vos contenus",
+      title: "Automatisation : vous créez vos contenus",
       setup: (days: string) => `Mise en place en ${days}`,
       includes: (months: number) => [
         "Vos pages Facebook, Instagram et TikTok créées",
         "Une interface de publication, avec l'IA",
-        "IA avec validation humaine : vous validez chaque contenu et chaque publication",
+        "IA avec validation humaine : vous validez chaque contenu et chaque publication",
         `${months} mois de maintenance de l'outil offerts`,
       ],
     },
@@ -137,7 +137,7 @@ export const PRICING_COPY_FR = {
       "Les visuels des pubs sont compris.",
       "Facturée au mois, en début de mois, sans engagement. Le paiement annuel ne s'applique pas.",
     ],
-    note: "Aucun résultat n'est garanti : on s'engage sur la gestion.",
+    note: "Aucun résultat n'est garanti : on s'engage sur la gestion.",
     link: "Les publicités payantes",
   },
 

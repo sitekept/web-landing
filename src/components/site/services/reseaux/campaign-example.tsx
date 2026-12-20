@@ -62,20 +62,20 @@ const COPY: Record<SiteLocale, Copy> = {
     budget: {
       label: "Budget et frais",
       intro: (minimum, rate) =>
-        `Le salon paie son budget pub directement aux plateformes. La gestion coûte le plus élevé de deux montants : ${minimum} ou ${rate} du budget.`,
+        `Le salon paie son budget pub directement aux plateformes. La gestion coûte le plus élevé de deux montants : ${minimum} ou ${rate} du budget.`,
       columns: (rate) => ["Budget pub du mois", `${rate} du budget`, "Frais de gestion"],
       tableCaption: "Frais de gestion pour deux budgets fictifs",
       minimumApplies: (budget, rate, share, minimum) =>
-        `Avec ${budget} de budget, ${rate} font ${share} : c'est le minimum de ${minimum} qui s'applique.`,
+        `Avec ${budget} de budget, ${rate} font ${share} : c'est le minimum de ${minimum} qui s'applique.`,
       shareApplies: (budget, rate, share) =>
-        `Avec ${budget} de budget, ${rate} font ${share} : c'est ce montant qui s'applique.`,
+        `Avec ${budget} de budget, ${rate} font ${share} : c'est ce montant qui s'applique.`,
     },
     weekly: {
       label: "Chaque semaine",
       items: [
         "Quelle annonce amène des demandes, et laquelle n'en amène pas.",
         "Si les demandes viennent bien des personnes visées.",
-        "Où déplacer le budget : on coupe ce qui ne sert pas, on renforce ce qui sert.",
+        "Où déplacer le budget : on coupe ce qui ne sert pas, on renforce ce qui sert.",
       ],
       end: "En fin de mois, on garde l'annonce qui amène des demandes, on remplace les autres et on décide avec le salon de la suite.",
     },

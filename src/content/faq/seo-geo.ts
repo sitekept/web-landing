@@ -18,12 +18,12 @@ export const seoTheme: FaqThemeDefinition = {
     {
       id: "difference",
       fr: () => ({
-        q: "Quelle est la différence entre le SEO et le GEO ?",
+        q: "Quelle est la différence entre le SEO et le GEO ?",
         a: [
           [
-            "Le SEO consiste à apparaître dans une liste de résultats, sur Google par exemple. Le GEO consiste à être cité dans une réponse rédigée par une IA. Les deux reposent sur les mêmes fondations : un site que les robots peuvent explorer, rapide et clairement structuré. L'article ",
+            "Le SEO consiste à apparaître dans une liste de résultats, sur Google par exemple. Le GEO consiste à être cité dans une réponse rédigée par une IA. Les deux reposent sur les mêmes fondations : un site que les robots peuvent explorer, rapide et clairement structuré. L'article ",
             link(
-              "qu'est-ce que le SEO et le GEO ?",
+              "qu'est-ce que le SEO et le GEO ?",
               article("qu-est-ce-que-le-seo-et-le-geo")
             ),
             " reprend les deux notions pas à pas.",
@@ -47,15 +47,15 @@ export const seoTheme: FaqThemeDefinition = {
     {
       id: "apport",
       fr: () => ({
-        q: "Qu'apporte le référencement à une activité ?",
+        q: "Qu'apporte le référencement à une activité ?",
         a: [
           [
-            "Il met votre site devant des personnes qui cherchent déjà ce que vous proposez. Un site bien construit mais jamais trouvé ne joue pas son rôle : ",
+            "Il met votre site devant des personnes qui cherchent déjà ce que vous proposez. Un site bien construit mais jamais trouvé ne joue pas son rôle : ",
             link(
               "un site sans référencement peut s'avérer inutile",
               article("site-sans-referencement-peut-devenir-inutile")
             ),
-            ". Le référencement apporte aussi de la crédibilité et une présence qui continue dans le temps : c'est l'objet de l'article sur ",
+            ". Le référencement apporte aussi de la crédibilité et une présence qui continue dans le temps : c'est l'objet de l'article sur ",
             link(
               "ce que le référencement naturel apporte réellement",
               article("pourquoi-optimisation-referencement-naturel-importante")
@@ -86,10 +86,10 @@ export const seoTheme: FaqThemeDefinition = {
     {
       id: "site-pense",
       fr: () => ({
-        q: "Le site est-il vraiment pensé pour la visibilité SEO et GEO ?",
+        q: "Le site est-il vraiment pensé pour la visibilité SEO et GEO ?",
         a: [
           [
-            "Oui. On structure les pages pour charger vite, être claires pour Google et rester faciles à citer dans les interfaces IA. Chaque site est livré avec ces fondations : une structure de titres cohérente, un titre et une description propres à chaque page, un sitemap et un fichier robots.txt corrects, des données structurées et des images optimisées. L'article ",
+            "Oui. On structure les pages pour charger vite, être claires pour Google et rester faciles à citer dans les interfaces IA. Chaque site est livré avec ces fondations : une structure de titres cohérente, un titre et une description propres à chaque page, un sitemap et un fichier robots.txt corrects, des données structurées et des images optimisées. L'article ",
             link(
               "ce qu'un site optimisé SEO et GEO doit faire",
               article("site-optimise-seo-geo")
@@ -138,10 +138,10 @@ export const seoTheme: FaqThemeDefinition = {
     {
       id: "garantie",
       fr: () => ({
-        q: "Sitekept garantit-il une position sur Google ou dans les réponses des IA ?",
+        q: "Sitekept garantit-il une position sur Google ou dans les réponses des IA ?",
         a: [
           [
-            "Non. Aucune position n'est garantie, ni sur Google ni dans les réponses des IA : personne ne contrôle ces classements. On s'engage sur le travail fourni. Les résultats se voient en général après quelques mois. Pour comprendre ce qui joue, lisez ",
+            "Non. Aucune position n'est garantie, ni sur Google ni dans les réponses des IA : personne ne contrôle ces classements. On s'engage sur le travail fourni. Les résultats se voient en général après quelques mois. Pour comprendre ce qui joue, lisez ",
             link(
               "comment un site devient visible sur Google et dans les réponses des IA",
               ROUTES.visibility
@@ -168,10 +168,10 @@ export const seoTheme: FaqThemeDefinition = {
       // Reprise de la FAQ de la page `/seo-geo`, dite avec la voix « on ».
       id: "robots-ia",
       fr: () => ({
-        q: "Faut-il bloquer les robots des IA dans son robots.txt ?",
+        q: "Faut-il bloquer les robots des IA dans son robots.txt ?",
         a: [
           [
-            "C'est un arbitrage, pas une évidence. Les bloquer évite que votre contenu serve à entraîner des modèles, mais vous retire aussi des réponses que ces systèmes produisent, donc d'un canal pour être trouvé. Pour une entreprise qui cherche des clients, l'ouverture est en général le bon choix ; pour un éditeur dont le contenu est le produit, la réponse peut être inverse. Sur le site de Sitekept, on laisse ces robots accéder au contenu, et c'est un choix délibéré, expliqué sur ",
+            "C'est un arbitrage, pas une évidence. Les bloquer évite que votre contenu serve à entraîner des modèles, mais vous retire aussi des réponses que ces systèmes produisent, donc d'un canal pour être trouvé. Pour une entreprise qui cherche des clients, l'ouverture est en général le bon choix ; pour un éditeur dont le contenu est le produit, la réponse peut être inverse. Sur le site de Sitekept, on laisse ces robots accéder au contenu, et c'est un choix délibéré, expliqué sur ",
             link("notre page sur le SEO et le GEO", ROUTES.visibility),
             ".",
           ],
@@ -191,10 +191,10 @@ export const seoTheme: FaqThemeDefinition = {
     {
       id: "geo-remplace",
       fr: () => ({
-        q: "Le GEO remplace-t-il le référencement classique ?",
+        q: "Le GEO remplace-t-il le référencement classique ?",
         a: [
           [
-            "Non, et rien n'indique aujourd'hui que ce sera le cas. Les moteurs de réponse s'appuient eux-mêmes largement sur des index de recherche pour aller chercher leurs sources : un site invisible pour Google a peu de chances d'être cité par une IA. Le GEO est une couche en plus, pas un remplacement. L'article ",
+            "Non, et rien n'indique aujourd'hui que ce sera le cas. Les moteurs de réponse s'appuient eux-mêmes largement sur des index de recherche pour aller chercher leurs sources : un site invisible pour Google a peu de chances d'être cité par une IA. Le GEO est une couche en plus, pas un remplacement. L'article ",
             link(
               "ce que recouvrent le SEO et le GEO",
               article("qu-est-ce-que-le-seo-et-le-geo")
@@ -220,12 +220,12 @@ export const seoTheme: FaqThemeDefinition = {
     {
       id: "delai-resultats",
       fr: () => ({
-        q: "Combien de temps avant de voir des résultats ?",
+        q: "Combien de temps avant de voir des résultats ?",
         a: [
           [
             "Il n'y a pas de délai garanti. Le positionnement sur des recherches disputées se compte plutôt en mois, et dépend surtout du contenu publié et de sa régularité. Comme le disent les ",
             link("conditions de vente du SEO / GEO / AEO", conditions("seo-geo")),
-            ", aucune position n'est garantie, et les résultats se voient en général après quelques mois. Méfiez-vous de tout prestataire qui promet une position ou un délai précis : personne ne contrôle l'algorithme.",
+            ", aucune position n'est garantie, et les résultats se voient en général après quelques mois. Méfiez-vous de tout prestataire qui promet une position ou un délai précis : personne ne contrôle l'algorithme.",
           ],
         ],
       }),
@@ -243,10 +243,10 @@ export const seoTheme: FaqThemeDefinition = {
     {
       id: "fiche-google",
       fr: () => ({
-        q: "Le site remplace-t-il une fiche Google Business ?",
+        q: "Le site remplace-t-il une fiche Google Business ?",
         a: [
           [
-            "Non : les deux se renforcent. La fiche, celle qui s'affiche dans la recherche et sur Google Maps, renvoie vers le site ; le site reprend, avec plus de détail, ce que la fiche annonce : vos services, vos horaires, vos coordonnées. Les mêmes informations aux deux endroits donnent une image cohérente de votre activité, à un moteur de recherche comme à une IA. C'est expliqué dans la partie ",
+            "Non : les deux se renforcent. La fiche, celle qui s'affiche dans la recherche et sur Google Maps, renvoie vers le site ; le site reprend, avec plus de détail, ce que la fiche annonce : vos services, vos horaires, vos coordonnées. Les mêmes informations aux deux endroits donnent une image cohérente de votre activité, à un moteur de recherche comme à une IA. C'est expliqué dans la partie ",
             link(
               "le site et la fiche Google se renforcent",
               `${SITE}#fiche-google`

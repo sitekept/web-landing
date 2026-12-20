@@ -44,16 +44,16 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-plombier",
     metier: "plombier",
     label: "un plombier chauffagiste",
-    seoTitle: "Site internet pour plombier : ce qu'il vous faut | Sitekept",
+    seoTitle: "Site internet pour plombier : ce qu'il vous faut | Sitekept",
     seoDescription:
-      "Site de plombier chauffagiste : ce que vos clients cherchent en urgence, quoi afficher, quoi préparer.",
+      "Site de plombier chauffagiste : ce que vos clients cherchent en urgence, quoi afficher, quoi préparer.",
     h1: "Site internet pour plombier chauffagiste",
     intro:
       "La plomberie est l'un des rares métiers où le visiteur ne compare pas. Il a une fuite, il cherche un numéro, il appelle le premier qui inspire confiance et qui couvre sa commune. Un site de plombier ne se juge donc pas sur son esthétique, mais sur le temps qu'il faut pour trouver le numéro et comprendre que vous intervenez chez lui.",
     searchIntent: [
-      "Une urgence en cours : fuite, chaudière en panne, canalisation bouchée. Le visiteur est pressé, souvent sur mobile, parfois debout dans une salle de bain inondée.",
-      "Un devis à prévoir : remplacement de chaudière, rénovation de salle de bain. Là, il compare, et il regarde vos réalisations et vos certifications.",
-      "Une vérification : il a votre nom par bouche-à-oreille et veut confirmer que vous existez, que vous êtes assuré et que vous couvrez sa zone.",
+      "Une urgence en cours : fuite, chaudière en panne, canalisation bouchée. Le visiteur est pressé, souvent sur mobile, parfois debout dans une salle de bain inondée.",
+      "Un devis à prévoir : remplacement de chaudière, rénovation de salle de bain. Là, il compare, et il regarde vos réalisations et vos certifications.",
+      "Une vérification : il a votre nom par bouche-à-oreille et veut confirmer que vous existez, que vous êtes assuré et que vous couvrez sa zone.",
     ],
     siteMustDo: [
       {
@@ -64,17 +64,17 @@ export const metierPages: MetierPage[] = [
       {
         title: "La zone d'intervention, nommée",
         detail:
-          "Listez les communes, pas seulement le département. « Nous intervenons dans un rayon de 30 km » n'aide personne : le visiteur veut lire le nom de sa ville.",
+          "Listez les communes, pas seulement le département. « Nous intervenons dans un rayon de 30 km » n'aide personne : le visiteur veut lire le nom de sa ville.",
       },
       {
         title: "Les horaires, et ce que couvre l'urgence",
         detail:
-          "Intervenez-vous le soir, le week-end, les jours fériés ? Y a-t-il une majoration ? Le dire évite des appels inutiles pour vous et de la déception pour eux.",
+          "Intervenez-vous le soir, le week-end, les jours fériés ? Y a-t-il une majoration ? Le dire évite des appels inutiles pour vous et de la déception pour eux.",
       },
       {
         title: "Les certifications et l'assurance",
         detail:
-          "RGE, Qualibat, décennale : ce sont vos preuves de sérieux, et elles conditionnent certaines aides pour vos clients. Elles ne servent à rien si elles restent dans un tiroir.",
+          "RGE, Qualibat, décennale : ce sont vos preuves de sérieux, et elles conditionnent certaines aides pour vos clients. Elles ne servent à rien si elles restent dans un tiroir.",
       },
       {
         title: "Des photos de chantiers réels",
@@ -90,12 +90,12 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Un plombier a-t-il vraiment besoin d'un site internet ?",
+        question: "Un plombier a-t-il vraiment besoin d'un site internet ?",
         answer:
           "Le bouche-à-oreille reste le premier canal du métier, mais il s'accompagne presque toujours d'une vérification en ligne. Sans site, cette vérification tombe sur une fiche d'annuaire que vous ne contrôlez pas, ou sur rien. Le site sert autant à convertir un contact déjà chaud qu'à en générer de nouveaux.",
       },
       {
-        question: "Faut-il afficher ses tarifs sur un site de plomberie ?",
+        question: "Faut-il afficher ses tarifs sur un site de plomberie ?",
         answer:
           "Rarement au détail, car chaque chantier diffère. En revanche, afficher un tarif de déplacement, une fourchette pour les interventions courantes ou la gratuité du devis rassure et filtre les demandes hors budget avant l'appel.",
       },
@@ -105,22 +105,22 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-restaurant",
     metier: "restaurant",
     label: "un restaurant",
-    seoTitle: "Site internet pour restaurant : l'essentiel | Sitekept",
+    seoTitle: "Site internet pour restaurant : l'essentiel | Sitekept",
     seoDescription:
-      "Site de restaurant : carte à jour, réservation, horaires et accès, ce que vos clients cherchent vraiment.",
+      "Site de restaurant : carte à jour, réservation, horaires et accès, ce que vos clients cherchent vraiment.",
     h1: "Site internet pour restaurant",
     intro:
-      "Un site de restaurant a trois missions, et une seule vraie difficulté. Les missions : montrer la carte, permettre de réserver, indiquer où et quand vous êtes ouverts. La difficulté : rester à jour. Une carte périmée ou des horaires faux coûtent plus cher qu'une absence de site, parce qu'ils font venir des gens pour rien.",
+      "Un site de restaurant a trois missions, et une seule vraie difficulté. Les missions : montrer la carte, permettre de réserver, indiquer où et quand vous êtes ouverts. La difficulté : rester à jour. Une carte périmée ou des horaires faux coûtent plus cher qu'une absence de site, parce qu'ils font venir des gens pour rien.",
     searchIntent: [
-      "Un choix immédiat : le visiteur cherche où dîner ce soir, souvent sur mobile, à proximité. Il regarde la carte, les prix et s'il reste de la place.",
-      "Une occasion à organiser : anniversaire, repas d'équipe, groupe. Il cherche la capacité, la possibilité de privatiser et un contact direct.",
-      "Une vérification avant de venir : il a l'adresse, il veut confirmer les horaires du jour et savoir s'il faut réserver.",
+      "Un choix immédiat : le visiteur cherche où dîner ce soir, souvent sur mobile, à proximité. Il regarde la carte, les prix et s'il reste de la place.",
+      "Une occasion à organiser : anniversaire, repas d'équipe, groupe. Il cherche la capacité, la possibilité de privatiser et un contact direct.",
+      "Une vérification avant de venir : il a l'adresse, il veut confirmer les horaires du jour et savoir s'il faut réserver.",
     ],
     siteMustDo: [
       {
         title: "La carte, lisible et datée",
         detail:
-          "En texte sur la page, pas en PDF ni en photo : un PDF ne se lit pas confortablement sur mobile et reste invisible pour les moteurs de recherche. Indiquez les prix, et la date de mise à jour si la carte tourne.",
+          "En texte sur la page, pas en PDF ni en photo : un PDF ne se lit pas confortablement sur mobile et reste invisible pour les moteurs de recherche. Indiquez les prix, et la date de mise à jour si la carte tourne.",
       },
       {
         title: "Les horaires réels, jours de fermeture compris",
@@ -130,7 +130,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "La réservation, par le canal que vous utilisez vraiment",
         detail:
-          "Téléphone, plateforme ou formulaire : un seul chemin, clairement indiqué. Deux canaux mal synchronisés produisent des doubles réservations.",
+          "Téléphone, plateforme ou formulaire : un seul chemin, clairement indiqué. Deux canaux mal synchronisés produisent des doubles réservations.",
       },
       {
         title: "Des photos des plats et de la salle",
@@ -140,7 +140,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "L'ambiance dite en quelques mots",
         detail:
-          "Bistrot de quartier, gastronomique, familial, végétarien : le visiteur veut savoir en dix secondes s'il est au bon endroit pour l'occasion qu'il prépare.",
+          "Bistrot de quartier, gastronomique, familial, végétarien : le visiteur veut savoir en dix secondes s'il est au bon endroit pour l'occasion qu'il prépare.",
       },
     ],
     toPrepare: [
@@ -151,14 +151,14 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Faut-il mettre la carte en PDF sur le site ?",
+        question: "Faut-il mettre la carte en PDF sur le site ?",
         answer:
-          "C'est la solution la plus rapide et la moins efficace. Un PDF s'ouvre mal sur mobile, oblige à zoomer, et son contenu est difficilement exploitable par les moteurs de recherche : vos plats n'apparaîtront pas dans les résultats. Une carte en texte sur la page se lit partout et se met à jour en quelques minutes.",
+          "C'est la solution la plus rapide et la moins efficace. Un PDF s'ouvre mal sur mobile, oblige à zoomer, et son contenu est difficilement exploitable par les moteurs de recherche : vos plats n'apparaîtront pas dans les résultats. Une carte en texte sur la page se lit partout et se met à jour en quelques minutes.",
       },
       {
-        question: "Un restaurant a-t-il besoin d'un site s'il est déjà sur les plateformes ?",
+        question: "Un restaurant a-t-il besoin d'un site s'il est déjà sur les plateformes ?",
         answer:
-          "Les plateformes vous apportent de la visibilité, mais elles prennent une commission, imposent leur présentation et peuvent modifier leurs conditions du jour au lendemain. Un site vous donne un point de contact direct, sans intermédiaire ni commission sur les réservations. Les deux sont complémentaires ; se reposer uniquement sur les plateformes vous rend dépendant.",
+          "Les plateformes vous apportent de la visibilité, mais elles prennent une commission, imposent leur présentation et peuvent modifier leurs conditions du jour au lendemain. Un site vous donne un point de contact direct, sans intermédiaire ni commission sur les réservations. Les deux sont complémentaires ; se reposer uniquement sur les plateformes vous rend dépendant.",
       },
     ],
   },
@@ -168,20 +168,20 @@ export const metierPages: MetierPage[] = [
     label: "un salon de coiffure",
     seoTitle: "Site internet pour salon de coiffure | Sitekept",
     seoDescription:
-      "Créer le site d'un salon de coiffure : prestations et tarifs, réservation, portfolio de réalisations.",
+      "Créer le site d'un salon de coiffure : prestations et tarifs, réservation, portfolio de réalisations.",
     h1: "Site internet pour salon de coiffure",
     intro:
-      "Dans la coiffure, le site joue un rôle que peu de métiers connaissent : il sert de portfolio autant que de vitrine. On ne choisit pas un salon sur son adresse, on le choisit sur ce qu'on y voit faire. C'est aussi un métier où la réservation en ligne a changé les habitudes plus vite qu'ailleurs.",
+      "Dans la coiffure, le site joue un rôle que peu de métiers connaissent : il sert de portfolio autant que de vitrine. On ne choisit pas un salon sur son adresse, on le choisit sur ce qu'on y voit faire. C'est aussi un métier où la réservation en ligne a changé les habitudes plus vite qu'ailleurs.",
     searchIntent: [
-      "Un rendez-vous à prendre : le visiteur cherche les disponibilités et les tarifs, souvent le soir ou le week-end, hors de vos heures d'ouverture.",
-      "Un changement de salon : il compare les réalisations et cherche un ou une coiffeuse dont le style lui parle.",
-      "Une prestation technique précise : balayage, lissage, extensions, cheveux bouclés ou crépus. Il vérifie que vous la maîtrisez avant d'appeler.",
+      "Un rendez-vous à prendre : le visiteur cherche les disponibilités et les tarifs, souvent le soir ou le week-end, hors de vos heures d'ouverture.",
+      "Un changement de salon : il compare les réalisations et cherche un ou une coiffeuse dont le style lui parle.",
+      "Une prestation technique précise : balayage, lissage, extensions, cheveux bouclés ou crépus. Il vérifie que vous la maîtrisez avant d'appeler.",
     ],
     siteMustDo: [
       {
         title: "Les prestations avec leurs tarifs",
         detail:
-          "C'est l'information la plus recherchée et la plus souvent absente. Une fourchette vaut mieux que rien : elle évite les malentendus au moment de payer.",
+          "C'est l'information la plus recherchée et la plus souvent absente. Une fourchette vaut mieux que rien : elle évite les malentendus au moment de payer.",
       },
       {
         title: "Un portfolio de réalisations réelles",
@@ -201,7 +201,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "Les techniques et types de cheveux traités",
         detail:
-          "Cheveux bouclés, crépus, colorations végétales, extensions : ces précisions sont des requêtes de recherche à elles seules, et différencient bien plus qu'un slogan.",
+          "Cheveux bouclés, crépus, colorations végétales, extensions : ces précisions sont des requêtes de recherche à elles seules, et différencient bien plus qu'un slogan.",
       },
     ],
     toPrepare: [
@@ -212,14 +212,14 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Faut-il afficher ses tarifs de coiffure en ligne ?",
+        question: "Faut-il afficher ses tarifs de coiffure en ligne ?",
         answer:
-          "Oui, et c'est d'ailleurs une obligation d'affichage en salon qui se prolonge naturellement en ligne. Les tarifs sont la première chose recherchée. Les masquer ne protège de rien : cela déplace simplement la question au téléphone, ou fait partir le visiteur vers un salon qui les affiche.",
+          "Oui, et c'est d'ailleurs une obligation d'affichage en salon qui se prolonge naturellement en ligne. Les tarifs sont la première chose recherchée. Les masquer ne protège de rien : cela déplace simplement la question au téléphone, ou fait partir le visiteur vers un salon qui les affiche.",
       },
       {
-        question: "Puis-je publier des photos de mes clientes ?",
+        question: "Puis-je publier des photos de mes clientes ?",
         answer:
-          "Uniquement avec leur accord, et il est prudent de le recueillir par écrit. Une photo identifiable est une donnée personnelle : l'accord doit être explicite et la personne doit pouvoir demander le retrait. Une mention simple dans votre fiche client suffit généralement.",
+          "Uniquement avec leur accord, et il est prudent de le recueillir par écrit. Une photo identifiable est une donnée personnelle : l'accord doit être explicite et la personne doit pouvoir demander le retrait. Une mention simple dans votre fiche client suffit généralement.",
       },
     ],
   },
@@ -229,14 +229,14 @@ export const metierPages: MetierPage[] = [
     label: "une boulangerie",
     seoTitle: "Site internet pour boulangerie | Sitekept",
     seoDescription:
-      "Site de boulangerie : horaires et fermeture, gamme, commandes spéciales, ce que vos clients cherchent.",
+      "Site de boulangerie : horaires et fermeture, gamme, commandes spéciales, ce que vos clients cherchent.",
     h1: "Site internet pour boulangerie",
     intro:
-      "Une boulangerie vit de proximité et d'habitude, pas de prospection. Le site n'a donc pas à convaincre : il doit répondre vite à trois questions très concrètes — êtes-vous ouverts maintenant, faites-vous ce que je cherche, et puis-je commander. Le reste est du confort.",
+      "Une boulangerie vit de proximité et d'habitude, pas de prospection. Le site n'a donc pas à convaincre : il doit répondre vite à trois questions très concrètes — êtes-vous ouverts maintenant, faites-vous ce que je cherche, et puis-je commander. Le reste est du confort.",
     searchIntent: [
-      "Une envie immédiate : « boulangerie ouverte près de moi », souvent tôt le matin ou un dimanche. Le visiteur veut vos horaires du jour, pas votre histoire.",
-      "Une commande à passer : galette, bûche, pain pour un buffet, sandwichs pour un chantier. Il cherche vos conditions et votre délai de commande.",
-      "Un régime ou une allergie : sans gluten, levain naturel, farines locales. Requêtes peu concurrentielles et très qualifiées, presque jamais traitées par les sites du métier.",
+      "Une envie immédiate : « boulangerie ouverte près de moi », souvent tôt le matin ou un dimanche. Le visiteur veut vos horaires du jour, pas votre histoire.",
+      "Une commande à passer : galette, bûche, pain pour un buffet, sandwichs pour un chantier. Il cherche vos conditions et votre délai de commande.",
+      "Un régime ou une allergie : sans gluten, levain naturel, farines locales. Requêtes peu concurrentielles et très qualifiées, presque jamais traitées par les sites du métier.",
     ],
     siteMustDo: [
       {
@@ -247,12 +247,12 @@ export const metierPages: MetierPage[] = [
       {
         title: "Ce que vous faites vraiment vous-même",
         detail:
-          "Pain au levain, viennoiseries pur beurre, cuisson sur place : c'est votre différence avec le pain industriel du supermarché, et c'est exactement ce que le client veut lire avant de traverser la rue.",
+          "Pain au levain, viennoiseries pur beurre, cuisson sur place : c'est votre différence avec le pain industriel du supermarché, et c'est exactement ce que le client veut lire avant de traverser la rue.",
       },
       {
         title: "Les commandes, avec le délai",
         detail:
-          "Pièces montées, buffets, plateaux, pains spéciaux : dites ce qui se commande, sous quel délai et comment. Une commande de 80 sandwichs est un chiffre d'affaires qui ne passe pas par la vitrine.",
+          "Pièces montées, buffets, plateaux, pains spéciaux : dites ce qui se commande, sous quel délai et comment. Une commande de 80 sandwichs est un chiffre d'affaires qui ne passe pas par la vitrine.",
       },
       {
         title: "Les allergènes et les farines",
@@ -262,7 +262,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "Où se garer, et pour combien de temps",
         detail:
-          "Un arrêt minute, une place devant, un parking à cinquante mètres : trivial pour vous, décisif pour quelqu'un qui hésite entre vous et la boulangerie du rond-point.",
+          "Un arrêt minute, une place devant, un parking à cinquante mètres : trivial pour vous, décisif pour quelqu'un qui hésite entre vous et la boulangerie du rond-point.",
       },
     ],
     toPrepare: [
@@ -273,14 +273,14 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Une boulangerie de quartier a-t-elle besoin d'un site ?",
+        question: "Une boulangerie de quartier a-t-elle besoin d'un site ?",
         answer:
-          "Pour attirer de nouveaux clients, l'effet est limité : on choisit sa boulangerie en passant devant. Le site sert surtout à capter deux choses que la vitrine ne capte pas — les recherches d'horaires, très nombreuses, et les commandes pour événements, qui représentent des montants sans commune mesure avec une vente au comptoir.",
+          "Pour attirer de nouveaux clients, l'effet est limité : on choisit sa boulangerie en passant devant. Le site sert surtout à capter deux choses que la vitrine ne capte pas — les recherches d'horaires, très nombreuses, et les commandes pour événements, qui représentent des montants sans commune mesure avec une vente au comptoir.",
       },
       {
-        question: "Faut-il vendre en ligne quand on est boulanger ?",
+        question: "Faut-il vendre en ligne quand on est boulanger ?",
         answer:
-          "Rarement utile pour la vente quotidienne : le client vient de toute façon. Un simple formulaire de commande avec retrait en boutique couvre l'essentiel du besoin et n'implique ni paiement en ligne ni logistique. Une vraie boutique en ligne est une fonctionnalité sur mesure, chiffrée séparément.",
+          "Rarement utile pour la vente quotidienne : le client vient de toute façon. Un simple formulaire de commande avec retrait en boutique couvre l'essentiel du besoin et n'implique ni paiement en ligne ni logistique. Une vraie boutique en ligne est une fonctionnalité sur mesure, chiffrée séparément.",
       },
     ],
   },
@@ -290,25 +290,25 @@ export const metierPages: MetierPage[] = [
     label: "une pâtisserie",
     seoTitle: "Site internet pour pâtisserie | Sitekept",
     seoDescription:
-      "Créer le site d'une pâtisserie : vos créations, délais et tarifs de commande, gâteaux personnalisés.",
+      "Créer le site d'une pâtisserie : vos créations, délais et tarifs de commande, gâteaux personnalisés.",
     h1: "Site internet pour pâtisserie",
     intro:
-      "La pâtisserie ne se vend pas comme le pain. On ne passe pas par hasard commander une pièce montée : on cherche, on compare des photos, on se projette. Le site d'une pâtisserie est donc d'abord un portfolio, et son enjeu principal est de transformer une envie visuelle en commande — avec les délais et les prix affichés avant que la question ne se pose.",
+      "La pâtisserie ne se vend pas comme le pain. On ne passe pas par hasard commander une pièce montée : on cherche, on compare des photos, on se projette. Le site d'une pâtisserie est donc d'abord un portfolio, et son enjeu principal est de transformer une envie visuelle en commande — avec les délais et les prix affichés avant que la question ne se pose.",
     searchIntent: [
-      "Un événement à préparer : anniversaire, mariage, baptême. Le visiteur cherche des photos, un ordre de prix et un délai de commande, souvent plusieurs semaines à l'avance.",
-      "Une envie du moment : il cherche une pâtisserie de qualité à proximité, et regarde la vitrine en ligne avant de se déplacer.",
-      "Une contrainte alimentaire : sans gluten, sans lactose, végétalien. Requêtes précises, peu concurrentielles, à forte intention.",
+      "Un événement à préparer : anniversaire, mariage, baptême. Le visiteur cherche des photos, un ordre de prix et un délai de commande, souvent plusieurs semaines à l'avance.",
+      "Une envie du moment : il cherche une pâtisserie de qualité à proximité, et regarde la vitrine en ligne avant de se déplacer.",
+      "Une contrainte alimentaire : sans gluten, sans lactose, végétalien. Requêtes précises, peu concurrentielles, à forte intention.",
     ],
     siteMustDo: [
       {
         title: "Un portfolio de créations, en grand",
         detail:
-          "C'est le cœur du site. Vos gâteaux, photographiés correctement et à la lumière du jour. Sur ce métier, la photo est l'argument de vente ; un texte élogieux ne compense jamais une image médiocre.",
+          "C'est le cœur du site. Vos gâteaux, photographiés correctement et à la lumière du jour. Sur ce métier, la photo est l'argument de vente ; un texte élogieux ne compense jamais une image médiocre.",
       },
       {
         title: "Les délais de commande, très visibles",
         detail:
-          "Quarante-huit heures pour un entremets, trois semaines pour une pièce montée : c'est la première frustration du client quand il l'apprend trop tard, et la première cause de commande perdue.",
+          "Quarante-huit heures pour un entremets, trois semaines pour une pièce montée : c'est la première frustration du client quand il l'apprend trop tard, et la première cause de commande perdue.",
       },
       {
         title: "Des ordres de prix par nombre de parts",
@@ -318,7 +318,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "Les parfums et la carte du moment",
         detail:
-          "Une carte saisonnière montre que la production est vivante. Datez-la : une carte de Noël encore en ligne au printemps produit l'effet inverse de celui recherché.",
+          "Une carte saisonnière montre que la production est vivante. Datez-la : une carte de Noël encore en ligne au printemps produit l'effet inverse de celui recherché.",
       },
       {
         title: "Les allergènes, sans détour",
@@ -334,12 +334,12 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Faut-il afficher ses prix de pâtisserie en ligne ?",
+        question: "Faut-il afficher ses prix de pâtisserie en ligne ?",
         answer:
-          "Au moins des ordres de grandeur par nombre de parts. C'est la question posée dans presque tous les premiers messages : y répondre en amont vous évite des échanges qui n'aboutiront pas, et rassure les clients qui craignent une facture imprévisible sur une commande sur mesure.",
+          "Au moins des ordres de grandeur par nombre de parts. C'est la question posée dans presque tous les premiers messages : y répondre en amont vous évite des échanges qui n'aboutiront pas, et rassure les clients qui craignent une facture imprévisible sur une commande sur mesure.",
       },
       {
-        question: "Puis-je vendre mes pâtisseries en ligne ?",
+        question: "Puis-je vendre mes pâtisseries en ligne ?",
         answer:
           "Techniquement oui, mais la vente à distance de produits frais implique une logistique, une chaîne du froid et des responsabilités qui dépassent largement le site. Un formulaire de commande avec retrait en boutique couvre l'essentiel du besoin sans ces contraintes. Une boutique en ligne complète relève du devis sur mesure.",
       },
@@ -351,14 +351,14 @@ export const metierPages: MetierPage[] = [
     label: "un fleuriste",
     seoTitle: "Site internet pour fleuriste | Sitekept",
     seoDescription:
-      "Créer le site d'un fleuriste : livraison, compositions par occasion, commandes de deuil et de mariage.",
+      "Créer le site d'un fleuriste : livraison, compositions par occasion, commandes de deuil et de mariage.",
     h1: "Site internet pour fleuriste",
     intro:
-      "Le métier de fleuriste a une particularité que peu partagent : on vient rarement chez vous pour vous, on vient pour une occasion. Naissance, anniversaire, mariage, deuil. Le site doit donc s'organiser autour de ces moments plutôt qu'autour de votre catalogue — et traiter le plus délicat d'entre eux avec la sobriété qu'il exige.",
+      "Le métier de fleuriste a une particularité que peu partagent : on vient rarement chez vous pour vous, on vient pour une occasion. Naissance, anniversaire, mariage, deuil. Le site doit donc s'organiser autour de ces moments plutôt qu'autour de votre catalogue — et traiter le plus délicat d'entre eux avec la sobriété qu'il exige.",
     searchIntent: [
-      "Une urgence affective : un deuil, un oubli d'anniversaire. Le visiteur cherche une livraison rapide et veut être rassuré en trois lignes, pas séduit.",
-      "Un événement préparé : mariage, entreprise, décoration. Parcours long, budget plus élevé, il compare les réalisations et cherche un rendez-vous.",
-      "Un achat de proximité : il cherche un fleuriste ouvert près de lui et regarde vos horaires et votre zone de livraison.",
+      "Une urgence affective : un deuil, un oubli d'anniversaire. Le visiteur cherche une livraison rapide et veut être rassuré en trois lignes, pas séduit.",
+      "Un événement préparé : mariage, entreprise, décoration. Parcours long, budget plus élevé, il compare les réalisations et cherche un rendez-vous.",
+      "Un achat de proximité : il cherche un fleuriste ouvert près de lui et regarde vos horaires et votre zone de livraison.",
     ],
     siteMustDo: [
       {
@@ -369,7 +369,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "Les compositions organisées par occasion",
         detail:
-          "Naissance, remerciement, mariage, deuil : le visiteur cherche un moment, pas une variété de fleur. Un catalogue classé par type de fleur l'oblige à traduire lui-même son besoin.",
+          "Naissance, remerciement, mariage, deuil : le visiteur cherche un moment, pas une variété de fleur. Un catalogue classé par type de fleur l'oblige à traduire lui-même son besoin.",
       },
       {
         title: "Le deuil traité avec sobriété",
@@ -379,12 +379,12 @@ export const metierPages: MetierPage[] = [
       {
         title: "La commande par téléphone facilitée",
         detail:
-          "Sur ce métier, beaucoup de commandes se règlent en deux minutes de conversation : le message sur la carte, la couleur, l'adresse. Le numéro doit être cliquable sur chaque page.",
+          "Sur ce métier, beaucoup de commandes se règlent en deux minutes de conversation : le message sur la carte, la couleur, l'adresse. Le numéro doit être cliquable sur chaque page.",
       },
       {
         title: "Les abonnements et les contrats entreprise",
         detail:
-          "Bouquets hebdomadaires pour un hall d'accueil, un cabinet, un hôtel : c'est du chiffre d'affaires récurrent qui ne passe jamais par la vitrine, et presque aucun site de fleuriste ne le mentionne.",
+          "Bouquets hebdomadaires pour un hall d'accueil, un cabinet, un hôtel : c'est du chiffre d'affaires récurrent qui ne passe jamais par la vitrine, et presque aucun site de fleuriste ne le mentionne.",
       },
     ],
     toPrepare: [
@@ -395,14 +395,14 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Faut-il vendre ses bouquets en ligne ?",
+        question: "Faut-il vendre ses bouquets en ligne ?",
         answer:
-          "Ce n'est pas indispensable, et c'est souvent contre-productif au début. Une composition florale se discute : couleurs, budget, message. Un formulaire de commande avec rappel téléphonique convertit généralement mieux qu'un panier d'achat, tout en évitant les frustrations liées aux fleurs indisponibles en saison.",
+          "Ce n'est pas indispensable, et c'est souvent contre-productif au début. Une composition florale se discute : couleurs, budget, message. Un formulaire de commande avec rappel téléphonique convertit généralement mieux qu'un panier d'achat, tout en évitant les frustrations liées aux fleurs indisponibles en saison.",
       },
       {
-        question: "Comment se différencier des plateformes de livraison de fleurs ?",
+        question: "Comment se différencier des plateformes de livraison de fleurs ?",
         answer:
-          "Par ce qu'elles ne peuvent pas offrir : vos créations réelles plutôt que des visuels standardisés, une livraison locale le jour même, et un interlocuteur qui adapte le bouquet. Les plateformes prennent une commission importante sur chaque commande ; un site vous donne un canal direct, sans intermédiaire.",
+          "Par ce qu'elles ne peuvent pas offrir : vos créations réelles plutôt que des visuels standardisés, une livraison locale le jour même, et un interlocuteur qui adapte le bouquet. Les plateformes prennent une commission importante sur chaque commande ; un site vous donne un canal direct, sans intermédiaire.",
       },
     ],
   },
@@ -412,14 +412,14 @@ export const metierPages: MetierPage[] = [
     label: "un réparateur informatique",
     seoTitle: "Site internet pour réparateur informatique | Sitekept",
     seoDescription:
-      "Créer le site d'un réparateur informatique : pannes traitées, tarifs, délais, confidentialité des données.",
+      "Créer le site d'un réparateur informatique : pannes traitées, tarifs, délais, confidentialité des données.",
     h1: "Site internet pour réparateur informatique",
     intro:
-      "Confier son ordinateur, c'est confier ses photos, ses documents et ses mots de passe. Le site d'un réparateur informatique a donc un travail que les autres métiers n'ont pas : lever une inquiétude sur la confidentialité, en même temps qu'il rassure sur la compétence et sur le prix. C'est un métier où l'opacité tarifaire est la norme, et où l'afficher suffit à se démarquer.",
+      "Confier son ordinateur, c'est confier ses photos, ses documents et ses mots de passe. Le site d'un réparateur informatique a donc un travail que les autres métiers n'ont pas : lever une inquiétude sur la confidentialité, en même temps qu'il rassure sur la compétence et sur le prix. C'est un métier où l'opacité tarifaire est la norme, et où l'afficher suffit à se démarquer.",
     searchIntent: [
-      "Une panne bloquante : écran noir, ordinateur qui ne démarre plus, virus. Le visiteur est inquiet, pressé, et cherche quelqu'un de joignable aujourd'hui.",
-      "Une perte de données : disque dur en panne, fichiers effacés. Intention très forte, budget élevé, et une angoisse réelle à traiter avec des mots simples.",
-      "Un besoin plus calme : lenteur, mise à niveau, achat de matériel, contrat de maintenance pour une petite entreprise.",
+      "Une panne bloquante : écran noir, ordinateur qui ne démarre plus, virus. Le visiteur est inquiet, pressé, et cherche quelqu'un de joignable aujourd'hui.",
+      "Une perte de données : disque dur en panne, fichiers effacés. Intention très forte, budget élevé, et une angoisse réelle à traiter avec des mots simples.",
+      "Un besoin plus calme : lenteur, mise à niveau, achat de matériel, contrat de maintenance pour une petite entreprise.",
     ],
     siteMustDo: [
       {
@@ -445,7 +445,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "Atelier, domicile, ou à distance",
         detail:
-          "Ces trois modes n'ont ni le même prix ni le même public. Les particuliers et les petites entreprises ne cherchent pas la même chose : séparez-les clairement.",
+          "Ces trois modes n'ont ni le même prix ni le même public. Les particuliers et les petites entreprises ne cherchent pas la même chose : séparez-les clairement.",
       },
     ],
     toPrepare: [
@@ -456,14 +456,14 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Faut-il afficher ses tarifs de réparation informatique ?",
+        question: "Faut-il afficher ses tarifs de réparation informatique ?",
         answer:
           "Le prix exact dépend du diagnostic, mais afficher le coût du diagnostic lui-même et des fourchettes par type d'intervention lève le principal frein du métier. L'opacité tarifaire est tellement répandue que la transparence devient à elle seule un argument commercial.",
       },
       {
-        question: "Comment rassurer sur la confidentialité des données ?",
+        question: "Comment rassurer sur la confidentialité des données ?",
         answer:
-          "En l'écrivant noir sur blanc : ce à quoi vous accédez, ce que vous ne consultez jamais, si vous effectuez une sauvegarde avant intervention, et ce que vous faites des données à la restitution. Une page courte et factuelle vaut mieux qu'un long texte juridique que personne ne lira.",
+          "En l'écrivant noir sur blanc : ce à quoi vous accédez, ce que vous ne consultez jamais, si vous effectuez une sauvegarde avant intervention, et ce que vous faites des données à la restitution. Une page courte et factuelle vaut mieux qu'un long texte juridique que personne ne lira.",
       },
     ],
   },
@@ -473,14 +473,14 @@ export const metierPages: MetierPage[] = [
     label: "une entreprise de nettoyage",
     seoTitle: "Site internet pour entreprise de nettoyage | Sitekept",
     seoDescription:
-      "Site d'entreprise de nettoyage : prestations pour particuliers et pros, zone d'intervention, devis.",
+      "Site d'entreprise de nettoyage : prestations pour particuliers et pros, zone d'intervention, devis.",
     h1: "Site internet pour entreprise de nettoyage",
     intro:
-      "Le nettoyage est l'un des rares métiers qui s'adresse à deux publics n'ayant presque rien en commun. Un particulier cherche quelqu'un de confiance à qui remettre ses clés ; une entreprise cherche un prestataire capable de tenir un cahier des charges et de facturer proprement. Un site qui mélange les deux perd les deux.",
+      "Le nettoyage est l'un des rares métiers qui s'adresse à deux publics n'ayant presque rien en commun. Un particulier cherche quelqu'un de confiance à qui remettre ses clés ; une entreprise cherche un prestataire capable de tenir un cahier des charges et de facturer proprement. Un site qui mélange les deux perd les deux.",
     searchIntent: [
-      "Un particulier : ménage régulier, repassage, aide après une hospitalisation. Il cherche la confiance, le tarif horaire et l'éligibilité au crédit d'impôt.",
-      "Une entreprise : bureaux, commerce, copropriété. Elle cherche une zone d'intervention, des références et un devis, souvent après un prestataire décevant.",
-      "Un besoin ponctuel : remise en état après travaux, fin de bail, nettoyage de vitres. Intention forte, décision rapide, faible concurrence en ligne.",
+      "Un particulier : ménage régulier, repassage, aide après une hospitalisation. Il cherche la confiance, le tarif horaire et l'éligibilité au crédit d'impôt.",
+      "Une entreprise : bureaux, commerce, copropriété. Elle cherche une zone d'intervention, des références et un devis, souvent après un prestataire décevant.",
+      "Un besoin ponctuel : remise en état après travaux, fin de bail, nettoyage de vitres. Intention forte, décision rapide, faible concurrence en ligne.",
     ],
     siteMustDo: [
       {
@@ -496,7 +496,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "Les prestations avec leur fréquence",
         detail:
-          "Hebdomadaire, bimensuel, ponctuel : le client raisonne en rythme autant qu'en tâche. Décrire les formules par fréquence permet de se projeter et de comparer.",
+          "Hebdomadaire, bimensuel, ponctuel : le client raisonne en rythme autant qu'en tâche. Décrire les formules par fréquence permet de se projeter et de comparer.",
       },
       {
         title: "Les garanties, écrites",
@@ -504,7 +504,7 @@ export const metierPages: MetierPage[] = [
           "Personnel déclaré, assurance responsabilité civile professionnelle, remplacement en cas d'absence, produits utilisés. C'est le cœur de la confiance dans un métier où l'on remet ses clés à un inconnu.",
       },
       {
-        title: "Le devis : gratuit, sur place, sous quel délai",
+        title: "Le devis : gratuit, sur place, sous quel délai",
         detail:
           "Presque toutes les prestations passent par un devis. Dire comment il s'obtient et en combien de temps transforme une hésitation en prise de contact.",
       },
@@ -517,14 +517,14 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Faut-il parler du crédit d'impôt sur son site ?",
+        question: "Faut-il parler du crédit d'impôt sur son site ?",
         answer:
-          "Si vous êtes déclaré ou agréé au titre des services à la personne, c'est un argument décisif pour les particuliers, puisqu'il divise sensiblement le coût réel. Mentionnez le dispositif et vos conditions d'éligibilité, en renvoyant vers la source officielle plutôt qu'en promettant un montant : les règles évoluent et l'éligibilité dépend de la situation de chaque client.",
+          "Si vous êtes déclaré ou agréé au titre des services à la personne, c'est un argument décisif pour les particuliers, puisqu'il divise sensiblement le coût réel. Mentionnez le dispositif et vos conditions d'éligibilité, en renvoyant vers la source officielle plutôt qu'en promettant un montant : les règles évoluent et l'éligibilité dépend de la situation de chaque client.",
       },
       {
-        question: "Faut-il afficher un tarif horaire ?",
+        question: "Faut-il afficher un tarif horaire ?",
         answer:
-          "Pour les particuliers, oui : c'est ce qu'ils cherchent, et un ordre de grandeur évite des appels sans suite. Pour les entreprises, un tarif horaire isolé a peu de sens — la surface, la fréquence et les contraintes d'accès déterminent le prix. Mieux vaut y présenter une démarche de devis claire.",
+          "Pour les particuliers, oui : c'est ce qu'ils cherchent, et un ordre de grandeur évite des appels sans suite. Pour les entreprises, un tarif horaire isolé a peu de sens — la surface, la fréquence et les contraintes d'accès déterminent le prix. Mieux vaut y présenter une démarche de devis claire.",
       },
     ],
   },
@@ -534,25 +534,25 @@ export const metierPages: MetierPage[] = [
     label: "un architecte d'intérieur",
     seoTitle: "Site internet pour architecte d'intérieur | Sitekept",
     seoDescription:
-      "Créer le site d'un architecte d'intérieur : portfolio de projets, mode d'honoraires, déroulé d'une mission.",
+      "Créer le site d'un architecte d'intérieur : portfolio de projets, mode d'honoraires, déroulé d'une mission.",
     h1: "Site internet pour architecte d'intérieur",
     intro:
-      "Un projet d'architecture d'intérieur se décide lentement et se paie cher. Le visiteur qui arrive sur votre site n'achète rien aujourd'hui : il constitue une liste courte, qu'il consultera plusieurs fois avant de prendre contact. Votre site doit donc supporter ces allers-retours, et répondre à la question que presque aucun confrère n'ose traiter en ligne — combien ça coûte, et comment.",
+      "Un projet d'architecture d'intérieur se décide lentement et se paie cher. Le visiteur qui arrive sur votre site n'achète rien aujourd'hui : il constitue une liste courte, qu'il consultera plusieurs fois avant de prendre contact. Votre site doit donc supporter ces allers-retours, et répondre à la question que presque aucun confrère n'ose traiter en ligne — combien ça coûte, et comment.",
     searchIntent: [
-      "Un projet qui se précise : rénovation d'appartement, extension, réaménagement. Le visiteur cherche des réalisations comparables à la sienne, en surface et en style.",
-      "Une question de budget : « tarif architecte d'intérieur », « prix rénovation au m² ». Requête très fréquente, très rarement traitée par les sites du métier.",
-      "Une recherche de style : il a une idée esthétique et cherche quelqu'un dont le travail lui ressemble. Le portfolio décide seul.",
+      "Un projet qui se précise : rénovation d'appartement, extension, réaménagement. Le visiteur cherche des réalisations comparables à la sienne, en surface et en style.",
+      "Une question de budget : « tarif architecte d'intérieur », « prix rénovation au m² ». Requête très fréquente, très rarement traitée par les sites du métier.",
+      "Une recherche de style : il a une idée esthétique et cherche quelqu'un dont le travail lui ressemble. Le portfolio décide seul.",
     ],
     siteMustDo: [
       {
         title: "Un portfolio par projet, pas par photo",
         detail:
-          "Chaque projet mérite sa page : la demande initiale, les contraintes, la réponse apportée, la surface, le résultat. Un mur d'images sans contexte ne permet pas au visiteur de s'y reconnaître.",
+          "Chaque projet mérite sa page : la demande initiale, les contraintes, la réponse apportée, la surface, le résultat. Un mur d'images sans contexte ne permet pas au visiteur de s'y reconnaître.",
       },
       {
         title: "Le mode d'honoraires expliqué",
         detail:
-          "Pourcentage du montant des travaux, forfait, vacation horaire : dire lequel vous pratiquez et ce qu'il recouvre est le plus fort différenciateur possible sur ce métier. L'opacité y est la règle, et elle fait fuir des clients solvables.",
+          "Pourcentage du montant des travaux, forfait, vacation horaire : dire lequel vous pratiquez et ce qu'il recouvre est le plus fort différenciateur possible sur ce métier. L'opacité y est la règle, et elle fait fuir des clients solvables.",
       },
       {
         title: "Le périmètre exact de la mission",
@@ -578,14 +578,14 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Faut-il afficher ses honoraires d'architecte d'intérieur ?",
+        question: "Faut-il afficher ses honoraires d'architecte d'intérieur ?",
         answer:
           "Pas nécessairement un montant, mais toujours le mode de calcul. Expliquer que vous facturez au pourcentage des travaux, au forfait ou à la vacation, et donner un ordre de grandeur, filtre les demandes hors budget et attire celles qui ne le sont pas. Le silence total sur ce point est le premier motif d'abandon sur les sites du métier.",
       },
       {
-        question: "Puis-je publier les photos des projets de mes clients ?",
+        question: "Puis-je publier les photos des projets de mes clients ?",
         answer:
-          "Avec leur accord, qu'il est prudent d'obtenir par écrit dès le contrat de mission plutôt qu'après coup. Précisez si le lieu peut être identifiable et si le nom du client peut être cité. Créditez également le photographe : les droits sur les images lui appartiennent sauf cession prévue.",
+          "Avec leur accord, qu'il est prudent d'obtenir par écrit dès le contrat de mission plutôt qu'après coup. Précisez si le lieu peut être identifiable et si le nom du client peut être cité. Créditez également le photographe : les droits sur les images lui appartiennent sauf cession prévue.",
       },
     ],
   },
@@ -595,14 +595,14 @@ export const metierPages: MetierPage[] = [
     label: "un cabinet d'avocat",
     seoTitle: "Site internet pour avocat et cabinet | Sitekept",
     seoDescription:
-      "Site de cabinet d'avocat : domaines, honoraires, première consultation, dans le respect de la déontologie.",
+      "Site de cabinet d'avocat : domaines, honoraires, première consultation, dans le respect de la déontologie.",
     h1: "Site internet pour cabinet d'avocat",
     intro:
-      "Le site d'un avocat n'a pas à vendre, et ne le peut d'ailleurs pas librement : la communication de la profession est encadrée. Ce qu'il doit faire, c'est permettre à quelqu'un qui traverse une difficulté de comprendre si vous traitez son problème, ce que coûtera un premier rendez-vous, et à qui il aura affaire. C'est très différent d'une plaquette institutionnelle.",
+      "Le site d'un avocat n'a pas à vendre, et ne le peut d'ailleurs pas librement : la communication de la profession est encadrée. Ce qu'il doit faire, c'est permettre à quelqu'un qui traverse une difficulté de comprendre si vous traitez son problème, ce que coûtera un premier rendez-vous, et à qui il aura affaire. C'est très différent d'une plaquette institutionnelle.",
     searchIntent: [
-      "Un problème urgent : licenciement, litige, convocation. Le visiteur cherche un avocat du bon domaine, disponible rapidement, et souvent dans sa ville.",
-      "Une question de coût : « honoraires avocat », « première consultation prix ». Frein majeur à la prise de contact, très peu traité en ligne.",
-      "Une vérification : il a votre nom par une recommandation et veut confirmer votre barreau, votre parcours et vos domaines avant d'appeler.",
+      "Un problème urgent : licenciement, litige, convocation. Le visiteur cherche un avocat du bon domaine, disponible rapidement, et souvent dans sa ville.",
+      "Une question de coût : « honoraires avocat », « première consultation prix ». Frein majeur à la prise de contact, très peu traité en ligne.",
+      "Une vérification : il a votre nom par une recommandation et veut confirmer votre barreau, votre parcours et vos domaines avant d'appeler.",
     ],
     siteMustDo: [
       {
@@ -639,12 +639,12 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Un avocat a-t-il le droit d'avoir un site internet ?",
+        question: "Un avocat a-t-il le droit d'avoir un site internet ?",
         answer:
-          "Oui. La publicité et la sollicitation personnalisée sont autorisées pour les avocats depuis 2014, mais elles restent encadrées : l'information doit être sincère, respecter la dignité de la profession, la confraternité et le secret professionnel, et ne peut comporter ni élément comparatif ni promesse de résultat. On construit le site sur des informations factuelles, et il vous revient de faire valider les contenus au regard des règles de votre barreau.",
+          "Oui. La publicité et la sollicitation personnalisée sont autorisées pour les avocats depuis 2014, mais elles restent encadrées : l'information doit être sincère, respecter la dignité de la profession, la confraternité et le secret professionnel, et ne peut comporter ni élément comparatif ni promesse de résultat. On construit le site sur des informations factuelles, et il vous revient de faire valider les contenus au regard des règles de votre barreau.",
       },
       {
-        question: "Peut-on publier ses résultats ou ses affaires gagnées ?",
+        question: "Peut-on publier ses résultats ou ses affaires gagnées ?",
         answer:
           "C'est le point le plus délicat. Le secret professionnel s'oppose à la divulgation d'éléments identifiants, et la publicité comparative ou laissant espérer un résultat est prohibée. Beaucoup de cabinets présentent à la place des cas types anonymisés et généralisés, qui expliquent une démarche sans se référer à un dossier réel — une approche à valider avec votre ordre.",
       },
@@ -656,20 +656,20 @@ export const metierPages: MetierPage[] = [
     label: "une agence immobilière",
     seoTitle: "Site internet pour agence immobilière | Sitekept",
     seoDescription:
-      "Créer le site d'une agence immobilière : estimation en ligne, biens à jour, honoraires et secteurs couverts.",
+      "Créer le site d'une agence immobilière : estimation en ligne, biens à jour, honoraires et secteurs couverts.",
     h1: "Site internet pour agence immobilière",
     intro:
-      "Une erreur structure la plupart des sites d'agence : ils sont construits pour les acheteurs, alors que le client à conquérir est le vendeur. Les acheteurs viennent de toute façon par les portails d'annonces. Ce que votre site doit capter, c'est le propriétaire qui se demande ce que vaut son bien — et il commence toujours par une estimation.",
+      "Une erreur structure la plupart des sites d'agence : ils sont construits pour les acheteurs, alors que le client à conquérir est le vendeur. Les acheteurs viennent de toute façon par les portails d'annonces. Ce que votre site doit capter, c'est le propriétaire qui se demande ce que vaut son bien — et il commence toujours par une estimation.",
     searchIntent: [
-      "Un vendeur qui s'interroge : « estimation maison », « prix au m² » dans sa commune. Intention commerciale maximale, et c'est le client qui vous rapporte un mandat.",
-      "Un acheteur ou un locataire : il cherche des biens, souvent après les avoir vus sur un portail. Il vient vérifier qui vous êtes.",
-      "Une recherche d'agence : il compare les honoraires, les secteurs couverts et l'équipe avant de confier un mandat.",
+      "Un vendeur qui s'interroge : « estimation maison », « prix au m² » dans sa commune. Intention commerciale maximale, et c'est le client qui vous rapporte un mandat.",
+      "Un acheteur ou un locataire : il cherche des biens, souvent après les avoir vus sur un portail. Il vient vérifier qui vous êtes.",
+      "Une recherche d'agence : il compare les honoraires, les secteurs couverts et l'équipe avant de confier un mandat.",
     ],
     siteMustDo: [
       {
         title: "L'estimation comme porte d'entrée principale",
         detail:
-          "C'est votre meilleur outil de captation de mandats. Un formulaire simple, une promesse claire de rappel sous deux jours ouvrés, et une visibilité sur chaque page : c'est ce qui transforme un site vitrine en outil commercial.",
+          "C'est votre meilleur outil de captation de mandats. Un formulaire simple, une promesse claire de rappel sous deux jours ouvrés, et une visibilité sur chaque page : c'est ce qui transforme un site vitrine en outil commercial.",
       },
       {
         title: "Des biens réellement à jour",
@@ -700,12 +700,12 @@ export const metierPages: MetierPage[] = [
     ],
     faq: [
       {
-        question: "Faut-il un site quand on diffuse déjà sur les portails ?",
+        question: "Faut-il un site quand on diffuse déjà sur les portails ?",
         answer:
-          "Les portails vous apportent des acheteurs, pas des mandats — et ils vous facturent la diffusion tout en mettant vos annonces à côté de celles de vos concurrents. Le site sert l'autre moitié du métier : capter les vendeurs, par l'estimation, et démontrer votre ancrage local. Les deux sont complémentaires, mais un seul vous appartient.",
+          "Les portails vous apportent des acheteurs, pas des mandats — et ils vous facturent la diffusion tout en mettant vos annonces à côté de celles de vos concurrents. Le site sert l'autre moitié du métier : capter les vendeurs, par l'estimation, et démontrer votre ancrage local. Les deux sont complémentaires, mais un seul vous appartient.",
       },
       {
-        question: "Faut-il un moteur de recherche de biens sur le site ?",
+        question: "Faut-il un moteur de recherche de biens sur le site ?",
         answer:
           "Pas nécessairement au démarrage. Un portefeuille de quelques biens bien présentés, mis à jour à la main, sert mieux qu'un moteur alimenté par un flux mal synchronisé. La connexion automatique à un logiciel de transaction est une fonctionnalité sur mesure, qui se chiffre séparément une fois le besoin avéré.",
       },

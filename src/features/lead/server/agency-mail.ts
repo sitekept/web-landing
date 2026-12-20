@@ -62,7 +62,7 @@ function buildRows(data: ValidSubmission, crm: CrmRecord) {
       label: "CRM",
       value: crm.recorded
         ? `enregistrée dans le CRM (identifiant ${crm.id})`
-        : `NON ENREGISTRÉE DANS LE CRM : ${crm.reason}. À saisir à la main.`,
+        : `NON ENREGISTRÉE DANS LE CRM : ${crm.reason}. À saisir à la main.`,
     },
     { label: "Reçue le", value: formatSlot(new Date().toISOString(), "Europe/Paris") }
   );
@@ -91,14 +91,14 @@ export async function notifyAgency(
     "",
     ...rows.map((row) => `${row.label} : ${row.href && row.label === "WhatsApp" ? row.href : row.value}`),
     "",
-    "Message :",
+    "Message :",
     message,
   ].join("\n");
 
   const apiKey = ENV.RESEND_API_KEY;
   if (!apiKey) {
     // Sans clé Resend (développement) : la demande est écrite dans le journal.
-    console.log(`📧 ${subject}\n${text}\n⚠️  RESEND_API_KEY absente : mail non envoyé.`);
+    console.log(`📧 ${subject}\n${text}\n⚠️  RESEND_API_KEY absente : mail non envoyé.`);
     return true;
   }
 
@@ -107,7 +107,7 @@ export async function notifyAgency(
 ${
   crm.recorded
     ? ""
-    : `<p style="background:#fef2f2;border:1px solid #b91c1c;color:#7f1d1d;padding:12px;border-radius:6px;font-weight:bold;">Demande non enregistrée dans le CRM : ${escapeHtml(crm.reason)}. À saisir à la main.</p>`
+    : `<p style="background:#fef2f2;border:1px solid #b91c1c;color:#7f1d1d;padding:12px;border-radius:6px;font-weight:bold;">Demande non enregistrée dans le CRM : ${escapeHtml(crm.reason)}. À saisir à la main.</p>`
 }
 <table style="border-collapse:collapse;width:100%;">
 ${rows
@@ -136,12 +136,12 @@ ${rows
     });
 
     if (error) {
-      console.error("Mail à l'agence non envoyé :", error.name, error.message);
+      console.error("Mail à l'agence non envoyé :", error.name, error.message);
       return false;
     }
     return true;
   } catch (error) {
-    console.error("Mail à l'agence non envoyé :", error instanceof Error ? error.message : error);
+    console.error("Mail à l'agence non envoyé :", error instanceof Error ? error.message : error);
     return false;
   }
 }

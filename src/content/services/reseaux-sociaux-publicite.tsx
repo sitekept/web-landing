@@ -263,7 +263,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
     lead: (
       <>
         <p>
-          Vos clients passent du temps sur les réseaux : on vous aide à y être
+          Vos clients passent du temps sur les réseaux : on vous aide à y être
           vu, avec des publications régulières et des publicités suivies de
           près.
         </p>
@@ -280,13 +280,13 @@ export function getContent(locale: SiteLocale): ServiceContent {
         body: (
           <>
             <p>
-              Tout le monde scrolle : dans le bus, dans une salle d&apos;attente,
+              Tout le monde scrolle : dans le bus, dans une salle d&apos;attente,
               le soir sur le canapé. Une entreprise qui n&apos;est pas sur les
               réseaux n&apos;est pas vue là où ses clients passent du temps.
             </p>
             <p>
               Y être ne veut pas dire publier tous les jours. Il s&apos;agit de
-              montrer votre travail avec régularité : un chantier terminé pour
+              montrer votre travail avec régularité : un chantier terminé pour
               un artisan, le plat du jour pour un restaurant, une coupe pour un
               salon de coiffure. Une page tenue à jour dit que vous êtes ouvert,
               actif et joignable.
@@ -301,13 +301,13 @@ export function getContent(locale: SiteLocale): ServiceContent {
           <>
             <p>
               Il y a deux manières de tenir vos pages. Le choix tient à une
-              seule question : qui crée les contenus ?
+              seule question : qui crée les contenus ?
             </p>
             <ul>
               <li>
                 <strong>Vous créez, on automatise.</strong> On crée vos pages
                 Facebook, Instagram et TikTok, puis on vous installe une
-                interface de publication : IA avec validation humaine.
+                interface de publication : IA avec validation humaine.
                 L&apos;IA prépare, et vous validez chaque contenu et chaque
                 publication. C&apos;est payé une fois, mis en place en {days},
                 avec {freeMonths} mois de maintenance offerts.
@@ -321,7 +321,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
             <p>
               Dans les deux cas, rien ne part sans votre accord. La première
               formule suit le même principe que les autres{" "}
-              <Link href={aiHref}>outils d&apos;IA qu&apos;on installe</Link> :
+              <Link href={aiHref}>outils d&apos;IA qu&apos;on installe</Link> :
               la machine prépare, une personne décide.
             </p>
           </>
@@ -337,15 +337,15 @@ export function getContent(locale: SiteLocale): ServiceContent {
             </p>
             <ul>
               <li>
-                <strong>Essentiel ({essential})</strong> : 10 posts par mois,
+                <strong>Essentiel ({essential})</strong> : 10 posts par mois,
                 soit 1 tous les 3 jours, chaque post étant repris en story.
               </li>
               <li>
-                <strong>Pro ({pro})</strong> : 15 posts par mois, des stories et
+                <strong>Pro ({pro})</strong> : 15 posts par mois, des stories et
                 un rapport mensuel.
               </li>
               <li>
-                <strong>Premium ({premium})</strong> : 20 posts par mois, des
+                <strong>Premium ({premium})</strong> : 20 posts par mois, des
                 stories, les réponses aux commentaires, un rapport mensuel et un
                 traitement prioritaire.
               </li>
@@ -367,25 +367,25 @@ export function getContent(locale: SiteLocale): ServiceContent {
             <p>
               Une publication parle surtout à ceux qui vous suivent déjà. Une
               publicité payante montre votre offre à des personnes que vous
-              choisissez : une zone, une tranche d&apos;âge, un centre
+              choisissez : une zone, une tranche d&apos;âge, un centre
               d&apos;intérêt. On gère vos campagnes sur Meta (Facebook et
               Instagram), Google, TikTok et LinkedIn, ainsi que vos campagnes
               par SMS et par mail.
             </p>
             <ul>
               <li>
-                La gestion est facturée au mois : {ads}, ou {adsRate} du budget
+                La gestion est facturée au mois : {ads}, ou {adsRate} du budget
                 pub si ce montant est plus élevé.
               </li>
               <li>
-                Le budget pub n&apos;est pas compris : vous le payez directement
+                Le budget pub n&apos;est pas compris : vous le payez directement
                 aux plateformes.
               </li>
               <li>Les comptes pub restent à votre nom.</li>
               <li>Les visuels des pubs sont compris.</li>
             </ul>
             <p>
-              On ne garantit aucun résultat : on s&apos;engage sur la gestion,
+              On ne garantit aucun résultat : on s&apos;engage sur la gestion,
               c&apos;est-à-dire préparer les annonces, les suivre et les
               ajuster. Tout est écrit dans les{" "}
               <Link href={adsTermsHref}>
@@ -403,7 +403,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
           <>
             <p>
               Une publication ou une pub donne envie d&apos;en savoir plus. Il
-              faut alors envoyer la personne quelque part : une page qui dit ce
+              faut alors envoyer la personne quelque part : une page qui dit ce
               que vous faites, où vous travaillez et comment vous joindre.
             </p>
             <p>
@@ -418,7 +418,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
       },
     ],
     proof: {
-      title: "Exemple fictif : la campagne d'un salon de coiffure",
+      title: "Exemple fictif : la campagne d'un salon de coiffure",
       body: (
         <>
           <p>
@@ -432,32 +432,32 @@ export function getContent(locale: SiteLocale): ServiceContent {
     },
     faq: [
       {
-        question: "Pourquoi être sur les réseaux, et qu'est-ce que ça apporte ?",
+        question: "Pourquoi être sur les réseaux, et qu'est-ce que ça apporte ?",
         answer:
-          "Vos clients y passent du temps : une entreprise absente n'y est pas vue. Une page tenue à jour montre votre travail, rappelle que vous existez et donne un moyen simple de vous écrire. On ne promet ni abonnés ni ventes : on s'engage sur un rythme de publication et sur le travail fourni.",
+          "Vos clients y passent du temps : une entreprise absente n'y est pas vue. Une page tenue à jour montre votre travail, rappelle que vous existez et donne un moyen simple de vous écrire. On ne promet ni abonnés ni ventes : on s'engage sur un rythme de publication et sur le travail fourni.",
       },
       {
-        question: "Qui valide ce qui est publié ?",
+        question: "Qui valide ce qui est publié ?",
         answer:
-          "Vous. Avec l'automatisation, c'est une IA avec validation humaine : vous validez chaque contenu et chaque publication. Avec les packs, chaque post (un visuel et son texte) vous est soumis avant publication.",
+          "Vous. Avec l'automatisation, c'est une IA avec validation humaine : vous validez chaque contenu et chaque publication. Avec les packs, chaque post (un visuel et son texte) vous est soumis avant publication.",
       },
       {
-        question: "Qui paie le budget publicitaire ?",
-        answer: `Vous, directement aux plateformes. Le budget pub n'est jamais compris dans les prix de l'agence. La gestion est facturée à part : ${ads}, ou ${adsRate} du budget pub si ce montant est plus élevé.`,
+        question: "Qui paie le budget publicitaire ?",
+        answer: `Vous, directement aux plateformes. Le budget pub n'est jamais compris dans les prix de l'agence. La gestion est facturée à part : ${ads}, ou ${adsRate} du budget pub si ce montant est plus élevé.`,
       },
       {
-        question: "À qui appartiennent les pages et les comptes pub ?",
+        question: "À qui appartiennent les pages et les comptes pub ?",
         answer:
           "À vous. On crée les pages pour votre entreprise, et les comptes pub restent à votre nom. Si la collaboration s'arrête, vous les gardez.",
       },
       {
-        question: "Que deviennent les posts non utilisés ?",
+        question: "Que deviennent les posts non utilisés ?",
         answer:
           "Ils sont perdus. Un pack correspond à un nombre de posts pour le mois, et les posts non utilisés dans ce mois ne sont pas reportés sur le suivant.",
       },
       {
-        question: "Y a-t-il un engagement ?",
-        answer: `Non. Les packs de contenus et la gestion des pubs sont facturés au mois, sans engagement, et l'automatisation est payée une fois. Les packs peuvent aussi être payés en une fois pour l'année, avec ${annualDiscount} de remise ; le paiement annuel ne s'applique pas à la gestion des pubs.`,
+        question: "Y a-t-il un engagement ?",
+        answer: `Non. Les packs de contenus et la gestion des pubs sont facturés au mois, sans engagement, et l'automatisation est payée une fois. Les packs peuvent aussi être payés en une fois pour l'année, avec ${annualDiscount} de remise ; le paiement annuel ne s'applique pas à la gestion des pubs.`,
       },
     ],
     closing: {

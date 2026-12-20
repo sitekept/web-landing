@@ -271,12 +271,12 @@ export function getContent(locale: SiteLocale): ServiceContent {
 
   return {
     metaTitle: "CRM et back-office sur mesure pour votre activité | Sitekept",
-    metaDescription: `CRM sur mesure relié à votre site : contacts, demandes, devis, agenda et relances par mail. Livré en ${days}, le code et les données sont à vous.`,
+    metaDescription: `CRM sur mesure relié à votre site : contacts, demandes, devis, agenda et relances par mail. Livré en ${days}, le code et les données sont à vous.`,
     h1: "CRM et back-office sur mesure",
     lead: (
       <>
         <p>
-          On construit le CRM de votre activité, relié à votre site : contacts,
+          On construit le CRM de votre activité, relié à votre site : contacts,
           demandes, devis et rendez-vous au même endroit.
         </p>
         <p>Le code et les données vous appartiennent.</p>
@@ -285,7 +285,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
     sections: [
       {
         id: "probleme",
-        title: "Excel, mails, WhatsApp : tout est éparpillé",
+        title: "Excel, mails, WhatsApp : tout est éparpillé",
         body: (
           <>
             <p>
@@ -296,16 +296,16 @@ export function getContent(locale: SiteLocale): ServiceContent {
             </p>
             <p>
               Ça tient, jusqu&apos;au jour où une demande passe à la trappe.
-              Vous êtes peut-être dans l&apos;un de ces cas :
+              Vous êtes peut-être dans l&apos;un de ces cas :
             </p>
             <ul>
               <li>
                 les demandes arrivent par plusieurs canaux, et personne ne sait
-                qui a répondu ;
+                qui a répondu ;
               </li>
               <li>
                 le même client est recopié dans un tableur, un agenda et une
-                boîte mail ;
+                boîte mail ;
               </li>
               <li>
                 pour savoir où en est un devis, il faut demander à
@@ -327,31 +327,31 @@ export function getContent(locale: SiteLocale): ServiceContent {
             <p>
               Le CRM est relié à{" "}
               <Link href={sitePath}>votre site internet</Link> et livré avec 6
-              modules :
+              modules :
             </p>
             <ul>
               <li>
-                <strong>Contacts et leads</strong> : une fiche par personne,
+                <strong>Contacts et leads</strong> : une fiche par personne,
                 avec ses demandes et ses devis.
               </li>
               <li>
-                <strong>Demandes du formulaire</strong> : chaque demande envoyée
+                <strong>Demandes du formulaire</strong> : chaque demande envoyée
                 depuis le site a sa fiche et son statut.
               </li>
               <li>
-                <strong>Devis</strong> : ils se préparent et se suivent dans
+                <strong>Devis</strong> : ils se préparent et se suivent dans
                 l&apos;outil, rattachés à la demande de départ.
               </li>
               <li>
-                <strong>Agenda des rendez-vous</strong> : ce qui est pris et ce
+                <strong>Agenda des rendez-vous</strong> : ce qui est pris et ce
                 qui reste libre, sans ouvrir un autre logiciel.
               </li>
               <li>
-                <strong>Tableau de bord</strong> : ce qui attend une réponse,
+                <strong>Tableau de bord</strong> : ce qui attend une réponse,
                 visible d&apos;un coup d&apos;œil.
               </li>
               <li>
-                <strong>Relances par mail</strong> : pour revenir vers un client
+                <strong>Relances par mail</strong> : pour revenir vers un client
                 quand un devis reste sans réponse.
               </li>
             </ul>
@@ -368,15 +368,15 @@ export function getContent(locale: SiteLocale): ServiceContent {
               n&apos;importe quel module compris contre un autre, et un module
               en plus (stocks, commandes, factures, etc.) est sur devis.
             </p>
-            <p>Le besoin change d&apos;un métier à l&apos;autre :</p>
+            <p>Le besoin change d&apos;un métier à l&apos;autre :</p>
             <ul>
               <li>
                 en location courte durée ou en événementiel, on suit les
-                demandes de dates, les devis et les rendez-vous ;
+                demandes de dates, les devis et les rendez-vous ;
               </li>
               <li>
                 dans un cabinet de courtage, les dossiers en cours et les
-                relances ;
+                relances ;
               </li>
               <li>dans un commerce, les stocks et les commandes.</li>
             </ul>
@@ -397,20 +397,20 @@ export function getContent(locale: SiteLocale): ServiceContent {
           <>
             <p>
               Le site et son CRM sont livrés en <strong>{days}</strong>. Les
-              échanges avec vous ont lieu pendant la réalisation ; après la
+              échanges avec vous ont lieu pendant la réalisation ; après la
               livraison, les modifications sont sur devis.
             </p>
-            <p>Sont compris aussi :</p>
+            <p>Sont compris aussi :</p>
             <ul>
               <li>
                 la reprise de vos données existantes, une seule fois (par
-                exemple un fichier Excel) ;
+                exemple un fichier Excel) ;
               </li>
               <li>jusqu&apos;à 3 comptes utilisateurs.</li>
             </ul>
             <p>
               Le CRM est en principe installé sur un sous-domaine de votre site
-              ; un autre domaine est à votre charge. Pour la suite, la{" "}
+              ; un autre domaine est à votre charge. Pour la suite, la{" "}
               <Link href={maintenancePath}>maintenance optionnelle</Link> couvre
               le CRM dans ses formules Pro et Premium.
             </p>
@@ -430,7 +430,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
             <p>
               Un logiciel en abonnement a ses propres écrans, et c&apos;est à
               vous de vous y adapter. Ici, on part de votre façon de travailler
-              : les étapes, les mots et les écrans sont les vôtres. Et si un
+              : les étapes, les mots et les écrans sont les vôtres. Et si un
               outil du marché vous suffit, on vous le dit.
             </p>
           </>
@@ -454,12 +454,12 @@ export function getContent(locale: SiteLocale): ServiceContent {
       },
     ],
     proof: {
-      title: "À quoi ressemble un CRM : un exemple en location et événementiel",
+      title: "À quoi ressemble un CRM : un exemple en location et événementiel",
       body: (
         <>
           <p>
             Voici trois écrans d&apos;un CRM pour une activité de location
-            courte durée et d&apos;événementiel : le tableau de bord, la liste
+            courte durée et d&apos;événementiel : le tableau de bord, la liste
             des demandes et un devis. Ils sont dessinés pour cette page, avec
             des données fictives.
           </p>
@@ -469,40 +469,40 @@ export function getContent(locale: SiteLocale): ServiceContent {
     },
     faq: [
       {
-        question: "À quoi sert un CRM ?",
+        question: "À quoi sert un CRM ?",
         answer:
           "Un CRM est l'endroit où vous suivez chaque client, de la première demande jusqu'à la fin. Il réunit les contacts, les demandes, les devis et les rendez-vous, au lieu de les laisser entre un fichier Excel, des mails et WhatsApp. Chacun voit ce qui attend une réponse.",
       },
       {
-        question: "À qui appartiennent le code et les données ?",
+        question: "À qui appartiennent le code et les données ?",
         answer:
-          "À vous. Le code du CRM et les données qu'il contient vous appartiennent. Le CRM est en principe installé sur un sous-domaine de votre site ; un autre domaine est à votre charge.",
+          "À vous. Le code du CRM et les données qu'il contient vous appartiennent. Le CRM est en principe installé sur un sous-domaine de votre site ; un autre domaine est à votre charge.",
       },
       {
-        question: "Peut-on reprendre les données existantes ?",
+        question: "Peut-on reprendre les données existantes ?",
         answer:
           "Oui. La reprise de vos données existantes, par exemple un fichier Excel, est comprise dans l'offre. Elle a lieu une seule fois.",
       },
       {
-        question: "Peut-on ajouter ou changer un module ?",
+        question: "Peut-on ajouter ou changer un module ?",
         answer:
           "Oui. Vous pouvez échanger n'importe quel module compris contre un autre. Un module en plus (stocks, commandes, factures, etc.) est sur devis.",
       },
       {
-        question: "En combien de temps le CRM est-il livré ?",
+        question: "En combien de temps le CRM est-il livré ?",
         answer: `Le site et son CRM sont livrés en ${days}. Les échanges avec vous ont lieu pendant la réalisation. Après la livraison, les modifications sont sur devis.`,
       },
       {
-        question: "Quelle différence avec un logiciel de CRM en abonnement ?",
+        question: "Quelle différence avec un logiciel de CRM en abonnement ?",
         answer:
-          "Un logiciel en abonnement est prêt tout de suite, avec ses propres écrans : c'est à vous de vous y adapter. Ici, on part de votre façon de travailler, et le code comme les données vous appartiennent. Si un outil du marché vous suffit, on vous le dit.",
+          "Un logiciel en abonnement est prêt tout de suite, avec ses propres écrans : c'est à vous de vous y adapter. Ici, on part de votre façon de travailler, et le code comme les données vous appartiennent. Si un outil du marché vous suffit, on vous le dit.",
       },
     ],
     closing: {
       title: "Parlons de votre CRM.",
       body: (
         <p>
-          Le site avec son CRM intégré est à {price} : {deposit} à la commande,
+          Le site avec son CRM intégré est à {price} : {deposit} à la commande,
           le solde à la livraison. Chaque prix figure dans{" "}
           <Link href={href(ROUTES.pricing)}>la grille tarifaire</Link>, et le détail de
           l&apos;offre dans les{" "}

@@ -139,7 +139,7 @@ async function processSubmission(
   if (crm.status === "rate_limited") {
     // Limite globale du CRM : la demande part par mail, dans la limite du plafond.
     if (!allowRateLimitedMail()) {
-      console.error("CRM : limite de fréquence, plafond des copies de secours atteint");
+      console.error("CRM : limite de fréquence, plafond des copies de secours atteint");
       return { status: 429, body: { error: "rate_limited" } };
     }
     reason = "limite de fréquence du CRM";
@@ -208,7 +208,7 @@ export async function handleSubmission(request: Request, kind: Kind): Promise<Re
       await once(key && `${kind}:${key}`, () => processSubmission(kind, parsed.data, ip, userAgent))
     );
   } catch (error) {
-    console.error("Formulaire du site :", error instanceof Error ? error.message : error);
+    console.error("Formulaire du site :", error instanceof Error ? error.message : error);
     return reply({ status: 502, body: { error: "unavailable" } });
   }
 }

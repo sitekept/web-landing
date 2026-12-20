@@ -18,7 +18,7 @@
     "en": "Website for dentists and dental practices | Sitekept"
   },
   "seoDescription": {
-    "fr": "Site de cabinet dentaire : rassurer avant la première visite, présenter les soins, prendre rendez-vous.",
+    "fr": "Site de cabinet dentaire : rassurer avant la première visite, présenter les soins, prendre rendez-vous.",
     "en": "A dental practice website: reassure patients before a first visit, present treatments, make booking easy."
   },
   "accroche": {
@@ -26,14 +26,14 @@
     "en": "A website that reassures patients before their first visit and takes them straight to booking an appointment."
   },
   "introduction": {
-    "fr": "Le site d'un cabinet dentaire ne vend pas : il rassure. Une partie de vos futurs patients arrive avec une appréhension réelle, parfois ancienne. Ce qu'ils cherchent en ligne avant de décrocher leur téléphone, c'est de savoir à quoi ressemble le cabinet, qui les recevra, et comment se passe une première visite.",
+    "fr": "Le site d'un cabinet dentaire ne vend pas : il rassure. Une partie de vos futurs patients arrive avec une appréhension réelle, parfois ancienne. Ce qu'ils cherchent en ligne avant de décrocher leur téléphone, c'est de savoir à quoi ressemble le cabinet, qui les recevra, et comment se passe une première visite.",
     "en": "A dental practice's website doesn't sell: it reassures. Some of your future patients arrive with genuine anxiety, sometimes long-standing. What they look for online before picking up the phone is what the practice looks like, who will see them and how a first visit works."
   },
   "illustration": "sites",
   "offre": "site",
   "prix": {
     "detail": {
-      "fr": "Paiement unique : un acompte de {acompte} à la commande, le solde à la livraison. Pas d'abonnement à payer pour que le site reste en ligne. Le nom de domaine et l'hébergement sont à votre nom. La maintenance est en option.",
+      "fr": "Paiement unique : un acompte de {acompte} à la commande, le solde à la livraison. Pas d'abonnement à payer pour que le site reste en ligne. Le nom de domaine et l'hébergement sont à votre nom. La maintenance est en option.",
       "en": "One-time payment: a {acompte} deposit when you order, the balance on delivery. No subscription to pay to keep the website online. The domain name and the hosting are in your name. Maintenance is optional."
     }
   },
@@ -50,15 +50,15 @@
     },
     "elements": [
       {
-        "fr": "Une douleur : le visiteur cherche un rendez-vous rapide et regarde d'abord vos disponibilités et votre adresse.",
+        "fr": "Une douleur : le visiteur cherche un rendez-vous rapide et regarde d'abord vos disponibilités et votre adresse.",
         "en": "Pain: the visitor wants an appointment quickly and looks first at your availability and your address."
       },
       {
-        "fr": "Un changement de praticien : déménagement, départ à la retraite du précédent. Il compare les cabinets sur l'accueil, l'équipe et les horaires.",
+        "fr": "Un changement de praticien : déménagement, départ à la retraite du précédent. Il compare les cabinets sur l'accueil, l'équipe et les horaires.",
         "en": "A change of dentist: a move, or their previous dentist retiring. They compare practices on the welcome, the team and the opening hours."
       },
       {
-        "fr": "Un soin esthétique ou un implant : parcours long, montant élevé. Il lit, compare, revient plusieurs fois avant de prendre contact.",
+        "fr": "Un soin esthétique ou un implant : parcours long, montant élevé. Il lit, compare, revient plusieurs fois avant de prendre contact.",
         "en": "Cosmetic treatment or an implant: a long process and a high cost. They read, compare and come back several times before getting in touch."
       }
     ]
@@ -152,7 +152,7 @@
   "faq": [
     {
       "question": {
-        "fr": "Que peut-on écrire sur le site d'un cabinet dentaire ?",
+        "fr": "Que peut-on écrire sur le site d'un cabinet dentaire ?",
         "en": "What can a dental practice's website say?"
       },
       "reponse": {
@@ -162,27 +162,27 @@
     },
     {
       "question": {
-        "fr": "Faut-il un module de prise de rendez-vous en ligne ?",
+        "fr": "Faut-il un module de prise de rendez-vous en ligne ?",
         "en": "Do I need an online booking module?"
       },
       "reponse": {
-        "fr": "Si vous utilisez déjà une plateforme de réservation, le site doit y renvoyer clairement depuis chaque page : c'est inclus dans le site vitrine. Développer un système de réservation propre au cabinet est en revanche une fonctionnalité sur mesure, chiffrée séparément.",
+        "fr": "Si vous utilisez déjà une plateforme de réservation, le site doit y renvoyer clairement depuis chaque page : c'est inclus dans le site vitrine. Développer un système de réservation propre au cabinet est en revanche une fonctionnalité sur mesure, chiffrée séparément.",
         "en": "If you already use a booking platform, the website should link to it clearly from every page: that is included in the business website. Developing a booking system specific to your practice, on the other hand, is a custom feature, quoted separately."
       }
     },
     {
       "question": {
-        "fr": "Combien coûte un site pour un cabinet dentaire ?",
+        "fr": "Combien coûte un site pour un cabinet dentaire ?",
         "en": "How much does a website for a dental practice cost?"
       },
       "reponse": {
-        "fr": "Le site internet est proposé {prix}, livré en {delai}. C'est un paiement unique : un acompte de {acompte} à la commande, le solde à la livraison. La maintenance est en option, et les fonctions sur mesure sont chiffrées à part. Tous les prix sont sur la page Tarifs.",
+        "fr": "Le site internet est proposé {prix}, livré en {delai}. C'est un paiement unique : un acompte de {acompte} à la commande, le solde à la livraison. La maintenance est en option, et les fonctions sur mesure sont chiffrées à part. Tous les prix sont sur la page Tarifs.",
         "en": "The website is priced {prix} and delivered in {delai}. It is a one-time payment: a {acompte} deposit when you order, the balance on delivery. Maintenance is optional, and custom features are quoted separately. All prices are on the Pricing page."
       }
     },
     {
       "question": {
-        "fr": "Le site m'appartient-il ?",
+        "fr": "Le site m'appartient-il ?",
         "en": "Do I own the website?"
       },
       "reponse": {
@@ -201,6 +201,6 @@
     "checklist-seo-avant-mise-en-ligne"
   ],
   "aCompleter": [
-    "Aucun cabinet dentaire livré n'est connu : ajouter une réalisation dès qu'il y en a une."
+    "Aucun cabinet dentaire livré n'est connu : ajouter une réalisation dès qu'il y en a une."
   ]
 }

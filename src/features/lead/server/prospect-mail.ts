@@ -39,8 +39,8 @@ export async function sendLeadReceipt(email: string, ip: string, locale: SiteLoc
       text,
       replyTo,
     });
-    if (error) console.error("Accusé de réception non envoyé :", error.name);
+    if (error) console.error("Accusé de réception non envoyé :", error.name);
   } catch (error) {
-    console.error("Accusé de réception non envoyé :", error instanceof Error ? error.message : error);
+    console.error("Accusé de réception non envoyé :", error instanceof Error ? error.message : error);
   }
 }

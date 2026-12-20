@@ -18,10 +18,10 @@ export const siteTheme: FaqThemeDefinition = {
     {
       id: "prix",
       fr: (f) => ({
-        q: "Combien coûte un site internet chez Sitekept ?",
+        q: "Combien coûte un site internet chez Sitekept ?",
         a: [
           [
-            `Le site internet est proposé ${f.site}, en paiement unique : ${f.deposit} à la commande, le solde à la livraison. Les projets qui demandent des fonctionnalités spécifiques font l'objet d'un devis, établi selon la complexité technique. Les prix de chaque offre sont réunis dans `,
+            `Le site internet est proposé ${f.site}, en paiement unique : ${f.deposit} à la commande, le solde à la livraison. Les projets qui demandent des fonctionnalités spécifiques font l'objet d'un devis, établi selon la complexité technique. Les prix de chaque offre sont réunis dans `,
             link("la liste complète des prix", ROUTES.pricing),
             ".",
           ],
@@ -41,10 +41,10 @@ export const siteTheme: FaqThemeDefinition = {
     {
       id: "contenu",
       fr: () => ({
-        q: "Que comprend le site internet ?",
+        q: "Que comprend le site internet ?",
         a: [
           [
-            "Le site compte 5 pages : accueil, services, à propos, contact et une page de votre choix. Si vous partez de zéro, sont aussi compris l'aide pour trouver le nom de domaine et les démarches d'achat, la création du logo, l'aide pour la direction artistique et la mise en ligne, jusqu'en production. Le détail figure dans les ",
+            "Le site compte 5 pages : accueil, services, à propos, contact et une page de votre choix. Si vous partez de zéro, sont aussi compris l'aide pour trouver le nom de domaine et les démarches d'achat, la création du logo, l'aide pour la direction artistique et la mise en ligne, jusqu'en production. Le détail figure dans les ",
             link("conditions de vente du site internet", conditions("site-internet")),
             ".",
           ],
@@ -64,10 +64,10 @@ export const siteTheme: FaqThemeDefinition = {
     {
       id: "pourquoi-un-site",
       fr: () => ({
-        q: "Pourquoi avoir un site à son nom plutôt qu'une simple page sur un réseau social ?",
+        q: "Pourquoi avoir un site à son nom plutôt qu'une simple page sur un réseau social ?",
         a: [
           [
-            "Une page sur un réseau social ou une fiche dans un annuaire restent chez quelqu'un d'autre : les règles peuvent y changer sans votre avis. Un site à votre nom vous appartient, avec votre adresse, votre logo et vos mots. Un client qui hésite y trouve vos services, vos coordonnées et de quoi se décider. C'est aussi lui qui reçoit les visiteurs venus des réseaux et des publicités : la page ",
+            "Une page sur un réseau social ou une fiche dans un annuaire restent chez quelqu'un d'autre : les règles peuvent y changer sans votre avis. Un site à votre nom vous appartient, avec votre adresse, votre logo et vos mots. Un client qui hésite y trouve vos services, vos coordonnées et de quoi se décider. C'est aussi lui qui reçoit les visiteurs venus des réseaux et des publicités : la page ",
             link("création de site internet", `${SITE}#pourquoi`),
             " détaille ce qu'il apporte.",
           ],
@@ -87,10 +87,10 @@ export const siteTheme: FaqThemeDefinition = {
     {
       id: "qualite",
       fr: (f) => ({
-        q: `Un site à partir de ${f.siteAmount} est-il de moins bonne qualité ?`,
+        q: `Un site à partir de ${f.siteAmount} est-il de moins bonne qualité ?`,
         a: [
           [
-            "Le prix vient de la méthode, pas d'un travail bâclé. On part de bases éprouvées et adaptées à chaque métier plutôt que de redessiner chaque écran depuis une page blanche. Ce qui sort du tarif, on le dit : les pages en plus et les fonctionnalités sur mesure font l'objet d'un devis. Pour juger sur pièces, regardez ",
+            "Le prix vient de la méthode, pas d'un travail bâclé. On part de bases éprouvées et adaptées à chaque métier plutôt que de redessiner chaque écran depuis une page blanche. Ce qui sort du tarif, on le dit : les pages en plus et les fonctionnalités sur mesure font l'objet d'un devis. Pour juger sur pièces, regardez ",
             link("les réalisations", ROUTES.work),
             ".",
           ],
@@ -110,12 +110,12 @@ export const siteTheme: FaqThemeDefinition = {
     {
       id: "besoin-complexe",
       fr: () => ({
-        q: "Que se passe-t-il si le besoin est plus complexe ?",
+        q: "Que se passe-t-il si le besoin est plus complexe ?",
         a: [
           [
             "Les besoins spécifiques (boutique en ligne, système de réservation, espace client, intégrations métier) sortent du cadre du site internet de 5 pages. Ils font l'objet d'un devis sur mesure, chiffré selon la complexité technique réelle. Le plus simple est de ",
             link("réserver un appel", ROUTES.book),
-            " : on vous dit ce qui entre dans l'offre et ce qui demande un devis.",
+            " : on vous dit ce qui entre dans l'offre et ce qui demande un devis.",
           ],
         ],
       }),
@@ -133,7 +133,7 @@ export const siteTheme: FaqThemeDefinition = {
     {
       id: "3d",
       fr: (f) => ({
-        q: "Peut-on ajouter de la 3D au site ?",
+        q: "Peut-on ajouter de la 3D au site ?",
         a: [
           [
             `Oui. La 3D immersive coûte ${f.threeD}. Chaque page en 3D compte au maximum 3 modèles 3D et 5 animations entre eux, comme le précisent les `,
@@ -156,7 +156,7 @@ export const siteTheme: FaqThemeDefinition = {
     {
       id: "mise-en-ligne",
       fr: () => ({
-        q: "Qui gère la mise en ligne ?",
+        q: "Qui gère la mise en ligne ?",
         a: [
           [
             "Sitekept gère le déploiement, la configuration du domaine et la mise en ligne, jusqu'en production. Le but est que vous n'ayez pas à manipuler la partie technique. Pour savoir ce qui se contrôle avant d'ouvrir un site au public, lisez la ",
@@ -192,7 +192,7 @@ export const crmTheme: FaqThemeDefinition = {
     {
       id: "a-quoi-sert",
       fr: () => ({
-        q: "À quoi sert un CRM quand on a déjà un tableur et une boîte mail ?",
+        q: "À quoi sert un CRM quand on a déjà un tableur et une boîte mail ?",
         a: [
           [
             "Un CRM est l'endroit où l'on suit chaque client, de la première demande jusqu'à la fin. Avec un tableur, une boîte mail et des conversations WhatsApp, le suivi tient jusqu'au jour où une demande passe à la trappe. Un CRM réunit les contacts, les demandes, les devis et les rendez-vous, et chacun voit ce qui attend une réponse. Les ",
@@ -219,10 +219,10 @@ export const crmTheme: FaqThemeDefinition = {
     {
       id: "offre",
       fr: (f) => ({
-        q: "Que comprend l'offre Site + CRM ?",
+        q: "Que comprend l'offre Site + CRM ?",
         a: [
           [
-            `L'offre ${f.siteCrmLabel} est à ${f.siteCrm}. Elle comprend le site et un CRM de 6 modules : contacts et leads, demandes du formulaire, devis, agenda des rendez-vous, tableau de bord et relances par mail. Sont compris aussi la reprise de vos données existantes, une seule fois (par exemple un fichier Excel), et jusqu'à 3 comptes utilisateurs. Tout est écrit dans les `,
+            `L'offre ${f.siteCrmLabel} est à ${f.siteCrm}. Elle comprend le site et un CRM de 6 modules : contacts et leads, demandes du formulaire, devis, agenda des rendez-vous, tableau de bord et relances par mail. Sont compris aussi la reprise de vos données existantes, une seule fois (par exemple un fichier Excel), et jusqu'à 3 comptes utilisateurs. Tout est écrit dans les `,
             link("conditions de l'offre Site + CRM", conditions("site-crm")),
             ".",
           ],
@@ -242,10 +242,10 @@ export const crmTheme: FaqThemeDefinition = {
     {
       id: "sur-mesure",
       fr: () => ({
-        q: "Peut-on adapter le CRM à son métier ?",
+        q: "Peut-on adapter le CRM à son métier ?",
         a: [
           [
-            "Oui. Les 6 modules sont un point de départ : vous pouvez échanger n'importe quel module compris contre un autre. Un module en plus (stocks, commandes, factures, etc.) est sur devis. Le besoin change d'un métier à l'autre, et la page du service donne ",
+            "Oui. Les 6 modules sont un point de départ : vous pouvez échanger n'importe quel module compris contre un autre. Un module en plus (stocks, commandes, factures, etc.) est sur devis. Le besoin change d'un métier à l'autre, et la page du service donne ",
             link("des exemples par métier", `${CRM}#sur-mesure`),
             ". Pour faire le tri, voyez ",
             link("ce que doit contenir le CRM d'une TPE", article("contenu-crm-independant-tpe")),
@@ -269,10 +269,10 @@ export const crmTheme: FaqThemeDefinition = {
     {
       id: "installation",
       fr: () => ({
-        q: "Où le CRM est-il installé ?",
+        q: "Où le CRM est-il installé ?",
         a: [
           [
-            "Le CRM est en principe installé sur un sous-domaine de votre site ; un autre domaine est à votre charge. Après la livraison, les modifications sont sur devis, ou passent par la maintenance, qui couvre le CRM dans ses formules Pro et Premium. La page du service précise ",
+            "Le CRM est en principe installé sur un sous-domaine de votre site ; un autre domaine est à votre charge. Après la livraison, les modifications sont sur devis, ou passent par la maintenance, qui couvre le CRM dans ses formules Pro et Premium. La page du service précise ",
             link("ce qui est compris à la livraison", `${CRM}#livraison`),
             ".",
           ],

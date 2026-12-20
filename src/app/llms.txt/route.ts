@@ -120,7 +120,7 @@ export function GET() {
     "",
     `> ${getMessage("fr", "metadata.description")}`,
     "",
-    `Contact : ${SITE.email}, ${SITE.phone.display}`,
+    `Contact : ${SITE.email}, ${SITE.phone.display}`,
     "",
     summary("fr"),
     "# English",

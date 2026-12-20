@@ -59,7 +59,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
 function french(href: LinkFn, f: Figures): ServiceContent {
   return {
     metaTitle: "Création de site internet professionnel | Sitekept",
-    metaDescription: `Création de site internet : 5 pages livrées en ${f.days}, logo, mise en ligne, domaine et hébergement à votre nom. Le site vous appartient.`,
+    metaDescription: `Création de site internet : 5 pages livrées en ${f.days}, logo, mise en ligne, domaine et hébergement à votre nom. Le site vous appartient.`,
     h1: "Votre site internet",
     lead: (
       <>

@@ -54,9 +54,9 @@ const THEMES: FaqThemeDefinition[] = [
 
 const HEADER = {
   fr: {
-    metaTitle: "FAQ : prix, délais, propriété, SEO, données | Sitekept",
+    metaTitle: "FAQ : prix, délais, propriété, SEO, données | Sitekept",
     metaDescription:
-      "Les réponses de Sitekept, classées par thème : site internet, CRM, IA, réseaux sociaux, délais, paiement, propriété du site, SEO et GEO, données personnelles.",
+      "Les réponses de Sitekept, classées par thème : site internet, CRM, IA, réseaux sociaux, délais, paiement, propriété du site, SEO et GEO, données personnelles.",
     h1: "Questions fréquentes",
     lead: "Les réponses aux questions qu'on entend le plus souvent, classées par thème\u00a0: services, délais, paiement, propriété, SEO et données personnelles.",
   },

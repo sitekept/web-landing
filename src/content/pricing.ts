@@ -301,7 +301,7 @@ export const COMPARISON_GROUPS = {
           en: "Help with the domain name",
         },
         detail: {
-          fr: "on vous aide à le trouver et on fait les démarches d'achat ; il est payé par vous et enregistré à votre nom",
+          fr: "on vous aide à le trouver et on fait les démarches d'achat ; il est payé par vous et enregistré à votre nom",
           en: "we help you find it and handle the purchase; you pay for it and it is registered in your name",
         },
         cells: [true, true, true],

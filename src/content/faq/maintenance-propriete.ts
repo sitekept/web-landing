@@ -17,10 +17,10 @@ export const maintenanceTheme: FaqThemeDefinition = {
     {
       id: "formules",
       fr: (f) => ({
-        q: "Que comprennent les formules de maintenance ?",
+        q: "Que comprennent les formules de maintenance ?",
         a: [
           [
-            `Trois formules au choix. Essentiel (${f.maintenanceEssentiel}) : 1 modification par mois et un contrôle du site, sans la maintenance du CRM. Pro (${f.maintenancePro}) : 3 modifications par mois, des sauvegardes, la maintenance du CRM avec une modification du CRM par mois, et un rapport mensuel. Premium (${f.maintenancePremium}) : jusqu'à 5 modifications par mois, la maintenance du CRM avec des améliorations possibles validées au préalable, une réponse prioritaire et un rapport mensuel ; un nouveau module est sur devis. Le texte complet est dans les `,
+            `Trois formules au choix. Essentiel (${f.maintenanceEssentiel}) : 1 modification par mois et un contrôle du site, sans la maintenance du CRM. Pro (${f.maintenancePro}) : 3 modifications par mois, des sauvegardes, la maintenance du CRM avec une modification du CRM par mois, et un rapport mensuel. Premium (${f.maintenancePremium}) : jusqu'à 5 modifications par mois, la maintenance du CRM avec des améliorations possibles validées au préalable, une réponse prioritaire et un rapport mensuel ; un nouveau module est sur devis. Le texte complet est dans les `,
             link("conditions de la maintenance", conditions("maintenance")),
             ".",
           ],
@@ -40,10 +40,10 @@ export const maintenanceTheme: FaqThemeDefinition = {
     {
       id: "modification",
       fr: () => ({
-        q: "Qu'est-ce qu'« une modification » ?",
+        q: "Qu'est-ce qu'« une modification » ?",
         a: [
           [
-            "Une modification, c'est un changement sur une page existante : un texte, une image, un prix, un horaire. Une nouvelle page ou une nouvelle fonctionnalité est sur devis. Les modifications non utilisées dans le mois sont perdues : elles ne se reportent pas sur le mois suivant. La maintenance fait partie de ",
+            "Une modification, c'est un changement sur une page existante : un texte, une image, un prix, un horaire. Une nouvelle page ou une nouvelle fonctionnalité est sur devis. Les modifications non utilisées dans le mois sont perdues : elles ne se reportent pas sur le mois suivant. La maintenance fait partie de ",
             link("ce que vous pouvez ajouter ensuite", `${SITE}#options`),
             " à votre site.",
           ],
@@ -63,10 +63,10 @@ export const maintenanceTheme: FaqThemeDefinition = {
     {
       id: "obligatoire",
       fr: () => ({
-        q: "La maintenance est-elle obligatoire ?",
+        q: "La maintenance est-elle obligatoire ?",
         a: [
           [
-            "Non, elle est optionnelle. Elle est sans engagement et résiliable chaque mois, sauf si vous avez choisi le paiement annuel. Sans maintenance, le site reste à vous ; toute modification après la livraison est simplement sur devis. Sur ce choix, lisez ",
+            "Non, elle est optionnelle. Elle est sans engagement et résiliable chaque mois, sauf si vous avez choisi le paiement annuel. Sans maintenance, le site reste à vous ; toute modification après la livraison est simplement sur devis. Sur ce choix, lisez ",
             link(
               "posséder son site sans abonnement",
               article("posseder-son-site-sans-abonnement")
@@ -99,7 +99,7 @@ export const ownershipTheme: FaqThemeDefinition = {
     {
       id: "site",
       fr: () => ({
-        q: "Le site m'appartient-il vraiment ?",
+        q: "Le site m'appartient-il vraiment ?",
         a: [
           [
             "Oui. Le nom de domaine et l'hébergement sont à votre nom, et le code est déposé sur un dépôt à votre nom, dont les accès vous sont remis. Vous pouvez faire évoluer le site, changer de prestataire ou l'héberger ailleurs sans repartir de zéro. Sur ce que cela change, lisez ",
@@ -132,10 +132,10 @@ export const ownershipTheme: FaqThemeDefinition = {
     {
       id: "nom-de-domaine",
       fr: () => ({
-        q: "Le nom de domaine est-il inclus ?",
+        q: "Le nom de domaine est-il inclus ?",
         a: [
           [
-            "Le nom de domaine est payé par vous et enregistré à votre nom : vous en restez titulaire, quel que soit votre prestataire. Ce qui est compris, c'est l'aide pour le trouver et les démarches d'achat. Ces points sont écrits dans les ",
+            "Le nom de domaine est payé par vous et enregistré à votre nom : vous en restez titulaire, quel que soit votre prestataire. Ce qui est compris, c'est l'aide pour le trouver et les démarches d'achat. Ces points sont écrits dans les ",
             link(
               "conditions de vente, partie site internet",
               conditions("site-internet")
@@ -158,10 +158,10 @@ export const ownershipTheme: FaqThemeDefinition = {
     {
       id: "hebergement",
       fr: () => ({
-        q: "Faut-il payer l'hébergement en plus ?",
+        q: "Faut-il payer l'hébergement en plus ?",
         a: [
           [
-            "L'hébergement est à votre nom. L'offre gratuite de l'hébergeur suffit souvent ; sinon, il est payé par vous. On s'occupe de la mise en ligne, jusqu'en production : voir ",
+            "L'hébergement est à votre nom. L'offre gratuite de l'hébergeur suffit souvent ; sinon, il est payé par vous. On s'occupe de la mise en ligne, jusqu'en production : voir ",
             link("ce que comprend le site", `${SITE}#compris`),
             ".",
           ],
@@ -181,10 +181,10 @@ export const ownershipTheme: FaqThemeDefinition = {
     {
       id: "livraison",
       fr: () => ({
-        q: "Que reçoit-on à la livraison ?",
+        q: "Que reçoit-on à la livraison ?",
         a: [
           [
-            "Vous avez en main le site en ligne, en production, sur votre nom de domaine ; le nom de domaine, enregistré à votre nom ; l'hébergement, sur un compte à votre nom ; le dépôt du code, remis avec ses accès ; et votre logo, s'il a été créé avec le site. L'article ",
+            "Vous avez en main le site en ligne, en production, sur votre nom de domaine ; le nom de domaine, enregistré à votre nom ; l'hébergement, sur un compte à votre nom ; le dépôt du code, remis avec ses accès ; et votre logo, s'il a été créé avec le site. L'article ",
             link(
               "comment se passe la livraison d'un site web chez Sitekept",
               article("comment-se-passe-la-livraison-d-un-site-web-chez-sitekept")
@@ -210,10 +210,10 @@ export const ownershipTheme: FaqThemeDefinition = {
     {
       id: "changer-prestataire",
       fr: () => ({
-        q: "Peut-on changer de prestataire après la livraison ?",
+        q: "Peut-on changer de prestataire après la livraison ?",
         a: [
           [
-            "Oui. Les comptes sont à votre nom et le code vous est remis : un autre prestataire peut reprendre le site sans repartir de zéro. Si votre site actuel est encore entre les mains d'un prestataire, ce guide explique ",
+            "Oui. Les comptes sont à votre nom et le code vous est remis : un autre prestataire peut reprendre le site sans repartir de zéro. Si votre site actuel est encore entre les mains d'un prestataire, ce guide explique ",
             link(
               "comment récupérer son site web",
               article("recuperer-son-site-web-chez-un-prestataire")
@@ -239,14 +239,14 @@ export const ownershipTheme: FaqThemeDefinition = {
     {
       id: "crm-reseaux-pubs",
       fr: () => ({
-        q: "À qui appartiennent le CRM, les pages sociales et les comptes publicitaires ?",
+        q: "À qui appartiennent le CRM, les pages sociales et les comptes publicitaires ?",
         a: [
           [
             "À vous. ",
             link("Le code du CRM et ses données", `${CRM}#propriete`),
-            " vous appartiennent : vos contacts, vos demandes et vos devis restent les vôtres. ",
+            " vous appartiennent : vos contacts, vos demandes et vos devis restent les vôtres. ",
             link("Les comptes pub restent à votre nom", conditions("pubs")),
-            ", et vous payez les plateformes en direct. Les pages sociales sont vos pages : l'automatisation des réseaux crée vos pages Facebook, Instagram et TikTok, et les packs de contenus comprennent la création de vos pages, offerte.",
+            ", et vous payez les plateformes en direct. Les pages sociales sont vos pages : l'automatisation des réseaux crée vos pages Facebook, Instagram et TikTok, et les packs de contenus comprennent la création de vos pages, offerte.",
           ],
         ],
       }),

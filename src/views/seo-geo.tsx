@@ -29,9 +29,9 @@ const linkClassName = "link";
 
 const COPY = {
   fr: {
-    metaTitle: "SEO et GEO : rendre votre site visible | Sitekept",
+    metaTitle: "SEO et GEO : rendre votre site visible | Sitekept",
     metaDescription:
-      "Comment un site devient visible sur Google et dans les réponses IA : structure, contenu, vitesse. Nos sites sont optimisés dès la livraison.",
+      "Comment un site devient visible sur Google et dans les réponses IA : structure, contenu, vitesse. Nos sites sont optimisés dès la livraison.",
     breadcrumbPage: "SEO et GEO",
     seoVsGeo: [
       {

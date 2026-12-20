@@ -120,17 +120,17 @@ export const CRM_COPY: Record<SiteLocale, CrmCopy> = {
     },
     figures: {
       dashboard: {
-        alt: `Écran d'exemple : le tableau de bord d'un CRM, avec ${WEEK_TOTAL} demandes cette semaine, 3 devis en attente, 3 rendez-vous à venir et un graphique des demandes par jour.`,
+        alt: `Écran d'exemple : le tableau de bord d'un CRM, avec ${WEEK_TOTAL} demandes cette semaine, 3 devis en attente, 3 rendez-vous à venir et un graphique des demandes par jour.`,
         caption:
-          "Exemple de tableau de bord : demandes de la semaine, devis en attente, rendez-vous à venir. Données fictives.",
+          "Exemple de tableau de bord : demandes de la semaine, devis en attente, rendez-vous à venir. Données fictives.",
       },
       requests: {
-        alt: "Écran d'exemple : la liste des demandes d'un CRM, avec pour chacune son numéro, son client et son statut (nouvelle, devis envoyé, rendez-vous pris, confirmée).",
+        alt: "Écran d'exemple : la liste des demandes d'un CRM, avec pour chacune son numéro, son client et son statut (nouvelle, devis envoyé, rendez-vous pris, confirmée).",
         caption:
           "Exemple de liste de demandes, chacune avec son statut. Données fictives.",
       },
       quote: {
-        alt: "Écran d'exemple : un devis dans un CRM, avec ses lignes, son total, son statut en attente de réponse et la relance par mail prévue.",
+        alt: "Écran d'exemple : un devis dans un CRM, avec ses lignes, son total, son statut en attente de réponse et la relance par mail prévue.",
         caption:
           "Exemple de devis, avec son suivi et sa relance par mail. Données fictives.",
       },

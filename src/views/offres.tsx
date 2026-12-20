@@ -100,7 +100,7 @@ export function OffresView({ locale }: { locale: SiteLocale }) {
                 <p className="max-w-[44ch] text-mist">{service.description[locale]}</p>
                 <p className="mt-2 font-bold">
                   {OFFERS[service.mainOffer].label[locale]}
-                  {locale === "fr" ? " : " : ": "}
+                  {locale === "fr" ? " : " : ": "}
                   {formatOfferPrice(service.mainOffer, locale)}
                 </p>
               </div>

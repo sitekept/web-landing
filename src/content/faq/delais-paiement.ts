@@ -17,7 +17,7 @@ export const timelinesTheme: FaqThemeDefinition = {
     {
       id: "en-ligne",
       fr: (f) => ({
-        q: "Combien de temps faut-il pour être en ligne ?",
+        q: "Combien de temps faut-il pour être en ligne ?",
         a: [
           [
             `Le site internet est livré en ${f.siteDays}, et les échanges avec vous ont lieu pendant ces ${f.siteDays}. Avec un CRM intégré, comptez ${f.crmDays}. Si le besoin dépasse ce cadre, on vous l'annonce avant de démarrer. Sur l'intérêt d'être en ligne sans attendre, lisez `,
@@ -46,10 +46,10 @@ export const timelinesTheme: FaqThemeDefinition = {
     {
       id: "jours-ouvres",
       fr: (f) => ({
-        q: "Comment les délais sont-ils comptés ?",
+        q: "Comment les délais sont-ils comptés ?",
         a: [
           [
-            `Tous les délais annoncés se comptent en jours ouvrés : ${f.siteDays} pour le site internet, ${f.crmDays} pour le site avec son CRM, ${f.socialDays} pour la mise en place de l'automatisation des réseaux. C'est la première règle des `,
+            `Tous les délais annoncés se comptent en jours ouvrés : ${f.siteDays} pour le site internet, ${f.crmDays} pour le site avec son CRM, ${f.socialDays} pour la mise en place de l'automatisation des réseaux. C'est la première règle des `,
             link("conditions de vente", conditions("delais")),
             ".",
           ],
@@ -69,10 +69,10 @@ export const timelinesTheme: FaqThemeDefinition = {
     {
       id: "ia",
       fr: () => ({
-        q: "Quel est le délai pour un projet d'IA ?",
+        q: "Quel est le délai pour un projet d'IA ?",
         a: [
           [
-            "Il n'y a pas de délai unique : chaque projet d'IA commence par un appel, puis on vous remet un devis qui fixe le périmètre et le délai. On regarde d'abord vos outils et les tâches qui reviennent. La partie ",
+            "Il n'y a pas de délai unique : chaque projet d'IA commence par un appel, puis on vous remet un devis qui fixe le périmètre et le délai. On regarde d'abord vos outils et les tâches qui reviennent. La partie ",
             link("un devis par projet", `${AI}#devis`),
             " explique comment cela se passe.",
           ],
@@ -99,10 +99,10 @@ export const paymentTheme: FaqThemeDefinition = {
     {
       id: "modalites",
       fr: (f) => ({
-        q: "Quelles sont les modalités de paiement ?",
+        q: "Quelles sont les modalités de paiement ?",
         a: [
           [
-            `Pour un site ou un CRM, vous réglez ${f.deposit} à la commande, puis le solde à la livraison. Les abonnements sont payés au mois ; certains peuvent être payés à l'année, avec ${f.discount} de remise. Le détail est dans la partie `,
+            `Pour un site ou un CRM, vous réglez ${f.deposit} à la commande, puis le solde à la livraison. Les abonnements sont payés au mois ; certains peuvent être payés à l'année, avec ${f.discount} de remise. Le détail est dans la partie `,
             link("paiement des sites et des CRM", conditions("paiement")),
             " des conditions de vente.",
           ],
@@ -122,10 +122,10 @@ export const paymentTheme: FaqThemeDefinition = {
     {
       id: "abonnement",
       fr: (f) => ({
-        q: "Est-ce qu'il y a un abonnement obligatoire ?",
+        q: "Est-ce qu'il y a un abonnement obligatoire ?",
         a: [
           [
-            `Non. L'offre est pensée pour vendre un site, pas une dépendance : Sitekept n'impose pas d'abonnement mensuel pour conserver votre site. Des frais incompressibles comme l'hébergement ou le nom de domaine peuvent exister selon le contexte. Les abonnements proposés (maintenance, suivi ${f.seoLabel}, packs de contenus, gestion des pubs) sont optionnels et sans engagement, sauf si vous choisissez le paiement annuel. Pour comparer les deux modèles, lisez `,
+            `Non. L'offre est pensée pour vendre un site, pas une dépendance : Sitekept n'impose pas d'abonnement mensuel pour conserver votre site. Des frais incompressibles comme l'hébergement ou le nom de domaine peuvent exister selon le contexte. Les abonnements proposés (maintenance, suivi ${f.seoLabel}, packs de contenus, gestion des pubs) sont optionnels et sans engagement, sauf si vous choisissez le paiement annuel. Pour comparer les deux modèles, lisez `,
             link(
               "louer ou posséder son site",
               article("louer-ou-posseder-son-site-internet")
@@ -151,10 +151,10 @@ export const paymentTheme: FaqThemeDefinition = {
     {
       id: "annuel",
       fr: (f) => ({
-        q: "Peut-on payer un abonnement à l'année ?",
+        q: "Peut-on payer un abonnement à l'année ?",
         a: [
           [
-            `Oui. Les abonnements de maintenance, de ${f.seoLabel} et les packs de contenus peuvent être payés en une fois pour l'année, avec ${f.discount} de remise. Exemple : le ${f.seoLabel} à ${f.seo} revient à ${f.seoTwelveMonths} sur douze mois, et à ${f.seoAnnual} en paiement annuel. Le paiement annuel ne s'applique pas à la gestion des pubs : voir la partie `,
+            `Oui. Les abonnements de maintenance, de ${f.seoLabel} et les packs de contenus peuvent être payés en une fois pour l'année, avec ${f.discount} de remise. Exemple : le ${f.seoLabel} à ${f.seo} revient à ${f.seoTwelveMonths} sur douze mois, et à ${f.seoAnnual} en paiement annuel. Le paiement annuel ne s'applique pas à la gestion des pubs : voir la partie `,
             link("paiement annuel", conditions("paiement-annuel")),
             " des conditions.",
           ],
@@ -175,7 +175,7 @@ export const paymentTheme: FaqThemeDefinition = {
       // Source : `/terms`, partie « Tarifs et paiements ».
       id: "moyens",
       fr: () => ({
-        q: "Quels moyens de paiement sont acceptés ?",
+        q: "Quels moyens de paiement sont acceptés ?",
         a: [
           [
             "Les paiements s'effectuent par virement bancaire ou carte bancaire. Les tarifs sont indiqués en euros, toutes taxes comprises, et le solde est dû à la livraison du site. Ces modalités figurent dans les ",
@@ -198,10 +198,10 @@ export const paymentTheme: FaqThemeDefinition = {
     {
       id: "frais-en-plus",
       fr: () => ({
-        q: "Quels frais restent à payer en plus du prix affiché ?",
+        q: "Quels frais restent à payer en plus du prix affiché ?",
         a: [
           [
-            "Quatre postes ne sont pas dans les prix de l'agence, et vous les payez en direct : le nom de domaine, enregistré à votre nom ; l'hébergement, quand l'offre gratuite de l'hébergeur ne suffit pas ; les frais d'usage d'un projet d'IA (IA, WhatsApp, minutes d'appel, etc.) ; le budget publicitaire, réglé aux plateformes. Après la livraison, une page ou un module en plus sont sur devis, comme toute modification hors maintenance. Les prix des offres sont réunis sur la ",
+            "Quatre postes ne sont pas dans les prix de l'agence, et vous les payez en direct : le nom de domaine, enregistré à votre nom ; l'hébergement, quand l'offre gratuite de l'hébergeur ne suffit pas ; les frais d'usage d'un projet d'IA (IA, WhatsApp, minutes d'appel, etc.) ; le budget publicitaire, réglé aux plateformes. Après la livraison, une page ou un module en plus sont sur devis, comme toute modification hors maintenance. Les prix des offres sont réunis sur la ",
             link("grille des tarifs", ROUTES.pricing),
             ".",
           ],

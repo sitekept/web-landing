@@ -3,22 +3,22 @@ import { STATIC_PATH_MAP, localizeHref } from "@/lib/i18n-paths";
 import { SITE_URL } from "@/lib/site-url";
 
 const fr = {
-  subject: "Bien reçu ! 4 questions avant notre échange",
+  subject: "Bien reçu ! 4 questions avant notre échange",
   greeting: "Bonjour,",
   thanks: "Merci pour votre demande, elle est bien arrivée chez nous.",
   eager:
-    "Nous sommes impatients d'échanger avec vous sur votre projet. Avant de vous appeler, voici les questions que nous allons vous poser :",
+    "Nous sommes impatients d'échanger avec vous sur votre projet. Avant de vous appeler, voici les questions que nous allons vous poser :",
   questions: [
-    "Qu'est-ce qui vous fait perdre le plus de temps aujourd'hui, ou vous fait rater des clients ?",
-    "Avec quels outils travaillez-vous : site, tableurs, agenda, messagerie, CRM ?",
-    "Quels sont 2 ou 3 outils ou sites que vous aimez, et qu'est-ce qui vous plaît chez eux ?",
-    "Pour quand en avez-vous besoin, et quel budget avez-vous en tête ?",
+    "Qu'est-ce qui vous fait perdre le plus de temps aujourd'hui, ou vous fait rater des clients ?",
+    "Avec quels outils travaillez-vous : site, tableurs, agenda, messagerie, CRM ?",
+    "Quels sont 2 ou 3 outils ou sites que vous aimez, et qu'est-ce qui vous plaît chez eux ?",
+    "Pour quand en avez-vous besoin, et quel budget avez-vous en tête ?",
   ],
   prepare:
     "Y réfléchir quelques minutes nous permettra d'aller droit au but et de vous proposer un prix clair dès notre premier échange.",
-  answersBefore: "Vous avez déjà les réponses ? Envoyez-les à",
+  answersBefore: "Vous avez déjà les réponses ? Envoyez-les à",
   answersAfter: ", nous gagnerons du temps.",
-  meanwhile: "En attendant, découvrez ce que nous avons construit :",
+  meanwhile: "En attendant, découvrez ce que nous avons construit :",
   cta: "Voir nos réalisations",
   noReply:
     "Cet email est envoyé automatiquement, merci de ne pas y répondre directement.",

@@ -22,7 +22,7 @@ export const BANNER_ALT: Record<ServiceBannerKind, LocalizedText> = {
     en: "Drawing of an open laptop showing the home page of a website.",
   },
   panels: {
-    fr: "Dessin de trois panneaux d'un tableau de bord : une liste de demandes, un graphique et un agenda.",
+    fr: "Dessin de trois panneaux d'un tableau de bord : une liste de demandes, un graphique et un agenda.",
     en: "Drawing of three dashboard panels: a list of requests, a chart and a calendar.",
   },
   sphere: {

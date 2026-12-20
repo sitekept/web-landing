@@ -262,13 +262,13 @@ export function getContent(locale: SiteLocale): ServiceContent {
   return {
     metaTitle: "IA et automatisation pour indépendants et TPE | Sitekept",
     metaDescription:
-      "Agents WhatsApp et d'appel, IA reliée au CRM, devis, relances, tri des mails : on branche l'IA sur vos outils. Vous validez, vos données restent à vous.",
+      "Agents WhatsApp et d'appel, IA reliée au CRM, devis, relances, tri des mails : on branche l'IA sur vos outils. Vous validez, vos données restent à vous.",
     h1: "Intégrez l'IA dans votre business",
     lead: (
       <>
         <p>
           On branche l&apos;IA sur les outils que vous utilisez déjà, pour
-          qu&apos;elle prenne les tâches qui reviennent : répondre, trier,
+          qu&apos;elle prenne les tâches qui reviennent : répondre, trier,
           préparer un devis, relancer.
         </p>
         <p>Elle prépare, vous validez, et vos données restent les vôtres.</p>
@@ -283,12 +283,12 @@ export function getContent(locale: SiteLocale): ServiceContent {
             <p>
               Pendant longtemps, automatiser une tâche demandait un
               développement lourd, hors de portée d&apos;un indépendant ou
-              d&apos;une TPE. Ce n&apos;est plus le cas : les outils sont
+              d&apos;une TPE. Ce n&apos;est plus le cas : les outils sont
               devenus accessibles, et une IA peut aujourd&apos;hui prendre une
               tâche précise dans les outils que vous utilisez déjà.
             </p>
             <p>
-              Les tâches répétitives se délèguent bien : trier des messages,
+              Les tâches répétitives se délèguent bien : trier des messages,
               répondre aux mêmes questions, recopier une demande dans un devis,
               relancer. Elles ne demandent pas votre savoir-faire, seulement
               votre temps.
@@ -312,39 +312,39 @@ export function getContent(locale: SiteLocale): ServiceContent {
             </p>
             <ul>
               <li>
-                <strong>Agents WhatsApp</strong> : un agent répond aux questions
+                <strong>Agents WhatsApp</strong> : un agent répond aux questions
                 courantes sur WhatsApp, recueille les informations d&apos;une
                 demande et vous transmet la conversation dès qu&apos;elle sort
                 du cadre fixé.
               </li>
               <li>
-                <strong>Agents d&apos;appel configurables</strong> : un agent
+                <strong>Agents d&apos;appel configurables</strong> : un agent
                 décroche quand vous ne le pouvez pas, suit le déroulé que vous
                 avez défini (questions à poser, informations à donner) et vous
                 laisse un résumé de l&apos;appel.
               </li>
               <li>
-                <strong>IA reliée au CRM</strong> : chaque échange est résumé
+                <strong>IA reliée au CRM</strong> : chaque échange est résumé
                 dans la fiche du contact, avec la suite à donner proposée à
                 côté.
               </li>
               <li>
-                <strong>Devis, relances et factures</strong> : le devis est
+                <strong>Devis, relances et factures</strong> : le devis est
                 préparé à partir de la demande, la relance est prête à la date
                 prévue, la facture reprend le devis accepté.
               </li>
               <li>
-                <strong>Tri des mails</strong> : les messages sont classés par
+                <strong>Tri des mails</strong> : les messages sont classés par
                 sujet et par urgence, avec un brouillon de réponse pour ceux qui
                 reviennent souvent.
               </li>
               <li>
-                <strong>Assistant sur le site</strong> : il répond aux visiteurs
+                <strong>Assistant sur le site</strong> : il répond aux visiteurs
                 à partir de vos contenus (services, horaires, informations
                 pratiques) et leur propose de laisser leur demande.
               </li>
               <li>
-                <strong>Analyse des pubs</strong> : les résultats de vos
+                <strong>Analyse des pubs</strong> : les résultats de vos
                 campagnes sont lus et résumés en clair, pour voir ce qui amène
                 des demandes et ce qui coûte sans en amener. Elle complète bien{" "}
                 <Link href={ads}>la gestion de vos publicités</Link>.
@@ -365,7 +365,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
           <>
             <p>
               L&apos;IA prépare, une personne valide. Un devis, une réponse
-              délicate, une facture : rien de cela ne part sans qu&apos;une
+              délicate, une facture : rien de cela ne part sans qu&apos;une
               personne de votre équipe l&apos;ait relu.
             </p>
             <p>
@@ -410,7 +410,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
             </p>
             <p>
               L&apos;offre est <strong>{price}</strong> parce que les projets ne
-              se ressemblent pas : trier des mails et installer un agent
+              se ressemblent pas : trier des mails et installer un agent
               d&apos;appel ne demandent pas le même travail.
             </p>
             <p>
@@ -424,7 +424,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
       },
     ],
     proof: {
-      title: "Exemple : une demande de devis arrive par WhatsApp",
+      title: "Exemple : une demande de devis arrive par WhatsApp",
       body: (
         <>
           <p>
@@ -434,7 +434,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
           <ul>
             <li>
               L&apos;agent WhatsApp répond tout de suite, puis demande ce qui
-              manque : la nature des travaux, les dimensions, quelques photos.
+              manque : la nature des travaux, les dimensions, quelques photos.
             </li>
             <li>
               La demande est rangée dans le CRM, avec un résumé de
@@ -454,7 +454,7 @@ export function getContent(locale: SiteLocale): ServiceContent {
             </li>
           </ul>
           <p>
-            C&apos;est un exemple, pas un cas client : le déroulé réel dépend de
+            C&apos;est un exemple, pas un cas client : le déroulé réel dépend de
             votre activité et se décide pendant l&apos;appel.
           </p>
         </>
@@ -462,42 +462,42 @@ export function getContent(locale: SiteLocale): ServiceContent {
     },
     faq: [
       {
-        question: "Qu'est-ce que l'IA change pour un indépendant ou une TPE ?",
+        question: "Qu'est-ce que l'IA change pour un indépendant ou une TPE ?",
         answer:
-          "Elle prend en charge les tâches qui reviennent : trier les messages, répondre aux questions courantes, préparer un devis ou une relance. Vous gardez les décisions et la relation avec vos clients. On commence par une seule tâche, celle qui vous pèse le plus.",
+          "Elle prend en charge les tâches qui reviennent : trier les messages, répondre aux questions courantes, préparer un devis ou une relance. Vous gardez les décisions et la relation avec vos clients. On commence par une seule tâche, celle qui vous pèse le plus.",
       },
       {
-        question: "Qui valide ce que l'IA écrit ?",
+        question: "Qui valide ce que l'IA écrit ?",
         answer:
           "Vous, ou la personne de votre équipe que vous désignez. L'IA prépare, une personne relit et valide avant l'envoi. Au départ, on fixe avec vous ce qu'elle peut envoyer seule, comme un accusé de réception.",
       },
       {
-        question: "Où sont mes données ?",
+        question: "Où sont mes données ?",
         answer:
           "Elles restent les vôtres. L'IA n'accède qu'aux informations dont la tâche a besoin. Avant de commencer, on vous indique lesquelles elle lit et où elles sont conservées.",
       },
       {
-        question: "Combien ça coûte, et pourquoi est-ce sur devis ?",
-        answer: `L'offre est ${price} parce que deux projets ne demandent jamais le même travail. Le devis est établi après un appel ; il fixe le périmètre et le délai de votre projet.`,
+        question: "Combien ça coûte, et pourquoi est-ce sur devis ?",
+        answer: `L'offre est ${price} parce que deux projets ne demandent jamais le même travail. Le devis est établi après un appel ; il fixe le périmètre et le délai de votre projet.`,
       },
       {
-        question: "Y a-t-il des frais en plus du devis ?",
+        question: "Y a-t-il des frais en plus du devis ?",
         answer:
           "Oui. Les frais d'usage (IA, WhatsApp, minutes d'appel, etc.) sont payés à part, par vous. Ils dépendent de l'utilisation que vous en faites.",
       },
       {
-        question: "Par quoi commencer ?",
+        question: "Par quoi commencer ?",
         answer:
-          "Par la tâche qui revient le plus souvent et qui vous prend le plus de temps. Notez-la avec quelques exemples réels, puis réservez un appel : on regarde avec vous si l'IA peut la prendre en charge, et avec quels outils.",
+          "Par la tâche qui revient le plus souvent et qui vous prend le plus de temps. Notez-la avec quelques exemples réels, puis réservez un appel : on regarde avec vous si l'IA peut la prendre en charge, et avec quels outils.",
       },
     ],
     closing: {
       title: "Parlons de la tâche qui vous pèse.",
       body: (
         <p>
-          L&apos;IA et l&apos;automatisation sont {price} : chaque projet est
+          L&apos;IA et l&apos;automatisation sont {price} : chaque projet est
           chiffré après un appel, avec son périmètre et son délai. Réservez un
-          appel pour en parler ; on regarde vos outils et on vous dit ce qui
+          appel pour en parler ; on regarde vos outils et on vous dit ce qui
           vaut la peine d&apos;être automatisé, et ce qui ne la vaut pas. Voir
           aussi{" "}
           <Link href={href(ROUTES.pricing)}>les tarifs des autres offres</Link>.

@@ -45,7 +45,7 @@ export const whatWeBuild: {
       id: "crm",
       title: { fr: "Votre CRM", en: "Your CRM" },
       text: {
-        fr: "Demandes, devis, calendrier, messages : tout au même endroit, dans un outil construit autour de votre façon de travailler.",
+        fr: "Demandes, devis, calendrier, messages : tout au même endroit, dans un outil construit autour de votre façon de travailler.",
         en: "Requests, quotes, calendar, messages: everything in one place, in a tool built around the way you work.",
       },
       link: {
@@ -60,7 +60,7 @@ export const whatWeBuild: {
       id: "ia",
       title: { fr: "L'IA dans vos outils", en: "AI in your tools" },
       text: {
-        fr: "On la branche là où elle fait gagner du temps : trier, résumer, préparer une réponse. Votre équipe garde la main.",
+        fr: "On la branche là où elle fait gagner du temps : trier, résumer, préparer une réponse. Votre équipe garde la main.",
         en: "We plug it in where it saves time: sorting, summarizing, drafting a reply. Your team stays in charge.",
       },
       link: {

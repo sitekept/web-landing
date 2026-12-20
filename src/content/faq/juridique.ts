@@ -27,7 +27,7 @@ export const legalTheme: FaqThemeDefinition = {
       // Mentions légales, 2. Hébergement.
       id: "hebergeur",
       fr: () => ({
-        q: "Qui héberge le site sitekept.com ?",
+        q: "Qui héberge le site sitekept.com ?",
         a: [
           [
             "Le site ",
@@ -55,7 +55,7 @@ export const legalTheme: FaqThemeDefinition = {
       // Mentions légales, 6. Contact.
       id: "contact",
       fr: (f) => ({
-        q: "Comment contacter Sitekept ?",
+        q: "Comment contacter Sitekept ?",
         a: [
           [
             `On peut écrire à Sitekept par e-mail, à ${f.email}. Un numéro de téléphone figure aussi sur la `,
@@ -79,7 +79,7 @@ export const legalTheme: FaqThemeDefinition = {
       // Mentions légales, 3. Propriété intellectuelle.
       id: "contenus",
       fr: () => ({
-        q: "Peut-on réutiliser les textes et les images du site ?",
+        q: "Peut-on réutiliser les textes et les images du site ?",
         a: [
           [
             "L'ensemble des contenus présents sur le site (textes, images, logos, mise en page) est protégé par le droit de la propriété intellectuelle. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation préalable de Sitekept est interdite. C'est la partie « Propriété intellectuelle » des ",
@@ -103,7 +103,7 @@ export const legalTheme: FaqThemeDefinition = {
       // Conditions d'utilisation, 10. Droit applicable, repris tel quel.
       id: "droit-applicable",
       fr: () => ({
-        q: "Quel droit s'applique en cas de litige ?",
+        q: "Quel droit s'applique en cas de litige ?",
         a: [
           [
             "Les conditions d'utilisation de Sitekept sont régies par le droit français. Tout litige est soumis aux tribunaux compétents de Paris. Les parties s'engagent à tenter une résolution amiable avant toute action judiciaire. C'est la partie « Droit applicable » des ",
@@ -134,7 +134,7 @@ export const privacyTheme: FaqThemeDefinition = {
       // Confidentialité, 2. Données collectées.
       id: "collecte",
       fr: () => ({
-        q: "Quelles données personnelles Sitekept collecte-t-il ?",
+        q: "Quelles données personnelles Sitekept collecte-t-il ?",
         a: [
           [
             "Sitekept peut collecter et traiter des informations d'identification (nom, prénom, adresse e-mail), des informations de contact (numéro de téléphone, adresse postale) et des informations professionnelles (nom de l'entreprise, secteur d'activité). S'y ajoutent des données de navigation (adresse IP, type de navigateur, pages visitées) et des données techniques (cookies, identifiants de session). La liste figure dans la ",
@@ -158,10 +158,10 @@ export const privacyTheme: FaqThemeDefinition = {
       // Confidentialité, 3. Finalités du traitement et 4. Base légale.
       id: "finalites",
       fr: () => ({
-        q: "À quoi servent ces données ?",
+        q: "À quoi servent ces données ?",
         a: [
           [
-            "Vos données personnelles sont utilisées pour fournir et améliorer les services, répondre à vos demandes et communications, gérer votre compte client, vous envoyer des informations sur les services, assurer la sécurité du site web et respecter les obligations légales. Leur traitement repose sur : votre consentement explicite, l'exécution d'un contrat, le respect d'obligations légales, les intérêts légitimes de Sitekept. Voir les parties ",
+            "Vos données personnelles sont utilisées pour fournir et améliorer les services, répondre à vos demandes et communications, gérer votre compte client, vous envoyer des informations sur les services, assurer la sécurité du site web et respecter les obligations légales. Leur traitement repose sur : votre consentement explicite, l'exécution d'un contrat, le respect d'obligations légales, les intérêts légitimes de Sitekept. Voir les parties ",
             link("« Finalités du traitement » et « Base légale »", ROUTES.privacy),
             " de la politique de confidentialité.",
           ],
@@ -182,7 +182,7 @@ export const privacyTheme: FaqThemeDefinition = {
       // Confidentialité, 5. Partage des données et 10. Transferts internationaux.
       id: "partage",
       fr: () => ({
-        q: "Les données sont-elles vendues ou partagées ?",
+        q: "Les données sont-elles vendues ou partagées ?",
         a: [
           [
             "Sitekept ne vend jamais vos données personnelles. Elles peuvent être partagées uniquement avec ses prestataires de services techniques, les autorités compétentes sur demande légale et, avec votre consentement explicite, ses partenaires. Si des données sont transférées en dehors de l'Espace économique européen, Sitekept s'assure que des garanties appropriées sont en place pour les protéger. Le détail est sur la ",
@@ -206,7 +206,7 @@ export const privacyTheme: FaqThemeDefinition = {
       // Confidentialité, 6. Conservation des données et 7. Sécurité des données.
       id: "conservation",
       fr: () => ({
-        q: "Combien de temps les données sont-elles conservées, et comment sont-elles protégées ?",
+        q: "Combien de temps les données sont-elles conservées, et comment sont-elles protégées ?",
         a: [
           [
             "Sitekept conserve vos données personnelles uniquement pendant la durée nécessaire aux finalités pour lesquelles elles ont été collectées, conformément à la législation applicable. Des mesures techniques et organisationnelles appropriées sont mises en œuvre pour les protéger contre tout accès non autorisé, perte, destruction ou altération. Ces deux points figurent dans la ",
@@ -230,10 +230,10 @@ export const privacyTheme: FaqThemeDefinition = {
       // Confidentialité, 8. Vos droits.
       id: "droits",
       fr: () => ({
-        q: "Quels sont vos droits sur vos données ?",
+        q: "Quels sont vos droits sur vos données ?",
         a: [
           [
-            "Conformément au RGPD, vous disposez des droits suivants : accès à vos données personnelles, rectification des données inexactes, effacement (droit à l'oubli), limitation du traitement, portabilité des données, opposition au traitement et retrait de votre consentement. Ils sont listés dans la partie ",
+            "Conformément au RGPD, vous disposez des droits suivants : accès à vos données personnelles, rectification des données inexactes, effacement (droit à l'oubli), limitation du traitement, portabilité des données, opposition au traitement et retrait de votre consentement. Ils sont listés dans la partie ",
             link("« Vos droits »", ROUTES.privacy),
             " de la politique de confidentialité.",
           ],
@@ -254,7 +254,7 @@ export const privacyTheme: FaqThemeDefinition = {
       // Confidentialité, 12. Contact et réclamations.
       id: "contact",
       fr: (f) => ({
-        q: "Qui contacter pour une question sur vos données personnelles ?",
+        q: "Qui contacter pour une question sur vos données personnelles ?",
         a: [
           [
             `Pour toute question concernant la politique de confidentialité ou vos données personnelles, écrivez à ${f.email}. Si vous estimez que vos droits n'ont pas été respectés, vous pouvez déposer une réclamation auprès de la CNIL (Commission Nationale de l'Informatique et des Libertés). Les coordonnées sont à la fin de la `,
@@ -278,7 +278,7 @@ export const privacyTheme: FaqThemeDefinition = {
       // Confidentialité, 9. Cookies.
       id: "cookies",
       fr: () => ({
-        q: "Le site utilise-t-il des cookies ?",
+        q: "Le site utilise-t-il des cookies ?",
         a: [
           [
             "Oui. Le site utilise des cookies pour améliorer votre expérience. Vous pouvez gérer vos préférences de cookies à tout moment via les paramètres de votre navigateur, comme l'indique la partie ",

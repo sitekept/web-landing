@@ -37,7 +37,7 @@ import { getMessage } from "@/lib/site-messages";
 const COPY = {
   fr: {
     next: "À voir ensuite",
-    colon: " : ",
+    colon: " : ",
   },
   en: {
     next: "Up next",

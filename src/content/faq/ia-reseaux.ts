@@ -18,10 +18,10 @@ export const aiTheme: FaqThemeDefinition = {
     {
       id: "ce-que-ca-change",
       fr: () => ({
-        q: "Que change l'IA au quotidien pour un indépendant ou une TPE ?",
+        q: "Que change l'IA au quotidien pour un indépendant ou une TPE ?",
         a: [
           [
-            "Elle prend les tâches qui reviennent et qui ne demandent pas votre savoir-faire, seulement votre temps : trier des messages, répondre aux mêmes questions, préparer un devis, relancer. Vous gardez les décisions et la relation avec vos clients. On ne branche pas tout d'un coup : on part de la tâche qui vous pèse le plus, puis on passe à la suivante. La page du service liste ",
+            "Elle prend les tâches qui reviennent et qui ne demandent pas votre savoir-faire, seulement votre temps : trier des messages, répondre aux mêmes questions, préparer un devis, relancer. Vous gardez les décisions et la relation avec vos clients. On ne branche pas tout d'un coup : on part de la tâche qui vous pèse le plus, puis on passe à la suivante. La page du service liste ",
             link("ce qu'elle peut faire chez vous", `${AI}#exemples`),
             ", des agents WhatsApp au tri des mails, et l'article ",
             link("six usages concrets de l'IA dans une TPE", article("ia-concretement-tpe")),
@@ -45,10 +45,10 @@ export const aiTheme: FaqThemeDefinition = {
     {
       id: "validation",
       fr: () => ({
-        q: "L'IA peut-elle répondre à un client sans contrôle ?",
+        q: "L'IA peut-elle répondre à un client sans contrôle ?",
         a: [
           [
-            "Non, pas en dehors du cadre fixé avec vous. L'IA prépare, une personne valide : un devis, une réponse délicate ou une facture ne partent pas sans relecture. Au départ, on fixe avec vous ce qu'elle peut faire seule, comme accuser réception d'une demande, et ce qui attend votre accord. C'est le principe décrit dans la partie ",
+            "Non, pas en dehors du cadre fixé avec vous. L'IA prépare, une personne valide : un devis, une réponse délicate ou une facture ne partent pas sans relecture. Au départ, on fixe avec vous ce qu'elle peut faire seule, comme accuser réception d'une demande, et ce qui attend votre accord. C'est le principe décrit dans la partie ",
             link("l'humain garde la main", `${AI}#validation`),
             ", et les règles à poser avant de commencer sont dans ",
             link("automatiser sans perdre la main", article("automatiser-sans-perdre-la-main")),
@@ -72,10 +72,10 @@ export const aiTheme: FaqThemeDefinition = {
     {
       id: "devis-frais",
       fr: () => ({
-        q: "Pourquoi l'IA est-elle sur devis, et qui paie les frais d'usage ?",
+        q: "Pourquoi l'IA est-elle sur devis, et qui paie les frais d'usage ?",
         a: [
           [
-            "Chaque projet d'IA fait l'objet d'un devis, établi après un appel, qui fixe son délai et son périmètre : trier des mails et installer un agent d'appel ne demandent pas le même travail. Les frais d'usage (IA, WhatsApp, minutes d'appel, etc.) sont payés à part, par vous, et dépendent de l'utilisation que vous en faites. C'est écrit dans les ",
+            "Chaque projet d'IA fait l'objet d'un devis, établi après un appel, qui fixe son délai et son périmètre : trier des mails et installer un agent d'appel ne demandent pas le même travail. Les frais d'usage (IA, WhatsApp, minutes d'appel, etc.) sont payés à part, par vous, et dépendent de l'utilisation que vous en faites. C'est écrit dans les ",
             link(
               "conditions de l'IA et de l'automatisation",
               conditions("ia-automatisation")
@@ -98,7 +98,7 @@ export const aiTheme: FaqThemeDefinition = {
     {
       id: "donnees",
       fr: () => ({
-        q: "Que deviennent les données confiées à l'IA ?",
+        q: "Que deviennent les données confiées à l'IA ?",
         a: [
           [
             "Vos contacts, vos échanges et vos documents restent à vous. L'IA n'accède qu'aux informations dont la tâche a besoin. Avant de commencer, on vous indique lesquelles elle lit et où elles sont conservées, comme l'explique la partie ",
@@ -131,10 +131,10 @@ export const socialTheme: FaqThemeDefinition = {
     {
       id: "pourquoi",
       fr: () => ({
-        q: "Une entreprise a-t-elle vraiment besoin d'être sur les réseaux sociaux ?",
+        q: "Une entreprise a-t-elle vraiment besoin d'être sur les réseaux sociaux ?",
         a: [
           [
-            "Vos clients y passent du temps : une entreprise absente n'y est pas vue. Y être ne veut pas dire publier tous les jours, mais montrer votre travail avec régularité. Une page tenue à jour dit que vous êtes ouvert, actif et joignable. On ne promet ni abonnés ni ventes : on s'engage sur un rythme de publication, comme le détaille la page ",
+            "Vos clients y passent du temps : une entreprise absente n'y est pas vue. Y être ne veut pas dire publier tous les jours, mais montrer votre travail avec régularité. Une page tenue à jour dit que vous êtes ouvert, actif et joignable. On ne promet ni abonnés ni ventes : on s'engage sur un rythme de publication, comme le détaille la page ",
             link("réseaux sociaux et publicité", `${SOCIAL}#pourquoi`),
             ". Pour tenir ce rythme, lisez ",
             link("comment publier régulièrement sans y passer ses soirées", article("publier-regulierement-sur-les-reseaux")),
@@ -158,10 +158,10 @@ export const socialTheme: FaqThemeDefinition = {
     {
       id: "formules",
       fr: (f) => ({
-        q: "Quelle différence entre l'automatisation des réseaux et les packs de contenus ?",
+        q: "Quelle différence entre l'automatisation des réseaux et les packs de contenus ?",
         a: [
           [
-            `Tout tient à une question : qui crée les contenus ? Avec l'automatisation (${f.automation}), vous créez : on crée vos pages Facebook, Instagram et TikTok et on installe une interface de publication, une IA avec validation humaine, mise en place en ${f.socialDays}. ${f.freeMonths} mois de maintenance de l'outil sont offerts, sauf si vous l'avez modifié vous-même. Avec les packs, l'agence prépare vos posts chaque mois. Dans les deux cas, rien ne part sans votre validation : le détail est dans les `,
+            `Tout tient à une question : qui crée les contenus ? Avec l'automatisation (${f.automation}), vous créez : on crée vos pages Facebook, Instagram et TikTok et on installe une interface de publication, une IA avec validation humaine, mise en place en ${f.socialDays}. ${f.freeMonths} mois de maintenance de l'outil sont offerts, sauf si vous l'avez modifié vous-même. Avec les packs, l'agence prépare vos posts chaque mois. Dans les deux cas, rien ne part sans votre validation : le détail est dans les `,
             link("conditions des réseaux sociaux", conditions("reseaux")),
             ".",
           ],
@@ -181,10 +181,10 @@ export const socialTheme: FaqThemeDefinition = {
     {
       id: "packs",
       fr: (f) => ({
-        q: "Que comprend un pack de contenus ?",
+        q: "Que comprend un pack de contenus ?",
         a: [
           [
-            `Trois rythmes au choix : Essentiel (${f.contenusEssentiel}) avec 10 posts par mois, soit 1 tous les 3 jours, chaque post étant repris en story, Pro (${f.contenusPro}) avec 15 posts, des stories et un rapport mensuel, Premium (${f.contenusPremium}) avec 20 posts, des stories, les réponses aux commentaires, un rapport mensuel et un traitement prioritaire. Un post, c'est un visuel et son texte, que vous validez avant publication. Les posts non utilisés dans le mois sont perdus, et les packs sont sans engagement. Ces prix sont repris dans `,
+            `Trois rythmes au choix : Essentiel (${f.contenusEssentiel}) avec 10 posts par mois, soit 1 tous les 3 jours, chaque post étant repris en story, Pro (${f.contenusPro}) avec 15 posts, des stories et un rapport mensuel, Premium (${f.contenusPremium}) avec 20 posts, des stories, les réponses aux commentaires, un rapport mensuel et un traitement prioritaire. Un post, c'est un visuel et son texte, que vous validez avant publication. Les posts non utilisés dans le mois sont perdus, et les packs sont sans engagement. Ces prix sont repris dans `,
             link("tous les tarifs", ROUTES.pricing),
             ".",
           ],
@@ -204,10 +204,10 @@ export const socialTheme: FaqThemeDefinition = {
     {
       id: "budget",
       fr: (f) => ({
-        q: "Le budget publicitaire est-il compris dans le prix ?",
+        q: "Le budget publicitaire est-il compris dans le prix ?",
         a: [
           [
-            `Non. Le budget pub n'est jamais compris : vous le payez directement aux plateformes, et les comptes pub restent à votre nom. La gestion est facturée à part, au mois, et payée en début de mois : ${f.ads}, ou ${f.adsRate} du budget pub si ce montant est plus élevé. Les visuels des pubs sont compris, comme l'indiquent les `,
+            `Non. Le budget pub n'est jamais compris : vous le payez directement aux plateformes, et les comptes pub restent à votre nom. La gestion est facturée à part, au mois, et payée en début de mois : ${f.ads}, ou ${f.adsRate} du budget pub si ce montant est plus élevé. Les visuels des pubs sont compris, comme l'indiquent les `,
             link("conditions de la gestion des publicités", conditions("pubs")),
             ". Pour décider du montant, lisez ",
             link("comment fixer son budget de publicité", article("budget-publicite-en-ligne")),
@@ -231,10 +231,10 @@ export const socialTheme: FaqThemeDefinition = {
     {
       id: "resultats",
       fr: () => ({
-        q: "La publicité payante garantit-elle des résultats ?",
+        q: "La publicité payante garantit-elle des résultats ?",
         a: [
           [
-            "Non. Aucun résultat n'est garanti : on s'engage sur la gestion, c'est-à-dire préparer les annonces, les suivre et les ajuster. Une publicité montre votre offre à des personnes que vous choisissez : une zone, une tranche d'âge, un centre d'intérêt. On gère les campagnes sur Meta (Facebook et Instagram), Google, TikTok et LinkedIn : voir ",
+            "Non. Aucun résultat n'est garanti : on s'engage sur la gestion, c'est-à-dire préparer les annonces, les suivre et les ajuster. Une publicité montre votre offre à des personnes que vous choisissez : une zone, une tranche d'âge, un centre d'intérêt. On gère les campagnes sur Meta (Facebook et Instagram), Google, TikTok et LinkedIn : voir ",
             link("les pubs payantes, gérées pour vous", `${SOCIAL}#pubs`),
             ".",
           ],

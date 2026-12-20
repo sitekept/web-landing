@@ -9,7 +9,7 @@ import type { LocalizedText, SiteLocale } from "@/i18n/locale";
 const COPY = {
   fr: {
     title: "Comment on construit",
-    lead: "Des outils connus, ouverts et documentés : un autre développeur peut reprendre votre projet sans repartir de zéro.",
+    lead: "Des outils connus, ouverts et documentés : un autre développeur peut reprendre votre projet sans repartir de zéro.",
   },
   en: {
     title: "How we build",
@@ -21,28 +21,28 @@ const TOOLS: { name: string; text: LocalizedText }[] = [
   {
     name: "Next.js",
     text: {
-      fr: "Le cadre des sites et des applications : des pages prêtes avant l'arrivée du visiteur, donc rapides et lisibles par les moteurs de recherche.",
+      fr: "Le cadre des sites et des applications : des pages prêtes avant l'arrivée du visiteur, donc rapides et lisibles par les moteurs de recherche.",
       en: "The framework behind the websites and apps: pages are ready before the visitor arrives, so they load fast and search engines can read them.",
     },
   },
   {
     name: "React",
     text: {
-      fr: "Les écrans sont faits de pièces réutilisables : un bouton ou un formulaire se corrige une fois, partout.",
+      fr: "Les écrans sont faits de pièces réutilisables : un bouton ou un formulaire se corrige une fois, partout.",
       en: "Screens are made of reusable parts: a button or a form is fixed once, everywhere.",
     },
   },
   {
     name: "TypeScript",
     text: {
-      fr: "Le code est vérifié avant la mise en ligne : une bonne partie des erreurs est repérée à ce stade, avant d'atteindre vos clients.",
+      fr: "Le code est vérifié avant la mise en ligne : une bonne partie des erreurs est repérée à ce stade, avant d'atteindre vos clients.",
       en: "The code is checked before it goes live: a good share of the mistakes are caught at that stage, before they reach your customers.",
     },
   },
   {
     name: "Tailwind CSS",
     text: {
-      fr: "La mise en forme : les mêmes couleurs, tailles et espacements sur toutes les pages, sur téléphone comme sur ordinateur.",
+      fr: "La mise en forme : les mêmes couleurs, tailles et espacements sur toutes les pages, sur téléphone comme sur ordinateur.",
       en: "The styling: the same colours, sizes and spacing on every page, on a phone as on a computer.",
     },
   },
@@ -63,7 +63,7 @@ const TOOLS: { name: string; text: LocalizedText }[] = [
   {
     name: "Supabase",
     text: {
-      fr: "La base de données des CRM : vos contacts, vos demandes et vos devis, avec des accès par utilisateur.",
+      fr: "La base de données des CRM : vos contacts, vos demandes et vos devis, avec des accès par utilisateur.",
       en: "The database behind the CRMs: your contacts, requests and quotes, with per-user access.",
     },
   },
@@ -77,7 +77,7 @@ const TOOLS: { name: string; text: LocalizedText }[] = [
   {
     name: "Vercel",
     text: {
-      fr: "L'hébergement : le site est mis en ligne depuis le dépôt, sur un compte à votre nom.",
+      fr: "L'hébergement : le site est mis en ligne depuis le dépôt, sur un compte à votre nom.",
       en: "The hosting: the website goes live from the repository, on an account in your name.",
     },
   },
