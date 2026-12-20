@@ -245,6 +245,260 @@ export function getOffer(id: OfferId): OfferDefinition {
   return OFFERS[id];
 }
 
+/** Budget pub de l'exemple affiché sur les pages (3 000 €). */
+export const ADS_EXAMPLE_BUDGET_CENTS = 300000;
+
+/**
+ * Tableaux comparatifs de la page Tarifs : trois groupes d'offres, chacun avec
+ * la même liste de lignes pour toutes ses offres. Le contenu reprend, à la
+ * lettre, la page Conditions de vente (`src/content/conditions-de-vente.tsx`).
+ *
+ * Une cellule vaut `false` (non inclus), `true` (inclus) ou un texte (inclus,
+ * avec sa quantité). Dans un groupe, chaque offre reprend tout ce que contient
+ * la précédente.
+ */
+export type ComparisonGroupId = "sites" | "maintenance" | "contenus";
+
+export type ComparisonCell = boolean | LocalizedText;
+
+export interface ComparisonRow {
+  id: string;
+  label: LocalizedText;
+  /** Précision affichée sous le libellé. */
+  detail?: LocalizedText;
+  /** Une cellule par offre, dans l'ordre de `offers`. */
+  cells: readonly [ComparisonCell, ComparisonCell, ComparisonCell];
+}
+
+export interface ComparisonGroup {
+  offers: readonly [OfferId, OfferId, OfferId];
+  rows: readonly ComparisonRow[];
+}
+
+export const COMPARISON_GROUPS = {
+  sites: {
+    offers: ["site", "site-crm", "ia"],
+    rows: [
+      {
+        id: "pages",
+        label: { fr: "Site de 5 pages", en: "5-page website" },
+        detail: {
+          fr: "accueil, services, à propos, contact et une page de votre choix",
+          en: "home, services, about, contact and one page of your choice",
+        },
+        cells: [true, true, true],
+      },
+      {
+        id: "domaine",
+        label: {
+          fr: "Aide pour le nom de domaine",
+          en: "Help with the domain name",
+        },
+        detail: {
+          fr: "on vous aide à le trouver et on fait les démarches d'achat ; il est payé par vous et enregistré à votre nom",
+          en: "we help you find it and handle the purchase; you pay for it and it is registered in your name",
+        },
+        cells: [true, true, true],
+      },
+      {
+        id: "logo",
+        label: { fr: "Création du logo", en: "Logo design" },
+        cells: [true, true, true],
+      },
+      {
+        id: "direction-artistique",
+        label: {
+          fr: "Aide pour la direction artistique",
+          en: "Help with the art direction",
+        },
+        cells: [true, true, true],
+      },
+      {
+        id: "mise-en-ligne",
+        label: {
+          fr: "Mise en ligne, jusqu'en production",
+          en: "Putting the site live, all the way to production",
+        },
+        cells: [true, true, true],
+      },
+      {
+        id: "propriete",
+        label: {
+          fr: "Site et hébergement à votre nom",
+          en: "Website and hosting in your name",
+        },
+        detail: {
+          fr: "le site vous appartient",
+          en: "the website belongs to you",
+        },
+        cells: [true, true, true],
+      },
+      {
+        id: "crm",
+        label: { fr: "CRM intégré, 6 modules", en: "Built-in CRM, 6 modules" },
+        detail: {
+          fr: "contacts et leads, demandes du formulaire, devis, agenda des rendez-vous, tableau de bord, relances par mail",
+          en: "contacts and leads, form requests, quotes, appointment calendar, dashboard, email follow-ups",
+        },
+        cells: [false, true, true],
+      },
+      {
+        id: "reprise-donnees",
+        label: {
+          fr: "Reprise de vos données existantes",
+          en: "Import of your existing data",
+        },
+        detail: {
+          fr: "une seule fois, par exemple un fichier Excel",
+          en: "one time, for example an Excel file",
+        },
+        cells: [false, true, true],
+      },
+      {
+        id: "comptes",
+        label: {
+          fr: "Jusqu'à 3 comptes utilisateurs",
+          en: "Up to 3 user accounts",
+        },
+        cells: [false, true, true],
+      },
+      {
+        id: "ia",
+        label: {
+          fr: "IA et développements sur mesure",
+          en: "AI and custom development",
+        },
+        detail: {
+          fr: "le devis, établi après un appel, fixe le périmètre et le délai",
+          en: "the quote, drawn up after a call, sets the scope and the timeline",
+        },
+        cells: [false, false, true],
+      },
+    ],
+  },
+  maintenance: {
+    offers: ["maintenance-essentiel", "maintenance-pro", "maintenance-premium"],
+    rows: [
+      {
+        id: "modifications",
+        label: { fr: "Modifications du site", en: "Website changes" },
+        cells: [
+          { fr: "1 par mois", en: "1 per month" },
+          { fr: "3 par mois", en: "3 per month" },
+          { fr: "jusqu'à 5 par mois", en: "up to 5 per month" },
+        ],
+      },
+      {
+        id: "controle",
+        label: { fr: "Contrôle du site", en: "Website check" },
+        cells: [true, true, true],
+      },
+      {
+        id: "sauvegardes",
+        label: { fr: "Sauvegardes", en: "Backups" },
+        cells: [false, true, true],
+      },
+      {
+        id: "crm",
+        label: { fr: "Maintenance du CRM", en: "CRM maintenance" },
+        cells: [false, true, true],
+      },
+      {
+        id: "crm-modification",
+        label: {
+          fr: "Une modification du CRM par mois",
+          en: "One CRM change per month",
+        },
+        cells: [false, true, true],
+      },
+      {
+        id: "rapport",
+        label: { fr: "Rapport mensuel", en: "Monthly report" },
+        cells: [false, true, true],
+      },
+      {
+        id: "crm-ameliorations",
+        label: {
+          fr: "Améliorations du CRM, validées au préalable",
+          en: "CRM improvements, approved in advance",
+        },
+        detail: {
+          fr: "un nouveau module reste sur devis",
+          en: "a new module is quoted separately",
+        },
+        cells: [false, false, true],
+      },
+      {
+        id: "priorite",
+        label: { fr: "Réponse prioritaire", en: "Priority response" },
+        cells: [false, false, true],
+      },
+    ],
+  },
+  contenus: {
+    offers: ["contenus-essentiel", "contenus-pro", "contenus-premium"],
+    rows: [
+      {
+        id: "posts",
+        label: { fr: "Posts par mois", en: "Posts per month" },
+        cells: [
+          { fr: "10, soit 1 tous les 3 jours", en: "10, that is 1 every 3 days" },
+          { fr: "15", en: "15" },
+          { fr: "20", en: "20" },
+        ],
+      },
+      {
+        id: "stories",
+        label: { fr: "Stories", en: "Stories" },
+        cells: [
+          { fr: "chaque post repris en story", en: "each post reused as a story" },
+          true,
+          true,
+        ],
+      },
+      {
+        id: "reseaux",
+        label: {
+          fr: "Publication sur tous vos réseaux",
+          en: "Posting on all your networks",
+        },
+        cells: [true, true, true],
+      },
+      {
+        id: "pages",
+        label: {
+          fr: "Création de vos pages offerte",
+          en: "Your pages created for free",
+        },
+        cells: [true, true, true],
+      },
+      {
+        id: "validation",
+        label: {
+          fr: "Chaque post validé par vous avant publication",
+          en: "Every post approved by you before it is published",
+        },
+        cells: [true, true, true],
+      },
+      {
+        id: "rapport",
+        label: { fr: "Rapport mensuel", en: "Monthly report" },
+        cells: [false, true, true],
+      },
+      {
+        id: "commentaires",
+        label: { fr: "Réponses aux commentaires", en: "Replies to comments" },
+        cells: [false, false, true],
+      },
+      {
+        id: "priorite",
+        label: { fr: "Traitement prioritaire", en: "Priority handling" },
+        cells: [false, false, true],
+      },
+    ],
+  },
+} as const satisfies Record<ComparisonGroupId, ComparisonGroup>;
+
 const NUMBER_LOCALES: Record<SiteLocale, string> = {
   fr: "fr-FR",
   en: "en-GB",
@@ -314,6 +568,63 @@ const PRICE_WORDS = {
     minimum: "minimum",
   },
 } as const satisfies Record<SiteLocale, Record<string, string>>;
+
+/** Montant par mois prêt à afficher : FR « 360 €/mois », EN « €360/month ». */
+export function formatPerMonth(cents: number, locale: SiteLocale): string {
+  return `${formatEuro(cents, locale)}${PRICE_WORDS[locale].perMonth}`;
+}
+
+/** Les trois morceaux d'un prix, pour afficher le montant plus gros que le reste. */
+export interface OfferPriceParts {
+  /** Avant le montant : « à partir de ». */
+  prefix?: string;
+  /** Le montant, ou « sur devis ». */
+  amount: string;
+  /** Après le montant : « /mois », « /an », « par page », « /mois minimum ». */
+  suffix?: string;
+}
+
+/**
+ * Même prix et mêmes mots que `formatOfferPrice`, en morceaux. Le suffixe se
+ * colle au montant quand il commence par « / », sinon une espace les sépare.
+ */
+export function offerPriceParts(
+  id: OfferId,
+  locale: SiteLocale,
+  billing: "monthly" | "annual" = "monthly"
+): OfferPriceParts {
+  const offer: OfferDefinition = OFFERS[id];
+  const words = PRICE_WORDS[locale];
+
+  if (offer.billing === "quote" || offer.amountCents === null) {
+    return { amount: words.quote };
+  }
+
+  const amount = offer.amountCents;
+
+  switch (offer.billing) {
+    case "once":
+      return {
+        ...(offer.fromPrice ? { prefix: words.from } : {}),
+        amount: formatEuro(amount, locale),
+      };
+    case "per-page":
+      return { amount: formatEuro(amount, locale), suffix: words.perPage };
+    case "monthly":
+      if (billing === "annual" && offer.annualAllowed) {
+        return {
+          amount: formatEuro(annualTotalCents(amount), locale),
+          suffix: words.perYear,
+        };
+      }
+      return {
+        amount: formatEuro(amount, locale),
+        suffix: offer.minimum
+          ? `${words.perMonth} ${words.minimum}`
+          : words.perMonth,
+      };
+  }
+}
 
 /**
  * Prix d'une offre prêt à afficher, dans la langue demandée.
