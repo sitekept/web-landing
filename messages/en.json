@@ -68,6 +68,7 @@
     "noScriptTitle": "Leave us your details",
     "noScriptPhoneHint": "Include the country code if you are outside France. Example: +44 7400 123456",
     "noScriptBack": "Back to the form",
+    "noScriptOffer": "Chosen offer: {offer}",
     "noScriptInvalid": "Your request was not sent: a required field is missing, or the phone number is not valid."
   },
   "footer": {
@@ -501,7 +502,9 @@
     "confirmedTitle": "Appointment confirmed",
     "confirmedWhen": "{date} at {time}",
     "confirmedCall": "We call you on the number you gave us, by phone or WhatsApp.",
-    "confirmedMail": "A confirmation email is on its way to {email}, with a file to add to your calendar. We also send you a reminder the day before, then 1 hour before the call.",
+    "confirmedMail": "A confirmation email is on its way to {email}, with a file to add to your calendar.",
+    "remindersBoth": "We also send you a reminder the day before and another 1 hour before the call.",
+    "remindersHour": "We also send you a reminder 1 hour before the call.",
     "pendingTitle": "Your request has arrived.",
     "pendingText": "Online booking could not save this slot. We call you back during business hours to confirm it with you.",
     "workLink": "See our work"

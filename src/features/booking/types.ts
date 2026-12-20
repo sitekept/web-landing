@@ -20,6 +20,10 @@ export interface BookingCopy {
   confirmedWhen: string;
   confirmedCall: string;
   confirmedMail: string;
+  /** Rendez-vous pris plus de 24 h à l'avance : rappel la veille et 1 h avant. */
+  remindersBoth: string;
+  /** Rendez-vous pris entre 1 h et 24 h à l'avance : rappel 1 h avant seulement. */
+  remindersHour: string;
   pendingTitle: string;
   pendingText: string;
   workLink: string;

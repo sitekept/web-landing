@@ -1,7 +1,12 @@
-import { BookACallView, bookACallMetadata } from "@/views/book-a-call";
+import { BookACallView, bookACallMetadata, type BookACallQuery } from "@/views/book-a-call";
 
 export const metadata = bookACallMetadata("en");
 
-export default function BookACallPage() {
-  return <BookACallView locale="en" />;
+/** L'adresse est lue au rendu : le formulaire sans JavaScript garde l'offre et l'origine. */
+export default async function BookACallPage({
+  searchParams,
+}: {
+  searchParams: Promise<BookACallQuery>;
+}) {
+  return <BookACallView locale="en" query={await searchParams} />;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/site/page-hero";
 import { Sheet } from "@/components/site/section";
 import { ROUTES, SITE } from "@/config/site";
+import { OFFER_IDS, OFFERS, type OfferId } from "@/content/pricing";
 import { BookingPanel, getBookingCopy } from "@/features/booking";
 import { getFormCopy } from "@/features/contact-form/form-copy";
 import { HONEYPOT_FIELD, LIMITS } from "@/features/contact-form/limits";
@@ -21,13 +22,49 @@ export function bookACallMetadata(locale: SiteLocale): Metadata {
   });
 }
 
+/** Paramètres de l'adresse, tels que Next les donne à la page. */
+export type BookACallQuery = Record<string, string | string[] | undefined>;
+
+const NO_SCRIPT = "sans-javascript";
+const CTA_PATTERN = /^[a-z0-9][a-z0-9-]*$/i;
+
+/**
+ * Offre et origine posées par un bouton suivi sans JavaScript
+ * (`?offre=…&origine=…`), validées ici puis encore par la route. L'origine
+ * garde le suffixe `-sans-javascript` et reste sous la longueur permise.
+ */
+function readNoScriptOrigin(query: BookACallQuery): { offer?: OfferId; cta: string } {
+  const first = (value: string | string[] | undefined) =>
+    (Array.isArray(value) ? value[0] : value) ?? "";
+  const offer = first(query.offre);
+  const origin = first(query.origine);
+  const room = LIMITS.cta - NO_SCRIPT.length - 1;
+
+  return {
+    offer: (OFFER_IDS as string[]).includes(offer) ? (offer as OfferId) : undefined,
+    cta:
+      CTA_PATTERN.test(origin) && origin.length <= LIMITS.cta
+        ? `${origin.slice(0, room).replace(/-+$/, "")}-${NO_SCRIPT}`
+        : NO_SCRIPT,
+  };
+}
+
 /**
  * Formulaire de rappel pour un navigateur sans JavaScript : la prise de
  * rendez-vous a besoin de scripts, pas la demande. Il poste vers la même route
  * que le formulaire du site, qui répond alors par une page HTML.
  */
-function NoScriptForm({ locale, copy }: { locale: SiteLocale; copy: FormCopy }) {
+function NoScriptForm({
+  locale,
+  copy,
+  query,
+}: {
+  locale: SiteLocale;
+  copy: FormCopy;
+  query: BookACallQuery;
+}) {
   const t = (key: string) => getMessage(locale, `contactForm.${key}`);
+  const { offer, cta } = readNoScriptOrigin(query);
   const { labels } = copy;
   const fields = [
     { name: "firstName", label: labels.firstName, type: "text", autoComplete: "given-name", required: true, max: LIMITS.name },
@@ -42,7 +79,15 @@ function NoScriptForm({ locale, copy }: { locale: SiteLocale; copy: FormCopy }) 
       <form method="post" action="/api/site/leads" className="relative max-w-2xl space-y-6">
         <h2 className="text-title-sm">{t("noScriptTitle")}</h2>
         <input type="hidden" name="locale" value={locale} />
-        <input type="hidden" name="cta" value="sans-javascript" />
+        {offer ? (
+          <>
+            <input type="hidden" name="offer" value={offer} />
+            <p className="font-bold">
+              {t("noScriptOffer").replace("{offer}", OFFERS[offer].label[locale])}
+            </p>
+          </>
+        ) : null}
+        <input type="hidden" name="cta" value={cta} />
         <input type="hidden" name="page" value={linkLocalizer(locale)(ROUTES.book)} />
         <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
           <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
@@ -90,7 +135,13 @@ function NoScriptForm({ locale, copy }: { locale: SiteLocale; copy: FormCopy }) 
   );
 }
 
-export function BookACallView({ locale }: { locale: SiteLocale }) {
+export function BookACallView({
+  locale,
+  query = {},
+}: {
+  locale: SiteLocale;
+  query?: BookACallQuery;
+}) {
   const t = (key: string) => getMessage(locale, key);
   const copy = getFormCopy(locale);
 
@@ -112,7 +163,7 @@ export function BookACallView({ locale }: { locale: SiteLocale }) {
           <div data-needs-js>
             <BookingPanel copy={copy} booking={getBookingCopy(locale)} />
           </div>
-          <NoScriptForm locale={locale} copy={copy} />
+          <NoScriptForm locale={locale} copy={copy} query={query} />
 
           <div className="mt-20 grid gap-x-20 gap-y-12 border-t-2 border-ice-line pt-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
             <section>
