@@ -44,6 +44,8 @@ export interface PageMarks {
   finaleHold: number;
   /** Place du S final dans l'écran, une fois la section collée. */
   finaleLetter: Box;
+  /** Titre de la section des réalisations, à sa place de repos, dans la page. */
+  workTitle: number;
 }
 
 export interface Layout {
@@ -82,7 +84,23 @@ export interface Frame {
   time: number;
   /** Secondes depuis le départ de l'onde de choc (voir `wave.ts`). */
   wave: number;
+  /**
+   * Le titre de la section suivante est à l'écran, de 0 à 1. Lu sur le vrai
+   * défilement : après un geste très rapide, l'histoire n'a pas encore rattrapé.
+   */
+  covered: number;
   shot: Shot;
+}
+
+/** Le cadre réel, pour ce qui doit tenir dans l'image quelle que soit sa forme. */
+export interface View {
+  /** En pixels CSS. */
+  width: number;
+  height: number;
+  /** Bas de la barre de navigation. */
+  nav: number;
+  /** Pixels par unité de scène au palier des pubs. */
+  adsScale: number;
 }
 
 /** Les objets partagés par plusieurs scènes. */
@@ -104,6 +122,8 @@ export interface Stage {
   cast: Cast;
   orientation: Orientation;
   route: Route;
+  /** Mis à jour à chaque changement de taille. */
+  view: View;
   /** Image de `public/scene/`, décodée. Libérée par le moteur. */
   texture(path: string): Promise<Texture>;
 }

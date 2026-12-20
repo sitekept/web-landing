@@ -144,6 +144,7 @@ export function measureLayout(dom: HomeDom): Layout {
       finaleTop: pageTop(dom.finale),
       finaleHold: dom.finale.offsetHeight - dom.finaleStage.offsetHeight,
       finaleLetter: boxWithin(dom.finaleLetter, dom.finaleStage),
+      workTitle: pageTop(dom.work) + offsetWithin(workTitle, dom.work),
     },
   };
 }

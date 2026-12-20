@@ -1,4 +1,4 @@
-import { Group, Vector3, type Object3D, type Texture } from "three";
+import { Group, Vector3, type Object3D, type PerspectiveCamera, type Texture } from "three";
 import { createFront, createStreaks, createVeil } from "../blast";
 import { LINK_WIDTH, createLinks } from "../links";
 import { LOGOS, bendLink, stopAtLogo } from "../logo-ring";
@@ -20,20 +20,58 @@ import { placeDevice } from "./place";
 /** Place finale de chaque logo, vu de face (x, y). Même ordre que `LOGOS`. */
 const SPOTS: Record<
   Orientation,
-  { logo: number; at: readonly (readonly [number, number])[] }
+  { logo: number; aside: number; arc: number; at: readonly (readonly [number, number])[] }
 > = {
+  // Sur ordinateur, au moins 24 px d'air à l'écran entre chaque logo et
+  // chaque appareil, de 1000 à 2560 px de large.
   landscape: {
     logo: 0.94,
-    at: [[2.96, 0], [2.9, 1.4], [-1.22, 1.76], [0.22, 1.82], [-0.5, -1.78], [2.9, -1.4]],
+    aside: 0,
+    arc: 0.14,
+    at: [[3.09, 0], [3.05, 1.4], [-1.22, 1.8], [0.22, 1.8], [-0.5, -1.78], [3.05, -1.4]],
   },
   portrait: {
     logo: 0.8,
-    at: [[1.18, 1.5], [1.18, 2.75], [-1.18, 1.5], [-1.18, 2.75], [-1.26, 0.02], [1.26, 0.02]],
+    aside: 0.5,
+    arc: 0,
+    at: [[1.34, 1.5], [1.34, 2.75], [-1.34, 1.5], [-1.34, 2.75], [-1.26, 0.02], [1.26, 0.02]],
   },
 };
 
 /** Le réseau se met en place. */
 const JOIN = { from: HANDOVER.network, to: 8.02 } as const;
+
+/**
+ * Sur ordinateur, en deux temps, pour qu'aucun logo ne touche un appareil :
+ * les logos et le téléphone gagnent d'abord leurs places, l'ordinateur encore
+ * hors cadre ; puis l'ordinateur entre par la gauche, à l'horizontale, dans
+ * le couloir laissé libre entre les logos du haut et celui du bas.
+ */
+const GATHER = { from: HANDOVER.network, to: 7.8 } as const;
+const SLIDE = { from: 7.8, to: JOIN.to } as const;
+
+/**
+ * Dans ce premier temps, sur ordinateur, le téléphone part un peu après les
+ * logos de droite, qui s'écartent devant lui. Même ordre que `LOGOS`.
+ */
+const PHONE_GATHER = [7.57, GATHER.to] as const;
+const LOGO_GATHER: readonly (readonly [number, number])[] = [
+  [GATHER.from, 7.68],
+  [GATHER.from, 7.68],
+  [GATHER.from, GATHER.to],
+  [GATHER.from, GATHER.to],
+  [GATHER.from, GATHER.to],
+  [GATHER.from, 7.68],
+];
+
+/**
+ * Sur mobile, avance des logos vers l'objectif au milieu de leur trajet : ils
+ * passent au-dessus de l'ordinateur qui monte. Sur ordinateur, rien à passer.
+ */
+const AHEAD: Record<Orientation, number> = { landscape: 0, portrait: 2.2 };
+
+/** Air entre l'ordinateur et le bord gauche de l'image avant qu'il n'entre : son halo compris. */
+const OFFSTAGE = 90;
 
 /** Du milieu d'un appareil à son bord tourné vers la sphère. */
 const NEAR = 0.9;
@@ -72,6 +110,37 @@ function stopAtHull(
   );
 }
 
+const probe = new Vector3();
+
+/**
+ * De combien pousser vers la gauche de l'image l'appareil posé en `at`, de
+ * demi-largeur `half`, pour qu'il soit tout entier hors cadre. La gauche de
+ * l'image est vers +x : la caméra regarde l'arrière de la scène.
+ */
+function offstage(at: Vector3, half: number, camera: PerspectiveCamera, width: number) {
+  probe.copy(at).project(camera);
+  const x = ((probe.x + 1) / 2) * width;
+  probe.copy(at).setX(at.x + 1).project(camera);
+  const perUnit = x - ((probe.x + 1) / 2) * width;
+  if (perUnit <= 0) return 0;
+  return half + (x + OFFSTAGE) / perUnit;
+}
+
+/** Air entre un logo et le bord de l'image, en pixels. */
+const MARGIN = 12;
+
+/** Ramène vers le milieu un logo de demi-largeur `half` qui sortirait de l'image. */
+function keepInFrame(at: Vector3, half: number, camera: PerspectiveCamera, width: number) {
+  probe.copy(at).project(camera);
+  const x = ((probe.x + 1) / 2) * width;
+  probe.copy(at).setX(at.x + 1).project(camera);
+  const perUnit = x - ((probe.x + 1) / 2) * width;
+  if (perUnit <= 0) return;
+  const room = half * perUnit + MARGIN;
+  if (x < room) at.x -= (room - x) / perUnit;
+  else if (x > width - room) at.x += (x - (width - room)) / perUnit;
+}
+
 /** Défilement très rapide : l'onde s'efface avec la fin de l'histoire. */
 const GONE = STORY_SCREENS - 0.1;
 
@@ -82,7 +151,7 @@ export function createShockwave(stage: Stage): StoryScene {
   const { cast, orientation, quality, locale } = stage;
   const { network } = PLACES[orientation];
   const spots = SPOTS[orientation];
-  const pose = createAdsPose(orientation);
+  const pose = createAdsPose(orientation, stage.view);
   const reach = REACH[orientation];
   const level = LEVELS[orientation].hub;
   const object = new Group();
@@ -133,12 +202,13 @@ export function createShockwave(stage: Stage): StoryScene {
       ]);
       screens = { site, board };
     },
-    update({ at, time, wave, shot }) {
+    update({ at, time, wave, shot, covered }) {
       const blasting = wave > 0 && wave < WAVE.lasts;
       object.visible = at >= HANDOVER.network && (at < PULL.to + 0.06 || (blasting && at < GONE));
       if (!object.visible) return;
 
-      const join = ramp(at, JOIN.from, JOIN.to);
+      const landscape = orientation === "landscape";
+      const join = landscape ? ramp(at, GATHER.from, GATHER.to) : ramp(at, JOIN.from, JOIN.to);
       const charge = ramp(at, BLAST.charge, BLAST.at - 0.03);
       const dark = 1 - charge * (1 - DIM);
       const radius = radiusAt(wave, reach);
@@ -178,10 +248,16 @@ export function createShockwave(stage: Stage): StoryScene {
         const { at: home, scale, turn } = network.computer;
         rest.set(...home);
         const { lit, kick } = hit(rest, NEAR);
-        // Il monte par le bas, et finit de se poser avec le reste. Sur mobile,
-        // il attend que la phrase des pubs ait disparu : il passe sous elle.
-        const [drop, from] = orientation === "portrait" ? [4.6, 7.6] : [4.6, 7.52];
-        rest.y -= drop * (1 - settle(at, from, JOIN.to, 2.2));
+        if (landscape) {
+          // Il entre par la gauche, à l'horizontale, une fois les logos placés.
+          const half = HULLS.computer[0] * scale;
+          rest.x += offstage(rest, half, stage.camera, stage.view.width) * (1 - settle(at, SLIDE.from, SLIDE.to, 2.2));
+        } else {
+          // Il monte par le bas. Il attend que la phrase des pubs ait disparu :
+          // il passe sous elle, et part d'assez bas pour n'entrer dans l'image
+          // qu'une fois.
+          rest.y -= 7 * (1 - settle(at, 7.6, JOIN.to, 2.2));
+        }
         rest.y += 0.02 * Math.sin(time * 0.8);
         move(rest, kick, 0.34);
         placeDevice(
@@ -195,28 +271,33 @@ export function createShockwave(stage: Stage): StoryScene {
         bendLink(source, rest, bend);
         stopAtHull(computer.object, bend, HULLS.computer, spot);
         bendLink(source, spot, bend);
-        links.set(0, source, bend, spot, ramp(at, 7.8, 8) * ramp(left, 0.1, 0.3));
+        const wired = landscape ? ramp(at, 7.9, JOIN.to) : ramp(at, 7.8, 8);
+        links.set(0, source, bend, spot, wired * ramp(left, 0.1, 0.3));
       }
       if (phone && screens) {
         const { place, lift, spin } = pose.phone(at, time);
         const { at: home, scale, turn } = network.phone;
-        rest.set(place.at[0], place.at[1] + lift, place.at[2]).lerp(spot.set(...home), join);
-        // Il passe devant la sphère, sans la traverser.
-        rest.z -= 1.3 * Math.sin(Math.PI * join) ** 0.8;
+        const moved = landscape ? ramp(at, ...PHONE_GATHER) : join;
+        rest.set(place.at[0], place.at[1] + lift, place.at[2]).lerp(spot.set(...home), moved);
+        // Il passe devant la sphère, sans la traverser. Sur ordinateur, il
+        // garde sa taille à l'écran en passant : il ne mord pas sur les logos.
+        const far = rest.distanceTo(stage.camera.position);
+        rest.z -= 1.3 * Math.sin(Math.PI * moved) ** 0.8;
+        const kept = landscape ? rest.distanceTo(stage.camera.position) / far : 1;
         const { lit, kick } = hit(rest, NEAR);
         move(rest, kick, 0.3);
-        const size = place.scale + (scale - place.scale) * join;
+        const size = (place.scale + (scale - place.scale) * moved) * kept;
         placeDevice(
           phone,
-          { at: rest.toArray(), scale: size, turn: turn * join },
-          { spin: spin + (Math.PI - spin) * join + 0.2 * kick + 2.4 * pull, size: left }
+          { at: rest.toArray(), scale: size, turn: turn * moved },
+          { spin: spin + (Math.PI - spin) * moved + 0.2 * kick + 2.4 * pull, size: left }
         );
         phone.setScreenMix(null, screens.board, Math.max(dark, lit));
         phone.setGlow(EDGE + (1 - EDGE) * lit);
         bendLink(source, rest, bend);
         stopAtHull(phone.object, bend, HULLS.phone, spot);
         bendLink(source, spot, bend);
-        links.set(1, source, bend, spot, ramp(join, 0.3, 0.6) * ramp(left, 0.1, 0.3));
+        links.set(1, source, bend, spot, ramp(moved, 0.3, 0.6) * ramp(left, 0.1, 0.3));
       }
       distances.forEach((distance, i) =>
         links.setPulse(i, wave > 0 ? radius / distance : 9)
@@ -224,20 +305,35 @@ export function createShockwave(stage: Stage): StoryScene {
 
       LOGOS.forEach((_, i) => {
         const [x, y] = spots.at[i];
-        pose.spot(i, at, time, rest).lerp(spot.set(...behind(x, level + y, -0.2)), join);
-        rest.y += join * 0.03 * Math.sin(time * 0.9 + i * 1.9);
-        // En chemin, il laisse l'ordinateur passer devant lui.
-        if (x < 0) rest.z += 1.4 * Math.sin(Math.PI * join);
+        const own = landscape ? ramp(at, ...LOGO_GATHER[i]) : join;
+        pose.spot(i, at, time, rest).lerp(spot.set(...behind(x, level + y, -0.2)), own);
+        rest.y += own * 0.03 * Math.sin(time * 0.9 + i * 1.9);
+        // Sur mobile, en chemin, il passe devant l'ordinateur qui monte :
+        // rapproché de l'objectif sur sa ligne de visée, et réduit d'autant,
+        // il garde sa place et sa taille à l'écran.
+        const ahead = AHEAD[orientation] * Math.sin(Math.PI * own);
+        // Sur mobile, le téléphone grandit en passant devant la sphère : les
+        // logos s'écartent un peu de lui le temps qu'il passe.
+        rest.x += Math.sign(rest.x - hub.x) * spots.aside * Math.sin(Math.PI * own);
+        // Sur ordinateur, ceux du haut montent un peu en chemin, ceux du bas
+        // descendent : le téléphone passe entre eux sans les toucher.
+        rest.y += Math.sign(rest.y - hub.y) * spots.arc * Math.sin(Math.PI * own);
+        const sight = rest.distanceTo(stage.camera.position);
+        rest.lerp(stage.camera.position, ahead / sight);
+        const near = (sight - ahead) / sight;
+        const size = (pose.logo + (spots.logo - pose.logo) * own) * left * near;
+        // Sur mobile, écarté du téléphone, il reste pourtant entier à l'écran.
+        if (!landscape && logos && own > 0 && own < 1)
+          keepInFrame(rest, (logos.widthOf(i) * size) / 2, stage.camera, stage.view.width);
         const { lit, kick } = hit(rest);
         const distance = Math.hypot(rest.x - hub.x, rest.y - hub.y);
         move(rest, kick, 0.42);
-        const size = (pose.logo + (spots.logo - pose.logo) * join) * left * (1 + 0.2 * kick);
-        logos?.set(i, rest, size, shot.turn, Math.max(dark, lit) ** 1.6);
+        logos?.set(i, rest, size * (1 + 0.2 * kick), shot.turn, Math.max(dark, lit) ** 1.6);
         bendLink(source, rest, bend);
         // Les fils des logos de droite passent derrière le téléphone.
-        bend.z += 0.9 * join * left;
-        bend.y = bend.y + (source.y + (rest.y - source.y) * 0.5 - bend.y) * join * 0.6;
-        stopAtLogo(rest, bend, size);
+        bend.z += 0.9 * own * left;
+        bend.y = bend.y + (source.y + (rest.y - source.y) * 0.5 - bend.y) * own * 0.6;
+        stopAtLogo(rest, bend, size * (1 + 0.2 * kick));
         links.set(i + 2, source, bend, rest, left > 0.12 ? 1 : 0);
         links.setPulse(i + 2, wave > 0 ? radius / distance : 9);
       });
@@ -247,17 +343,20 @@ export function createShockwave(stage: Stage): StoryScene {
       const relit = ramp(wave, 0, 0.3);
       links.setGain((1 - 0.45 * charge) * (1 - relit) + 1.25 * relit);
 
-      veil.uniforms.uForce.value = 0.55 * charge * (1 - ramp(wave, 0.04, 0.4));
+      // Après un geste très rapide, l'onde peut encore courir quand le titre
+      // des réalisations arrive : elle s'efface devant lui.
+      const clear = 1 - covered;
+      veil.uniforms.uForce.value = 0.55 * charge * (1 - ramp(wave, 0.04, 0.4)) * clear;
       veil.mesh.visible = veil.uniforms.uForce.value > 0;
       shadeBackdrop(veil.uniforms.uForce.value);
 
-      front.mesh.visible = blasting;
+      front.mesh.visible = blasting && clear > 0;
       front.uniforms.uRadius.value = radius;
-      front.uniforms.uForce.value = ramp(wave, 0, 0.03) * (1 - ramp(wave, 0.5, WAVE.lasts - 0.05)) * (1 - ramp(at, PULL.from, PULL.to));
+      front.uniforms.uForce.value = ramp(wave, 0, 0.03) * (1 - ramp(wave, 0.5, WAVE.lasts - 0.05)) * (1 - ramp(at, PULL.from, PULL.to)) * clear;
       // Un seul éclair, très bref, et jamais quand l'onde se rembobine.
       const rewinding = wave < lastWave;
       lastWave = wave;
-      front.uniforms.uFlash.value = rewinding ? 0 : 0.8 * ramp(wave, 0, 0.03) * (1 - clamp01((wave - 0.03) / 0.16)) ** 2;
+      front.uniforms.uFlash.value = rewinding ? 0 : 0.8 * clear * ramp(wave, 0, 0.03) * (1 - clamp01((wave - 0.03) / 0.16)) ** 2;
 
       const drawnIn = clamp01((at - BLAST.charge) / (BLAST.at - 0.02 - BLAST.charge));
       const swallowed = clamp01((at - PULL.from) / (PULL.to + 0.04 - PULL.from));

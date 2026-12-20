@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 import { LOGOS } from "../logo-ring";
 import { ramp, settle } from "../track";
-import type { Orientation } from "../types";
+import type { Orientation, View } from "../types";
 import { LEVELS, PLACES, behind, type Place } from "../world";
 
 /**
@@ -13,9 +13,17 @@ import { LEVELS, PLACES, behind, type Place } from "../world";
  * tourner, le temps la fait dériver un peu. Ils restent droits, face à nous.
  */
 interface Ring {
-  /** Demi-largeur et demi-hauteur de la ronde, en unités de scène. */
+  /** Demi-largeur de la ronde au plus, et demi-hauteur, en unités de scène. */
   width: number;
   height: number;
+  /**
+   * Sur ordinateur, la ronde suit la forme de l'écran : les logos des côtés
+   * sont à `spread` de la largeur depuis le milieu, et restent entiers. 0 : la
+   * demi-largeur est `width`, sauf si l'écran est trop étroit pour elle.
+   */
+  spread: number;
+  /** Demi-largeur au moins : les logos ne passent pas sur le téléphone. */
+  least: number;
   /**
    * Forme : 2 pour une ellipse ; plus, pour une ellipse aux flancs plus droits,
    * qui longe un téléphone haut sans jamais passer devant son écran.
@@ -32,8 +40,10 @@ interface Ring {
 
 const RINGS: Record<Orientation, Ring> = {
   landscape: {
-    width: 3.6,
+    width: 4.2,
     height: 2.06,
+    spread: 0.35,
+    least: 1.6,
     power: 2.4,
     logo: 1.1,
     order: ["meta", "tiktok", "instagram", "googleads", "muse", "linkedin"],
@@ -42,6 +52,8 @@ const RINGS: Record<Orientation, Ring> = {
   portrait: {
     width: 1.6,
     height: 2.85,
+    spread: 0,
+    least: 1.2,
     power: 4,
     logo: 0.68,
     order: ["linkedin", "meta", "tiktok", "instagram", "googleads", "muse"],
@@ -52,8 +64,23 @@ const RINGS: Record<Orientation, Ring> = {
 /** La ronde : plus d'un demi-tour sur la scène, et une lente dérive dans le temps. */
 const ROUND = { from: 5.8, to: 7.52, turns: 0.625, drift: 0.3 } as const;
 
-/** Point de la ronde à l'angle `angle`. */
-function onRing({ width, height, power }: Ring, angle: number): [number, number] {
+/** Air entre un logo et le bord de l'écran, en pixels. */
+const MARGIN = 12;
+
+/**
+ * Sur mobile, le titre des pubs monte en s'effaçant : le bas de la ronde
+ * remonte avec lui, aucun logo ne passe sur le titre. Les logos du bas
+ * s'écartent en même temps vers les côtés de la ronde : ils remontent à côté
+ * du téléphone, jamais derrière lui.
+ */
+const TUCK = { from: 7.28, to: 7.5, by: 0.85 } as const;
+
+/** Point de la ronde à l'angle `angle`, pour une demi-largeur `width`. */
+function onRing(
+  { height, power }: Ring,
+  width: number,
+  angle: number
+): [number, number] {
   const c = Math.cos(angle);
   const s = Math.sin(angle);
   const bend = 2 / power;
@@ -63,7 +90,14 @@ function onRing({ width, height, power }: Ring, angle: number): [number, number]
   ];
 }
 
-export function createAdsPose(orientation: Orientation) {
+/** Demi-largeur de la ronde dans ce cadre. */
+function widthIn(ring: Ring, { width, adsScale }: View) {
+  const room = (width / 2 - MARGIN) / adsScale - ring.logo / 2;
+  const wanted = ring.spread > 0 ? (ring.spread * width) / adsScale : ring.width;
+  return Math.max(Math.min(wanted, ring.width, room), ring.least);
+}
+
+export function createAdsPose(orientation: Orientation, view: View) {
   const { at: center, scale } = PLACES[orientation].ads;
   const ring = RINGS[orientation];
   const { hub } = LEVELS[orientation];
@@ -96,9 +130,15 @@ export function createAdsPose(orientation: Orientation) {
     /** Place du logo `i`, face à nous quel que soit l'angle. */
     spot(i: number, at: number, time: number, target: Vector3) {
       const angle = (slots[i] / 6) * 2 * Math.PI + turned(at, time);
-      const [x, y] = onRing(ring, angle);
+      const half = widthIn(ring, view);
+      const [x, y] = onRing(ring, half, angle);
+      const tucked = portrait ? ramp(at, TUCK.from, TUCK.to) : 0;
+      const low = (1 - Math.sin(angle)) / 2;
+      const raised = y + TUCK.by * tucked * low;
+      // Ils s'écartent plus vite qu'ils ne montent.
+      const aside = x + (Math.sign(x) * half - x) * Math.min(1, 2 * tucked) * Math.min(1, 2 * low);
       return target.set(
-        ...behind(x, hub + y + 0.035 * Math.sin(time * 0.9 + i * 1.9))
+        ...behind(aside, hub + raised + 0.035 * Math.sin(time * 0.9 + i * 1.9))
       );
     },
   };

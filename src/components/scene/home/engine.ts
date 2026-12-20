@@ -22,8 +22,13 @@ import { createThreadAndSphere } from "./scenes/thread-and-sphere";
 import { createSphereRig } from "./sphere-rig";
 import { createStrand } from "./strand";
 import { HERO_EXIT, STORY_SCREENS } from "./timeline";
-import type { Quality, Shot, Stage, StoryScene } from "./types";
+
+/** Un moment du palier des pubs : la caméra y est posée. */
+const ADS_REST = 6.7;
+import type { Quality, Shot, Stage, StoryScene, View } from "./types";
+import { clamp01 } from "./track";
 import { createWave } from "./wave";
+import { probeRects } from "./probe";
 
 /** Densité d'image, et plafond de pixels calculés par image. */
 const DENSITY: Record<Quality, { ratio: number; pixels: number }> = {
@@ -57,6 +62,8 @@ export interface Engine {
   /** Onde de choc figée, en secondes depuis son départ ; `null` : en direct. */
   freezeWave(seconds: number | null): void;
   stats(): { calls: number; triangles: number; textures: number; ratio: number };
+  /** Contrôle : rectangles à l'écran des logos et des appareils. */
+  probe(): ReturnType<typeof probeRects>;
   dispose(): void;
 }
 
@@ -106,10 +113,16 @@ export function createEngine({
   let lastKey = "";
 
   const started = performance.now();
+  /** Partagé avec les scènes : un seul objet, mis à jour sur place. */
+  const view: View = { width: 1, height: 1, nav: 0, adsScale: 1 };
 
   function aim() {
     shotAt = createCameraPath(layout);
     companionAt = createCompanionPath(layout, shotAt(STORY_SCREENS, 0));
+    view.width = layout.width;
+    view.height = layout.height;
+    view.nav = layout.nav;
+    view.adsScale = shotAt(ADS_REST, 0).scale;
     const { ratio, pixels } = DENSITY[quality];
     const { width, height } = layout;
     renderer.setPixelRatio(
@@ -161,7 +174,9 @@ export function createEngine({
     if (cast.phone) cast.phone.object.visible = false;
     cast.logos?.hide();
     sphere.object.visible = false;
-    const frame = { at, finale, time, wave: blast, shot };
+    const { workTitle } = layout.page;
+    const covered = clamp01((scroll - (workTitle - layout.height)) / (layout.height * 0.15));
+    const frame = { at, finale, time, wave: blast, covered, shot };
     for (const item of scenes) if (ready.has(item)) item.update(frame);
     if (resting) sphere.object.visible = false;
 
@@ -206,6 +221,7 @@ export function createEngine({
     locale,
     orientation: layout.orientation,
     route,
+    view,
     texture: textures.get,
     cast: { sphere, strand, computer: null, phone: null, logos: null },
   };
@@ -354,6 +370,7 @@ export function createEngine({
       textures: renderer.info.memory.textures,
       ratio: renderer.getPixelRatio(),
     }),
+    probe: () => probeRects(stage.cast, camera, layout.width, layout.height, layout.nav),
     dispose() {
       disposed = true;
       renderer.setAnimationLoop(null);

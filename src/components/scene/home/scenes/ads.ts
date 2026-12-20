@@ -70,7 +70,7 @@ function createReveal(source: Mesh) {
 
 export function createAds(stage: Stage): StoryScene {
   const { cast, orientation, quality, locale } = stage;
-  const pose = createAdsPose(orientation);
+  const pose = createAdsPose(orientation, stage.view);
   const draw = DRAW[orientation];
   const object = new Group();
   const links = createLinks(LOGOS.length, LINK_WIDTH);

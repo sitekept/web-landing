@@ -50,8 +50,8 @@ export const PLACES: Record<Orientation, Places> = {
     crm: { at: behind(0, L.shop), scale: 4.5, turn: 0 },
     ads: { at: behind(0, L.hub), scale: 1.1, turn: 0 },
     network: {
-      computer: { at: behind(-2.4, L.hub + 0.22), scale: 0.635, turn: 0.16 },
-      phone: { at: behind(1.66, L.hub), scale: 1.12, turn: -0.14 },
+      computer: { at: behind(-2.4, L.hub + 0.12), scale: 0.635, turn: 0.16 },
+      phone: { at: behind(1.62, L.hub), scale: 1.12, turn: -0.14 },
     },
   },
   portrait: {
@@ -118,8 +118,10 @@ export const ROUTES: Record<Orientation, Waypoint[]> = {
     { at: [-1.5, U.shop - 3, -0.5] },
     { at: [-1.5, U.shop - 3.75, 1.3], mark: "shop" },
     { at: [1.2, U.shop - 2.6, -2.6] },
-    { at: [2.4, U.shop + 1.6, -2.4] },
-    { at: [1.4, U.shop + 5.6, -4.4] },
+    // Elle monte hors du cadre, à droite des produits qui volent : elle ne
+    // passe ni sur eux ni sur la pastille « Panier ».
+    { at: [1.4, U.shop - 1.4, 0.9] },
+    { at: [1.4, U.shop + 5.6, 0.6] },
     { at: behind(0.4, U.shop + 5.6, 0.2) },
     { at: behind(0.28, U.shop + 4.14, 0.3), mark: "crm" },
     { at: behind(1.4, U.shop + 5, 0) },

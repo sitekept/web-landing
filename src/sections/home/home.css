@@ -379,6 +379,13 @@ html:has(.home-backdrop) body {
     height: 100svh;
   }
 
+  /* Écran large : l'appel final suit de près la dernière section. */
+  @media (width >= 64rem) {
+    .finale[data-finale="live"] {
+      margin-top: -5.5rem;
+    }
+  }
+
   @media (width >= 40rem) {
     .story[data-story="live"] .story-panel {
       padding-inline: 2rem;

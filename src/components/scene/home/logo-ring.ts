@@ -38,6 +38,8 @@ export interface LogoRing {
    * 1 pour ses vraies couleurs, moins quand la sphère aspire la lumière.
    */
   set(index: number, position: Vector3, scale: number, turn: number, light?: number): void;
+  /** Largeur du logo `index` à l'échelle 1, en unités de scène. */
+  widthOf(index: number): number;
   hide(): void;
   dispose(): void;
 }
@@ -66,6 +68,9 @@ export function createLogoRing(textures: Texture[]): LogoRing {
       mesh.rotation.y = turn;
       mesh.scale.set(width * scale, height * scale, 1);
       mesh.material.color.setScalar(light);
+    },
+    widthOf(index) {
+      return logos[index].width;
     },
     hide() {
       for (const { mesh } of logos) mesh.visible = false;

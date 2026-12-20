@@ -14,6 +14,7 @@ interface SceneDebug {
   /** Fige la progression et le temps ; sans argument, tout repart. */
   freeze(moment?: Partial<Frozen> & { time?: number; wave?: number }): void;
   stats(): ReturnType<Engine["stats"]> | undefined;
+  probe(): ReturnType<Engine["probe"]> | undefined;
 }
 
 declare global {
@@ -138,6 +139,7 @@ export async function bootHome(
       );
     },
     stats: () => engine?.stats(),
+    probe: () => engine?.probe(),
   };
   if (
     process.env.NODE_ENV === "development" ||

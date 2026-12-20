@@ -16,6 +16,9 @@ import { LEVELS, behind } from "../world";
 /** Marge à partir de laquelle la sphère tient à côté des sections, en pixels. */
 const ROOMY = 60;
 
+/** Avant que le S n'arrive, la sphère l'attend à cette hauteur de l'écran. */
+const STAND = 0.56;
+
 /** La sphère posée, le S se déroule, puis plus rien ne bouge. */
 const MORPH = [0.45, 0.88] as const;
 
@@ -75,15 +78,30 @@ export function createCompanionPath(
 
   const follow = (scroll: number): Spot => {
     const past = Math.max(scroll - page.storyEnd, 0);
-    if (roomy) return blend(end, beside(scroll), ramp(past, 0, height * 0.26));
+    if (roomy) {
+      // Elle rapetisse et gagne la marge avant de descendre : elle ne passe
+      // jamais derrière le bouton des réalisations, à droite sous le titre.
+      const to = beside(scroll);
+      const shrink = ramp(past, 0, height * 0.14);
+      return {
+        x: mix(end.x, to.x, shrink),
+        y: mix(end.y, to.y, ramp(past, 0, height * 0.3)),
+        scale: blend(end, to, shrink).scale,
+      };
+    }
     if (scroll > back) return between(scroll);
     return { ...end, y: end.y - past };
   };
 
-  // Elle quitte la marge par-dessous le dernier texte, et grossit sur la
-  // place du S, qui monte avec la page.
-  const arrived = page.finaleTop - height * 0.12;
-  const leaves = Math.min(page.textEnd - height * 0.66, arrived - height * 0.3);
+  // Grand écran : dès que le dernier texte s'en va, elle quitte la marge et
+  // grossit vite, au centre, sous ce texte, pour n'être jamais petite et
+  // seule dans l'image ; puis elle attend le S au milieu de l'écran. Écran
+  // étroit : elle grossit sur la place du S, qui monte avec la page.
+  const arrivedNarrow = page.finaleTop - height * 0.12;
+  const leaves = roomy
+    ? page.textEnd - height * 0.55
+    : Math.min(page.textEnd - height * 0.66, arrivedNarrow - height * 0.3);
+  const arrived = roomy ? leaves + height * 0.28 : arrivedNarrow;
 
   const finish = (scroll: number): Spot => {
     const top = page.finaleTop - scroll;
@@ -92,8 +110,9 @@ export function createCompanionPath(
     const home = { ...letter, y: letter.y + Math.max(top, 0) + leaving };
     if (!roomy && gone) return top < height ? home : follow(scroll);
     const way = ramp(scroll, leaves, arrived);
-    const spot = blend(follow(scroll), home, way);
-    const scale = blend(spot, home, way * 0.5).scale;
+    const stand = roomy ? { ...home, y: Math.min(home.y, height * STAND) } : home;
+    const spot = blend(follow(scroll), stand, way);
+    const scale = roomy ? spot.scale : blend(spot, home, way * 0.5).scale;
     // Toujours sous le texte, tant qu'elle n'a pas pris la place du S.
     const below = page.textEnd - scroll + scale * 1.15;
     const under = mix(spot.y, Math.max(spot.y, below), ramp(way, 0, 0.05));
