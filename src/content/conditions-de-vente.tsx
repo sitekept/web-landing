@@ -76,8 +76,8 @@ function getFrenchContent(): ConditionsContent {
     intro: (
       <p>
         Cette page détaille ce que comprend chaque offre, les délais et la façon
-        de payer. Les prix de toutes les offres sont réunis sur la{" "}
-        <Link href={href(PRICING_PATH)}>page Tarifs</Link>.
+        de payer. Les prix de toutes les offres sont réunis dans{" "}
+        <Link href={href(PRICING_PATH)}>la grille des prix</Link>.
       </p>
     ),
     sections: [
@@ -367,8 +367,8 @@ function getEnglishContent(): ConditionsContent {
     intro: (
       <p>
         This page sets out what each offer includes, the timelines and how
-        payment works. Prices for every offer are listed on the{" "}
-        <Link href={href(PRICING_PATH)}>pricing page</Link>.
+        payment works. Prices for every offer are listed in{" "}
+        <Link href={href(PRICING_PATH)}>the price grid</Link>.
       </p>
     ),
     sections: [

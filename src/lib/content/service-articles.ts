@@ -41,8 +41,8 @@ export function getServiceArticles(
 
   // Les articles classés dans ce service (champ `service`) passent devant :
   // d'abord ceux du registre, dans son ordre, puis les autres, du plus récent
-  // au plus ancien. La liste du registre complète le bloc : les services qui
-  // n'ont pas encore d'article à eux (CRM, IA, réseaux) gardent leur sélection.
+  // au plus ancien. La liste du registre complète le bloc avec l'article le
+  // plus proche d'un autre service (CRM, IA, réseaux en ont deux chacun).
   const dedicated = [
     ...chosen.filter((article) => article.service === serviceId),
     ...getArticles(locale).filter(

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { BookCall } from "@/components/site/book-call";
+import { FurtherReading } from "@/components/site/further-reading";
 import { PageHero } from "@/components/site/page-hero";
 import { RealisationGrid } from "@/components/site/realisation-card";
 import { Section } from "@/components/site/section";
 import { ROUTES } from "@/config/site";
+import { FURTHER_TITLE, WORK_LIST_LINKS } from "@/content/maillage";
 import type { SiteLocale } from "@/i18n/locale";
 import { getRealisations } from "@/lib/content/realisations";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -32,6 +34,18 @@ export function RealisationsView({ locale }: { locale: SiteLocale }) {
           {getMessage(locale, "work.listTitle")}
         </h2>
         <RealisationGrid realisations={getRealisations()} locale={locale} actions />
+        <FurtherReading
+          id="plus-loin"
+          locale={locale}
+          tone="dark"
+          className="mt-16 max-w-[42rem] sm:mt-20"
+          groups={[
+            {
+              title: FURTHER_TITLE[locale],
+              links: WORK_LIST_LINKS.map((link) => ({ to: link.to, label: link.label[locale] })),
+            },
+          ]}
+        />
       </Section>
       <BookCall locale={locale} />
     </>

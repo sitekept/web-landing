@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaqJsonLd } from "@/components/structured-data";
 
 export interface FaqEntry {
@@ -8,8 +9,18 @@ export interface FaqEntry {
 /**
  * Questions fréquentes, avec leurs données structurées `FAQPage`.
  * `<details>` natif : les réponses sont dans le HTML, lisibles sans JavaScript.
+ * `more` : lien sous les questions, vers la suite (un thème de la page FAQ) ;
+ * `href` est déjà dans la langue de la page.
  */
-export function Faq({ title, items }: { title: string; items: FaqEntry[] }) {
+export function Faq({
+  title,
+  items,
+  more,
+}: {
+  title: string;
+  items: FaqEntry[];
+  more?: { href: string; label: string };
+}) {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
       <FaqJsonLd items={items} />
@@ -27,6 +38,14 @@ export function Faq({ title, items }: { title: string; items: FaqEntry[] }) {
             <p className="max-w-[62ch] pb-6 opacity-85">{item.answer}</p>
           </details>
         ))}
+        {more ? (
+          <p className="mt-4">
+            <Link href={more.href} className="link inline-flex min-h-11 items-center gap-2">
+              {more.label}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+        ) : null}
       </div>
     </div>
   );

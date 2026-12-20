@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { BookCall } from "@/components/site/book-call";
+import { FurtherReading } from "@/components/site/further-reading";
 import { PageHero } from "@/components/site/page-hero";
+import { Section } from "@/components/site/section";
 import { AdsSection, ConditionsPanel } from "@/components/site/pricing/ads-section";
 import { getPricingCopy } from "@/components/site/pricing/copy";
 import { PricingIndex } from "@/components/site/pricing/pricing-index";
@@ -12,6 +14,7 @@ import {
 } from "@/components/site/pricing/subscriptions";
 import "@/components/site/pricing/pricing.css";
 import { ROUTES } from "@/config/site";
+import { PRICING_GUIDES, PRICING_LINKS } from "@/content/maillage";
 import { formatOfferPrice } from "@/content/pricing";
 import type { SiteLocale } from "@/i18n/locale";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -37,8 +40,9 @@ export function pricingMetadata(locale: SiteLocale): Metadata {
  * tous les montants viennent de `src/content/pricing.ts`.
  *
  * Ordre : en-tête et sommaire, sites, puis les abonnements (sélecteur
- * « Mensuel / Annuel », maintenance, SEO / GEO / AEO, réseaux), les pubs et le
- * renvoi vers les Conditions de vente.
+ * « Mensuel / Annuel », maintenance, SEO / GEO / AEO, réseaux), les pubs, le
+ * renvoi vers les Conditions de vente et le bloc « Pour aller plus loin » (FAQ,
+ * offres par métier, réalisations, un article par famille d'offres).
  *
  * `.pricing-billing` entoure le sélecteur et toutes les grilles qu'il
  * commande : c'est la portée du `:has()` de `pricing.css`.
@@ -68,6 +72,17 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
 
       <AdsSection locale={locale} />
       <ConditionsPanel locale={locale} />
+      <Section id="plus-loin" className="pb-0 pt-16 sm:pb-0 sm:pt-20">
+        <FurtherReading
+          id="plus-loin-titre"
+          locale={locale}
+          tone="dark"
+          groups={[PRICING_LINKS, PRICING_GUIDES].map((group) => ({
+            title: group.title[locale],
+            links: group.links.map((link) => ({ to: link.to, label: link.label[locale] })),
+          }))}
+        />
+      </Section>
       <BookCall locale={locale} />
     </>
   );

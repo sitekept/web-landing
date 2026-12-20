@@ -7,7 +7,9 @@ import { BookCall } from "@/components/site/book-call";
 import { PageHero } from "@/components/site/page-hero";
 import { Sheet } from "@/components/site/section";
 import { ArticleJsonLd } from "@/components/site/blog/article-json-ld";
+import { FurtherReading } from "@/components/site/further-reading";
 import { ROUTES } from "@/config/site";
+import { blogCrossLinks } from "@/content/maillage";
 import { getService } from "@/content/services";
 import type { SiteLocale } from "@/i18n/locale";
 import { getArticle, getArticles, getRelatedArticles } from "@/lib/content/blog";
@@ -75,6 +77,19 @@ export function BlogPostView({
   // Un article du blog déjà proposé plus bas n'est pas répété dans « Pour aller plus loin ».
   const shown = new Set(related.map((other) => `${ROUTES.blog}/${other.key}`));
   const liens = article.liens.filter((lien) => !shown.has(lien.href));
+  // Thème de FAQ et section des Conditions du service de l'article, puis les
+  // Réalisations : la formulation tourne d'un article à l'autre.
+  const byKey = getArticles("fr").map((other) => other.key).sort();
+  const sameService = getArticles("fr")
+    .filter((other) => other.service === article.service)
+    .map((other) => other.key)
+    .sort();
+  const crossLinks = blogCrossLinks(
+    article.service,
+    article.motsCles,
+    sameService.indexOf(article.key),
+    byKey.indexOf(article.key)
+  );
 
   return (
     <>
@@ -100,12 +115,9 @@ export function BlogPostView({
         ]}
       >
         <p className="text-mist">
-          <Link
-            href={href(service.path)}
-            className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-2 underline-offset-4 hover:text-gold"
-          >
-            {serviceLabel}
-          </Link>
+          {/* Étiquette sans lien : la page service est liée en fin d'article,
+              avec une phrase propre à l'article. */}
+          <span className="font-semibold text-white">{serviceLabel}</span>
           <span aria-hidden="true"> · </span>
           {article.categorie}, {article.auteur}
           <br />
@@ -149,20 +161,20 @@ export function BlogPostView({
               {t(`${serviceLink}.after`)}
             </p>
 
-            {liens.length > 0 ? (
-              <section className="mt-16 max-w-[42rem] rounded-panel bg-ice-deep p-7 sm:p-9">
-                <h2 className="text-title-sm">{t("blog.links")}</h2>
-                <ul className="mt-4 space-y-2">
-                  {liens.map((lien) => (
-                    <li key={lien.href}>
-                      <Link href={href(lien.href)} className="link">
-                        {lien.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
+            <FurtherReading
+              id="plus-loin"
+              locale={locale}
+              className="mt-16 max-w-[42rem]"
+              groups={[
+                {
+                  title: t("blog.links"),
+                  links: [
+                    ...liens.map((lien) => ({ to: lien.href, label: lien.label })),
+                    ...crossLinks.map((link) => ({ to: link.to, label: link.label[locale] })),
+                  ],
+                },
+              ]}
+            />
 
             {article.sources.length > 0 ? (
               <section className="mt-14 max-w-[42rem]">

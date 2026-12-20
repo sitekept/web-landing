@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookCall } from "@/components/site/book-call";
+import { FurtherReading } from "@/components/site/further-reading";
 import { PageHero } from "@/components/site/page-hero";
 import { Sheet } from "@/components/site/section";
 import { ROUTES } from "@/config/site";
 import { getConditionsContent } from "@/content/conditions-de-vente";
+import { CONDITIONS_LINKS, FURTHER_TITLE } from "@/content/maillage";
 import type { SiteLocale } from "@/i18n/locale";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
@@ -96,6 +98,20 @@ export function ConditionsView({ locale }: { locale: SiteLocale }) {
                   {copy.pricingLink}
                 </Link>
               </p>
+
+              <FurtherReading
+                id="plus-loin"
+                locale={locale}
+                groups={[
+                  {
+                    title: FURTHER_TITLE[locale],
+                    links: CONDITIONS_LINKS.map((link) => ({
+                      to: link.to,
+                      label: link.label[locale],
+                    })),
+                  },
+                ]}
+              />
             </div>
           </div>
         </div>

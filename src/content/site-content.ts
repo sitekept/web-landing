@@ -23,7 +23,7 @@ export const seoGeoPageContent: SeoGeoPageContent = {
   },
   intro: {
     fr: "Le référencement naturel reste une base essentielle dès qu’un site doit être trouvé au bon moment. Pour une PME, un indépendant ou une activité locale, un site n’a de valeur que s’il est compréhensible par Google, accessible à l’indexation et assez clair pour répondre à une intention de recherche réelle.",
-    en: "SEO remains an essential foundation whenever a website needs to be found at the right moment. For a small business, a freelancer or a local business, a website is only worth something if Google can understand it, index it and match it to a real search intent.",
+    en: "SEO remains an essential foundation whenever a website needs to be found at the right moment. For a company, a freelancer or a local business, a website is only worth something if Google can understand it, index it and match it to a real search intent.",
   },
   importanceTitle: {
     fr: "Pourquoi le référencement naturel reste décisif",
@@ -31,7 +31,7 @@ export const seoGeoPageContent: SeoGeoPageContent = {
   },
   importanceParagraphs: {
     fr: [
-      "Un bon référencement naturel permet à votre activité d’apparaître quand un prospect formule déjà un besoin. Cette visibilité est précieuse parce qu’elle ne dépend pas uniquement d’une campagne payante ou d’une publication ponctuelle : elle s’appuie sur la structure du site, la qualité des pages et la clarté de l’information proposée.",
+      "Un bon référencement naturel permet à votre activité d’apparaître quand un prospect formule déjà un besoin. Cette visibilité est précieuse parce qu’elle ne dépend pas uniquement d’une campagne payante ou d’une publication ponctuelle\u00a0: elle s’appuie sur la structure du site, la qualité des pages et la clarté de l’information proposée.",
       "Dans la pratique, cela signifie qu’un site bien pensé continue de travailler pour vous après sa mise en ligne. Il peut renforcer votre crédibilité, capter des recherches qualifiées et donner à Google des signaux cohérents sur votre activité, vos services et vos pages clés.",
     ],
     en: [
@@ -49,7 +49,7 @@ export const seoGeoPageContent: SeoGeoPageContent = {
   },
   optimizationParagraphs: {
     fr: [
-      "Un site réellement optimisé repose sur plusieurs éléments qui se renforcent entre eux : des pages utiles, une hiérarchie claire, des titres compréhensibles, des contenus rédigés pour répondre à de vraies questions, un maillage interne logique et une base technique propre. Une sitemap bien tenue et des pages indexables aident ensuite Google à explorer le site plus proprement.",
+      "Un site réellement optimisé repose sur plusieurs éléments qui se renforcent entre eux\u00a0: des pages utiles, une hiérarchie claire, des titres compréhensibles, des contenus rédigés pour répondre à de vraies questions, un maillage interne logique et une base technique propre. Une sitemap bien tenue et des pages indexables aident ensuite Google à explorer le site plus proprement.",
       "Aujourd’hui, cette logique sert aussi les interfaces IA. Quand un contenu est clair, bien structuré, contextuel et appuyé par des signaux cohérents, il devient plus facile à reprendre dans des réponses générées, des aperçus enrichis ou des recommandations. C’est là que SEO et GEO se rejoignent concrètement.",
     ],
     en: [

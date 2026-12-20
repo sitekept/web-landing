@@ -59,12 +59,12 @@ const COPY = {
       {
         title: "Répondre avant d'argumenter",
         detail:
-          "Une page qui donne sa réponse dans les deux premières phrases est reprise ; une page qui plante le décor pendant six paragraphes ne l'est pas. Le raisonnement peut suivre, mais il ne doit pas précéder.",
+          "Une page qui donne sa réponse dans les deux premières phrases est reprise\u00a0; une page qui plante le décor pendant six paragraphes ne l'est pas. Le raisonnement peut suivre, mais il ne doit pas précéder.",
       },
       {
         title: "Écrire les questions telles qu'on les pose",
         detail:
-          "« Combien coûte un site internet ? » plutôt que « Nos tarifs ». Un intertitre formulé comme une question réelle correspond littéralement à ce que l'utilisateur a tapé.",
+          "«\u00a0Combien coûte un site internet\u00a0?\u00a0» plutôt que «\u00a0Nos tarifs\u00a0». Un intertitre formulé comme une question réelle correspond littéralement à ce que l'utilisateur a tapé.",
       },
       {
         title: "Donner des éléments vérifiables",
@@ -84,29 +84,29 @@ const COPY = {
       {
         title: "Ne pas enfermer l'information dans une image ou un PDF",
         detail:
-          "Une carte de restaurant en photo, des tarifs dans un PDF, un tableau en capture d'écran : ce contenu est invisible pour l'indexation comme pour les moteurs de réponse.",
+          "Une carte de restaurant en photo, des tarifs dans un PDF, un tableau en capture d'écran\u00a0: ce contenu est invisible pour l'indexation comme pour les moteurs de réponse.",
       },
     ],
     faq: [
       {
-        question: "Quelle est la différence entre le SEO et le GEO ?",
+        question: "Quelle est la différence entre le SEO et le GEO\u00a0?",
         answer:
-          "Le SEO vise à faire apparaître votre page dans une liste de résultats, où l'utilisateur choisit ensuite sur quoi cliquer. Le GEO (generative engine optimization) vise à être cité dans une réponse rédigée par une intelligence artificielle, qui ne propose que quelques sources. Les deux reposent largement sur les mêmes fondations techniques : un site explorable, rapide, clairement structuré. Le GEO y ajoute une exigence de formulation, parce qu'un passage doit pouvoir être extrait et compris hors de son contexte.",
+          "Le SEO vise à faire apparaître votre page dans une liste de résultats, où l'utilisateur choisit ensuite sur quoi cliquer. Le GEO (generative engine optimization) vise à être cité dans une réponse rédigée par une intelligence artificielle, qui ne propose que quelques sources. Les deux reposent largement sur les mêmes fondations techniques\u00a0: un site explorable, rapide, clairement structuré. Le GEO y ajoute une exigence de formulation, parce qu'un passage doit pouvoir être extrait et compris hors de son contexte.",
       },
       {
-        question: "Faut-il bloquer les robots des IA dans son robots.txt ?",
+        question: "Faut-il bloquer les robots des IA dans son robots.txt\u00a0?",
         answer:
           "C'est un arbitrage, pas une évidence. Les bloquer protège votre contenu d'être réutilisé pour entraîner des modèles, mais vous retire aussi des réponses que ces systèmes produisent, donc d'un canal d'acquisition. Pour une entreprise qui cherche des clients, l'ouverture est généralement le bon choix. Pour un éditeur dont le contenu est le produit, la réponse peut être inverse. Le site de Sitekept laisse ces robots accéder au contenu, et c'est un choix délibéré.",
       },
       {
-        question: "Le GEO remplace-t-il le référencement classique ?",
+        question: "Le GEO remplace-t-il le référencement classique\u00a0?",
         answer:
           "Non, et rien n'indique aujourd'hui que ce sera le cas. La recherche classique reste très majoritaire en volume, et les moteurs de réponse s'appuient eux-mêmes largement sur des index de recherche pour aller chercher leurs sources. Un site invisible pour Google a peu de chances d'être cité par une IA. Le GEO est une couche supplémentaire, pas un remplacement.",
       },
       {
-        question: "Combien de temps avant de voir des résultats ?",
+        question: "Combien de temps avant de voir des résultats\u00a0?",
         answer:
-          "Les corrections techniques (indexation, vitesse, structure) produisent leurs effets en quelques semaines. Le positionnement sur des requêtes concurrentielles se compte en mois, et dépend surtout du contenu publié et de sa régularité. Méfiez-vous de tout prestataire qui promet une position ou un délai précis : personne ne contrôle l'algorithme, et personne ne peut garantir un classement.",
+          "Les corrections techniques (indexation, vitesse, structure) produisent leurs effets en quelques semaines. Le positionnement sur des requêtes concurrentielles se compte en mois, et dépend surtout du contenu publié et de sa régularité. Méfiez-vous de tout prestataire qui promet une position ou un délai précis\u00a0: personne ne contrôle l'algorithme, et personne ne peut garantir un classement.",
       },
     ],
     differenceTitle: "SEO et GEO\u00a0: quelle différence, concrètement",
@@ -167,11 +167,11 @@ const COPY = {
         <Link href={href("/blog")} className={linkClassName}>
           blog
         </Link>{" "}
-        détaille chacun de ces sujets, et la{" "}
+        détaille chacun de ces sujets, et{" "}
         <Link href={href(PRICING_PATH)} className={linkClassName}>
-          page tarifs
+          nos tarifs
         </Link>{" "}
-        précise ce qui est inclus dans un site livré. Le suivi SEO / GEO / AEO
+        précisent ce qui est inclus dans un site livré. Le suivi SEO / GEO / AEO
         est proposé à {formatOfferPrice("seo-geo", "fr")}, en complément de{" "}
         <Link href={href(SERVICE_PATHS["site-internet"])} className={linkClassName}>
           votre site internet
@@ -317,11 +317,11 @@ const COPY = {
         <Link href={href("/blog")} className={linkClassName}>
           blog
         </Link>{" "}
-        covers each of these topics in detail, and our{" "}
+        covers each of these topics in detail, and{" "}
         <Link href={href(PRICING_PATH)} className={linkClassName}>
-          pricing page
+          our prices
         </Link>{" "}
-        explains what is included in every website we deliver. SEO / GEO / AEO
+        set out what is included in every website we deliver. SEO / GEO / AEO
         follow-up is {formatOfferPrice("seo-geo", "en")}, alongside{" "}
         <Link href={href(SERVICE_PATHS["site-internet"])} className={linkClassName}>
           your website

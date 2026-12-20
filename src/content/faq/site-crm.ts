@@ -21,8 +21,8 @@ export const siteTheme: FaqThemeDefinition = {
         q: "Combien coûte un site internet chez Sitekept ?",
         a: [
           [
-            `Le site internet est proposé ${f.site}, en paiement unique : ${f.deposit} à la commande, le solde à la livraison. Les projets qui demandent des fonctionnalités spécifiques font l'objet d'un devis, établi selon la complexité technique. Tous les prix sont sur la `,
-            link("page Tarifs", ROUTES.pricing),
+            `Le site internet est proposé ${f.site}, en paiement unique : ${f.deposit} à la commande, le solde à la livraison. Les projets qui demandent des fonctionnalités spécifiques font l'objet d'un devis, établi selon la complexité technique. Les prix de chaque offre sont réunis dans `,
+            link("la liste complète des prix", ROUTES.pricing),
             ".",
           ],
         ],
@@ -31,8 +31,8 @@ export const siteTheme: FaqThemeDefinition = {
         q: "How much does a website cost at Sitekept?",
         a: [
           [
-            `The website is priced ${f.site}, as a one-time payment: ${f.deposit} when you order, the balance on delivery. Projects that need specific features are quoted individually, based on their technical complexity. All prices are on the `,
-            link("Pricing page", ROUTES.pricing),
+            `The website is priced ${f.site}, as a one-time payment: ${f.deposit} when you order, the balance on delivery. Projects that need specific features are quoted individually, based on their technical complexity. Every offer's price is gathered in `,
+            link("the complete price list", ROUTES.pricing),
             ".",
           ],
         ],
@@ -101,7 +101,7 @@ export const siteTheme: FaqThemeDefinition = {
         a: [
           [
             "The price comes from the method, not from cutting corners. We start from proven foundations adapted to each trade rather than redesigning every screen from a blank page. Where we cover less, we say so: content production, photos and custom features are not included in this price. To judge for yourself, take a look at ",
-            link("our work", ROUTES.work),
+            link("a few of our projects", ROUTES.work),
             ".",
           ],
         ],
@@ -195,7 +195,9 @@ export const crmTheme: FaqThemeDefinition = {
         q: "À quoi sert un CRM quand on a déjà un tableur et une boîte mail ?",
         a: [
           [
-            "Un CRM est l'endroit où l'on suit chaque client, de la première demande jusqu'à la fin. Avec un tableur, une boîte mail et des conversations WhatsApp, le suivi tient jusqu'au jour où une demande passe à la trappe. Un CRM réunit les contacts, les demandes, les devis et les rendez-vous, et chacun voit ce qui attend une réponse. La page ",
+            "Un CRM est l'endroit où l'on suit chaque client, de la première demande jusqu'à la fin. Avec un tableur, une boîte mail et des conversations WhatsApp, le suivi tient jusqu'au jour où une demande passe à la trappe. Un CRM réunit les contacts, les demandes, les devis et les rendez-vous, et chacun voit ce qui attend une réponse. Les ",
+            link("signes qu'un tableur ne suffit plus", article("quand-passer-a-un-crm")),
+            " aident à choisir le moment, et la page ",
             link("CRM et back-office sur mesure", CRM),
             " montre à quoi cela ressemble.",
           ],
@@ -206,6 +208,8 @@ export const crmTheme: FaqThemeDefinition = {
         a: [
           [
             "A CRM is the place where you follow each customer, from the first request to the end. With a spreadsheet, an inbox and WhatsApp conversations, follow-up holds until the day a request slips through. A CRM brings contacts, requests, quotes and appointments together, and everyone can see what is waiting for a reply. The ",
+            link("signs that a spreadsheet is no longer enough", article("quand-passer-a-un-crm")),
+            " help you choose the moment, and the ",
             link("custom CRM and back office", CRM),
             " page shows what it looks like.",
           ],
@@ -243,6 +247,8 @@ export const crmTheme: FaqThemeDefinition = {
           [
             "Oui. Les 6 modules sont un point de départ : vous pouvez échanger n'importe quel module compris contre un autre. Un module en plus (stocks, commandes, factures, etc.) est sur devis. Le besoin change d'un métier à l'autre, et la page du service donne ",
             link("des exemples par métier", `${CRM}#sur-mesure`),
+            ". Pour faire le tri, voyez ",
+            link("ce que doit contenir le CRM d'une TPE", article("contenu-crm-independant-tpe")),
             ".",
           ],
         ],
@@ -253,6 +259,8 @@ export const crmTheme: FaqThemeDefinition = {
           [
             "Yes. The 6 modules are a starting point: you can swap any included module for another one. An extra module (stock, orders, invoices, etc.) is quoted separately. Needs change from one trade to the next, and the service page gives ",
             link("examples by trade", `${CRM}#sur-mesure`),
+            ". To sort out what you need, see ",
+            link("what a micro-business CRM should contain", article("contenu-crm-independant-tpe")),
             ".",
           ],
         ],

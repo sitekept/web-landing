@@ -1,5 +1,5 @@
 import { ROUTES } from "@/config/site";
-import { conditions, link } from "./build";
+import { article, conditions, link } from "./build";
 import type { FaqThemeDefinition } from "./types";
 
 /**
@@ -23,7 +23,9 @@ export const aiTheme: FaqThemeDefinition = {
           [
             "Elle prend les tâches qui reviennent et qui ne demandent pas votre savoir-faire, seulement votre temps : trier des messages, répondre aux mêmes questions, préparer un devis, relancer. Vous gardez les décisions et la relation avec vos clients. On ne branche pas tout d'un coup : on part de la tâche qui vous pèse le plus, puis on passe à la suivante. La page du service liste ",
             link("ce qu'elle peut faire chez vous", `${AI}#exemples`),
-            ", des agents WhatsApp au tri des mails.",
+            ", des agents WhatsApp au tri des mails, et l'article ",
+            link("six usages concrets de l'IA dans une TPE", article("ia-concretement-tpe")),
+            " en décrit les limites.",
           ],
         ],
       }),
@@ -33,7 +35,9 @@ export const aiTheme: FaqThemeDefinition = {
           [
             "It takes on the tasks that keep coming back and need your time rather than your expertise: sorting messages, answering the same questions, drafting a quote, following up. You keep the decisions and the relationship with your customers. We do not plug everything in at once: we start with the task that weighs on you most, then move on to the next. The service page lists ",
             link("what it can do for you", `${AI}#exemples`),
-            ", from WhatsApp agents to email sorting.",
+            ", from WhatsApp agents to email sorting, and the article ",
+            link("six practical uses of AI in a micro-business", article("ia-concretement-tpe")),
+            " sets out their limits.",
           ],
         ],
       }),
@@ -46,6 +50,8 @@ export const aiTheme: FaqThemeDefinition = {
           [
             "Non, pas en dehors du cadre fixé avec vous. L'IA prépare, une personne valide : un devis, une réponse délicate ou une facture ne partent pas sans relecture. Au départ, on fixe avec vous ce qu'elle peut faire seule, comme accuser réception d'une demande, et ce qui attend votre accord. C'est le principe décrit dans la partie ",
             link("l'humain garde la main", `${AI}#validation`),
+            ", et les règles à poser avant de commencer sont dans ",
+            link("automatiser sans perdre la main", article("automatiser-sans-perdre-la-main")),
             ".",
           ],
         ],
@@ -56,6 +62,8 @@ export const aiTheme: FaqThemeDefinition = {
           [
             "No, not outside the limits agreed with you. AI prepares, a person approves: a quote, a sensitive reply or an invoice does not go out without being reread. At the start, we agree with you on what it can do on its own, such as acknowledging a request, and what waits for your approval. This is the principle described in the section ",
             link("a person stays in charge", `${AI}#validation`),
+            ", and the rules to set before you start are in ",
+            link("automating without losing control", article("automatiser-sans-perdre-la-main")),
             ".",
           ],
         ],
@@ -128,6 +136,8 @@ export const socialTheme: FaqThemeDefinition = {
           [
             "Vos clients y passent du temps : une entreprise absente n'y est pas vue. Y être ne veut pas dire publier tous les jours, mais montrer votre travail avec régularité. Une page tenue à jour dit que vous êtes ouvert, actif et joignable. On ne promet ni abonnés ni ventes : on s'engage sur un rythme de publication, comme le détaille la page ",
             link("réseaux sociaux et publicité", `${SOCIAL}#pourquoi`),
+            ". Pour tenir ce rythme, lisez ",
+            link("comment publier régulièrement sans y passer ses soirées", article("publier-regulierement-sur-les-reseaux")),
             ".",
           ],
         ],
@@ -138,7 +148,9 @@ export const socialTheme: FaqThemeDefinition = {
           [
             "Your customers spend time there: a business that is absent is not seen. Being there does not mean posting every day, but showing your work regularly. A page kept up to date says you are open, active and reachable. We promise neither followers nor sales: we commit to a publishing rhythm, as the ",
             link("social media and advertising", `${SOCIAL}#pourquoi`),
-            " page explains.",
+            " page explains. To keep up that rhythm, read ",
+            link("how to post regularly without losing your evenings", article("publier-regulierement-sur-les-reseaux")),
+            ".",
           ],
         ],
       }),
@@ -149,7 +161,7 @@ export const socialTheme: FaqThemeDefinition = {
         q: "Quelle différence entre l'automatisation des réseaux et les packs de contenus ?",
         a: [
           [
-            `Tout tient à une question : qui crée les contenus ? Avec l'automatisation (${f.automation}), vous créez et on installe une interface de publication, une IA avec validation humaine, mise en place en ${f.socialDays} avec ${f.freeMonths} mois de maintenance offerts. Avec les packs, l'agence prépare vos posts chaque mois. Dans les deux cas, rien ne part sans votre validation : le détail est dans les `,
+            `Tout tient à une question : qui crée les contenus ? Avec l'automatisation (${f.automation}), vous créez : on crée vos pages Facebook, Instagram et TikTok et on installe une interface de publication, une IA avec validation humaine, mise en place en ${f.socialDays}. ${f.freeMonths} mois de maintenance de l'outil sont offerts, sauf si vous l'avez modifié vous-même. Avec les packs, l'agence prépare vos posts chaque mois. Dans les deux cas, rien ne part sans votre validation : le détail est dans les `,
             link("conditions des réseaux sociaux", conditions("reseaux")),
             ".",
           ],
@@ -159,7 +171,7 @@ export const socialTheme: FaqThemeDefinition = {
         q: "What is the difference between social media automation and the content packs?",
         a: [
           [
-            `It comes down to one question: who creates the content? With automation (${f.automation}), you create and we set up a publishing interface, AI with human approval, in place within ${f.socialDays} with ${f.freeMonths} months of maintenance free. With the packs, the agency prepares your posts every month. Either way, nothing goes out without your approval: the details are in the `,
+            `It comes down to one question: who creates the content? With automation (${f.automation}), you create: we set up your Facebook, Instagram and TikTok pages and a publishing interface, AI with human approval, in place within ${f.socialDays}. ${f.freeMonths} months of maintenance of the tool are free, unless you have modified it yourself. With the packs, the agency prepares your posts every month. Either way, nothing goes out without your approval: the details are in the `,
             link("social media terms", conditions("reseaux")),
             ".",
           ],
@@ -172,7 +184,7 @@ export const socialTheme: FaqThemeDefinition = {
         q: "Que comprend un pack de contenus ?",
         a: [
           [
-            `Trois rythmes au choix : Essentiel (${f.contenusEssentiel}) avec 10 posts par mois, Pro (${f.contenusPro}) avec 15 posts, des stories et un rapport mensuel, Premium (${f.contenusPremium}) avec 20 posts, des stories, les réponses aux commentaires, un rapport mensuel et un traitement prioritaire. Un post, c'est un visuel et son texte, que vous validez avant publication. Les posts non utilisés dans le mois sont perdus, et les packs sont sans engagement. Ces prix sont repris dans `,
+            `Trois rythmes au choix : Essentiel (${f.contenusEssentiel}) avec 10 posts par mois, soit 1 tous les 3 jours, chaque post étant repris en story, Pro (${f.contenusPro}) avec 15 posts, des stories et un rapport mensuel, Premium (${f.contenusPremium}) avec 20 posts, des stories, les réponses aux commentaires, un rapport mensuel et un traitement prioritaire. Un post, c'est un visuel et son texte, que vous validez avant publication. Les posts non utilisés dans le mois sont perdus, et les packs sont sans engagement. Ces prix sont repris dans `,
             link("tous les tarifs", ROUTES.pricing),
             ".",
           ],
@@ -182,7 +194,7 @@ export const socialTheme: FaqThemeDefinition = {
         q: "What does a content pack include?",
         a: [
           [
-            `Three rhythms to choose from: Essential (${f.contenusEssentiel}) with 10 posts per month, Pro (${f.contenusPro}) with 15 posts, stories and a monthly report, Premium (${f.contenusPremium}) with 20 posts, stories, replies to comments, a monthly report and priority handling. A post means one visual and its text, which you approve before it is published. Posts not used within the month are lost, and the packs have no commitment. These prices appear in `,
+            `Three rhythms to choose from: Essential (${f.contenusEssentiel}) with 10 posts per month, that is 1 every 3 days, each post reused as a story, Pro (${f.contenusPro}) with 15 posts, stories and a monthly report, Premium (${f.contenusPremium}) with 20 posts, stories, replies to comments, a monthly report and priority handling. A post means one visual and its text, which you approve before it is published. Posts not used within the month are lost, and the packs have no commitment. These prices appear in `,
             link("the full pricing", ROUTES.pricing),
             ".",
           ],
@@ -195,8 +207,10 @@ export const socialTheme: FaqThemeDefinition = {
         q: "Le budget publicitaire est-il compris dans le prix ?",
         a: [
           [
-            `Non. Le budget pub n'est jamais compris : vous le payez directement aux plateformes, et les comptes pub restent à votre nom. La gestion est facturée à part, au mois : ${f.ads}, ou ${f.adsRate} du budget pub si ce montant est plus élevé. Les visuels des pubs sont compris, comme l'indiquent les `,
+            `Non. Le budget pub n'est jamais compris : vous le payez directement aux plateformes, et les comptes pub restent à votre nom. La gestion est facturée à part, au mois, et payée en début de mois : ${f.ads}, ou ${f.adsRate} du budget pub si ce montant est plus élevé. Les visuels des pubs sont compris, comme l'indiquent les `,
             link("conditions de la gestion des publicités", conditions("pubs")),
+            ". Pour décider du montant, lisez ",
+            link("comment fixer son budget de publicité", article("budget-publicite-en-ligne")),
             ".",
           ],
         ],
@@ -205,8 +219,10 @@ export const socialTheme: FaqThemeDefinition = {
         q: "Is the ad budget included in the price?",
         a: [
           [
-            `No. The ad budget is never included: you pay it directly to the platforms, and the ad accounts stay in your name. Management is billed separately, monthly: ${f.ads}, or ${f.adsRate} of the ad budget if that amount is higher. Ad visuals are included, as stated in the `,
+            `No. The ad budget is never included: you pay it directly to the platforms, and the ad accounts stay in your name. Management is billed separately, monthly, and paid at the start of the month: ${f.ads}, or ${f.adsRate} of the ad budget if that amount is higher. Ad visuals are included, as stated in the `,
             link("terms for ads management", conditions("pubs")),
+            ". To decide on the amount, read ",
+            link("how to set an advertising budget", article("budget-publicite-en-ligne")),
             ".",
           ],
         ],

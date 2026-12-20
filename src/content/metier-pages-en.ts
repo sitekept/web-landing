@@ -29,7 +29,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     label: "a plumbing and heating business",
     seoTitle: "Website for plumbers: what you need | Sitekept",
     seoDescription:
-      "A website for a plumbing and heating business: what customers look for in an emergency, what it must show, and what to prepare.",
+      "A plumbing and heating website: what customers need in an emergency, what it must show, what to prepare.",
     h1: "Website for plumbing and heating contractors",
     intro:
       "Plumbing is one of the few trades where visitors don't compare. They have a leak, they look for a number, and they call the first business that inspires confidence and serves their town. A plumber's website is therefore not judged on its looks, but on how long it takes to find the phone number and see that you work in the visitor's area.",
@@ -569,7 +569,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     label: "a law firm",
     seoTitle: "Website for lawyers and law firms | Sitekept",
     seoDescription:
-      "Building a law firm website: practice areas, fees, the first consultation. Compliant with professional ethics rules.",
+      "Building a law firm website: practice areas, fees, the first consultation, within professional ethics rules.",
     h1: "Website for law firms",
     intro:
       "A lawyer's website doesn't have to sell, and in fact cannot do so freely: the profession's communication is regulated. What it must do is let someone going through a difficult time understand whether you handle their problem, what a first appointment will cost and who they will be dealing with. That is very different from a corporate brochure.",

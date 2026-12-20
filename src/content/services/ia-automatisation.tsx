@@ -251,8 +251,8 @@ export function getContent(locale: SiteLocale): ServiceContent {
             AI and automation are available {price}: each project is quoted
             after a call, with its scope and its timeline. Book a call to talk
             it through; we look at your tools and tell you what is worth
-            automating, and what is not. The other prices are on the{" "}
-            <Link href={href(ROUTES.pricing)}>Pricing page</Link>.
+            automating, and what is not. See also{" "}
+            <Link href={href(ROUTES.pricing)}>the prices of our other offers</Link>.
           </p>
         ),
       },
@@ -498,9 +498,9 @@ export function getContent(locale: SiteLocale): ServiceContent {
           L&apos;IA et l&apos;automatisation sont {price} : chaque projet est
           chiffré après un appel, avec son périmètre et son délai. Réservez un
           appel pour en parler ; on regarde vos outils et on vous dit ce qui
-          vaut la peine d&apos;être automatisé, et ce qui ne la vaut pas. Les
-          autres prix sont sur la{" "}
-          <Link href={href(ROUTES.pricing)}>page Tarifs</Link>.
+          vaut la peine d&apos;être automatisé, et ce qui ne la vaut pas. Voir
+          aussi{" "}
+          <Link href={href(ROUTES.pricing)}>les tarifs des autres offres</Link>.
         </p>
       ),
     },

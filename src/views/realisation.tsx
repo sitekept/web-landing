@@ -3,12 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookCall } from "@/components/site/book-call";
 import { FramedCapture } from "@/components/site/framed-capture";
+import { FurtherReading } from "@/components/site/further-reading";
 import { PageHero } from "@/components/site/page-hero";
 import { RealisationActions, StatusPill } from "@/components/site/realisation-card";
 import { Sheet } from "@/components/site/section";
 import { ToComplete } from "@/components/site/to-complete";
 import { RealisationJsonLd } from "@/components/structured-data";
 import { ROUTES } from "@/config/site";
+import { FURTHER_TITLE, workItemLinks } from "@/content/maillage";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
 import { getRealisation, getRealisations } from "@/lib/content/realisations";
 import { linkLocalizer } from "@/lib/localized-routes";
@@ -182,6 +184,21 @@ export function RealisationView({
           </div>
 
           <RealisationActions realisation={realisation} locale={locale} className="mt-16" />
+
+          <FurtherReading
+            id="plus-loin"
+            locale={locale}
+            className="mt-16 max-w-[42rem]"
+            groups={[
+              {
+                title: FURTHER_TITLE[locale],
+                links: workItemLinks(realisation.services[0]).map((link) => ({
+                  to: link.to,
+                  label: link.label[locale],
+                })),
+              },
+            ]}
+          />
 
           {next.slug !== slug ? (
             <p className="mt-12 text-lead">

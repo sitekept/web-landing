@@ -18,8 +18,8 @@
     "en": "Website for dentists and dental practices | Sitekept"
   },
   "seoDescription": {
-    "fr": "Créer le site d'un cabinet dentaire : rassurer avant la première visite, structurer les soins, faciliter la prise de rendez-vous.",
-    "en": "A website for a dental practice: reassure patients before their first visit, organize treatments clearly, make booking easy."
+    "fr": "Site de cabinet dentaire : rassurer avant la première visite, présenter les soins, prendre rendez-vous.",
+    "en": "A dental practice website: reassure patients before a first visit, present treatments, make booking easy."
   },
   "accroche": {
     "fr": "Un site qui rassure vos patients avant leur première visite, et qui les mène droit à la prise de rendez-vous.",
@@ -156,8 +156,8 @@
         "en": "What can a dental practice's website say?"
       },
       "reponse": {
-        "fr": "La communication des chirurgiens-dentistes est encadrée par le code de déontologie et le code de la santé publique. L'information au public est autorisée, la publicité comparative ou promettant un résultat ne l'est pas. Nous construisons le site sur des informations factuelles — soins, équipe, accès, déroulé des consultations — et il vous revient de faire valider les contenus au regard de vos obligations ordinales.",
-        "en": "Dentists' communication is regulated by their code of ethics and by the French Public Health Code. Informing the public is allowed; advertising that compares or promises a result is not. We build the website on factual information — treatments, team, access, how appointments work — and it is up to you to have the content checked against your obligations to the Ordre (the French dental board)."
+        "fr": "La communication des chirurgiens-dentistes est encadrée par le code de déontologie et le code de la santé publique. L'information au public est autorisée, la publicité comparative ou promettant un résultat ne l'est pas. On construit le site sur des informations factuelles (soins, équipe, accès, déroulé des consultations), et il vous revient de faire valider les contenus au regard de vos obligations ordinales.",
+        "en": "Dentists' communication is regulated by their code of ethics and by the French Public Health Code. Informing the public is allowed; advertising that compares or promises a result is not. We build the website on factual information (treatments, team, access, how appointments work), and it is up to you to have the content checked against your obligations to the Ordre (the French dental board)."
       }
     },
     {

@@ -4,12 +4,21 @@ import { notFound } from "next/navigation";
 import { BookCall } from "@/components/site/book-call";
 import { Faq } from "@/components/site/faq";
 import { HowWeBuild } from "@/components/site/how-we-build";
+import { MetierList } from "@/components/site/metier-list";
 import { PageHero } from "@/components/site/page-hero";
 import { ReadAlso } from "@/components/site/read-also";
 import { Section, Sheet } from "@/components/site/section";
 import { ServiceBanner } from "@/components/site/service-banner";
 import { ServiceJsonLd, type ServiceJsonLdOffer } from "@/components/structured-data";
 import { ROUTES } from "@/config/site";
+import {
+  METIER_LIST_TITLE,
+  OFFERS_LINK,
+  SERVICE_FAQ_LINK,
+  SERVICE_TARGETS,
+  SERVICE_WORK_LINK,
+  faqTheme,
+} from "@/content/maillage";
 import { OFFERS, type OfferDefinition, type ServiceId } from "@/content/pricing";
 import {
   SERVICE_LIST,
@@ -111,6 +120,7 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
   const href = linkLocalizer(locale);
   const t = (key: string) => getMessage(locale, key);
   const copy = COPY[locale];
+  const workLink = SERVICE_WORK_LINK[service.id][locale];
 
   return (
     <>
@@ -184,9 +194,45 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
             </section>
           ) : null}
 
-          <Faq title={t("offers.faq")} items={content.faq} />
+          <Faq
+            title={t("offers.faq")}
+            items={content.faq}
+            more={{
+              href: href(faqTheme(SERVICE_TARGETS[service.id].faqTheme)),
+              label: SERVICE_FAQ_LINK[service.id][locale],
+            }}
+          />
 
           <ReadAlso service={service.id} locale={locale} />
+
+          {service.id === "site-internet" ? (
+            <section
+              aria-labelledby="metiers-titre"
+              className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16"
+            >
+              <h2 id="metiers-titre" className="max-w-[12ch] text-title">
+                {METIER_LIST_TITLE[locale]}
+              </h2>
+              <div>
+                <MetierList locale={locale} />
+                <p className="mt-6 border-t-2 border-ice-line pt-4 text-lead">
+                  {OFFERS_LINK[locale].before}
+                  <Link href={href(ROUTES.offers)} className="link">
+                    {OFFERS_LINK[locale].anchor}
+                  </Link>
+                  {OFFERS_LINK[locale].after}
+                </p>
+              </div>
+            </section>
+          ) : null}
+
+          <p className="text-lead">
+            {workLink.before}
+            <Link href={href(ROUTES.work)} className="link">
+              {workLink.anchor}
+            </Link>
+            {workLink.after}
+          </p>
 
           <p className="text-lead">
             <span className="font-bold">

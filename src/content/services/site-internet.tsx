@@ -297,8 +297,8 @@ function french(href: LinkFn, f: Figures): ServiceContent {
             <Link href={href(ROUTES.services["reseaux-sociaux-publicite"])}>
               réseaux sociaux et de la publicité
             </Link>
-            . Tous les prix sont sur la{" "}
-            <Link href={href(ROUTES.pricing)}>page Tarifs</Link>.
+            . Le prix de chaque option figure dans{" "}
+            <Link href={href(ROUTES.pricing)}>le détail de nos tarifs</Link>.
           </p>
         </>
       ),
@@ -541,8 +541,8 @@ function english(href: LinkFn, f: Figures): ServiceContent {
             <Link href={href(ROUTES.services["reseaux-sociaux-publicite"])}>
               social media and advertising
             </Link>{" "}
-            are for. All prices are on the{" "}
-            <Link href={href(ROUTES.pricing)}>Pricing page</Link>.
+            are for. The price of each option is in{" "}
+            <Link href={href(ROUTES.pricing)}>our full price list</Link>.
           </p>
         </>
       ),
