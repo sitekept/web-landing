@@ -26,6 +26,8 @@ export interface Clock {
   at(): number;
   finale(): number;
   freeze(moment: Frozen | null): void;
+  /** La scène 3D prend la main sur le titre : il suit alors le S. */
+  releaseHeadline(): void;
   dispose(): void;
 }
 
@@ -36,6 +38,8 @@ export function createClock(dom: HomeDom): Clock {
 
   let story!: gsap.core.Timeline;
   let finale!: gsap.core.Timeline;
+  let headline!: gsap.core.Timeline;
+  let frozen = false;
 
   const context = gsap.context(() => {
     story = gsap.timeline({
@@ -45,18 +49,28 @@ export function createClock(dom: HomeDom): Clock {
         start: "top top",
         end: "bottom bottom",
         scrub: SCRUB,
+        invalidateOnRefresh: true,
       },
     });
     // La timeline dure autant d'unités que l'histoire fait d'écrans.
     story.set({}, {}, STORY_SCREENS);
 
     const [leave, gone] = HERO_EXIT;
-    story.to(
+    // Du même pas que le S : il glisse sous la navigation sans s'effacer.
+    const exit = gsap.timeline({ defaults: { ease: "none" } });
+    story.add(exit, 0);
+    exit.to(
       dom.headline,
-      { y: -160, opacity: 0, duration: gone - leave, ease: "power1.in" },
+      {
+        y: () => -0.62 * dom.stage.clientHeight,
+        duration: gone - leave,
+        ease: "power2.in",
+      },
       leave
     );
-    story.to(dom.arrow, { autoAlpha: 0, duration: 0.14 }, 0.04);
+    exit.set(dom.headline, { autoAlpha: 0 }, gone);
+    headline = exit;
+    story.to(dom.arrow, { autoAlpha: 0, duration: 0.12 }, 0.03);
 
     for (const [id, { enter, exit }] of Object.entries(CAPTIONS)) {
       const panel = dom.panels[id as keyof typeof CAPTIONS];
@@ -116,7 +130,12 @@ export function createClock(dom: HomeDom): Clock {
   return {
     at: () => story.time(),
     finale: () => finale.progress(),
+    releaseHeadline() {
+      headline.kill();
+    },
     freeze(moment) {
+      if (!moment && !frozen) return;
+      frozen = Boolean(moment);
       for (const timeline of [story, finale]) {
         const trigger = timeline.scrollTrigger!;
         trigger.getTween()?.kill();

@@ -24,7 +24,7 @@ export interface Box {
 }
 
 /** Zones de l'image où cadrer un objet. Mesurées dans la page. */
-export type ZoneName = "letter" | "full" | "sphere" | "shop" | "crm" | "ads";
+export type ZoneName = "letter" | "full" | "sphere" | "shop" | "crm" | "ads" | "end";
 
 /** Après l'histoire : de quoi faire voyager la petite sphère dans la page. */
 export interface PageMarks {
@@ -38,6 +38,8 @@ export interface PageMarks {
   gutter: number;
   /** Haut de la dernière section, dans la page. */
   finaleTop: number;
+    /** Bas du dernier texte avant l'écran final. */
+    textEnd: number;
   /** Distance pendant laquelle la dernière section reste collée à l'écran. */
   finaleHold: number;
   /** Place du S final dans l'écran, une fois la section collée. */
@@ -49,6 +51,8 @@ export interface Layout {
   /** Taille du canvas : toute la fenêtre, barre d'adresse du mobile repliée. */
   width: number;
   height: number;
+  /** Haut du titre, et ligne sous laquelle la navigation le cache. */
+  headline: { top: number; hiddenBy: number };
   zones: Record<ZoneName, Box>;
   page: PageMarks;
 }
@@ -74,6 +78,8 @@ export interface Frame {
   finale: number;
   /** Secondes : vie ambiante uniquement (respiration, parole, énergie). */
   time: number;
+  /** Secondes depuis le départ de l'onde de choc (voir `wave.ts`). */
+  wave: number;
   shot: Shot;
 }
 

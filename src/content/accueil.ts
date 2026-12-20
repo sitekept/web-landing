@@ -73,6 +73,57 @@ export const story: {
   },
 ];
 
+/**
+ * Les images fixes de l'histoire, montrées quand la scène 3D ne l'est pas
+ * (animations réduites, pas de 3D). Tirées de la vraie scène et rangées dans
+ * `public/accueil/`. `localized` : du texte apparaît dans l'image.
+ */
+export const storyStills: Record<
+  StoryPanelId | "wave",
+  { file: string; localized: boolean; alt: LocalizedText }
+> = {
+  sphere: {
+    file: "sphere",
+    localized: false,
+    alt: {
+      fr: "Une sphère de verre dans laquelle un fil lumineux s'enroule en pelote.",
+      en: "A glass sphere with a glowing thread wound into a ball inside.",
+    },
+  },
+  shop: {
+    file: "boutique",
+    localized: true,
+    alt: {
+      fr: "Une boutique en ligne sur un ordinateur et sur un téléphone ; une lampe, un vase et une tasse se détachent de l'écran.",
+      en: "An online store on a computer and on a phone; a lamp, a vase and a cup stand out from the screen.",
+    },
+  },
+  crm: {
+    file: "crm",
+    localized: true,
+    alt: {
+      fr: "Un back-office : la liste des commandes avec leur état, et le nombre de commandes en attente.",
+      en: "A back office: the list of orders with their status, and the number of pending orders.",
+    },
+  },
+  ads: {
+    file: "pubs",
+    localized: true,
+    alt: {
+      fr: "Un téléphone affiche des ventes en hausse, relié par des fils à Instagram, TikTok, Google Ads, Meta, LinkedIn et Muse.",
+      en: "A phone shows rising sales, wired to Instagram, TikTok, Google Ads, Meta, LinkedIn and Muse.",
+    },
+  },
+  wave: {
+    file: "reseau",
+    localized: true,
+    alt: {
+      fr: "Au centre, la sphère envoie une onde de lumière vers le site, le tableau des pubs et les réseaux : tout est relié.",
+      en: "At the center, the sphere sends a wave of light to the website, the ads dashboard and the networks: everything is connected.",
+    },
+  },
+};
+
 /** Dernier écran : le S, le titre, les deux boutons. */
 export const finale: { title: LocalizedText; whatsapp: LocalizedText } = {
   title: { fr: "Réservez votre appel", en: "Book your call" },

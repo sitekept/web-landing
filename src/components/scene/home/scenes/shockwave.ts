@@ -1,191 +1,225 @@
-import {
-  AdditiveBlending,
-  Color,
-  Group,
-  Mesh,
-  PlaneGeometry,
-  ShaderMaterial,
-  Vector3,
-} from "three";
-import { NEON } from "../../sphere/palette";
-import { createLinks } from "../links";
-import { LOGOS, stopAtLogo } from "../logo-ring";
-import { ramp, rush, settle, type Triple } from "../track";
+import { Group, Vector3, type Texture } from "three";
+import { createFront, createStreaks, createVeil } from "../blast";
+import { LINK_WIDTH, createLinks } from "../links";
+import { LOGOS, bendLink, stopAtLogo } from "../logo-ring";
+import { BLAST, PULL, STORY_SCREENS } from "../timeline";
+import { clamp01, ramp, rush, settle } from "../track";
 import type { Orientation, Stage, StoryScene } from "../types";
-import { LEVEL, PLACES, behind } from "../world";
-import { HANDOVER } from "./handover";
+import { REACH, WAVE, kickOf, litBy, radiusAt, sinceHit } from "../wave";
+import { LEVELS, PLACES, behind } from "../world";
+import { createAdsPose } from "./ads-pose";
+import { EDGE, HANDOVER } from "./handover";
 import { placeDevice } from "./place";
 
 /**
- * Scène 6, en ébauche : la sphère se charge, l'onde part, tout le réseau se
- * relie, puis tout est aspiré dans la sphère.
+ * Scène 6. Le téléphone s'écarte et découvre la sphère, l'ordinateur monte : le
+ * réseau est au complet. La sphère se contracte et aspire la lumière ; l'onde
+ * part, allume tout ce qu'elle touche ; puis tout s'engouffre dans la sphère.
  */
 
-/** L'onde part, traverse l'image, puis tout se rétracte. */
-const BLAST = { from: 9.52, to: 9.9 } as const;
-const PULL = { from: 10, to: 10.42 } as const;
-
-/** Les logos autour du téléphone, vus de face (x, y). */
-const SPOTS: Record<Orientation, (readonly [number, number])[]> = {
-  landscape: [
-    [1.62, 1.5],
-    [4.5, 1.45],
-    [1.5, -0.1],
-    [4.75, 0],
-    [1.62, -1.65],
-    [4.5, -1.55],
-  ],
-  portrait: [
-    [-1.5, -1.9],
-    [1.5, -1.9],
-    [-1.6, -2.95],
-    [1.6, -2.95],
-    [-1.5, -4],
-    [1.5, -4],
-  ],
+/** Place finale de chaque logo, vu de face (x, y). Même ordre que `LOGOS`. */
+const SPOTS: Record<
+  Orientation,
+  { logo: number; at: readonly (readonly [number, number])[] }
+> = {
+  landscape: {
+    logo: 0.94,
+    at: [[2.96, 0], [2.9, 1.4], [-1.22, 1.76], [0.22, 1.82], [-0.5, -1.78], [2.9, -1.4]],
+  },
+  portrait: {
+    logo: 0.8,
+    at: [[1.18, 1.5], [1.18, 2.75], [-1.18, 1.5], [-1.18, 2.75], [-1.26, 0.02], [1.26, 0.02]],
+  },
 };
 
-/** Front de l'onde : un anneau de lumière et un éclair bref au centre. */
-function createFront() {
-  const uniforms = {
-    uRadius: { value: 0 },
-    uForce: { value: 0 },
-    uFlash: { value: 0 },
-    uBlue: { value: new Color(NEON.bleu) },
-    uViolet: { value: new Color(NEON.violet) },
-  };
-  const material = new ShaderMaterial({
-    name: "onde",
-    uniforms,
-    transparent: true,
-    depthTest: false,
-    depthWrite: false,
-    blending: AdditiveBlending,
-    toneMapped: false,
-    vertexShader: /* glsl */ `
-      varying vec2 vAt;
-      void main() {
-        vAt = position.xy;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform float uRadius;
-      uniform float uForce;
-      uniform float uFlash;
-      uniform vec3 uBlue;
-      uniform vec3 uViolet;
-      varying vec2 vAt;
-      void main() {
-        float away = length(vAt);
-        float gap = away - uRadius;
-        // Bord franc devant, traînée derrière.
-        float front = exp(-gap * gap * (gap > 0.0 ? 60.0 : 3.5));
-        float line = exp(-gap * gap * 260.0);
-        float burst = exp(-away * away * 0.16) * uFlash;
-        vec3 light = mix(uBlue, uViolet, smoothstep(0.0, 1.4, -gap)) * front * 0.55 * uForce
-          + vec3(0.9, 0.96, 1.0) * (line * 0.8 * uForce + burst);
-        gl_FragColor = vec4(light, 1.0);
-        #include <colorspace_fragment>
-      }
-    `,
-  });
-  const mesh = new Mesh(new PlaneGeometry(40, 40), material);
-  mesh.renderOrder = 20;
-  mesh.frustumCulled = false;
-  return { mesh, uniforms };
-}
+/** Le réseau se met en place. */
+const JOIN = { from: HANDOVER.network, to: 8.02 } as const;
+
+/** Du milieu d'un appareil à son bord tourné vers la sphère. */
+const NEAR = 0.9;
+
+/** Défilement très rapide : l'onde s'efface avec la fin de l'histoire. */
+const GONE = STORY_SCREENS - 0.1;
+
+/** Lumière qui reste aux écrans et aux logos quand la sphère a tout aspiré. */
+const DIM = 0.22;
 
 export function createShockwave(stage: Stage): StoryScene {
-  const { cast, orientation } = stage;
+  const { cast, orientation, quality, locale } = stage;
   const { network } = PLACES[orientation];
   const spots = SPOTS[orientation];
+  const pose = createAdsPose(orientation);
+  const reach = REACH[orientation];
+  const level = LEVELS[orientation].hub;
   const object = new Group();
-  const links = createLinks(LOGOS.length + 2, 0.08);
-  const front = createFront();
-  object.add(links.object, front.mesh);
+  const links = createLinks(LOGOS.length + 2, LINK_WIDTH);
+  const front = createFront(reach);
+  const veil = createVeil();
+  const streaks = createStreaks(reach);
 
-  const hub = new Vector3(...behind(0, LEVEL.hub));
-  front.mesh.position.copy(hub);
-  front.mesh.rotation.y = Math.PI;
-  const to = new Vector3();
+  const hub = new Vector3(...behind(0, level));
+  for (const { mesh } of [front, streaks]) {
+    mesh.position.copy(hub);
+    mesh.rotation.y = Math.PI;
+  }
+  object.add(links.object, front.mesh, streaks.mesh, veil.mesh);
+
+  /** Du centre à l'ordinateur et au téléphone : la course de la décharge. */
+  const distances = [network.computer, network.phone].map(({ at: [x, y] }) =>
+    Math.hypot(x - hub.x, y - hub.y)
+  );
+
+  let screens: { site: Texture; board: Texture } | null = null;
+  const source = new Vector3();
+  const spot = new Vector3();
+  const rest = new Vector3();
   const bend = new Vector3();
-  const phone = new Vector3(...network.phone.at);
-
-  /** Aspire un point vers la sphère, puis le rend minuscule. */
-  const pulled = (at: Triple, pull: number): Triple => [
-    at[0] + (hub.x - at[0]) * pull,
-    at[1] + (hub.y - at[1]) * pull,
-    at[2] + (hub.z - at[2]) * pull,
-  ];
+  const away = new Vector3();
+  let lastWave = 0;
 
   return {
     object,
-    async prepare() {},
-    update({ at, time, shot }) {
-      object.visible = at >= HANDOVER.network && at < PULL.to;
+    async prepare() {
+      const suffix = quality === "low" ? "-mobile" : "";
+      const [site, board] = await Promise.all([
+        stage.texture(`ecrans/boutique-ordinateur-${locale}${suffix}.webp`),
+        stage.texture(`ecrans/dashboard-pubs-${locale}${suffix}.webp`),
+      ]);
+      screens = { site, board };
+    },
+    update({ at, time, wave, shot }) {
+      const blasting = wave > 0 && wave < WAVE.lasts;
+      object.visible = at >= HANDOVER.network && (at < PULL.to + 0.06 || (blasting && at < GONE));
       if (!object.visible) return;
-      const rise = -3.4 * (1 - settle(at, HANDOVER.network, 9.4, 2));
-      const radius = 9 * settle(at, BLAST.from, BLAST.to, 1.7);
-      const pull = rush(at, PULL.from, PULL.to, 2.4);
-      const left = 1 - rush(at, PULL.from + 0.06, PULL.to - 0.03, 2.2);
 
-      /** Coup reçu au passage du front, puis retour au calme. */
-      const hit = (distance: number) => {
-        const since = radius - distance;
-        return since <= 0 ? 0 : Math.exp(-since * 0.9) * Math.min(since * 4, 1);
+      const join = ramp(at, JOIN.from, JOIN.to);
+      const charge = ramp(at, BLAST.charge, BLAST.at - 0.03);
+      const dark = 1 - charge * (1 - DIM);
+      const radius = radiusAt(wave, reach);
+      const pull = rush(at, PULL.from, PULL.to, 2.6);
+      const left = 1 - rush(at, PULL.from + 0.1, PULL.to, 3);
+
+      /**
+       * Passage du front : lumière, et poussée. `near` : du milieu de l'objet à
+       * son bord le plus proche, le premier touché.
+       */
+      const hit = (point: Vector3, near = 0) => {
+        if (wave <= 0) return { lit: 0, kick: 0 };
+        away.subVectors(point, hub).setZ(0);
+        const since = sinceHit(wave, away.length() - near, reach);
+        return { lit: litBy(since), kick: kickOf(since) };
+      };
+      /** Repoussé par l'onde, puis aspiré en vrille par la sphère. */
+      const move = (point: Vector3, kick: number, push: number) => {
+        away.subVectors(point, hub).setZ(0).normalize();
+        point.addScaledVector(away, kick * push);
+        if (pull <= 0) return point;
+        away.subVectors(point, hub).multiplyScalar(1 - pull);
+        const swirl = -0.9 * pull;
+        return point.set(
+          hub.x + away.x * Math.cos(swirl) - away.y * Math.sin(swirl),
+          hub.y + away.x * Math.sin(swirl) + away.y * Math.cos(swirl),
+          hub.z + away.z
+        );
       };
 
-      const spread = [network.computer, network.phone] as const;
-      [cast.computer, cast.phone].forEach((device, i) => {
-        if (!device) return;
-        const { at: rest, scale, turn } = spread[i];
-        // L'ordinateur attend déjà à sa place ; le téléphone arrive par le bas.
-        const lift = i === 0 ? rise * 0.35 : rise;
-        const side = Math.sign(hub.x - rest[0]) || 1;
-        const away = Math.hypot(rest[0] - hub.x, rest[1] - hub.y);
-        const shock = at < BLAST.from ? 0 : hit(away * 0.7);
-        const spot = pulled([rest[0], rest[1] + lift, rest[2]], pull);
-        placeDevice(
-          device,
-          { at: [spot[0] - side * shock * 0.3, spot[1], spot[2]], scale, turn },
-          { spin: Math.PI + side * shock * 0.22 + pull * 1.4, size: left }
-        );
-        device.setGlow(Math.min(1, 0.35 + ramp(radius, away * 0.5, away) * 0.65));
-        // Le lien arrive dans le dos de l'appareil, pas sur son écran.
-        to.set(spot[0], spot[1], spot[2] + 0.9 * left);
-        bend.lerpVectors(hub, to, 0.5).setY(hub.y + (to.y - hub.y) * 0.5 - 0.6 * left);
-        links.set(i, hub, bend, to, ramp(radius, 0.2, away));
-      });
+      // Le cœur des fils : derrière le téléphone, puis au centre de la sphère.
+      source.copy(hub).setZ(hub.z + 0.5 * (1 - join));
 
-      spots.forEach(([x, y], i) => {
-        const rest = behind(x, LEVEL.hub + y, 0.2);
-        const away = Math.hypot(x, y);
-        const shock = at < BLAST.from ? 0 : hit(away);
-        const spot = pulled([rest[0], rest[1] + rise, rest[2]], pull);
-        to.set(...spot);
-        bend.set(to.x - hub.x, to.y - hub.y, 0).normalize().multiplyScalar(shock * 0.35);
-        to.add(bend);
-        const size = left * (1 + shock * 0.25);
-        cast.logos?.set(i, to, size, shot.turn);
-        const source = phone.clone().setY(phone.y + rise).lerp(hub, pull);
-        bend.lerpVectors(source, to, 0.5).setZ(hub.z + 0.4);
-        stopAtLogo(to, bend, size);
-        links.set(i + 2, source, bend, to, ramp(radius, away * 0.6, away));
+      const { computer, phone, logos } = cast;
+      if (computer && screens) {
+        const { at: home, scale, turn } = network.computer;
+        rest.set(...home);
+        const { lit, kick } = hit(rest, NEAR);
+        // Il monte par le bas, et finit de se poser avec le reste.
+        rest.y -= (orientation === "portrait" ? 3.4 : 4.6) * (1 - settle(at, 7.52, JOIN.to, 2.2));
+        rest.y += 0.02 * Math.sin(time * 0.8);
+        move(rest, kick, 0.34);
+        placeDevice(
+          computer,
+          { at: rest.toArray(), scale, turn },
+          { spin: Math.PI - 0.16 * kick - 2.2 * pull, size: left }
+        );
+        const light = Math.max(dark, lit);
+        computer.setScreenMix(null, screens.site, light);
+        computer.setGlow(EDGE + (1 - EDGE) * lit);
+        spot.copy(rest).setZ(rest.z + 0.8 * left);
+        bendLink(source, spot, bend);
+        links.set(0, source, bend, spot, ramp(at, 7.8, 8) * ramp(left, 0.1, 0.3));
+      }
+      if (phone && screens) {
+        const { place, lift, spin } = pose.phone(at, time);
+        const { at: home, scale, turn } = network.phone;
+        rest.set(place.at[0], place.at[1] + lift, place.at[2]).lerp(spot.set(...home), join);
+        // Il passe devant la sphère, sans la traverser.
+        rest.z -= 1.3 * Math.sin(Math.PI * join) ** 0.8;
+        const { lit, kick } = hit(rest, NEAR);
+        move(rest, kick, 0.3);
+        placeDevice(
+          phone,
+          { at: rest.toArray(), scale: place.scale + (scale - place.scale) * join, turn: turn * join },
+          { spin: spin + (Math.PI - spin) * join + 0.2 * kick + 2.4 * pull, size: left }
+        );
+        phone.setScreenMix(null, screens.board, Math.max(dark, lit));
+        phone.setGlow(EDGE + (1 - EDGE) * lit);
+        spot.copy(rest).setZ(rest.z + 0.6 * left);
+        bendLink(source, spot, bend);
+        links.set(1, source, bend, spot, ramp(join, 0.3, 0.6) * ramp(left, 0.1, 0.3));
+      }
+      distances.forEach((distance, i) =>
+        links.setPulse(i, wave > 0 ? radius / distance : 9)
+      );
+
+      LOGOS.forEach((_, i) => {
+        const [x, y] = spots.at[i];
+        pose.spot(i, at, time, rest).lerp(spot.set(...behind(x, level + y, -0.2)), join);
+        rest.y += join * 0.03 * Math.sin(time * 0.9 + i * 1.9);
+        // En chemin, il laisse l'ordinateur passer devant lui.
+        if (x < 0) rest.z += 1.4 * Math.sin(Math.PI * join);
+        const { lit, kick } = hit(rest);
+        const distance = Math.hypot(rest.x - hub.x, rest.y - hub.y);
+        move(rest, kick, 0.42);
+        const size = (pose.logo + (spots.logo - pose.logo) * join) * left * (1 + 0.2 * kick);
+        logos?.set(i, rest, size, shot.turn, Math.max(dark, lit) ** 1.6);
+        bendLink(source, rest, bend);
+        // Les fils des logos de droite passent derrière le téléphone.
+        bend.z += 0.9 * join * left;
+        bend.y = bend.y + (source.y + (rest.y - source.y) * 0.5 - bend.y) * join * 0.6;
+        stopAtLogo(rest, bend, size);
+        links.set(i + 2, source, bend, rest, left > 0.12 ? 1 : 0);
+        links.setPulse(i + 2, wave > 0 ? radius / distance : 9);
       });
 
       links.setTime(time);
-      links.object.visible = at >= BLAST.from && left > 0.15;
-      front.mesh.visible = at >= BLAST.from && at < 10.02;
+      // Pendant la charge, les fils pâlissent ; l'onde les rallume, plus forts.
+      const relit = ramp(wave, 0, 0.3);
+      links.setGain((1 - 0.72 * charge) * (1 - relit) + 1.25 * relit);
+
+      veil.uniforms.uForce.value = charge * (1 - ramp(wave, 0.04, 0.4));
+      veil.mesh.visible = veil.uniforms.uForce.value > 0;
+
+      front.mesh.visible = blasting;
       front.uniforms.uRadius.value = radius;
-      front.uniforms.uForce.value = 1 - ramp(at, BLAST.to - 0.14, 10.02);
-      // Un seul éclair, bref.
-      front.uniforms.uFlash.value = 0.5 * (1 - settle(at, BLAST.from, BLAST.from + 0.16, 2));
+      front.uniforms.uForce.value = ramp(wave, 0, 0.03) * (1 - ramp(wave, 0.5, WAVE.lasts - 0.05)) * (1 - ramp(at, PULL.to, GONE));
+      // Un seul éclair, très bref, et jamais quand l'onde se rembobine.
+      const rewinding = wave < lastWave;
+      lastWave = wave;
+      front.uniforms.uFlash.value = rewinding ? 0 : 0.8 * ramp(wave, 0, 0.03) * (1 - clamp01((wave - 0.03) / 0.16)) ** 2;
+
+      const drawnIn = clamp01((at - BLAST.charge) / (BLAST.at - 0.02 - BLAST.charge));
+      const swallowed = clamp01((at - PULL.from) / (PULL.to + 0.04 - PULL.from));
+      const { uPhase, uGain, uLength } = streaks.uniforms;
+      uPhase.value = swallowed > 0 ? swallowed : drawnIn;
+      uLength.value = swallowed > 0 ? 0.75 : 0.3;
+      uGain.value = swallowed > 0 ? 1.1 : 0.5;
+      streaks.mesh.visible = swallowed > 0 || (drawnIn > 0 && drawnIn < 1);
     },
     dispose() {
       links.dispose();
-      front.mesh.geometry.dispose();
-      (front.mesh.material as ShaderMaterial).dispose();
+      for (const { mesh, material } of [front, veil, streaks]) {
+        mesh.geometry.dispose();
+        material.dispose();
+      }
     },
   };
 }

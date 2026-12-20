@@ -8,7 +8,7 @@ import {
 import type { SiteLocale } from "@/i18n/locale";
 import { MARINE, createBackdrop } from "../sphere";
 import { createTextureStore } from "./assets";
-import { applyShot, createCamera, createCameraPath } from "./camera";
+import { LOGO_FRAME, applyShot, createCamera, createCameraPath } from "./camera";
 import type { Clock } from "./clock";
 import type { HomeDom } from "./dom";
 import { measureLayout } from "./layout";
@@ -21,8 +21,9 @@ import { createShop } from "./scenes/shop";
 import { createThreadAndSphere } from "./scenes/thread-and-sphere";
 import { createSphereRig } from "./sphere-rig";
 import { createStrand } from "./strand";
-import { STORY_SCREENS } from "./timeline";
+import { HERO_EXIT, STORY_SCREENS } from "./timeline";
 import type { Quality, Shot, Stage, StoryScene } from "./types";
+import { createWave } from "./wave";
 
 /** Densité d'image, et plafond de pixels calculés par image. */
 const DENSITY: Record<Quality, { ratio: number; pixels: number }> = {
@@ -53,6 +54,8 @@ export interface Engine {
   readonly ready: Promise<void>;
   /** Temps figé en secondes ; `null` : en direct. */
   freezeTime(time: number | null): void;
+  /** Onde de choc figée, en secondes depuis son départ ; `null` : en direct. */
+  freezeWave(seconds: number | null): void;
   stats(): { calls: number; triangles: number; textures: number; ratio: number };
   dispose(): void;
 }
@@ -87,12 +90,13 @@ export function createEngine({
   const textures = createTextureStore(renderer, signal);
   scene.add(backdrop.object, sphere.object);
 
+  const wave = createWave();
   let layout = measureLayout(dom);
   let route = buildRoute(layout.orientation, LOGO_SAMPLES[quality]);
   const strand = createStrand(route, quality);
   scene.add(strand.object);
 
-  let shotAt: (at: number) => Shot;
+  let shotAt: ReturnType<typeof createCameraPath>;
   let companionAt: ReturnType<typeof createCompanionPath>;
   let scenes: StoryScene[] = [];
   let ready = new Set<StoryScene>();
@@ -105,7 +109,7 @@ export function createEngine({
 
   function aim() {
     shotAt = createCameraPath(layout);
-    companionAt = createCompanionPath(layout, shotAt(STORY_SCREENS));
+    companionAt = createCompanionPath(layout, shotAt(STORY_SCREENS, 0));
     const { ratio, pixels } = DENSITY[quality];
     const { width, height } = layout;
     renderer.setPixelRatio(
@@ -124,19 +128,23 @@ export function createEngine({
     const at = clock.at();
     const finale = clock.finale();
     const scroll = window.scrollY;
+    const blast = wave.update(at, performance.now());
     const time = frozenTime ?? (performance.now() - started) / 1000;
     const after = scroll > layout.page.storyEnd || finale > 0;
     const shot =
       at >= STORY_SCREENS - 0.002 && after
-        ? companionAt(scroll, finale)
-        : shotAt(at);
+        ? companionAt(scroll)
+        : shotAt(at, blast);
 
     // Le S final est posé en SVG : immobile et net, la 3D peut s'arrêter.
     const handed = Math.min(
       Math.max((finale - HANDOFF[0]) / (HANDOFF[1] - HANDOFF[0]), 0),
       1
     );
-    if (shown) dom.finaleLetter.style.opacity = String(handed);
+    if (shown) {
+      dom.finaleLetter.style.opacity = String(handed);
+      dom.finaleStage.style.setProperty("--pose", String(handed));
+    }
     const away = handed === 1 || shot.y < -shot.scale * 1.6 || shot.y > layout.height + shot.scale * 1.6;
     const resting = after && away;
     // Rien à voir bouger : une seule image du fond, puis plus aucun calcul.
@@ -145,12 +153,13 @@ export function createEngine({
     lastKey = key;
 
     applyShot(camera, shot, layout);
+    if (shown) lead(at, shot);
     const { cast } = stage;
     if (cast.computer) cast.computer.object.visible = false;
     if (cast.phone) cast.phone.object.visible = false;
     cast.logos?.hide();
     sphere.object.visible = false;
-    const frame = { at, finale, time, shot };
+    const frame = { at, finale, time, wave: blast, shot };
     for (const item of scenes) if (ready.has(item)) item.update(frame);
     if (resting) sphere.object.visible = false;
 
@@ -160,9 +169,28 @@ export function createEngine({
     if (!shown) show();
   }
 
+  /**
+   * Le titre monte du même pas que le haut du S, juste au-dessus de lui : il
+   * glisse sous la navigation, et revient de même.
+   */
+  function lead(at: number, shot: Shot) {
+    const { style } = dom.headline;
+    const away = at > HERO_EXIT[1];
+    style.visibility = away ? "hidden" : "";
+    if (away) return;
+    const top = ({ y, scale, target }: Shot) => y - (LOGO_FRAME[1] / 2 - target.y) * scale;
+    const shift = top(shot) - top(shotAt(0, 0));
+    const { headline } = layout;
+    const under = Math.max(headline.hiddenBy - headline.top - shift, 0);
+    style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
+    // Rien ne ressort au-dessus de la barre de navigation.
+    style.clipPath = under > 0 ? `inset(${under.toFixed(1)}px -50vw 0)` : "";
+  }
+
   /** Première image prête : elle apparaît sous le S en SVG, qui s'efface. */
   function show() {
     shown = true;
+    clock.releaseHeadline();
     dom.story.dataset.scene = "on";
     dom.finale.dataset.scene = "on";
     canvas.classList.add("is-shown");
@@ -315,6 +343,7 @@ export function createEngine({
     freezeTime(time) {
       frozenTime = time;
     },
+    freezeWave: wave.freeze,
     stats: () => ({
       calls: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
@@ -339,6 +368,10 @@ export function createEngine({
       delete dom.story.dataset.scene;
       delete dom.finale.dataset.scene;
       dom.finaleLetter.style.opacity = "";
+      dom.finaleStage.style.removeProperty("--pose");
+      dom.headline.style.transform = "";
+      dom.headline.style.visibility = "";
+      dom.headline.style.clipPath = "";
     },
   };
 }

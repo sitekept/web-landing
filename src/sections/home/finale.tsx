@@ -1,6 +1,7 @@
 import { SceneAnchor } from "@/components/scene";
 import { BookButton } from "@/components/site/book-button";
 import { LogoNeon } from "@/components/site/logo-neon";
+import { WhatsappGlyph } from "@/components/site/whatsapp-glyph";
 import { SITE } from "@/config/site";
 import { finale } from "@/content/accueil";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
@@ -35,8 +36,11 @@ export function HomeFinale({
           <BookButton locale={locale} large />
           <a
             href={`https://wa.me/${SITE.phone.e164.replace("+", "")}`}
+            target="_blank"
+            rel="noopener"
             className="btn btn-lg btn-ice"
           >
+            <WhatsappGlyph className="size-[1.3em] shrink-0" />
             {getLocalizedText(finale.whatsapp, locale)}
           </a>
         </div>

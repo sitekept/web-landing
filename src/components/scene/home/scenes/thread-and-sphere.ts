@@ -1,5 +1,6 @@
 import { Group, Vector3 } from "three";
 import { clamp01, ramp, settle, track } from "../track";
+import { BLAST, PULL, STORY_SCREENS } from "../timeline";
 import type { Frame, Stage, StoryScene } from "../types";
 
 /**
@@ -9,98 +10,109 @@ import type { Frame, Stage, StoryScene } from "../types";
  */
 
 /** Le S. Le trait s'affine depuis le pied, puis le fil file par là. */
-const UNROLL = { thin: [0.1, 0.72], pour: [0.14, 1.02], drain: [0.3, 1.36] } as const;
+const UNROLL = { thin: [0.05, 0.44], pour: [0.05, 0.44], drain: [0.17, 0.9] } as const;
 /** La pelote se forme, puis le verre. */
-const WIND = { coil: [0.94, 1.46], glass: [1.14, 1.5] } as const;
+const WIND = { coil: [0.28, 0.92], glass: [0.7, 1.02] } as const;
+/** Le téléphone, d'abord devant la sphère, l'a découverte. */
+const JOINED = 7.98;
 /** La sphère quitte sa place. */
-const LEAVE = 2.6;
+const LEAVE = 1.96;
 /** La sphère parle pendant son texte, puis se charge avant l'onde de choc. */
 const talkAt = track([
-  [1.46, 0],
-  [1.75, 1],
-  [2.4, 1],
-  [2.7, 0.25],
-  [9.1, 0.25],
-  [9.5, 1],
-  [9.7, 1],
-  [10.2, 0.4],
+  [0.95, 0],
+  [1.2, 1],
+  [1.85, 1],
+  [2.1, 0.25],
+  [BLAST.charge, 0.25],
+  [BLAST.at - 0.04, 1],
+  [PULL.from, 1],
+  [PULL.to, 1],
+  [PULL.to + 0.12, 0.4],
 ]);
 
-/** Rayon de la sphère. */
+/** Rayon de la sphère. Il tient derrière le téléphone, aux pubs. */
 const SIZES = {
   landscape: track([
-    [2.5, 1],
-    [3.3, 0.4],
-    [4.6, 0.4],
-    [5.4, 0.3],
-    [6.6, 0.3],
-    [7.4, 0.5],
-    [8.5, 0.5],
-    [9.15, 1],
-    [9.28, 1],
-    [9.5, 0.72],
-    [9.56, 1.16],
-    [9.9, 1],
-    [10.3, 1.12],
-    [10.5, 1],
+    [2, 1],
+    [2.62, 0.35],
+    [3.7, 0.35],
+    [4.6, 0.27],
+    [5.8, 0.27],
+    [6.35, 0.42],
+    [7.5, 0.42],
+    [7.98, 0.76],
+    [BLAST.charge + 0.04, 0.76],
+    [BLAST.at - 0.02, 0.5],
   ]),
   portrait: track([
-    [2.5, 1],
-    [3.3, 0.82],
-    [4.6, 0.82],
-    [5.4, 0.32],
-    [6.6, 0.32],
-    [7.4, 0.38],
-    [8.5, 0.38],
-    [9.15, 0.95],
-    [9.28, 0.95],
-    [9.5, 0.7],
-    [9.56, 1.12],
-    [9.9, 0.95],
-    [10.3, 1.1],
-    [10.5, 1],
+    [1.9, 1],
+    [2.6, 0.92],
+    [3.7, 0.92],
+    [4.6, 0.3],
+    [5.8, 0.3],
+    [6.35, 0.5],
+    [7.5, 0.5],
+    [7.98, 0.7],
+    [BLAST.charge + 0.04, 0.7],
+    [BLAST.at - 0.02, 0.46],
+  ]),
+} as const;
+
+/** Après l'onde : la sphère, regonflée, avale tout, puis se pose. */
+const AFTER = {
+  landscape: track([
+    [PULL.from, 0.76],
+    [PULL.to - 0.02, 1.16],
+    [STORY_SCREENS - 0.03, 1],
+  ]),
+  portrait: track([
+    [PULL.from, 0.7],
+    [PULL.to - 0.02, 1.16],
+    [STORY_SCREENS - 0.03, 1],
   ]),
 } as const;
 
 /** Longueur de fil que la sphère laisse derrière elle : il sort de l'image. */
 const TRAILS = {
   landscape: track([
-    [2.6, 11],
-    [4.8, 11],
-    [5.4, 19],
-    [6.5, 19],
-    [7.3, 9],
-    [8.6, 8],
-    [9.1, 3],
-    [9.3, 0],
+    [1.96, 9],
+    [3.8, 9],
+    [4.7, 4],
+    [5.8, 4],
+    [6.1, 2.5],
+    [6.3, 0],
   ]),
   portrait: track([
-    [2.6, 17],
-    [4.8, 17],
-    [5.3, 26],
-    [6.5, 26],
-    [7.3, 11],
-    [8.6, 11],
-    [9, 0],
+    [1.96, 15],
+    [3.8, 15],
+    [4.7, 3.4],
+    [5.8, 3.4],
+    [6.1, 2.5],
+    [6.3, 0],
   ]),
 } as const;
+
+/** La sphère, libérée, se détend d'un coup et dépasse un peu. */
+const burst = (wave: number) =>
+  wave <= 0 ? 0 : 1 - Math.exp(-7 * wave) * Math.cos(11 * wave) * (1 - ramp(wave, 0.8, 1.1));
 
 export function createThreadAndSphere(stage: Stage): StoryScene {
   const { sphere, strand } = stage.cast;
   const { route } = stage;
   const { marks, logoLength } = route;
-  const size = SIZES[stage.orientation];
+  const before = SIZES[stage.orientation];
+  const after = AFTER[stage.orientation];
   const trail = TRAILS[stage.orientation];
   // La sphère avance le long du fil, d'une halte à l'autre.
   const journey = track([
     [LEAVE, marks.sphere],
-    [3.42, marks.shop],
-    [4.55, marks.shop],
-    [5.5, marks.crm],
-    [6.45, marks.crm],
-    [7.5, marks.ads],
-    [8.5, marks.ads],
-    [9.2, marks.hub],
+    [2.72, marks.shop],
+    [3.72, marks.shop],
+    [4.7, marks.crm],
+    [5.8, marks.crm],
+    [6.3, marks.ads],
+    [7.84, marks.ads],
+    [8.02, marks.hub],
   ]);
   const position = new Vector3();
   const hook = new Vector3();
@@ -108,7 +120,7 @@ export function createThreadAndSphere(stage: Stage): StoryScene {
   return {
     object: new Group(),
     async prepare() {},
-    update({ at, finale, time, shot }: Frame) {
+    update({ at, finale, time, wave, shot }: Frame) {
       // Scène 1 : le fil coule du pied du S jusqu'au centre de la pelote, et le S
       // se vide par le haut. Ensuite, il traîne derrière la sphère.
       const traveling = at > LEAVE;
@@ -121,7 +133,7 @@ export function createThreadAndSphere(stage: Stage): StoryScene {
         : -1 + (marks.sphere + 1) * ramp(at, UNROLL.drain[0], UNROLL.drain[1]);
 
       const glass = ramp(at, WIND.glass[0], WIND.glass[1]);
-      const scale = size(at);
+      const scale = before(at) + (after(at) - before(at)) * burst(wave);
       route.pointAt(traveling ? head : marks.sphere, position);
       if (finale === 0)
         sphere.set({
@@ -132,6 +144,7 @@ export function createThreadAndSphere(stage: Stage): StoryScene {
           wound: settle(at, WIND.coil[0], WIND.coil[1], 1.5),
           glass,
           talk: talkAt(at),
+          masked: traveling && at < JOINED,
         });
 
       // Le bout du fil rejoint le bout de la pelote quand il arrive au pôle.

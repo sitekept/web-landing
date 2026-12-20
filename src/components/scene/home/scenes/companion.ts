@@ -3,7 +3,7 @@ import { LOGO_FRAME, fitScale } from "../camera";
 import { STORY_SCREENS } from "../timeline";
 import { clamp01, ramp, track } from "../track";
 import type { Layout, Shot, Stage, StoryScene } from "../types";
-import { LEVEL, behind } from "../world";
+import { LEVELS, behind } from "../world";
 
 /**
  * Après l'histoire : la petite sphère accompagne la page, puis se déroule en S
@@ -16,8 +16,8 @@ import { LEVEL, behind } from "../world";
 /** Marge à partir de laquelle la sphère tient à côté des sections, en pixels. */
 const ROOMY = 60;
 
-/** La sphère vient se placer, puis le S se déroule, puis plus rien ne bouge. */
-const FINALE = { settle: [0.16, 0.52], morph: [0.5, 0.89] } as const;
+/** La sphère posée, le S se déroule, puis plus rien ne bouge. */
+const MORPH = [0.45, 0.88] as const;
 
 type Spot = Pick<Shot, "x" | "y" | "scale">;
 
@@ -41,7 +41,7 @@ const blend = (from: Spot, to: Spot, t: number): Spot => ({
 export function createCompanionPath(
   { page, width, height }: Layout,
   end: Shot
-): (scroll: number, finale: number) => Shot {
+): (scroll: number) => Shot {
   const roomy = page.gutter >= ROOMY;
   const letter: Spot = {
     x: page.finaleLetter.x + page.finaleLetter.width / 2,
@@ -75,44 +75,50 @@ export function createCompanionPath(
 
   const follow = (scroll: number): Spot => {
     const past = Math.max(scroll - page.storyEnd, 0);
-    if (roomy) return blend(end, beside(scroll), ramp(past, 0, height * 0.62));
+    if (roomy) return blend(end, beside(scroll), ramp(past, 0, height * 0.26));
     if (scroll > back) return between(scroll);
     return { ...end, y: end.y - past };
   };
 
-  const finish = (scroll: number, finale: number): Spot => {
+  // Elle quitte la marge par-dessous le dernier texte, et grossit sur la
+  // place du S, qui monte avec la page.
+  const arrived = page.finaleTop - height * 0.12;
+  const leaves = Math.min(page.textEnd - height * 0.66, arrived - height * 0.3);
+
+  const finish = (scroll: number): Spot => {
     const top = page.finaleTop - scroll;
     // Section dépassée : le S repart avec elle.
     const leaving = Math.min(top + page.finaleHold, 0);
-    if (!roomy && gone)
-      return { ...letter, y: letter.y + Math.max(top, 0) + leaving };
-    const spot = blend(
-      follow(scroll),
-      letter,
-      ramp(finale, FINALE.settle[0], FINALE.settle[1])
-    );
-    return { ...spot, y: spot.y + leaving };
+    const home = { ...letter, y: letter.y + Math.max(top, 0) + leaving };
+    if (!roomy && gone) return top < height ? home : follow(scroll);
+    const way = ramp(scroll, leaves, arrived);
+    const spot = blend(follow(scroll), home, way);
+    const scale = blend(spot, home, way * 0.5).scale;
+    // Toujours sous le texte, tant qu'elle n'a pas pris la place du S.
+    const below = page.textEnd - scroll + scale * 1.15;
+    const under = mix(spot.y, Math.max(spot.y, below), ramp(way, 0, 0.05));
+    return { x: spot.x, y: under, scale };
   };
 
-  return (scroll, finale) => ({
+  return (scroll) => ({
     target: end.target,
     turn: end.turn,
     tilt: end.tilt,
-    ...(finale > 0 ? finish(scroll, finale) : follow(scroll)),
+    ...finish(scroll),
   });
 }
 
 /** Dernière pose de la sphère, au centre du décor de l'onde de choc. */
 export function createCompanion(stage: Stage): StoryScene {
   const { sphere } = stage.cast;
-  const position = new Vector3(...behind(0, LEVEL.hub));
+  const position = new Vector3(...behind(0, LEVELS[stage.orientation].hub));
   return {
     object: new Group(),
     async prepare() {},
     update({ at, finale, time, shot }) {
       if (at < STORY_SCREENS && finale === 0) return;
       const morph = clamp01(
-        (finale - FINALE.morph[0]) / (FINALE.morph[1] - FINALE.morph[0])
+        (finale - MORPH[0]) / (MORPH[1] - MORPH[0])
       );
       sphere.set({
         position,

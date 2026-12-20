@@ -20,6 +20,7 @@ const VERTEX = /* glsl */ `
   uniform vec3 uBend[COUNT];
   uniform vec3 uTo[COUNT];
   uniform float uGrow[COUNT];
+  uniform float uPulse[COUNT];
   uniform float uWidth;
   uniform float uTime;
   uniform vec3 uBlue;
@@ -47,7 +48,10 @@ const VERTEX = /* glsl */ `
     // Des paquets d'énergie filent vers l'arrivée.
     float wave = 0.5 + 0.5 * sin(6.2831853 * (t * 1.4 - uTime * 0.45 + float(link) * 0.37));
     float energy = wave * wave * wave;
-    radii = vec2(0.14 * (1.0 + 0.5 * energy), 1.0) * uWidth / away;
+    // La décharge : une boule de lumière lancée par l'onde de choc.
+    float from = (t - uPulse[link]) * (t > uPulse[link] ? 9.0 : 3.2);
+    energy += 2.4 * exp(-from * from);
+    radii = vec2(0.14 * (1.0 + 0.5 * energy), 1.0 + 0.3 * energy) * uWidth / away;
     light = mix(uBlue, uViolet, 0.5 - 0.5 * cos(6.2831853 * (t * 0.8 + float(link) * 0.21)))
       * (0.75 + 0.6 * energy);
     return vec3(view.xy / away, away);
@@ -108,10 +112,15 @@ const FRAGMENT = /* glsl */ `
 
 const SEGMENTS = 36;
 
+/** Largeur de la lueur d'un lien, en unités de scène. */
+export const LINK_WIDTH = 0.075;
+
 export interface Links {
   object: Mesh;
   /** Place un lien. `grow` : part déjà tirée, de 0 à 1. */
   set(index: number, from: Vector3, bend: Vector3, to: Vector3, grow: number): void;
+  /** Décharge lancée le long d'un lien : sa place, de 0 à 1. Au-delà : rien. */
+  setPulse(index: number, along: number): void;
   setTime(time: number): void;
   setGain(gain: number): void;
   dispose(): void;
@@ -124,6 +133,7 @@ export function createLinks(count: number, width: number): Links {
     uBend: { value: points() },
     uTo: { value: points() },
     uGrow: { value: new Array<number>(count).fill(0) },
+    uPulse: { value: new Array<number>(count).fill(9) },
     uWidth: { value: width },
     uTime: { value: 0 },
     uGain: { value: 1 },
@@ -169,6 +179,9 @@ export function createLinks(count: number, width: number): Links {
       uniforms.uBend.value[index].copy(bend);
       uniforms.uTo.value[index].copy(to);
       uniforms.uGrow.value[index] = grow;
+    },
+    setPulse(index, along) {
+      uniforms.uPulse.value[index] = along;
     },
     setTime(time) {
       uniforms.uTime.value = time;

@@ -12,7 +12,7 @@ interface SceneDebug {
   readonly screens: number;
   state(): { at: number; finale: number; scene: string };
   /** Fige la progression et le temps ; sans argument, tout repart. */
-  freeze(moment?: Partial<Frozen> & { time?: number }): void;
+  freeze(moment?: Partial<Frozen> & { time?: number; wave?: number }): void;
   stats(): ReturnType<Engine["stats"]> | undefined;
 }
 
@@ -129,6 +129,7 @@ export async function bootHome(
     }),
     freeze(moment) {
       engine?.freezeTime(moment?.time ?? null);
+      engine?.freezeWave(moment?.wave ?? null);
       const progress = moment?.at ?? moment?.finale;
       clock.freeze(
         progress === undefined

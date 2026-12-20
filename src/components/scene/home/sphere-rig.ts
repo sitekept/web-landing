@@ -23,6 +23,8 @@ export interface SphereState {
   talk?: number;
   /** 0 : pelote. 1 : S du logo. */
   morph?: number;
+  /** Un objet opaque passe devant : il doit cacher aussi la lueur. */
+  masked?: boolean;
 }
 
 export interface SphereRig {
@@ -90,6 +92,9 @@ export function createSphereRig(quality: Quality, backdrop: Backdrop): SphereRig
   const core = piece("fil-coeur").geometry;
   const halo = piece("fil-halo").geometry as InstancedBufferGeometry;
   const { uniforms } = piece("verre", "verre-leger").material as ShaderMaterial;
+  const inner = piece("lueur").material as ShaderMaterial;
+  // `setMorph` remet le halo à son réglage d'origine à chaque image.
+  const glows = [piece("fil-halo").material as ShaderMaterial, inner];
   const tip = { value: 2 };
   taperTip(piece("fil-coeur"), tip);
   taperTip(piece("fil-halo"), tip);
@@ -109,6 +114,7 @@ export function createSphereRig(quality: Quality, backdrop: Backdrop): SphereRig
       glass = 1,
       talk = 0,
       morph = 0,
+      masked = false,
     }) {
       sphere.object.visible = wound > 0 && scale > 0;
       if (!sphere.object.visible) return;
@@ -118,6 +124,8 @@ export function createSphereRig(quality: Quality, backdrop: Backdrop): SphereRig
       sphere.setTalking(talk);
       sphere.setMorph(morph);
       sphere.update(time);
+      for (const material of glows) material.depthTest ||= masked;
+      if (!masked) inner.depthTest = false;
       if (glass < 1) uniforms.uPresence.value = Math.max(glass, FAINT);
       // Position du bout sur le fil ; même répartition que `logo-rails.ts`.
       const x = wound * 2 - 1;

@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
-import { STORY_SCREENS } from "@/components/scene/home/timeline";
+import { OVERLAP, STORY_SCREENS } from "@/components/scene/home/timeline";
 import { LogoNeon } from "@/components/site/logo-neon";
 import { heroScroll, heroTagline, story } from "@/content/accueil";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
+import { StoryStill } from "./story-still";
 import "./home.css";
 
 /**
@@ -25,7 +26,12 @@ export function HomeStory({
       aria-labelledby="accueil-titre"
       className="story"
       data-story={animated ? "live" : "static"}
-      style={{ "--story-screens": STORY_SCREENS } as CSSProperties}
+      style={
+        {
+          "--story-screens": STORY_SCREENS,
+          "--story-overlap": OVERLAP,
+        } as CSSProperties
+      }
     >
       <div className="story-stage" data-story-stage>
         <div className="story-hero">
@@ -60,8 +66,12 @@ export function HomeStory({
               <h2>{getLocalizedText(title, locale)}</h2>
               <p>{getLocalizedText(text, locale)}</p>
             </div>
+            <StoryStill scene={id} locale={locale} />
           </div>
         ))}
+        <div className="story-panel story-network">
+          <StoryStill scene="wave" locale={locale} />
+        </div>
       </div>
     </section>
   );

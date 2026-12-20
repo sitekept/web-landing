@@ -1,22 +1,24 @@
-import { Group } from "three";
+import { Group, type Texture } from "three";
 import { createDevices } from "../../devices";
-import { ramp, rush, settle } from "../track";
+import { rush, settle } from "../track";
 import type { Stage, StoryScene } from "../types";
 import { PLACES } from "../world";
+import { EDGE } from "./handover";
 import { placeDevice } from "./place";
 
 /** Une fois la caméra derrière, l'ordinateur et le téléphone sortent. */
-const GONE = { from: 5.0, to: 5.36 } as const;
+const GONE = { from: 4.2, to: 4.54 } as const;
 
 /**
- * Scène 3, en ébauche : l'ordinateur et le téléphone montent, la même boutique
- * sur les deux. La caméra passe ensuite derrière (scène du CRM).
+ * Scène 3 : l'ordinateur et le téléphone montent, la même boutique sur les deux.
+ * Les produits qui s'en détachent sont dans `crm.ts`.
  */
 export function createShop(stage: Stage): StoryScene {
   const { cast, orientation, quality, locale } = stage;
   const { computer, phone } = PLACES[orientation];
   const object = new Group();
   let release = () => {};
+  let screens: { site: Texture; app: Texture } | null = null;
 
   return {
     object,
@@ -28,27 +30,32 @@ export function createShop(stage: Stage): StoryScene {
         stage.texture(`ecrans/boutique-appli-${locale}${suffix}.webp`),
       ]);
       release = devices.dispose;
+      screens = { site, app };
       devices.computer.setScreen(site);
       devices.phone.setScreen(app);
       object.add(devices.computer.object, devices.phone.object);
       cast.computer = devices.computer;
       cast.phone = devices.phone;
     },
-    update({ at }) {
-      if (at < 2.3 || at >= GONE.to) return;
+    update({ at, time }) {
+      if (at < 1.9 || at >= GONE.to) return;
       // Vus de derrière, ils gêneraient la lecture du CRM : ils montent.
       const leave = 9 * rush(at, GONE.from, GONE.to, 2);
-      if (cast.computer) {
+      if (cast.computer && screens) {
         placeDevice(cast.computer, computer, {
-          lift: leave - 0.8 * (1 - settle(at, 2.6, 3.45, 2)),
+          lift: leave - 0.8 * (1 - settle(at, 2, 2.78, 2)),
         });
-        cast.computer.setGlow(ramp(at, 3.05, 3.5));
+        cast.computer.setScreen(screens.site);
+        cast.computer.setGlow(EDGE);
       }
-      if (cast.phone) {
+      if (cast.phone && screens) {
         placeDevice(cast.phone, phone, {
-          lift: leave - 2.6 * (1 - settle(at, 2.8, 3.55, 2)),
+          lift:
+            leave - 2.2 * (1 - settle(at, 2.1, 2.85, 2)) + 0.025 * Math.sin(time * 1.1),
+          spin: 0.05 * Math.sin(time * 0.7),
         });
-        cast.phone.setGlow(ramp(at, 3.2, 3.65));
+        cast.phone.setScreen(screens.app);
+        cast.phone.setGlow(EDGE);
       }
     },
     dispose() {

@@ -72,6 +72,10 @@ export function measureLayout(dom: HomeDom): Layout {
     orientation: width / screen > 0.95 ? "landscape" : "portrait",
     width,
     height,
+    headline: {
+      top: topWithin(dom.headline, stage),
+      hiddenBy: top - AIR - 24,
+    },
     zones: {
       letter: boxWithin(dom.letter, stage),
       full: zone(screen - AIR),
@@ -79,12 +83,18 @@ export function measureLayout(dom: HomeDom): Layout {
       shop: above(dom.panels.shop),
       crm: above(dom.panels.crm),
       ads: above(dom.panels.ads),
+      // La sphère finit là, pendant que la section suivante monte.
+      end:
+        width / screen > 0.95
+          ? { x: width * 0.6, y: top, width: width * 0.24, height: screen * 0.4 - top }
+          : { x: 0, y: top, width, height: screen * 0.42 - top },
     },
     page: {
       storyEnd: storyTop + dom.story.offsetHeight - screen,
       gap: (gapTop + gapBottom) / 2,
       gapHeight: gapBottom - gapTop,
       gutter: (width - methodInner.offsetWidth) / 2,
+      textEnd: pageTop(methodInner) + methodInner.offsetHeight,
       finaleTop: pageTop(dom.finale),
       finaleHold: dom.finale.offsetHeight - dom.finaleStage.offsetHeight,
       finaleLetter: boxWithin(dom.finaleLetter, dom.finaleStage),
