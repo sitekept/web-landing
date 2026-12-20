@@ -12,7 +12,7 @@ import { ENV } from "@/lib/env";
  * importé par un layout : les déclarer ici les imposerait au site entier.
  *
  * Le site a plusieurs layouts racines — un par groupe de routes (`(marketing)`,
- * `(demos)`, `(site-en)`, `(demos-en)`…) — pour que `<html lang>` soit fixé
+ * `(site-en)`, `(projects)`…) — pour que `<html lang>` soit fixé
  * statiquement selon la langue servie. Lire la langue depuis l'URL dans un
  * layout racine unique imposerait `headers()`, donc un rendu dynamique de tout
  * le site.

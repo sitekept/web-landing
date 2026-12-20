@@ -18,9 +18,6 @@
     "clean": "rm -rf .next node_modules",
     "reinstall": "pnpm clean && pnpm install",
     "update-deps": "pnpm update --interactive",
-    "harness:snapshot": "node scripts/template-harness/snapshot.mjs",
-    "harness:headers": "bash scripts/template-harness/headers.sh",
-    "check:routes": "node scripts/check-template-routes.mjs",
     "check:urls": "node scripts/check-urls.mjs",
     "a-completer": "node scripts/a-completer.mjs"
   },

@@ -1,8 +1,7 @@
 /**
  * Pages métier — cible « site internet {métier} ».
  *
- * Longue traîne peu disputée, et coût marginal faible puisque chaque métier
- * dispose déjà d'une démo de template sur le domaine.
+ * Longue traîne peu disputée, et coût marginal faible.
  *
  * Règle de rédaction : chaque page doit contenir de la substance réellement
  * propre au métier — ce que cherchent ses clients, ce que le site doit faire,
@@ -10,16 +9,12 @@
  * de faible valeur produit à l'échelle, ce que Google pénalise et qui
  * dessert plus qu'il ne sert.
  *
- * `demoSlug` pointe vers la démo correspondante. Ces démos sont en `noindex`
- * (voir `headers()` de next.config.ts) : le lien sert le visiteur, pas le référencement.
- *
  * La version anglaise de chaque page vit dans src/content/metier-pages-en.ts,
  * indexée par le slug français.
  */
 
 import { metierPagesEn } from "@/content/metier-pages-en";
 import type { SiteLocale } from "@/i18n/locale";
-import type { PublicTemplateSlug } from "@/content/templates/registry";
 
 export interface MetierFaq {
   question: string;
@@ -31,15 +26,6 @@ export interface MetierPage {
   metier: string;
   /** Utilisé dans le H1 et les titres, au singulier, avec son article. */
   label: string;
-  /** Slug d'un template public du registre : une faute de frappe échoue au type-check. */
-  demoSlug: PublicTemplateSlug;
-  demoName: string;
-  /**
-   * Seconde démo à montrer quand deux modèles servent le même métier. Évite
-   * de créer une page par démo, ce qui ferait se concurrencer deux pages sur
-   * la même requête.
-   */
-  secondaryDemo?: { slug: PublicTemplateSlug; name: string; note: string };
   seoTitle: string;
   seoDescription: string;
   h1: string;
@@ -58,8 +44,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-plombier",
     metier: "plombier",
     label: "un plombier chauffagiste",
-    demoSlug: "plombier-chauffagiste",
-    demoName: "Démo plombier chauffagiste",
     seoTitle: "Site internet pour plombier : ce qu'il vous faut | Sitekept",
     seoDescription:
       "Créer un site internet de plombier chauffagiste : ce que cherchent vos clients en urgence, ce que le site doit afficher, et notre offre à 1\u00a0000\u00a0€ livrée en 48h.",
@@ -121,8 +105,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-restaurant",
     metier: "restaurant",
     label: "un restaurant",
-    demoSlug: "restaurant-bistrot",
-    demoName: "Démo restaurant bistrot",
     seoTitle: "Site internet pour restaurant : l'essentiel | Sitekept",
     seoDescription:
       "Créer le site d'un restaurant : carte à jour, réservation, horaires et accès. Ce que vos clients cherchent vraiment, et notre offre livrée en 48h dès 1\u00a0000\u00a0€.",
@@ -184,8 +166,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-salon-de-coiffure",
     metier: "salon de coiffure",
     label: "un salon de coiffure",
-    demoSlug: "salon-coiffure",
-    demoName: "Démo salon de coiffure",
     seoTitle: "Site internet pour salon de coiffure | Sitekept",
     seoDescription:
       "Créer le site d'un salon de coiffure : prestations et tarifs, réservation, portfolio de réalisations. Site professionnel livré en 48h à partir de 1\u00a0000\u00a0€.",
@@ -247,8 +227,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-boulangerie",
     metier: "boulangerie",
     label: "une boulangerie",
-    demoSlug: "boulangerie",
-    demoName: "Démo boulangerie",
     seoTitle: "Site internet pour boulangerie | Sitekept",
     seoDescription:
       "Créer le site d'une boulangerie : horaires et jour de fermeture, gamme, commandes spéciales. Ce que cherchent vos clients, site livré en 48h dès 1\u00a0000\u00a0€.",
@@ -310,8 +288,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-patisserie",
     metier: "pâtisserie",
     label: "une pâtisserie",
-    demoSlug: "patisserie",
-    demoName: "Démo pâtisserie",
     seoTitle: "Site internet pour pâtisserie | Sitekept",
     seoDescription:
       "Créer le site d'une pâtisserie : portfolio de créations, délais et tarifs de commande, gâteaux personnalisés. Site professionnel livré en 48h dès 1\u00a0000\u00a0€.",
@@ -373,8 +349,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-fleuriste",
     metier: "fleuriste",
     label: "un fleuriste",
-    demoSlug: "fleuriste",
-    demoName: "Démo fleuriste",
     seoTitle: "Site internet pour fleuriste | Sitekept",
     seoDescription:
       "Créer le site d'un fleuriste : livraison, compositions par occasion, commandes de deuil et de mariage. Site professionnel livré en 48h à partir de 1\u00a0000\u00a0€.",
@@ -436,8 +410,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-reparation-informatique",
     metier: "réparation informatique",
     label: "un réparateur informatique",
-    demoSlug: "ordinateur",
-    demoName: "Démo réparation informatique",
     seoTitle: "Site internet pour réparateur informatique | Sitekept",
     seoDescription:
       "Créer le site d'un réparateur informatique : pannes traitées, tarifs, délais et confidentialité des données. Site professionnel livré en 48h dès 1\u00a0000\u00a0€.",
@@ -499,8 +471,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-entreprise-nettoyage",
     metier: "entreprise de nettoyage",
     label: "une entreprise de nettoyage",
-    demoSlug: "menage-nettoyage",
-    demoName: "Démo ménage et nettoyage",
     seoTitle: "Site internet pour entreprise de nettoyage | Sitekept",
     seoDescription:
       "Créer le site d'une entreprise de nettoyage : prestations particuliers et professionnels, zone d'intervention, devis. Site livré en 48h à partir de 1\u00a0000\u00a0€.",
@@ -562,8 +532,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-architecte-interieur",
     metier: "architecte d'intérieur",
     label: "un architecte d'intérieur",
-    demoSlug: "architecte-interieur",
-    demoName: "Démo architecte d'intérieur",
     seoTitle: "Site internet pour architecte d'intérieur | Sitekept",
     seoDescription:
       "Créer le site d'un architecte d'intérieur : portfolio de projets, mode d'honoraires, déroulé d'une mission. Site professionnel livré en 48h dès 1\u00a0000\u00a0€.",
@@ -625,13 +593,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-avocat",
     metier: "avocat",
     label: "un cabinet d'avocat",
-    demoSlug: "cabinet-avocat",
-    demoName: "Démo cabinet d'avocat",
-    secondaryDemo: {
-      slug: "avocate",
-      name: "Démo avocate",
-      note: "Une seconde base, plus éditoriale, pour une avocate qui exerce en nom propre.",
-    },
     seoTitle: "Site internet pour avocat et cabinet | Sitekept",
     seoDescription:
       "Créer le site d'un cabinet d'avocat : domaines d'intervention, honoraires, première consultation. Cadre déontologique respecté. Site livré en 48h dès 1\u00a0000\u00a0€.",
@@ -693,8 +654,6 @@ export const metierPages: MetierPage[] = [
     slug: "site-internet-agence-immobiliere",
     metier: "agence immobilière",
     label: "une agence immobilière",
-    demoSlug: "agence-immobiliere",
-    demoName: "Démo agence immobilière",
     seoTitle: "Site internet pour agence immobilière | Sitekept",
     seoDescription:
       "Créer le site d'une agence immobilière : estimation en ligne, biens à jour, honoraires affichés, secteurs couverts. Site livré en 48h à partir de 1\u00a0000\u00a0€.",
@@ -774,12 +733,10 @@ export function getMetierPage(frenchSlug: string, locale: SiteLocale): MetierPag
   }
 
   const english = metierPagesEn[frenchSlug];
-  const secondaryDemo = english.secondaryDemo;
 
   return {
     ...page,
     label: english.label,
-    demoName: english.demoName,
     seoTitle: english.seoTitle,
     seoDescription: english.seoDescription,
     h1: english.h1,
@@ -788,10 +745,6 @@ export function getMetierPage(frenchSlug: string, locale: SiteLocale): MetierPag
     siteMustDo: english.siteMustDo,
     toPrepare: english.toPrepare,
     faq: english.faq,
-    secondaryDemo:
-      page.secondaryDemo && secondaryDemo
-        ? { slug: page.secondaryDemo.slug, ...secondaryDemo }
-        : page.secondaryDemo,
   };
 }
 

@@ -6,12 +6,6 @@ export interface FaqItem {
   answer: LocalizedText;
 }
 
-export interface ListingPageCopy {
-  eyebrow: LocalizedText;
-  title: LocalizedText;
-  description: LocalizedText;
-}
-
 export interface SeoGeoPageContent {
   eyebrow: LocalizedText;
   title: LocalizedText;
@@ -92,21 +86,6 @@ export const faqItems: FaqItem[] = [
     },
   },
 ];
-
-export const templatesPageCopy: ListingPageCopy = {
-  eyebrow: {
-    fr: "Galerie publique",
-    en: "Public gallery",
-  },
-  title: {
-    fr: "Templates prêts à adapter à votre activité.",
-    en: "Templates ready to adapt to your business.",
-  },
-  description: {
-    fr: "Cette sélection publique vous donne plusieurs points de départ. Vous choisissez un style, nous adaptons les contenus, les sections, le ton et les détails commerciaux à votre activité.",
-    en: "This public selection gives you several starting points. You choose a style, and we adapt the content, sections, tone and commercial details to your business.",
-  },
-};
 
 export const seoGeoPageContent: SeoGeoPageContent = {
   eyebrow: {

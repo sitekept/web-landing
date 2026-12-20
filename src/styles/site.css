@@ -1,7 +1,7 @@
 /*
  * Styles du site commercial qui ne s'écrivent pas en utilitaires : mouvements
  * et texte long. Tout est borné par `.site`, la coquille des pages
- * commerciales : les démos de templates ne sont pas touchées.
+ * commerciales : les projets hébergés ne sont pas touchés.
  */
 @layer components {
   .site {

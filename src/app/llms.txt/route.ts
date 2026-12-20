@@ -72,7 +72,6 @@ function summary(locale: SiteLocale): string {
       link(t("booking.title"), ROUTES.book, t("booking.metaDescription")),
       link(t("navigation.pricing"), ROUTES.pricing),
       link(t("navigation.visibility"), ROUTES.visibility),
-      link(t("navigation.templates"), ROUTES.templates),
     ]),
     section(
       h.trades,

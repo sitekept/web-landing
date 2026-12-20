@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { BookButton } from "@/components/site/book-button";
 import { BookCall } from "@/components/site/book-call";
 import { Faq } from "@/components/site/faq";
-import { FramedCapture } from "@/components/site/framed-capture";
 import { PageHero } from "@/components/site/page-hero";
 import { Section, Sheet } from "@/components/site/section";
 import { ToComplete } from "@/components/site/to-complete";
@@ -65,11 +64,6 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
       >
         <div className="flex flex-wrap gap-3">
           <BookButton locale={locale} large />
-          {offre.demo ? (
-            <Link href={href(offre.demo.chemin)} className="btn btn-lg btn-quiet">
-              {t("offers.demo")}
-            </Link>
-          ) : null}
         </div>
       </PageHero>
 
@@ -164,29 +158,6 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
           </div>
         </div>
       </Sheet>
-
-      {offre.demo ? (
-        <Section id="demo" aria-labelledby="demo-titre">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
-            <div className="reveal">
-              <h2 id="demo-titre" className="text-title">
-                {text(offre.demo.titre)}
-              </h2>
-              <p className="mt-5 text-mist">{text(offre.demo.texte)}</p>
-              <Link href={href(offre.demo.chemin)} className="btn btn-quiet mt-8">
-                {t("offers.demo")}
-              </Link>
-            </div>
-            <div className="reveal">
-              <FramedCapture
-                capture={offre.demo.capture}
-                locale={locale}
-                sizes="(min-width: 1024px) 740px, 92vw"
-              />
-            </div>
-          </div>
-        </Section>
-      ) : null}
 
       <Sheet id="questions">
         <div className="mx-auto max-w-(--container-sheet) px-5 py-section sm:px-8">

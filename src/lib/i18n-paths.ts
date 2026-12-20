@@ -16,7 +16,6 @@ export type PathMap = Readonly<Record<string, string>>;
 
 export const STATIC_PATH_MAP: PathMap = {
   "/": "/en",
-  "/templates": "/en/templates",
   "/tarifs": "/en/pricing",
   "/realisations": "/en/our-work",
   "/offres": "/en/offers",
@@ -31,11 +30,10 @@ export const STATIC_PATH_MAP: PathMap = {
 /**
  * Traduit un lien interne écrit avec son chemin français.
  *
- * Les chemins absents de la table — liens externes, démos de templates sans
- * version anglaise — sont renvoyés tels quels. Les démos qui ont une version
- * anglaise (`/dentiste` → `/en/dentiste`) y figurent : la table complète les
- * tire du registre des templates (`src/lib/localized-routes.ts`), ce fichier
- * restant libre de toute dépendance de contenu.
+ * Les chemins absents de la table (liens externes, pages sans version
+ * anglaise) sont renvoyés tels quels. La table complète est construite dans
+ * `src/lib/localized-routes.ts`, ce fichier restant libre de toute dépendance
+ * de contenu.
  */
 export function localizeHref(
   href: string,

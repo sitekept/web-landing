@@ -36,7 +36,6 @@ const NBSP = " ";
 const COPY = {
   fr: {
     breadcrumbOffers: "Offres",
-    seeDemo: "Voir la démo",
     intentTitle: "Ce que cherchent vos clients, et dans quel état d'esprit",
     intentIntro: (label: string) =>
       `Toutes les visites ne se valent pas. Un site efficace pour ${label} répond aux trois situations qui amènent réellement quelqu'un à vous chercher.`,
@@ -55,16 +54,9 @@ const COPY = {
         .
       </>
     ),
-    templateTitle: (label: string) => `Un modèle déjà pensé pour ${label}`,
-    templateIntro:
-      `Plutôt que de repartir d'une page blanche, nous adaptons une base construite autour des besoins réels du métier. C'est ce qui rend le tarif et le délai possibles. Vous pouvez la parcourir avant de décider${NBSP}: c'est une démonstration publique, avec des coordonnées fictives.`,
     seeAlso: (href: LinkFn): ReactNode => (
       <>
         Voir aussi{" "}
-        <Link href={href("/templates")} className={linkClassName}>
-          tous les modèles par métier
-        </Link>{" "}
-        et{" "}
         <Link href={href(ROUTES.work)} className={linkClassName}>
           nos réalisations
         </Link>
@@ -94,7 +86,6 @@ const COPY = {
   },
   en: {
     breadcrumbOffers: "Offers",
-    seeDemo: "View the demo",
     intentTitle: "What your customers are looking for, and the mindset they are in",
     intentIntro: (label: string) =>
       `Not all visits are equal. An effective website for ${label} covers the three situations that actually lead someone to look for you.`,
@@ -112,17 +103,9 @@ const COPY = {
         .
       </>
     ),
-    templateTitle: (label: string) =>
-      `A template already designed for ${label}`,
-    templateIntro:
-      "Rather than starting from a blank page, we adapt a template built around the real needs of the trade. That is what makes the price and the turnaround possible. You can browse it before deciding: it is a public demo, with fictitious contact details.",
     seeAlso: (href: LinkFn): ReactNode => (
       <>
         See also{" "}
-        <Link href={href("/templates")} className={linkClassName}>
-          all our templates by trade
-        </Link>{" "}
-        and{" "}
         <Link href={href(ROUTES.work)} className={linkClassName}>
           our work
         </Link>
@@ -206,9 +189,6 @@ export function MetierView({
       >
         <div className="flex flex-wrap gap-3">
           <BookButton locale={locale} />
-          <Link href={href(`/${page.demoSlug}`)} className="btn btn-quiet">
-            {copy.seeDemo}
-          </Link>
         </div>
       </PageHero>
       <Sheet className="py-12 sm:py-16">
@@ -273,28 +253,7 @@ export function MetierView({
 
       <section className="px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl lg:pr-64">
-          <h2 className="max-w-[24ch] text-title">
-            {copy.templateTitle(page.label)}
-          </h2>
-          <p className="mt-4 text-ink-soft">
-            {copy.templateIntro}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={href(`/${page.demoSlug}`)} className="btn btn-ice">
-                {page.demoName}
-              </Link>
-            {page.secondaryDemo ? (
-              <Link href={href(`/${page.secondaryDemo.slug}`)} className="btn btn-ice">
-                  {page.secondaryDemo.name}
-                </Link>
-            ) : null}
-          </div>
-          {page.secondaryDemo ? (
-            <p className="mt-4 text-base text-ink-soft">
-              {page.secondaryDemo.note}
-            </p>
-          ) : null}
-          <p className="mt-6 text-base text-ink-soft">{copy.seeAlso(href)}</p>
+          <p className="text-base text-ink-soft">{copy.seeAlso(href)}</p>
           {guide ? (
             <p className="mt-2 text-base text-ink-soft">
               {copy.guideLabel}{" "}

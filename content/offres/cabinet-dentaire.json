@@ -29,6 +29,7 @@
     "fr": "Le site d'un cabinet dentaire ne vend pas : il rassure. Une partie de vos futurs patients arrive avec une appréhension réelle, parfois ancienne. Ce qu'ils cherchent en ligne avant de décrocher leur téléphone, c'est de savoir à quoi ressemble le cabinet, qui les recevra, et comment se passe une première visite.",
     "en": "A dental practice's website doesn't sell: it reassures. Some of your future patients arrive with genuine anxiety, sometimes long-standing. What they look for online before picking up the phone is what the practice looks like, who will see them and how a first visit works."
   },
+  "illustration": "sites",
   "prix": {
     "montant": 1000,
     "devise": "EUR",
@@ -156,27 +157,6 @@
   "horsTarif": {
     "fr": "La rédaction complète des textes, les photographies et les fonctions sur mesure (réservation propre au cabinet, espace patient) ne sont pas comprises dans ce tarif. Elles font l'objet d'un devis séparé.",
     "en": "Full copywriting, photography and custom features (your own booking system, a patient portal) are not included in this price. They are quoted separately."
-  },
-  "demo": {
-    "chemin": "/dentiste",
-    "titre": {
-      "fr": "Parcourez un modèle de cabinet dentaire",
-      "en": "Browse a dental practice template"
-    },
-    "texte": {
-      "fr": "On adapte une base construite autour des besoins réels du métier. C'est ce qui rend le tarif et le délai possibles. C'est une démonstration publique, avec des coordonnées fictives.",
-      "en": "We adapt a template built around the real needs of the trade. That is what makes the price and the turnaround possible. It is a public demo, with fictitious contact details."
-    },
-    "capture": {
-      "src": "/template/dentiste.webp",
-      "largeur": 1600,
-      "hauteur": 827,
-      "cadre": "ordinateur",
-      "alt": {
-        "fr": "Modèle de site pour cabinet dentaire",
-        "en": "Dental practice website template"
-      }
-    }
   },
   "faq": [
     {

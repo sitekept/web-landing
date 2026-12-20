@@ -1,7 +1,6 @@
 import type { SiteLocale } from "@/i18n/locale";
 import { metierPages } from "@/content/metier-pages";
 import { metierPagesEn } from "@/content/metier-pages-en";
-import { publicTemplates } from "@/content/templates/registry";
 import { getArticleByKey, getArticles } from "@/lib/content/blog";
 import { getOffres } from "@/lib/content/offres";
 import { getRealisations } from "@/lib/content/realisations";
@@ -41,21 +40,8 @@ export const SITE_PATH_MAP: PathMap = {
   ),
 };
 
-/**
- * Table complète : les pages du site, plus les démos de templates (toutes
- * bilingues). Elle sert aux liens, jamais au sitemap ni aux hreflang, qui ne
- * parcourent que leurs propres listes de pages (les démos sont `noindex`, voir
- * `src/app/sitemap.ts`).
- */
-export const PATH_MAP: PathMap = {
-  ...SITE_PATH_MAP,
-  ...Object.fromEntries(
-    publicTemplates.map((template) => [
-      `/${template.slug}`,
-      `/en/${template.slug}`,
-    ])
-  ),
-};
+/** Table complète des chemins français → anglais, transmise aux liens. */
+export const PATH_MAP: PathMap = SITE_PATH_MAP;
 
 /** Chemin de la page dans la langue demandée, à partir du chemin français. */
 export function localizePath(frenchPath: string, locale: SiteLocale): string {

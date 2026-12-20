@@ -13,10 +13,8 @@ import {
 /**
  * Sitemap des pages commerciales uniquement.
  *
- * Les pages de démonstration de templates (/boulangerie, /dentiste, ...) en
- * sont volontairement exclues : elles sont servies en `noindex, follow` par
- * `headers()` de next.config.ts. Déclarer dans un sitemap des URLs qu'on demande par
- * ailleurs de ne pas indexer enverrait deux signaux contradictoires à Google.
+ * Les anciennes adresses des démos de templates (/boulangerie, /dentiste, ...)
+ * n'y figurent pas : elles redirigent en 301 (`src/lib/redirects.ts`).
  *
  * `lastModified` n'est renseigné que là où une date réelle existe : les
  * articles portent désormais `updatedAt`. Il reste omis sur les pages
@@ -66,7 +64,6 @@ const pages: PageEntry[] = [
     priority: 0.7,
   })),
   { path: ROUTES.pricing, changeFrequency: "monthly", priority: 0.7 },
-  { path: ROUTES.templates, changeFrequency: "monthly", priority: 0.6 },
   { path: ROUTES.visibility, changeFrequency: "monthly", priority: 0.6 },
   { path: ROUTES.privacy, changeFrequency: "yearly", priority: 0.2 },
   { path: ROUTES.terms, changeFrequency: "yearly", priority: 0.2 },

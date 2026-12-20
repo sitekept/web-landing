@@ -28,7 +28,6 @@ export const ROUTES = {
   blog: "/blog",
   book: "/reserver-un-appel",
   pricing: "/tarifs",
-  templates: "/templates",
   visibility: "/seo-geo",
   legal: "/mentions-legales",
   privacy: "/privacy",

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { BookButton } from "@/components/site/book-button";
 import { BookCall } from "@/components/site/book-call";
 import { Faq } from "@/components/site/faq";
-import { FramedCapture } from "@/components/site/framed-capture";
 import { PageHero } from "@/components/site/page-hero";
 import { Section, Sheet } from "@/components/site/section";
 import { VIGNETTE_BACKGROUNDS, VIGNETTES } from "@/components/site/vignettes";
@@ -26,7 +25,7 @@ export function offresMetadata(locale: SiteLocale): Metadata {
   });
 }
 
-/** Une offre dans la liste : sa démo si elle en a une, son dessin sinon. */
+/** Une offre dans la liste : son texte et son dessin. */
 function OffreCard({ offre, locale }: { offre: Offre; locale: SiteLocale }) {
   const t = (key: string) => getMessage(locale, key);
   const text = (value: { fr: string; en: string }) => getLocalizedText(value, locale);
@@ -52,17 +51,7 @@ function OffreCard({ offre, locale }: { offre: Offre; locale: SiteLocale }) {
           {t("offers.see")}
         </Link>
       </div>
-      {offre.demo ? (
-        <div className="pl-7 sm:pl-10 lg:pt-12">
-          <FramedCapture
-            capture={offre.demo.capture}
-            locale={locale}
-            sizes="(min-width: 1024px) 660px, 92vw"
-            className="rounded-b-none rounded-r-none lg:h-full"
-          />
-        </div>
-      ) : null}
-      {!offre.demo && offre.illustration && Vignette ? (
+      {offre.illustration && Vignette ? (
         <div
           className={cn(
             "mx-7 mb-7 flex items-center rounded-inset p-7 sm:mx-10 sm:mb-10 sm:p-10 lg:ml-0 lg:mt-10",
@@ -131,7 +120,6 @@ export function OffresView({ locale }: { locale: SiteLocale }) {
             {t("offers.more")}{" "}
             {[
               [ROUTES.pricing, t("navigation.pricing")],
-              [ROUTES.templates, t("navigation.templates")],
               [ROUTES.visibility, t("navigation.visibility")],
             ].map(([path, label], index) => (
               <span key={path}>

@@ -2,46 +2,20 @@ import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
 /**
- * `cn()` connaît les tokens `--*-tpl-*` déclarés dans le bloc `@theme` de
- * `src/app/globals.css`. Sans cela, tailwind-merge ne sait pas que `text-tpl-xl`
- * est une taille (et non une couleur), ni que `rounded-tpl` est un rayon : il
- * écraserait `text-tpl-ink` par `text-tpl-xl` et inversement.
+ * `cn()` connaît les tokens du site commercial déclarés dans
+ * `src/styles/site-tokens.css`. Sans cela, tailwind-merge ne sait pas que
+ * `text-title` est une taille (et non une couleur) : il écraserait une classe
+ * de couleur par une classe de taille et inversement.
  *
- * Chaque liste reprend les noms du `@theme` ; en ajouter un là-bas demande de
+ * Chaque liste reprend les noms du thème ; en ajouter un là-bas demande de
  * l'ajouter ici. Les classes Tailwind standard gardent leur comportement.
  */
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      // `text-tpl-xs` … `text-tpl-3xl` : classe font-size.
-      text: [
-        "tpl-xs",
-        "tpl-sm",
-        "tpl-base",
-        "tpl-lg",
-        "tpl-xl",
-        "tpl-2xl",
-        "tpl-3xl",
-        // Site commercial (`src/styles/site-tokens.css`).
-        "body",
-        "lead",
-        "title-sm",
-        "title",
-        "hero",
-        "giant",
-      ],
-      // `rounded-tpl`, `rounded-tpl-pill`.
-      radius: ["tpl", "tpl-pill", "panel", "inset"],
-      // `shadow-tpl-sm`, `shadow-tpl-lg`.
-      shadow: ["tpl-sm", "tpl-lg"],
-      // `leading-tpl-display`, `leading-tpl-body`.
-      leading: ["tpl-display", "tpl-body"],
-      // `tracking-tpl-eyebrow`.
-      tracking: ["tpl-eyebrow"],
-      // `max-w-tpl-measure`.
-      container: ["tpl-measure"],
-      // `py-tpl-section` et autres espacements.
-      spacing: ["tpl-section", "section"],
+      text: ["body", "lead", "title-sm", "title", "hero", "giant"],
+      radius: ["panel", "inset"],
+      spacing: ["section"],
     },
   },
 });

@@ -73,7 +73,7 @@ export const offreSchema = z
     seoDescription: texteBilingue,
     accroche: texteBilingue,
     introduction: texteBilingue,
-    /** Dessin affiché quand il n'y a pas de démo à montrer. */
+    /** Dessin affiché dans la liste des offres. */
     illustration: illustration.optional(),
     /** `null` : la page affiche « Sur devis ». */
     prix: z
@@ -104,15 +104,6 @@ export const offreSchema = z
       .object({ titre: texteBilingue, elements: z.array(texteBilingue).min(1) })
       .strict(),
     horsTarif: texteBilingue.nullable(),
-    demo: z
-      .object({
-        chemin: z.string().startsWith("/"),
-        titre: texteBilingue,
-        texte: texteBilingue,
-        capture,
-      })
-      .strict()
-      .nullable(),
     faq: z
       .array(z.object({ question: texteBilingue, reponse: texteBilingue }).strict())
       .min(1),

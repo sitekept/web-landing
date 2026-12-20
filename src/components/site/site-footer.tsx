@@ -69,7 +69,6 @@ export function SiteFooter({ locale }: { locale: SiteLocale }) {
               href: href(`${ROUTES.offers}/${offre.slug.fr}`),
               label: getLocalizedText(offre.nom, locale),
             })),
-            { href: href(ROUTES.templates), label: t("navigation.templates") },
             { href: href(ROUTES.pricing), label: t("navigation.pricing") },
             { href: href(ROUTES.visibility), label: t("navigation.visibility") },
           ]}

@@ -118,8 +118,6 @@ src/
 - **Responsive Layout**: Flexbox-based footer with proper element positioning
 - **Accessibility**: Proper ARIA labels and keyboard navigation
 
-### Template System
-- **Variant-Based Design**: Configurable color schemes and content placeholders
-- **Brand Generalization**: Removal of business-specific references
-- **Template Interfaces**: TypeScript contracts for consistent component props
-- **French Content**: All template variations maintain French localization
+### Demo templates (removed)
+- The demo templates were removed from this repository on 2026-12-20. They are kept in the separate repository `sitekept/template`.
+- Their former addresses are redirected with a 301 by `src/lib/redirects.ts`.
