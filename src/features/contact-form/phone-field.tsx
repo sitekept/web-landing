@@ -1,19 +1,18 @@
 "use client";
 
-import { forwardRef, useEffect, useState, type ComponentProps } from "react";
+import { forwardRef, type ComponentProps } from "react";
 import PhoneInput, {
   type Country,
   type FlagProps,
 } from "react-phone-number-input";
 import enLabels from "react-phone-number-input/locale/en.json";
 import frLabels from "react-phone-number-input/locale/fr.json";
-import { isSupportedCountry } from "libphonenumber-js";
 import "react-phone-number-input/style.css";
-import { Input } from "@/components/ui/input";
 import type { SiteLocale } from "@/i18n/locale";
-import { getVisitorCountry } from "./contact-form.action";
+import { cn } from "@/lib/utils";
+import { FIELD_CLASS } from "./styles";
 
-const FALLBACK_COUNTRY: Country = "FR";
+export const DEFAULT_PHONE_COUNTRY: Country = "FR";
 const PRIORITY_COUNTRIES: Country[] = ["FR", "BE", "CH", "LU", "CA", "IL"];
 
 // Drapeau en emoji : le rendu par défaut de la librairie charge ses SVG depuis
@@ -30,85 +29,74 @@ function CountryFlag({ country }: FlagProps) {
   );
 }
 
-function getBrowserCountry() {
-  const region = navigator.language.split("-")[1]?.toUpperCase();
-  return region && isSupportedCountry(region) ? region : undefined;
-}
-
 // Même habillage que les autres champs. Déclaré hors du composant : recréé à
 // chaque rendu, il ferait perdre le focus.
 const PhoneInputControl = forwardRef<HTMLInputElement, ComponentProps<"input">>(
-  function PhoneInputControl(props, ref) {
-    return (
-      <Input
-        {...props}
-        ref={ref}
-        className="h-auto min-h-14 rounded-inset border-2 border-ice-line bg-white px-5 py-3 text-lg text-ink shadow-none md:text-lg"
-      />
-    );
+  function PhoneInputControl({ className, ...props }, ref) {
+    return <input {...props} ref={ref} className={cn(FIELD_CLASS, className)} />;
   }
 );
+
+/**
+ * Sélecteur d'indicatif : une case de la hauteur du champ, avec le drapeau et
+ * une flèche. Le `<select>` natif de la librairie la recouvre, invisible : le
+ * contour de focus est donc porté par la case.
+ */
+const COUNTRY_BOX =
+  "[&_.PhoneInputCountry]:mr-2 [&_.PhoneInputCountry]:min-h-14 [&_.PhoneInputCountry]:min-w-16 [&_.PhoneInputCountry]:justify-center [&_.PhoneInputCountry]:rounded-inset [&_.PhoneInputCountry]:border-2 [&_.PhoneInputCountry]:border-ink/55 [&_.PhoneInputCountry]:bg-white [&_.PhoneInputCountry]:px-3 [&_.PhoneInputCountry]:text-xl [&_.PhoneInputCountry:focus-within]:outline-3 [&_.PhoneInputCountry:focus-within]:outline-offset-3 [&_.PhoneInputCountry:focus-within]:outline-electric";
 
 interface PhoneFieldProps {
   locale: SiteLocale;
   id: string;
-  name: string;
-  value: string | undefined;
-  onChange: (value: string | undefined) => void;
+  value: string;
+  onChange: (value: string) => void;
+  onCountryChange: (country: string) => void;
+  onBlur?: () => void;
   invalid: boolean;
   describedBy?: string;
+  countryLabel: string;
 }
 
+/**
+ * Téléphone avec indicatif pays. France par défaut ; la valeur remontée est le
+ * numéro au format E.164 (`+33612345678`), ou une chaîne vide.
+ */
 export function PhoneField({
   locale,
   id,
-  name,
   value,
   onChange,
+  onCountryChange,
+  onBlur,
   invalid,
   describedBy,
+  countryLabel,
 }: PhoneFieldProps) {
-  const [country, setCountry] = useState<Country>(FALLBACK_COUNTRY);
-
-  // Résolu après le montage : lire l'en-tête de géolocalisation pendant le rendu
-  // ferait basculer les pages du site en rendu dynamique.
-  useEffect(() => {
-    let cancelled = false;
-
-    getVisitorCountry()
-      .catch(() => null)
-      .then((visitorCountry) => {
-        if (cancelled) return;
-        const detected =
-          visitorCountry && isSupportedCountry(visitorCountry)
-            ? visitorCountry
-            : getBrowserCountry();
-        if (detected) setCountry(detected);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   return (
     <PhoneInput
       id={id}
-      name={name}
+      name="phone"
       international
       addInternationalOption={false}
-      defaultCountry={country}
+      defaultCountry={DEFAULT_PHONE_COUNTRY}
       countryOptionsOrder={[...PRIORITY_COUNTRIES, "|", "..."]}
       labels={locale === "fr" ? frLabels : enLabels}
       flagComponent={CountryFlag}
       inputComponent={PhoneInputControl}
-      value={value}
-      onChange={onChange}
+      countrySelectProps={{ "aria-label": countryLabel }}
+      value={value || undefined}
+      onChange={(next) => onChange(next ?? "")}
+      onCountryChange={(country) => onCountryChange(country ?? "")}
+      onBlur={onBlur}
       autoComplete="tel"
       required
+      aria-required="true"
       aria-invalid={invalid}
       aria-describedby={describedBy}
-      className="mt-2 [--PhoneInputCountryFlag-borderColor:transparent] [--PhoneInputCountryFlag-backgroundColor--loading:transparent]"
+      className={cn(
+        "mt-2 [--PhoneInputCountryFlag-backgroundColor--loading:transparent] [--PhoneInputCountryFlag-borderColor:transparent] [--PhoneInputCountrySelectArrow-opacity:1]",
+        COUNTRY_BOX
+      )}
     />
   );
 }

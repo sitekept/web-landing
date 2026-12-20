@@ -13,25 +13,27 @@
  *     className="mt-6"            // facultatif
  *   />
  *
- * AUJOURD'HUI : un simple lien vers la page de prise d'appel, avec l'offre et
- * l'origine en paramètres :
+ * Au clic, le bouton ouvre une fenêtre avec le formulaire court de demande de
+ * rappel, l'offre déjà choisie quand `offerId` est donné. L'élément reste un
+ * lien : sans JavaScript, ou avec un clic « nouvel onglet », il mène à la page
+ * de réservation, qui lit l'offre et l'origine dans l'adresse :
  *   /reserver-un-appel?offre=<offerId>&origine=<cta>
  *   /en/book-a-call?offre=<offerId>&origine=<cta>
  * Les noms des paramètres (`offre`, `origine`) sont les mêmes dans les deux
  * langues ; `offre` est absent quand `offerId` n'est pas donné.
  *
- * DEMAIN : ce bouton ouvrira une fenêtre de formulaire. Les props ne changeront
- * pas ; le lien restera le repli sans JavaScript. `data-lead-offer` et
- * `data-lead-cta` sont déjà posés sur l'élément pour le suivi.
- *
- * Composant serveur, sans état.
+ * Composant serveur : il lit les textes du formulaire et les passe au
+ * composant client qui ouvre la fenêtre. Le formulaire lui-même n'est chargé
+ * qu'au premier clic.
  */
-import Link from "next/link";
 import { ROUTES } from "@/config/site";
 import type { OfferId } from "@/content/pricing";
+import { getFormCopy } from "@/features/contact-form/form-copy";
 import type { SiteLocale } from "@/i18n/locale";
 import { linkLocalizer } from "@/lib/localized-routes";
+import { getMessage } from "@/lib/site-messages";
 import { cn } from "@/lib/utils";
+import { LeadTrigger, type LeadDialogCopy } from "./lead-trigger";
 
 export type LeadButtonVariant = "gold" | "night" | "quiet" | "ice";
 
@@ -67,6 +69,21 @@ export function leadHref(
   return `${linkLocalizer(locale)(ROUTES.book)}?${params.toString()}`;
 }
 
+const dialogCopies = new Map<SiteLocale, LeadDialogCopy>();
+
+function getDialogCopy(locale: SiteLocale): LeadDialogCopy {
+  let copy = dialogCopies.get(locale);
+  if (!copy) {
+    copy = {
+      title: getMessage(locale, "contactForm.dialogTitle"),
+      lead: getMessage(locale, "contactForm.dialogLead"),
+      close: getMessage(locale, "contactForm.dialogClose"),
+    };
+    dialogCopies.set(locale, copy);
+  }
+  return copy;
+}
+
 export function LeadButton({
   locale,
   cta,
@@ -77,13 +94,14 @@ export function LeadButton({
   className,
 }: LeadButtonProps) {
   return (
-    <Link
+    <LeadTrigger
       href={leadHref(locale, { offerId, cta })}
-      data-lead-offer={offerId}
-      data-lead-cta={cta}
+      offerId={offerId}
+      cta={cta}
+      label={label}
       className={cn("btn", VARIANT_CLASS[variant], large && "btn-lg", className)}
-    >
-      {label}
-    </Link>
+      copy={getFormCopy(locale)}
+      dialog={getDialogCopy(locale)}
+    />
   );
 }
