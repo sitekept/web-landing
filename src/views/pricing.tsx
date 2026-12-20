@@ -58,7 +58,7 @@ const COPY = {
     followUp: {
       name: "Le suivi, en option",
       description:
-        "2 modifications par mois, faites sous 5 jours ouvrés. Sans engagement\u00a0: si vous l'arrêtez, le site reste en ligne et reste à vous.",
+        "Une modification par mois, faite sous 5 jours ouvrés. Sans engagement\u00a0: si vous l'arrêtez, le site reste en ligne et reste à vous.",
       price: "35\u00a0€",
       period: "par mois",
     },
@@ -199,7 +199,7 @@ const COPY = {
       {
         question: "Y a-t-il un abonnement à payer chaque mois ?",
         answer:
-          "Non. Le prix couvre la réalisation et la mise en ligne du site. Il n'y a pas d'abonnement imposé pour que le site continue d'exister. Si vous voulez qu'on s'occupe des mises à jour, un suivi est proposé en option à 35\u00a0€ par mois, sans engagement : 2 modifications par mois, faites sous 5 jours ouvrés. Le nom de domaine est offert la première année ; son renouvellement les années suivantes reste à votre charge, directement auprès du registrar, à son tarif public.",
+          "Non. Le prix couvre la réalisation et la mise en ligne du site. Il n'y a pas d'abonnement imposé pour que le site continue d'exister. Si vous voulez qu'on s'occupe de vos modifications, un suivi est proposé en option à 35\u00a0€ par mois, sans engagement : une modification par mois, faite sous 5 jours ouvrés. Le nom de domaine est offert la première année ; son renouvellement les années suivantes reste à votre charge, directement auprès du registrar, à son tarif public.",
       },
       {
         question: "Quelles sont les modalités de paiement ?",
@@ -264,7 +264,7 @@ const COPY = {
     followUp: {
       name: "Ongoing support, optional",
       description:
-        "2 changes a month, made within 5 business days. No commitment: if you stop, the website stays online and stays yours.",
+        "One change a month, made within 5 business days. No commitment: if you stop, the website stays online and stays yours.",
       price: "€35",
       period: "per month",
     },
@@ -412,7 +412,7 @@ const COPY = {
       {
         question: "Is there a monthly subscription to pay?",
         answer:
-          "No. The price covers building the website and putting it online. There is no mandatory subscription to keep the website running. If you want us to handle updates, ongoing support is available as an option at €35 a month, with no commitment: 2 changes a month, made within 5 business days. The domain name is free for the first year; renewing it in the following years is your responsibility, directly with the registrar, at its public rate.",
+          "No. The price covers building the website and putting it online. There is no mandatory subscription to keep the website running. If you want us to handle your changes, ongoing support is available as an option at €35 a month, with no commitment: one change a month, made within 5 business days. The domain name is free for the first year; renewing it in the following years is your responsibility, directly with the registrar, at its public rate.",
       },
       {
         question: "How does payment work?",

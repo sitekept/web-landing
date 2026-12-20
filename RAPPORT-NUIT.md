@@ -8,7 +8,7 @@ Elle demande d'être connecté à Vercel avec un compte de l'équipe. C'est le r
 
 ## À décider
 
-1. **Prix : décidé le 20 décembre.** Site à 1 000 €, suivi en option à 35 € par mois. Reste à confirmer : le délai de 48 h, et le contenu du suivi. J'ai repris celui de ton registre de novembre, validé quand le suivi était à 65 € : 2 modifications par mois, sous 5 jours ouvrés, sans engagement.
+1. **Prix : décidé le 20 décembre.** Site à 1 000 €, suivi en option à 35 € par mois, sans engagement, avec une modification par mois faite sous 5 jours ouvrés. Reste à confirmer : le délai de 48 h pour le site.
 2. **Référencement de l'accueil.** Le titre de la page d'accueil ne parle plus de « création de site internet ». C'est voulu, mais cette recherche amenait des affichages sur Google. `/tarifs`, `/offres` et les pages métier prennent le relais. D'accord pour ce choix ?
 3. **Accroche.** Active : « Les outils qui font tourner votre business. » Les deux autres sont en commentaire dans `src/content/accueil.ts` :
    - « Arrêtez de bricoler. On construit. »
