@@ -1,0 +1,75 @@
+/*
+ * Page Tarifs : ce qui ne s'écrit pas en utilitaires.
+ *
+ * 1. Le sélecteur « Mensuel / Annuel ». Deux boutons radio dans `.pricing-billing`
+ *    et `:has()` : aucun JavaScript. Les deux prix sont dans le HTML
+ *    (`.when-monthly`, `.when-annual`) ; le mensuel est coché, donc affiché, par
+ *    défaut.
+ * 2. Les couleurs des coches et des croix, qui n'ont pas de jeton dans
+ *    `site-tokens.css` : vert pour « inclus », gris pour « non inclus », avec
+ *    un contraste d'au moins 3:1 sur chaque fond.
+ */
+
+.pricing-billing:not(:has(input[value="annual"]:checked)) .when-annual,
+.pricing-billing:has(input[value="annual"]:checked) .when-monthly {
+  display: none;
+}
+
+/* Navigateur sans `:has()` : prix mensuels seuls, et pas de sélecteur inopérant. */
+@supports not selector(:has(a)) {
+  .pricing-billing .when-annual,
+  .pricing-billing .billing-switch {
+    display: none;
+  }
+}
+
+/* Option du sélecteur : la pastille claire marque le choix en cours. */
+.billing-option:has(input:checked) {
+  background-color: #fff;
+  color: var(--color-ink, #130a52);
+}
+
+.billing-option:has(input:focus-visible) {
+  outline: 3px solid var(--color-gold, #ffd23f);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .billing-option:not(:has(input:checked)):hover {
+    background-color: var(--color-night-line, #3a2fa0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .billing-option {
+    transition: background-color 160ms linear;
+  }
+}
+
+/* Coches et croix. Sur le bleu nuit d'abord, puis sur une feuille claire. */
+.pricing-yes {
+  color: #5ee2a0;
+}
+
+.pricing-no {
+  color: #8e8cc7;
+}
+
+.sheet .pricing-yes {
+  color: #0a7a4c;
+}
+
+.sheet .pricing-no {
+  color: #736e9f;
+}
+
+/* Flèche du paragraphe dépliable : elle se retourne quand il est ouvert. */
+.pricing-details[open] .pricing-details-arrow {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pricing-details-arrow {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
