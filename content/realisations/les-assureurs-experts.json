@@ -54,6 +54,9 @@
       }
     }
   ],
+  "offresLiees": [
+    "integration-ia"
+  ],
   "video": null,
   "aCompleter": [
     "Captures : celle du dépôt est cassée, et le site en ligne porte un décor de Noël en ce moment.",

@@ -1,0 +1,194 @@
+{
+  "slug": {
+    "fr": "integration-ia",
+    "en": "ai-integration"
+  },
+  "nom": {
+    "fr": "L'IA dans vos outils",
+    "en": "AI in your tools"
+  },
+  "ordre": 2,
+  "publie": true,
+  "titre": {
+    "fr": "L'IA dans vos outils",
+    "en": "AI in your tools"
+  },
+  "seoTitre": {
+    "fr": "Intégrer l'IA dans les outils de votre entreprise | Sitekept",
+    "en": "AI integration in your business tools | Sitekept"
+  },
+  "seoDescription": {
+    "fr": "Intégrer l'IA là où elle fait gagner du temps : trier les demandes, résumer, préparer une réponse. L'IA prépare, votre équipe relit et décide.",
+    "en": "AI integration where it saves time: sorting requests, summarizing, drafting a reply. AI prepares the work, your team reviews it and decides."
+  },
+  "accroche": {
+    "fr": "On la branche là où elle fait gagner du temps : trier, résumer, préparer une réponse. Votre équipe garde la main.",
+    "en": "We plug it in where it saves time: sorting, summarizing, drafting a reply. Your team stays in charge."
+  },
+  "introduction": {
+    "fr": "L'IA ne sert à rien dans un onglet que personne n'ouvre. On la place dans les outils que votre équipe utilise déjà, sur une tâche précise. Elle prépare le travail, une personne le relit et décide.",
+    "en": "AI is useless in a tab no one opens. We put it in the tools your team already uses, on a specific task. It prepares the work, a person reviews it and decides."
+  },
+  "illustration": "ia",
+  "prix": null,
+  "delai": null,
+  "situations": {
+    "titre": {
+      "fr": "C'est pour vous si",
+      "en": "This is for you if"
+    },
+    "elements": [
+      {
+        "fr": "Quelqu'un passe ses matinées à trier des messages qui se ressemblent.",
+        "en": "Someone spends their mornings sorting messages that all look alike."
+      },
+      {
+        "fr": "Les mêmes réponses sont réécrites chaque semaine.",
+        "en": "The same replies get rewritten every week."
+      },
+      {
+        "fr": "Il faut lire dix pages pour trouver trois informations.",
+        "en": "You have to read ten pages to find three pieces of information."
+      },
+      {
+        "fr": "Des données sont recopiées à la main d'un document vers un logiciel.",
+        "en": "Data is copied by hand from a document into a program."
+      }
+    ]
+  },
+  "fonctionnalites": {
+    "titre": {
+      "fr": "Ce qu'elle peut faire",
+      "en": "What it can do"
+    },
+    "elements": [
+      {
+        "titre": {
+          "fr": "Trier",
+          "en": "Sort"
+        },
+        "texte": {
+          "fr": "Les demandes et les messages sont classés par sujet, puis arrivent chez la bonne personne.",
+          "en": "Requests and messages are sorted by topic, then reach the right person."
+        }
+      },
+      {
+        "titre": {
+          "fr": "Résumer",
+          "en": "Summarize"
+        },
+        "texte": {
+          "fr": "Un long échange ou un document devient quelques lignes, avec l'original toujours à côté.",
+          "en": "A long exchange or a document becomes a few lines, with the original always beside it."
+        }
+      },
+      {
+        "titre": {
+          "fr": "Préparer une réponse",
+          "en": "Draft a reply"
+        },
+        "texte": {
+          "fr": "Un brouillon est prêt, dans votre ton. Une personne le relit avant l'envoi.",
+          "en": "A draft is ready, in your tone. A person reviews it before it is sent."
+        }
+      },
+      {
+        "titre": {
+          "fr": "Lire un document",
+          "en": "Read a document"
+        },
+        "texte": {
+          "fr": "Les informations utiles sont repérées et placées au bon endroit dans votre outil.",
+          "en": "The useful information is picked out and placed where it belongs in your tool."
+        }
+      }
+    ]
+  },
+  "preparation": {
+    "titre": {
+      "fr": "À avoir sous la main pour l'appel",
+      "en": "What to have at hand for the call"
+    },
+    "elements": [
+      {
+        "fr": "La tâche qui revient le plus souvent",
+        "en": "The task that comes back most often"
+      },
+      {
+        "fr": "Quelques exemples réels, sans données sensibles",
+        "en": "A few real examples, without sensitive data"
+      },
+      {
+        "fr": "Les outils que votre équipe ouvre chaque jour",
+        "en": "The tools your team opens every day"
+      },
+      {
+        "fr": "Ce que l'IA ne doit jamais faire seule",
+        "en": "What AI must never do on its own"
+      }
+    ]
+  },
+  "horsTarif": null,
+  "demo": null,
+  "faq": [
+    {
+      "question": {
+        "fr": "L'IA va-t-elle répondre à mes clients toute seule ?",
+        "en": "Will AI reply to my customers on its own?"
+      },
+      "reponse": {
+        "fr": "Non, sauf si vous le décidez. Au départ, elle prépare et une personne valide.",
+        "en": "No, unless you decide so. To begin with, it drafts and a person approves."
+      }
+    },
+    {
+      "question": {
+        "fr": "Faut-il changer d'outils ?",
+        "en": "Do we have to change tools?"
+      },
+      "reponse": {
+        "fr": "Pas forcément. On regarde d'abord si vos outils actuels permettent de s'y brancher. Sinon, on vous dit ce qu'il faudrait construire.",
+        "en": "Not necessarily. We first check whether your current tools can be connected. If not, we tell you what would need to be built."
+      }
+    },
+    {
+      "question": {
+        "fr": "Est-ce que l'IA se trompe ?",
+        "en": "Does AI make mistakes?"
+      },
+      "reponse": {
+        "fr": "Oui, ça arrive. C'est pour ça qu'on la met sur des tâches où une erreur se voit et se corrige, avec quelqu'un qui relit.",
+        "en": "Yes, it happens. That is why we put it on tasks where a mistake is visible and can be fixed, with someone reviewing."
+      }
+    },
+    {
+      "question": {
+        "fr": "Que deviennent mes données ?",
+        "en": "What happens to my data?"
+      },
+      "reponse": {
+        "fr": "On décide avec vous, avant de commencer, de ce que l'IA a le droit de lire et de ce qui reste en dehors.",
+        "en": "We decide with you, before starting, what AI is allowed to read and what stays out."
+      }
+    },
+    {
+      "question": {
+        "fr": "Combien ça coûte ?",
+        "en": "How much does it cost?"
+      },
+      "reponse": {
+        "fr": "Le prix dépend de la tâche et des outils à relier. On en parle pendant un appel, on chiffre, et vous décidez.",
+        "en": "The price depends on the task and the tools to connect. We talk about it on a call, we give you a quote, and you decide."
+      }
+    }
+  ],
+  "realisationsLiees": [
+    "les-assureurs-experts"
+  ],
+  "articlesLies": [],
+  "aCompleter": [
+    "Prix de départ et délai habituel, si on veut les afficher.",
+    "Un exemple concret chez Les Assureurs Experts, une fois le premier outil livré.",
+    "Fournisseur d'IA utilisé et lieu de stockage des données (à ajouter dans les questions fréquentes)."
+  ]
+}

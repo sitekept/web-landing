@@ -50,7 +50,7 @@
   "footer": {
     "description": "We build the tools that keep businesses running: CRM, AI, ads, websites and apps.",
     "site": "The site",
-    "resources": "Websites",
+    "resources": "Offers",
     "legal": "Legal",
     "terms": "Terms of use",
     "privacy": "Privacy",
@@ -354,17 +354,18 @@
     "built": "What we built",
     "building": "What we are building",
     "figures": "In figures",
-    "next": "Next project:"
+    "next": "Next project:",
+    "offers": "The matching offer:"
   },
   "offers": {
     "metaTitle": "Offers: websites, CRM, AI and ads | Sitekept",
-    "metaDescription": "Sitekept offers: dental practice websites from €1,000, websites by trade, and custom tools (CRM, AI integration, advertising, apps).",
+    "metaDescription": "Sitekept offers: custom CRM, AI integration, ad campaigns and websites, including dental practice websites from €1,000.",
     "title": "Our offers",
-    "lead": "Fixed offers when the need is well known. Custom work for everything else.",
-    "readyTitle": "Ready to start",
+    "lead": "A CRM, AI, ads or a website: each offer has its own page.",
+    "readyTitle": "Where to start",
     "see": "See the offer",
-    "customTitle": "Custom work",
-    "customText": "CRM, AI integration, advertising, apps: each project starts from your business. We talk, we quote, you decide.",
+    "customTitle": "Something else in mind?",
+    "customText": "An app, an internal tool, a need that fits no box: we talk about it, we give you a quote, you decide.",
     "tradesTitle": "A website for your trade",
     "tradesText": "For each trade: what your customers look for, what the website must show, what to prepare.",
     "more": "See also:",
@@ -374,8 +375,10 @@
     "notIncluded": "What is not included",
     "demo": "View the demo",
     "faq": "Frequently asked questions",
-    "relatedWork": "Delivered projects",
-    "relatedArticles": "Further reading"
+    "relatedWork": "From our work",
+    "relatedArticles": "Further reading",
+    "onQuote": "on quote",
+    "onQuoteText": "We look at your needs on a call, we give you a quote, you decide."
   },
   "blog": {
     "metaTitle": "Sitekept blog | Guides to building a website and SEO",

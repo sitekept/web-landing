@@ -50,7 +50,7 @@
   "footer": {
     "description": "On construit les outils qui font tourner les entreprises : CRM, IA, pubs, sites et applications.",
     "site": "Le site",
-    "resources": "Sites internet",
+    "resources": "Offres",
     "legal": "Informations légales",
     "terms": "Conditions d'utilisation",
     "privacy": "Confidentialité",
@@ -354,17 +354,18 @@
     "built": "Ce qu'on a construit",
     "building": "Ce qu'on construit",
     "figures": "En chiffres",
-    "next": "Projet suivant :"
+    "next": "Projet suivant :",
+    "offers": "L'offre correspondante :"
   },
   "offers": {
     "metaTitle": "Offres : site internet, CRM, IA et pubs | Sitekept",
-    "metaDescription": "Les offres Sitekept : site pour cabinet dentaire dès 1 000 €, sites par métier, et outils sur mesure (CRM, intégration de l'IA, publicités, applications).",
+    "metaDescription": "Les offres Sitekept : CRM sur mesure, intégration de l'IA, campagnes publicitaires et sites internet, dont le site pour cabinet dentaire dès 1 000 €.",
     "title": "Nos offres",
-    "lead": "Des offres cadrées quand le besoin est connu. Du sur-mesure pour le reste.",
-    "readyTitle": "Prêtes à démarrer",
+    "lead": "Un CRM, de l'IA, des pubs ou un site : chaque offre a sa page.",
+    "readyTitle": "Par où commencer",
     "see": "Voir l'offre",
-    "customTitle": "Sur mesure",
-    "customText": "CRM, intégration de l'IA, publicités, applications : chaque projet part de votre activité. On en parle, on chiffre, vous décidez.",
+    "customTitle": "Autre chose en tête ?",
+    "customText": "Une application, un outil interne, un besoin qui n'entre dans aucune case : on en parle, on chiffre, vous décidez.",
     "tradesTitle": "Un site pour votre métier",
     "tradesText": "Pour chaque métier : ce que cherchent vos clients, ce que le site doit montrer, ce qu'il faut préparer.",
     "more": "Voir aussi :",
@@ -374,8 +375,10 @@
     "notIncluded": "Ce qui n'est pas compris",
     "demo": "Voir la démo",
     "faq": "Questions fréquentes",
-    "relatedWork": "Des projets livrés",
-    "relatedArticles": "À lire sur le sujet"
+    "relatedWork": "Dans nos réalisations",
+    "relatedArticles": "À lire sur le sujet",
+    "onQuote": "sur devis",
+    "onQuoteText": "On regarde votre besoin pendant un appel, on chiffre, vous décidez."
   },
   "blog": {
     "metaTitle": "Blog Sitekept | Guides création de site et SEO",

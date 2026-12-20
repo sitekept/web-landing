@@ -1,0 +1,204 @@
+{
+  "slug": {
+    "fr": "crm-sur-mesure",
+    "en": "custom-crm"
+  },
+  "nom": {
+    "fr": "CRM sur mesure",
+    "en": "Custom CRM"
+  },
+  "ordre": 1,
+  "publie": true,
+  "titre": {
+    "fr": "CRM sur mesure",
+    "en": "Custom CRM"
+  },
+  "seoTitre": {
+    "fr": "CRM sur mesure pour votre entreprise | Sitekept",
+    "en": "Custom CRM for your business | Sitekept"
+  },
+  "seoDescription": {
+    "fr": "Un CRM construit autour de votre façon de travailler : demandes, devis, calendrier et messages au même endroit. Un exemple livré, les questions à se poser, le déroulé.",
+    "en": "A CRM built around the way you work: requests, quotes, calendar and messages in one place. A delivered example, the questions to ask and how it works."
+  },
+  "accroche": {
+    "fr": "Vos demandes, vos devis, votre calendrier et vos messages au même endroit, dans un outil construit autour de votre façon de travailler.",
+    "en": "Your requests, quotes, calendar and messages in one place, in a tool built around the way you work."
+  },
+  "introduction": {
+    "fr": "Un CRM, c'est l'endroit où vous suivez chaque client, de la première demande jusqu'à la fin. Beaucoup d'entreprises le font entre un tableur, une boîte mail et un carnet. Ça tient, jusqu'au jour où une demande passe à la trappe. On construit l'outil qui rassemble tout ça, avec vos étapes et vos mots.",
+    "en": "A CRM is where you follow each customer, from the first request to the end. Many companies do it across a spreadsheet, an inbox and a notebook. It holds, until the day a request slips through. We build the tool that brings it all together, with your steps and your words."
+  },
+  "illustration": "crm",
+  "prix": null,
+  "delai": null,
+  "situations": {
+    "titre": {
+      "fr": "C'est pour vous si",
+      "en": "This is for you if"
+    },
+    "elements": [
+      {
+        "fr": "Les demandes arrivent par plusieurs canaux, et personne ne sait qui a répondu.",
+        "en": "Requests come in through several channels, and no one knows who has replied."
+      },
+      {
+        "fr": "Le même client est recopié dans un tableur, un agenda et une boîte mail.",
+        "en": "The same customer is copied into a spreadsheet, a calendar and an inbox."
+      },
+      {
+        "fr": "Pour savoir où en est un devis, il faut demander à quelqu'un.",
+        "en": "To find out where a quote stands, you have to ask someone."
+      },
+      {
+        "fr": "Vous avez essayé un CRM du marché, et l'équipe ne s'en sert pas.",
+        "en": "You tried an off-the-shelf CRM, and the team does not use it."
+      }
+    ]
+  },
+  "fonctionnalites": {
+    "titre": {
+      "fr": "Ce qu'on peut y mettre",
+      "en": "What can go in it"
+    },
+    "elements": [
+      {
+        "titre": {
+          "fr": "Le suivi des demandes",
+          "en": "Request tracking"
+        },
+        "texte": {
+          "fr": "Chaque demande a sa fiche et son statut. On voit d'un coup d'œil ce qui attend une réponse.",
+          "en": "Each request has its own page and status. You see at a glance what is waiting for a reply."
+        }
+      },
+      {
+        "titre": {
+          "fr": "Les devis",
+          "en": "Quotes"
+        },
+        "texte": {
+          "fr": "Ils se préparent et se suivent dans l'outil, rattachés à la demande de départ.",
+          "en": "They are prepared and tracked in the tool, linked to the original request."
+        }
+      },
+      {
+        "titre": {
+          "fr": "Le calendrier",
+          "en": "The calendar"
+        },
+        "texte": {
+          "fr": "Ce qui est pris et ce qui reste libre, sans ouvrir un autre logiciel.",
+          "en": "What is booked and what is still free, without opening another program."
+        }
+      },
+      {
+        "titre": {
+          "fr": "Les messages",
+          "en": "Messages"
+        },
+        "texte": {
+          "fr": "Les conversations avec vos clients se lisent et se traitent à côté de leur dossier.",
+          "en": "Conversations with your customers are read and handled next to their file."
+        }
+      },
+      {
+        "titre": {
+          "fr": "Plusieurs marques, un seul outil",
+          "en": "Several brands, one tool"
+        },
+        "texte": {
+          "fr": "C'est le cas de 45Beach et Or HaKerem : deux marques, deux sites, un seul back-office.",
+          "en": "That is the case for 45Beach and Or HaKerem: two brands, two websites, a single back office."
+        }
+      }
+    ]
+  },
+  "preparation": {
+    "titre": {
+      "fr": "À avoir sous la main pour l'appel",
+      "en": "What to have at hand for the call"
+    },
+    "elements": [
+      {
+        "fr": "Les outils que vous utilisez aujourd'hui, même un simple tableur",
+        "en": "The tools you use today, even a simple spreadsheet"
+      },
+      {
+        "fr": "Le parcours d'un client, de la demande à la fin",
+        "en": "A customer's journey, from the request to the end"
+      },
+      {
+        "fr": "Qui se servira de l'outil, et pour quoi faire",
+        "en": "Who will use the tool, and what for"
+      },
+      {
+        "fr": "Ce qui vous fait perdre le plus de temps",
+        "en": "What wastes the most of your time"
+      }
+    ]
+  },
+  "horsTarif": null,
+  "demo": null,
+  "faq": [
+    {
+      "question": {
+        "fr": "Quelle différence avec un CRM du marché ?",
+        "en": "How is it different from an off-the-shelf CRM?"
+      },
+      "reponse": {
+        "fr": "Un CRM du marché a ses écrans, et c'est à vous de vous y adapter. Ici, on part de votre façon de travailler : les étapes, les mots et les écrans sont les vôtres. Si un outil du marché vous suffit, on vous le dit.",
+        "en": "An off-the-shelf CRM has its own screens, and it is up to you to adapt. Here, we start from the way you work: the steps, the words and the screens are yours. If an off-the-shelf tool is enough for you, we will tell you."
+      }
+    },
+    {
+      "question": {
+        "fr": "Combien coûte un CRM sur mesure ?",
+        "en": "How much does a custom CRM cost?"
+      },
+      "reponse": {
+        "fr": "Le prix dépend du nombre d'écrans, des personnes qui s'en servent et des outils à relier. On regarde votre besoin pendant un appel, on chiffre, et vous décidez.",
+        "en": "The price depends on the number of screens, the people using it and the tools to connect. We look at your needs on a call, we give you a quote, and you decide."
+      }
+    },
+    {
+      "question": {
+        "fr": "Peut-on reprendre nos données existantes ?",
+        "en": "Can our existing data be carried over?"
+      },
+      "reponse": {
+        "fr": "Cela dépend de l'endroit où elles sont et de leur format : tableur, agenda, ancien logiciel. On le vérifie avant de chiffrer.",
+        "en": "That depends on where it is and what format it is in: spreadsheet, calendar, old software. We check before quoting."
+      }
+    },
+    {
+      "question": {
+        "fr": "Peut-on commencer petit ?",
+        "en": "Can we start small?"
+      },
+      "reponse": {
+        "fr": "Oui. On commence par ce qui vous fait perdre le plus de temps, et on ajoute le reste une fois que l'équipe s'en sert.",
+        "en": "Yes. We start with what wastes the most of your time, and add the rest once the team is using it."
+      }
+    },
+    {
+      "question": {
+        "fr": "Avez-vous déjà construit un CRM ?",
+        "en": "Have you already built a CRM?"
+      },
+      "reponse": {
+        "fr": "Oui. 45Beach et Or HaKerem, deux marques d'hébergement à Tel Aviv, suivent leurs demandes, leurs devis, leur calendrier et leurs messages dans un même outil construit par Sitekept.",
+        "en": "Yes. 45Beach and Or HaKerem, two hospitality brands in Tel Aviv, track their requests, quotes, calendar and messages in a single tool built by Sitekept."
+      }
+    }
+  ],
+  "realisationsLiees": [
+    "45beach-or-hakerem"
+  ],
+  "articlesLies": [],
+  "aCompleter": [
+    "Prix de départ et délai habituel, si on veut les afficher.",
+    "À qui appartiennent le code et les données du CRM à la livraison (à ajouter dans les questions fréquentes).",
+    "Captures du CRM avec des données fictives."
+  ]
+}

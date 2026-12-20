@@ -8,6 +8,7 @@ import { FramedCapture } from "@/components/site/framed-capture";
 import { PageHero } from "@/components/site/page-hero";
 import { Section, Sheet } from "@/components/site/section";
 import { ToComplete } from "@/components/site/to-complete";
+import { VIGNETTE_BACKGROUNDS, VIGNETTES } from "@/components/site/vignettes";
 import { ServiceJsonLd } from "@/components/structured-data";
 import { ROUTES } from "@/config/site";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
@@ -17,6 +18,7 @@ import { getRealisation } from "@/lib/content/realisations";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
+import { cn } from "@/lib/utils";
 
 export function getOffreStaticParams(locale: SiteLocale) {
   return getOffres().map((offre) => ({ slug: offre.slug[locale] }));
@@ -38,6 +40,7 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
   const offre = getOffre(slug, locale);
   if (!offre) notFound();
 
+  const Vignette = offre.illustration && VIGNETTES[offre.illustration];
   const href = linkLocalizer(locale);
   const t = (key: string) => getMessage(locale, key);
   const text = (value: { fr: string; en: string }) => getLocalizedText(value, locale);
@@ -72,15 +75,15 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
 
       <Section id="prix" className="pt-0 sm:pt-0">
         <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
-          {offre.prix ? (
-            <div className="reveal rounded-panel bg-electric p-7 sm:p-10">
-              <h2 className="text-lead font-bold tracking-normal">{t("offers.price")}</h2>
-              <p className="mt-2 text-title font-extrabold tracking-tight first-letter:uppercase">
-                {text(offre.prix.affichage)}
-              </p>
-              <p className="mt-5 max-w-[46ch]">{text(offre.prix.detail)}</p>
-            </div>
-          ) : null}
+          <div className="reveal rounded-panel bg-electric p-7 sm:p-10">
+            <h2 className="text-lead font-bold tracking-normal">{t("offers.price")}</h2>
+            <p className="mt-2 text-title font-extrabold tracking-tight first-letter:uppercase">
+              {offre.prix ? text(offre.prix.affichage) : t("offers.onQuote")}
+            </p>
+            <p className="mt-5 max-w-[46ch]">
+              {offre.prix ? text(offre.prix.detail) : t("offers.onQuoteText")}
+            </p>
+          </div>
           {offre.delai ? (
             <div className="reveal rounded-panel bg-grape p-7 sm:p-10">
               <h2 className="text-lead font-bold tracking-normal">{t("offers.delay")}</h2>
@@ -88,6 +91,18 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
                 {text(offre.delai.affichage)}
               </p>
               <p className="mt-5 max-w-[46ch]">{text(offre.delai.detail)}</p>
+            </div>
+          ) : null}
+          {!offre.delai && offre.illustration && Vignette ? (
+            <div
+              className={cn(
+                "reveal rounded-panel p-7 sm:p-10",
+                VIGNETTE_BACKGROUNDS[offre.illustration]
+              )}
+            >
+              <div className="mx-auto max-w-[24rem]">
+                <Vignette />
+              </div>
             </div>
           ) : null}
         </div>
@@ -182,7 +197,7 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
               answer: text(item.reponse),
             }))}
           />
-          <div className="mt-24 grid gap-x-16 gap-y-14 md:grid-cols-2">
+          <div className="mt-24 grid gap-x-16 gap-y-14 empty:hidden md:grid-cols-2">
             {articles.length > 0 ? (
               <div>
                 <h2 className="text-title-sm">{t("offers.relatedArticles")}</h2>

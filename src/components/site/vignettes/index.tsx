@@ -163,3 +163,11 @@ export const VIGNETTES: Record<VignetteId, () => ReactNode> = {
   pubs: AdsVignette,
   sites: SitesVignette,
 };
+
+/** Fond d'un dessin affiché seul : chaque tracé doit s'y détacher. */
+export const VIGNETTE_BACKGROUNDS: Record<VignetteId, string> = {
+  crm: "bg-grape",
+  ia: "bg-grape",
+  pubs: "bg-sky",
+  sites: "bg-sky",
+};

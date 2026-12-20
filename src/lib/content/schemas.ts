@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+/** Dessins de `src/components/site/vignettes`. */
+const illustration = z.enum(["crm", "ia", "pubs", "sites"]);
+
 /** Briques communes aux fichiers de `content/`. Les clés sont en français. */
 export const texteBilingue = z
   .object({ fr: z.string().min(1), en: z.string().min(1) })
@@ -46,10 +49,12 @@ export const realisationSchema = z
     ),
     captures: z.array(capture),
     /** Dessin affiché dans les listes quand il n'y a pas de capture. */
-    illustration: z.enum(["crm", "ia", "pubs", "sites"]).optional(),
+    illustration: illustration.optional(),
     liens: z.array(
       z.object({ url: z.string().url(), label: texteBilingue }).strict()
     ),
+    /** Noms de fichiers de `content/offres/`, sans extension. */
+    offresLiees: z.array(slug).default([]),
     /** Adresse d'un fichier vidéo (mp4 ou webm), ou `null`. */
     video: z.string().min(1).nullable(),
     /** Ce qui manque. Visible hors production seulement. */
@@ -68,6 +73,9 @@ export const offreSchema = z
     seoDescription: texteBilingue,
     accroche: texteBilingue,
     introduction: texteBilingue,
+    /** Dessin affiché quand il n'y a pas de démo à montrer. */
+    illustration: illustration.optional(),
+    /** `null` : la page affiche « Sur devis ». */
     prix: z
       .object({
         montant: z.number().positive(),

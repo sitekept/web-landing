@@ -10,6 +10,9 @@ Branche `refonte-v2`. La phase 1 (structure, contenus, design sans 3D) est const
 | Réalisations | `/realisations` | `/en/our-work` |
 | Une réalisation | `/realisations/[slug]` | `/en/our-work/[slug]` |
 | Offres | `/offres` | `/en/offers` |
+| CRM sur mesure | `/offres/crm-sur-mesure` | `/en/offers/custom-crm` |
+| L'IA dans vos outils | `/offres/integration-ia` | `/en/offers/ai-integration` |
+| Campagnes publicitaires | `/offres/campagnes-publicitaires` | `/en/offers/ad-campaigns` |
 | Site pour cabinet dentaire | `/offres/site-cabinet-dentaire` | `/en/offers/dental-practice-website` |
 | Blog | `/blog` | `/en/blog` |
 | Un article | `/blog/[slug]` | `/en/blog/[slug]` |
@@ -52,11 +55,11 @@ src/lib/content/    lecture et contrôle des fichiers de contenu
 
 Les schémas exacts sont dans `src/lib/content/schemas.ts`. Un champ manquant ou mal écrit arrête le build avec le nom du fichier : une fiche cassée ne part pas en ligne. Un texte visible s'écrit `{ "fr": "…", "en": "…" }`.
 
-**Réalisation** (le nom du fichier donne l'adresse) : `titre`, `client`, `type`, `statut` (`Livré` ou `En cours`), `ordre`, `aLaUne`, `publie`, `resume`, `contexte`, `construit` (liste titre + texte), `chiffres` (liste valeur + libellé), `captures` (`src`, `alt`, `largeur`, `hauteur`, `cadre`), `illustration` (dessin si pas de capture), `liens`, `video`, `aCompleter`.
+**Réalisation** (le nom du fichier donne l'adresse) : `titre`, `client`, `type`, `statut` (`Livré` ou `En cours`), `ordre`, `aLaUne`, `publie`, `resume`, `contexte`, `construit` (liste titre + texte), `chiffres` (liste valeur + libellé), `captures` (`src`, `alt`, `largeur`, `hauteur`, `cadre`), `illustration` (dessin si pas de capture), `liens`, `offresLiees`, `video`, `aCompleter`.
 
 **Ajouter une réalisation** : copier un fichier, changer son contenu, déposer les captures dans `public/realisations/`. La page, la liste, le sitemap et `llms.txt` suivent. `publie: false` garde la fiche hors ligne.
 
-**Offre** : `slug` par langue, `nom`, `titre`, `accroche`, `prix`, `delai`, `situations`, `fonctionnalites`, `preparation`, `horsTarif`, `demo`, `faq`, `realisationsLiees`, `articlesLies`, champs SEO, `aCompleter`.
+**Offre** : `slug` par langue, `nom`, `titre`, `accroche`, `illustration`, `prix` (`null` affiche « Sur devis »), `delai`, `situations`, `fonctionnalites`, `preparation`, `horsTarif`, `demo`, `faq`, `realisationsLiees`, `articlesLies`, champs SEO, `aCompleter`.
 
 **Article** : en-tête avec `titre`, `datePublication`, `dateMiseAJour`, `auteur`, `categorie`, `extrait`, champs SEO, `introduction`, `liens`, `sources`, `image` ; puis le texte en MDX. La version anglaise porte `articleFr`, le slug de l'article français.
 
@@ -120,7 +123,7 @@ Panneaux clairs : ils cachent le fond, exprès, pour la lecture. La scène se ve
 ## Phases suivantes
 
 1. **Décisions et contenus.** Répondre aux questions de `RAPPORT-NUIT.md`, remplir les « À COMPLÉTER », valider l'accroche. Rien de technique ne bloque cette étape.
-2. **Scène 3D, premier fil.** Le S se déroule en un fil lumineux dans le héros. Mesure sur un vrai téléphone moyen avant d'aller plus loin.
+2. **Scène 3D, premier fil.** Conçue à part et validée par Joseph avant d'être intégrée. Le S se déroule en un fil lumineux dans le héros. Mesure sur un vrai téléphone moyen avant d'aller plus loin.
 3. **Scène 3D, les objets.** Un objet par section, puis le retour en S sur « Réserver un appel ». Les dessins des quatre panneaux peuvent rester ou laisser la place, un par un.
-4. **Offres suivantes.** CRM, IA, publicités : un fichier chacune dans `content/offres/`.
+4. **Offres.** CRM, IA et publicités sont en ligne sur la branche, sur devis. Reste à compléter prix, exemples et preuves.
 5. **Mise en ligne.** Fusion dans `main`, puis suivi de Google Search Console pendant quatre semaines, en particulier l'accueil et `/site-internet-dentiste`.

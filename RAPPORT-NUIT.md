@@ -8,7 +8,7 @@ Elle demande d'être connecté à Vercel avec un compte de l'équipe. C'est le r
 
 ## À décider
 
-1. **Prix : décidé le 20 décembre.** Site à 1 000 €, suivi en option à 35 € par mois, sans engagement, avec une modification par mois faite sous 5 jours ouvrés. Reste à confirmer : le délai de 48 h pour le site.
+1. **Prix : décidé le 20 décembre.** Site à 1 000 €, suivi en option à 35 € par mois, sans engagement, avec une modification par mois faite sous 5 jours ouvrés. Les prix restent affichés « TTC ». Reste à confirmer : le délai de 48 h pour le site.
 2. **Référencement de l'accueil.** Le titre de la page d'accueil ne parle plus de « création de site internet ». C'est voulu, mais cette recherche amenait des affichages sur Google. `/tarifs`, `/offres` et les pages métier prennent le relais. D'accord pour ce choix ?
 3. **Accroche.** Active : « Les outils qui font tourner votre business. » Les deux autres sont en commentaire dans `src/content/accueil.ts` :
    - « Arrêtez de bricoler. On construit. »
@@ -21,7 +21,7 @@ Elle demande d'être connecté à Vercel avec un compte de l'équipe. C'est le r
 
 ## Ce qui est fait
 
-- **Pages** : accueil, réalisations (liste et 4 fiches), offres (liste et « Site pour cabinet dentaire »), blog, réserver un appel, mentions légales. En français et en anglais, comme avant.
+- **Pages** : accueil, réalisations (liste et 4 fiches), offres (liste, CRM sur mesure, IA, campagnes publicitaires, site pour cabinet dentaire), blog, réserver un appel, mentions légales. En français et en anglais, comme avant.
 - **Contenus hors du code** : une réalisation, une offre ou un article = un fichier. `PLAN-REFONTE.md` dit quoi changer et où.
 - **Blog** : les 13 articles, dans les deux langues, aux mêmes adresses.
 - **3D** : emplacement, repères de section et suivi du défilement prêts. Aucun modèle, aucune animation 3D. Le fond montre le S du logo à plat.
@@ -35,9 +35,9 @@ Elle demande d'être connecté à Vercel avec un compte de l'équipe. C'est le r
 |---|---|
 | Build, lint, types, en local et sur Vercel (build) | OK |
 | 76 anciennes adresses testées | Aucune 404 |
-| 80 pages, liens et images internes | Aucun lien mort, un seul H1 par page |
-| Texte des articles comparé à l'ancien site (806 éléments) | Rien ne manque |
-| Preview ouverte dans Chrome | 80 pages répondent, redirections OK |
+| 86 pages, liens et images internes | Aucun lien mort, un seul H1 par page |
+| Texte des articles comparé à l'ancien site (806 éléments) | Rien ne manque, seul le prix a changé dans 6 textes |
+| Preview ouverte dans Chrome (avant l'ajout des trois offres) | 80 pages répondent, redirections OK |
 | Menu mobile, page 404, formulaire vide bloqué | OK |
 
 **Lighthouse mobile**, en local, une mesure par page :
@@ -47,10 +47,12 @@ Elle demande d'être connecté à Vercel avec un compte de l'équipe. C'est le r
 | Accueil | 100 | 100 | 96 | 100 | 1,1 s | 0 |
 | Un article | 100 | 100 | 96 | 100 | 1,1 s | 0 |
 | Offre cabinet dentaire | 100 | 100 | 96 | 100 | 1,1 s | 0 |
+| Liste des offres | 100 | 100 | 96 | 100 | 1,1 s | 0 |
+| Offre CRM | 100 | 100 | 96 | 100 | 1,1 s | 0 |
 
 Ces scores sont mesurés sur mon serveur local : attends-toi à un peu moins en ligne. Le 96 vient de deux scripts Vercel qui n'existent pas en local. L'INP ne se mesure qu'avec de vrais visiteurs ; le temps de blocage, qui en donne une idée, est à 0 ms.
 
-**Pas testé** : l'envoi réel du formulaire, pour ne pas t'envoyer de faux message. Safari et Firefox non plus, ni un vrai téléphone.
+**Pas testé** : l'envoi réel du formulaire, pour ne pas t'envoyer de faux message. Safari et Firefox non plus, ni un vrai téléphone : Xcode et Firefox ne sont pas installés sur ce Mac. À faire avant la mise en ligne : ouvrir la preview sur un iPhone.
 
 ## Anciennes adresses et nouvelles adresses
 
@@ -82,7 +84,7 @@ Ces scores sont mesurés sur mon serveur local : attends-toi à un peu moins en 
 | Un site sans référencement peut s’avérer inutile : une vitrine que personne ne voit, c’est comme si elle n’existait pas | `/blog/site-sans-referencement-peut-devenir-inutile` | `/en/blog/website-without-seo-can-become-useless` |
 | Pourquoi un site rapide à lancer compte autant pour une PME ou un indépendant | `/blog/site-web-rapide-pme-independant` | `/en/blog/fast-website-for-small-businesses` |
 
-Les articles n'avaient pas d'image. Le format en accepte une. Dans le corps des articles, seul le lien vers l'ancienne page dentiste a été mis à jour.
+Les articles n'avaient pas d'image. Le format en accepte une. Dans le corps des articles, seuls le lien vers l'ancienne page dentiste et le prix du site ont été mis à jour.
 
 ### Autres adresses inchangées
 
@@ -108,10 +110,16 @@ Ces points s'affichent dans un encadré jaune sur la preview, jamais en producti
 - Captures : celle du dépôt était cassée et leur site porte un décor de Noël en ce moment. Un dessin la remplace.
 - Liste précise de ce qui est livré et de ce qui reste.
 
+**Offres CRM, IA et publicités** (affichées « Sur devis »)
+- Prix de départ et délais, si tu veux les montrer. Ton registre de novembre prévoyait les pubs à partir de 300 € par mois, plus le budget de diffusion.
+- CRM : à qui appartiennent le code et les données à la livraison.
+- IA : fournisseur utilisé et lieu de stockage des données, un exemple concret.
+- Publicités : plateformes proposées, une campagne à montrer. Je n'en ai trouvé aucune.
+
 **Cabinet dentaire**
 - Aucun cabinet livré trouvé dans le dépôt : ajouter une réalisation dès qu'il y en a une.
 
-**Mentions légales et conditions** (obligatoires avant la mise en ligne)
+**Mentions légales et conditions** (Joseph s'en occupe, obligatoires avant la mise en ligne)
 - Raison sociale, forme juridique, SIREN / SIRET, TVA, siège social, directeur de la publication. Ces mentions, elles, restent visibles en production : elles manquaient déjà sur le site actuel.
 
 **Anciens projets non publiés**
