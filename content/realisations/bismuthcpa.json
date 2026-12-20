@@ -32,6 +32,10 @@
       }
     }
   ],
+  "services": [
+    "site-internet"
+  ],
+  "offre": "site",
   "video": null,
   "aCompleter": [
     "Fiche non publiée : passer « publie » à true pour l'afficher.",

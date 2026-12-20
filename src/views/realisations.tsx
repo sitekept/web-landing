@@ -31,7 +31,7 @@ export function RealisationsView({ locale }: { locale: SiteLocale }) {
         <h2 id="liste-titre" className="sr-only">
           {getMessage(locale, "work.listTitle")}
         </h2>
-        <RealisationGrid realisations={getRealisations()} locale={locale} />
+        <RealisationGrid realisations={getRealisations()} locale={locale} actions />
       </Section>
       <BookCall locale={locale} />
     </>

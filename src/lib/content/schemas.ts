@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ServiceId } from "@/content/pricing";
+import { OFFER_IDS, type OfferId, type ServiceId } from "@/content/pricing";
 
 /** Dessins de `src/components/site/vignettes`. */
 const illustration = z.enum(["crm", "ia", "pubs", "sites"]);
@@ -24,6 +24,17 @@ export const capture = z
 const slug = z
   .string()
   .regex(/^[a-z0-9-]+$/, "minuscules, chiffres et tirets uniquement");
+
+/** Identifiants des services (`src/content/services.ts`). */
+const serviceId = z.enum([
+  "site-internet",
+  "crm-back-office",
+  "ia-automatisation",
+  "reseaux-sociaux-publicite",
+] as const satisfies readonly ServiceId[]);
+
+/** Identifiant d'une offre de `src/content/pricing.ts`. */
+const offerId = z.enum(OFFER_IDS as [OfferId, ...OfferId[]]);
 
 const dateIso = z
   .string()
@@ -54,8 +65,10 @@ export const realisationSchema = z
     liens: z.array(
       z.object({ url: z.string().url(), label: texteBilingue }).strict()
     ),
-    /** Noms de fichiers de `content/offres/`, sans extension. */
-    offresLiees: z.array(slug).default([]),
+    /** Services utilisés sur le projet : liens vers les pages service. */
+    services: z.array(serviceId).min(1),
+    /** Offre de `pricing.ts` qui correspond clairement au projet, s'il y en a une. */
+    offre: z.enum(["site", "site-crm", "ia"]).optional(),
     /** Adresse d'un fichier vidéo (mp4 ou webm), ou `null`. */
     video: z.string().min(1).nullable(),
     /** Ce qui manque. Visible hors production seulement. */
@@ -76,20 +89,15 @@ export const offreSchema = z
     introduction: texteBilingue,
     /** Dessin affiché dans la liste des offres. */
     illustration: illustration.optional(),
-    /** `null` : la page affiche « Sur devis ». */
-    prix: z
-      .object({
-        montant: z.number().positive(),
-        devise: z.literal("EUR"),
-        affichage: texteBilingue,
-        detail: texteBilingue,
-      })
-      .strict()
-      .nullable(),
-    delai: z
-      .object({ affichage: texteBilingue, detail: texteBilingue })
-      .strict()
-      .nullable(),
+    /**
+     * Offre de `pricing.ts` vendue par cette page : le prix et le délai
+     * affichés en viennent, aucun montant n'est écrit dans le fichier.
+     */
+    offre: offerId,
+    /** Texte sous le prix, sans montant. `null` : pas de bloc prix. */
+    prix: z.object({ detail: texteBilingue }).strict().nullable(),
+    /** Texte sous le délai, sans durée. `null` : pas de bloc délai. */
+    delai: z.object({ detail: texteBilingue }).strict().nullable(),
     situations: z
       .object({ titre: texteBilingue, elements: z.array(texteBilingue).min(1) })
       .strict(),

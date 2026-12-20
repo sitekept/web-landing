@@ -2,6 +2,8 @@ import Link from "next/link";
 import { FramedCapture } from "@/components/site/framed-capture";
 import { VIGNETTES } from "@/components/site/vignettes";
 import { ROUTES } from "@/config/site";
+import { getService } from "@/content/services";
+import { LeadButton } from "@/features/lead";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
 import type { Realisation } from "@/lib/content/realisations";
 import { linkLocalizer } from "@/lib/localized-routes";
@@ -27,15 +29,68 @@ export function StatusPill({
   );
 }
 
+/**
+ * Sous chaque projet : les services utilisés, en liens vers leurs pages, et
+ * « Je veux un projet comme ça ». `relative z-10` : les liens restent
+ * cliquables au-dessus du lien étendu de la carte.
+ */
+export function RealisationActions({
+  realisation,
+  locale,
+  className,
+}: {
+  realisation: Realisation;
+  locale: SiteLocale;
+  className?: string;
+}) {
+  const href = linkLocalizer(locale);
+  const titleId = `services-${realisation.slug}`;
+
+  return (
+    <div className={cn("relative z-10 flex flex-col items-start gap-5", className)}>
+      <div>
+        <p id={titleId} className="text-base text-ink-soft">
+          {getMessage(locale, "work.services")}
+        </p>
+        <ul aria-labelledby={titleId} className="mt-2 flex flex-wrap gap-2">
+          {realisation.services.map((id) => {
+            const service = getService(id);
+            return (
+              <li key={id}>
+                <Link
+                  href={href(service.path)}
+                  className="inline-flex min-h-11 items-center rounded-full border-2 border-ink/20 px-4 text-base font-bold text-ink transition-colors hover:border-electric hover:text-electric focus-visible:outline-electric"
+                >
+                  {service.label[locale]}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <LeadButton
+        locale={locale}
+        cta={`realisation:${realisation.slug}`}
+        offerId={realisation.offre}
+        label={getMessage(locale, "work.likeThis")}
+        variant="night"
+        className="focus-visible:outline-electric"
+      />
+    </div>
+  );
+}
+
 /** Une réalisation dans une liste. `wide` : toute la largeur, capture à côté. */
 function RealisationCard({
   realisation,
   locale,
   wide,
+  actions,
 }: {
   realisation: Realisation;
   locale: SiteLocale;
   wide: boolean;
+  actions: boolean;
 }) {
   const desktop = realisation.captures.find((item) => item.cadre === "ordinateur");
   const Vignette = realisation.illustration && VIGNETTES[realisation.illustration];
@@ -65,6 +120,9 @@ function RealisationCard({
         <p className="mt-4 max-w-[46ch] text-ink-soft">
           {getLocalizedText(realisation.resume, locale)}
         </p>
+        {actions ? (
+          <RealisationActions realisation={realisation} locale={locale} className="mt-7" />
+        ) : null}
       </div>
       {desktop ? (
         <div className="relative mt-auto pl-7 sm:pl-10 lg:pt-10">
@@ -100,13 +158,18 @@ function RealisationCard({
 /**
  * Grille des réalisations : la première en large, les suivantes par deux, et la
  * dernière en large si elle reste seule sur sa ligne.
+ *
+ * `actions` : services utilisés et bouton sous chaque projet (page
+ * Réalisations). Désactivé par défaut pour ne pas changer l'accueil.
  */
 export function RealisationGrid({
   realisations,
   locale,
+  actions = false,
 }: {
   realisations: Realisation[];
   locale: SiteLocale;
+  actions?: boolean;
 }) {
   const lastIsAlone = realisations.length % 2 === 0;
 
@@ -118,6 +181,7 @@ export function RealisationGrid({
           realisation={realisation}
           locale={locale}
           wide={index === 0 || (lastIsAlone && index === realisations.length - 1)}
+          actions={actions}
         />
       ))}
     </ul>
