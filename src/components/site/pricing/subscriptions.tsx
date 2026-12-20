@@ -17,9 +17,9 @@ import { OfferActions, OfferPrice } from "./offer-parts";
  * JavaScript, la page s'affiche en mensuel et le sélecteur fonctionne quand
  * même.
  *
- * La pastille reste collée sous l'en-tête pendant qu'on parcourt les
- * abonnements : elle est posée dans une boîte sans hauteur, enfant direct de
- * `.pricing-billing`.
+ * La pastille est posée dans le flux, sous l'aide, et non collée sous
+ * l'en-tête : elle ne passe jamais sur un prix ou un texte pendant qu'on fait
+ * défiler les grilles.
  */
 export function BillingSwitch({ locale }: { locale: SiteLocale }) {
   const copy = getPricingCopy(locale).billing;
@@ -28,15 +28,20 @@ export function BillingSwitch({ locale }: { locale: SiteLocale }) {
     "billing-option flex min-h-11 cursor-pointer items-center rounded-full px-4 text-base font-bold";
 
   return (
-    <>
-      <div className="billing-switch pointer-events-none sticky top-24 z-30 h-0 px-5 sm:px-8">
-        <div className="relative mx-auto max-w-7xl">
+    <div id="abonnements" className="scroll-mt-28 px-5 pb-12 pt-20 sm:px-8 sm:pb-16 lg:pt-0">
+      <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,1fr)_26rem]">
+        <h2 className="max-w-[16ch] text-title">{copy.title}</h2>
+        <div className="max-w-[62ch] text-base text-mist lg:pt-[4.5rem]">
+          <p id="facturation-aide">{copy.help(discount)}</p>
+          <p className="mt-1">
+            <ConditionsLink locale={locale} anchor="paiement-annuel" section={copy.link} />
+          </p>
           <fieldset
             aria-describedby="facturation-aide"
-            className="pointer-events-auto absolute right-0 top-0 rounded-full bg-night-raised p-1 shadow-[0_14px_32px_-14px_rgb(6_3_38/0.8)] ring-2 ring-night-line"
+            className="billing-switch mt-6 inline-flex rounded-full bg-night-raised p-1 ring-2 ring-night-line"
           >
             <legend className="sr-only">{copy.legend}</legend>
-            <div className="flex gap-1">
+            <div className="flex flex-wrap gap-1">
               <label className={option}>
                 <input
                   type="radio"
@@ -55,18 +60,7 @@ export function BillingSwitch({ locale }: { locale: SiteLocale }) {
           </fieldset>
         </div>
       </div>
-      <div id="abonnements" className="scroll-mt-28 px-5 pb-12 pt-20 sm:px-8 sm:pb-16 lg:pt-0">
-        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,1fr)_26rem]">
-          <h2 className="max-w-[16ch] text-title">{copy.title}</h2>
-          <div className="max-w-[62ch] text-base text-mist lg:pt-[4.5rem]">
-            <p id="facturation-aide">{copy.help(discount)}</p>
-            <p className="mt-1">
-              <ConditionsLink locale={locale} anchor="paiement-annuel" section={copy.link} />
-            </p>
-          </div>
-        </div>
-      </div>
-    </>
+    </div>
   );
 }
 

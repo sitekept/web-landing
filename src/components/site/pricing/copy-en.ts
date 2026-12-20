@@ -24,6 +24,7 @@ export const PRICING_COPY_EN: PricingCopy = {
   choose: "Choose this offer",
   learnMore: "Learn more",
   learnMoreAbout: (offer) => ` about the ${offer} offer`,
+  actionFor: (action, offer) => `${action}: ${offer}`,
   included: "included",
   notIncluded: "not included",
   featureColumn: "What is included",
@@ -96,7 +97,6 @@ export const PRICING_COPY_EN: PricingCopy = {
     title: "Social media",
     automation: {
       title: "Automation: you create your content",
-      once: "Paid once",
       setup: (days) => `Set up in ${days}`,
       includes: (months) => [
         "Your Facebook, Instagram and TikTok pages created",

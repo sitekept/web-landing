@@ -19,7 +19,7 @@
     "switchAria": "Read this page in English"
   },
   "bookCall": {
-    "title": "Dites-nous ce qui vous fait perdre du temps.",
+    "title": "Parlons de ce qui vous fait perdre du temps.",
     "text": "Un appel pour comprendre votre activité, et vous dire ce qu'on construirait."
   },
   "contact": {
@@ -210,8 +210,7 @@
           "Conception et développement de sites vitrines",
           "Optimisation SEO et performance",
           "Hébergement et maintenance technique",
-          "Support client et mises à jour",
-          "Nom de domaine (offert la première année)"
+          "Support client et mises à jour"
         ]
       },
       "clientObligations": {
@@ -410,6 +409,8 @@
     "notIncluded": "Ce qui n'est pas compris",
     "faq": "Questions fréquentes",
     "relatedWork": "Dans nos réalisations",
+    "relatedWorkText": "Des projets livrés, avec ce qui a été construit pour chacun : sites, CRM et outils sur mesure.",
+    "relatedWorkLink": "Voir les réalisations",
     "relatedArticles": "À lire sur le sujet",
     "onQuote": "sur devis",
     "onQuoteText": "On regarde votre besoin pendant un appel, on chiffre, vous décidez."
@@ -419,7 +420,6 @@
     "metaDescription": "Nos guides pour créer, posséder et référencer votre site web : prix, propriété du code, SEO et visibilité dans les réponses IA.",
     "title": "Le blog",
     "lead": "Des guides pour comprendre avant d'acheter : prix, propriété du code, référencement, règles de votre métier.",
-    "listTitle": "Tous les articles",
     "published": "Publié le",
     "updated": "mis à jour le",
     "toc": "Dans cet article",
@@ -433,24 +433,47 @@
     "seeService": "Voir la page {service}",
     "serviceLink": {
       "site-internet": {
-        "before": "Pour passer de la lecture à votre propre projet, ",
-        "anchor": "voyez comment on conçoit et on livre un site à votre nom",
-        "after": "."
+        "1": {
+          "before": "Pour passer de la lecture à votre propre projet, ",
+          "anchor": "voyez comment on conçoit et on livre un site à votre nom",
+          "after": "."
+        },
+        "2": {
+          "before": "Si vous préparez votre propre site, ",
+          "anchor": "découvrez comment on le construit, sur des comptes à votre nom",
+          "after": "."
+        },
+        "3": {
+          "before": "Pour voir ce que cela donne pour votre activité, ",
+          "anchor": "regardez ce que comprend un site livré par Sitekept",
+          "after": "."
+        },
+        "4": {
+          "before": "Envie d’appliquer ces conseils chez vous ? ",
+          "anchor": "Voyez comment on crée votre site, étape par étape",
+          "after": "."
+        }
       },
       "crm-back-office": {
-        "before": "Si ces sujets touchent votre suivi client, ",
-        "anchor": "découvrez le CRM qu'on construit autour de votre activité",
-        "after": "."
+        "1": {
+          "before": "Si ces sujets touchent votre suivi client, ",
+          "anchor": "découvrez le CRM qu'on construit autour de votre activité",
+          "after": "."
+        }
       },
       "ia-automatisation": {
-        "before": "Pour aller plus loin chez vous, ",
-        "anchor": "voyez ce que l'IA peut prendre en charge dans vos outils",
-        "after": "."
+        "1": {
+          "before": "Pour aller plus loin chez vous, ",
+          "anchor": "voyez ce que l'IA peut prendre en charge dans vos outils",
+          "after": "."
+        }
       },
       "reseaux-sociaux-publicite": {
-        "before": "Si vous voulez être vu au-delà de votre site, ",
-        "anchor": "voyez comment on prépare et on suit vos publications et vos publicités",
-        "after": "."
+        "1": {
+          "before": "Si vous voulez être vu au-delà de votre site, ",
+          "anchor": "voyez comment on prépare et on suit vos publications et vos publicités",
+          "after": "."
+        }
       }
     }
   },

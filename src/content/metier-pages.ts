@@ -669,7 +669,7 @@ export const metierPages: MetierPage[] = [
       {
         title: "L'estimation comme porte d'entrée principale",
         detail:
-          "C'est votre meilleur outil de captation de mandats. Un formulaire simple, une promesse claire de rappel sous 24 ou 48 heures, et une visibilité sur chaque page : c'est ce qui transforme un site vitrine en outil commercial.",
+          "C'est votre meilleur outil de captation de mandats. Un formulaire simple, une promesse claire de rappel sous deux jours ouvrés, et une visibilité sur chaque page : c'est ce qui transforme un site vitrine en outil commercial.",
       },
       {
         title: "Des biens réellement à jour",

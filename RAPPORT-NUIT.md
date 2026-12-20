@@ -1,3 +1,5 @@
+> **2026-12-20** : ce document décrit un état antérieur du site. La prise de rendez-vous passe désormais par le CRM Sitekept (créneaux libres proposés sur `/reserver-un-appel`), sans Calendly, Cal.com ni `NEXT_PUBLIC_BOOKING_URL`.
+
 # Rapport de la nuit du 19 au 20 décembre 2026
 
 La phase 1 de la refonte est construite sur la branche `refonte-v2`. Rien n'est en production, `main` n'a pas bougé.
@@ -16,7 +18,7 @@ Elle demande d'être connecté à Vercel avec un compte de l'équipe. C'est le r
 4. **Pages en plus.** `/tarifs`, `/templates`, `/seo-geo` et 11 pages métier ne sont pas dans ton plan. Je les ai gardées, car elles sont en ligne et dans Google. On les garde ?
 5. **Anciens projets.** Balinjera, PinckIt, LegitBrainrot, Comiz Global, Bismuth CPA et Ets Runi ne sont plus affichés. Leurs fiches existent, il suffit de passer `publie` à `true`. Lesquels remettre ?
 6. **Accord des clients.** Ai-je le droit de citer 45Beach, Or HaKerem, IAFormaplus et Les Assureurs Experts ?
-7. **Agenda en ligne.** « Réserver un appel » mène à un formulaire. Avec un lien Cal.com ou Calendly dans `NEXT_PUBLIC_BOOKING_URL`, un bouton « Choisir un créneau » s'ajoute.
+7. **Agenda en ligne.** « Réserver un appel » propose les créneaux libres du CRM Sitekept, avec un formulaire de repli. L'agenda externe (Cal.com, Calendly, `NEXT_PUBLIC_BOOKING_URL`) n'est plus utilisé.
 8. **Mila.** La fiche indique « Projet Sitekept » comme client. C'est juste ?
 
 ## Ce qui est fait

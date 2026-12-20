@@ -78,6 +78,16 @@ function serviceOffers(id: ServiceId, locale: SiteLocale): ServiceJsonLdOffer[] 
 }
 
 /**
+ * Libellé placé après les deux-points : minuscule initiale (« site internet »,
+ * « réseaux et pubs »), sauf pour un sigle (« IA », « CRM »).
+ */
+function afterColon(label: string): string {
+  const [first, second] = label;
+  if (!first || !second || second !== second.toLowerCase()) return label;
+  return first.toLowerCase() + label.slice(1);
+}
+
+/**
  * Service proposé dans « À voir ensuite » : `next` du registre, sauf s'il
  * désigne la page elle-même (le registre est typé, mais rien n'interdit
  * `next: <son propre id>`) ; on prend alors le service suivant dans l'ordre.
@@ -182,7 +192,7 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
             <span className="font-bold">
               {copy.next}
               {copy.colon}
-              {next.label[locale]}.
+              {afterColon(next.label[locale])}.
             </span>{" "}
             <Link href={href(next.path)} className="link">
               {next.description[locale].replace(/\.$/, "")}

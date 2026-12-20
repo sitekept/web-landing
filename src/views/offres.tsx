@@ -104,7 +104,10 @@ export function OffresView({ locale }: { locale: SiteLocale }) {
                   {formatOfferPrice(service.mainOffer, locale)}
                 </p>
               </div>
-              <span className="link text-sky group-hover:text-white" aria-hidden="true">
+              <span
+                className="link inline-flex min-h-11 items-center text-sky group-hover:text-white"
+                aria-hidden="true"
+              >
                 {t("offers.seeService")} →
               </span>
             </li>
@@ -156,22 +159,23 @@ export function OffresView({ locale }: { locale: SiteLocale }) {
               </li>
             ))}
           </ul>
-          <p className="mt-10">
-            {t("offers.more")}{" "}
+          <p id="voir-aussi" className="mt-10 font-bold">
+            {t("offers.more")}
+          </p>
+          <ul aria-labelledby="voir-aussi" className="mt-1 flex flex-wrap gap-x-6">
             {[
               [ROUTES.pricing, t("navigation.pricing")],
               [ROUTES.faq, t("navigation.faq")],
               [ROUTES.conditions, t("footer.conditions")],
               [ROUTES.visibility, t("navigation.visibility")],
-            ].map(([path, label], index) => (
-              <span key={path}>
-                {index > 0 ? ", " : null}
-                <Link href={href(path)} className="link">
+            ].map(([path, label]) => (
+              <li key={path}>
+                <Link href={href(path)} className="link inline-flex min-h-11 items-center">
                   {label}
                 </Link>
-              </span>
+              </li>
             ))}
-          </p>
+          </ul>
         </div>
       </Sheet>
       <BookCall locale={locale} />

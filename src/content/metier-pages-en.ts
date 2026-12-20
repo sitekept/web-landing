@@ -642,7 +642,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
       {
         title: "Valuation as the main entry point",
         detail:
-          "It is your best tool for winning listings. A simple form, a clear promise of a callback within 24 or 48 hours, and visibility on every page: this is what turns a business website into a sales tool.",
+          "It is your best tool for winning listings. A simple form, a clear promise of a callback within two business days, and visibility on every page: this is what turns a business website into a sales tool.",
       },
       {
         title: "Listings that are genuinely up to date",

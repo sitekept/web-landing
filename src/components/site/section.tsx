@@ -27,7 +27,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn("relative scroll-mt-20 px-5 py-section sm:px-8", className)}
+      className={cn("relative scroll-mt-28 px-5 py-section sm:px-8", className)}
       {...aria}
     >
       <SceneAnchor id={id} />
@@ -50,7 +50,7 @@ export function Sheet({
     <div
       id={id}
       className={cn(
-        "sheet relative scroll-mt-20 overflow-clip rounded-panel bg-ice text-ink",
+        "sheet relative scroll-mt-28 overflow-clip rounded-panel bg-ice text-ink",
         className
       )}
     >

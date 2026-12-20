@@ -15,7 +15,22 @@ import { getHeadings } from "@/lib/content/headings";
 import { formatDate } from "@/lib/format-date";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
-import { getMessage } from "@/lib/site-messages";
+import { getMessage, getRawMessage } from "@/lib/site-messages";
+
+/**
+ * Lien de l'article vers sa page service : une des formulations de
+ * `blog.serviceLink.<service>`, choisie d'après la clé de l'article (djb2), pour
+ * que chaque article garde la même phrase, en français comme en anglais.
+ */
+function serviceLinkKey(service: string, articleKey: string, locale: SiteLocale): string {
+  const base = `blog.serviceLink.${service}`;
+  const variants = Object.keys(getRawMessage(locale, base)).sort();
+  let hash = 5381;
+  for (let index = 0; index < articleKey.length; index += 1) {
+    hash = (Math.imul(hash, 33) ^ articleKey.charCodeAt(index)) >>> 0;
+  }
+  return `${base}.${variants[hash % variants.length]}`;
+}
 
 /** Slugs à prérendre pour une langue : chaque article a un slug par langue. */
 export function getBlogStaticParams(locale: SiteLocale) {
@@ -55,7 +70,7 @@ export function BlogPostView({
   const wasUpdated = article.dateMiseAJour !== article.datePublication;
   const service = getService(article.service);
   const serviceLabel = service.label[locale];
-  const serviceLink = `blog.serviceLink.${article.service}`;
+  const serviceLink = serviceLinkKey(article.service, article.key, locale);
   const related = getRelatedArticles(article);
   // Un article du blog déjà proposé plus bas n'est pas répété dans « Pour aller plus loin ».
   const shown = new Set(related.map((other) => `${ROUTES.blog}/${other.key}`));
@@ -172,7 +187,7 @@ export function BlogPostView({
 
           <nav
             aria-labelledby="sommaire"
-            className="order-first lg:order-none lg:sticky lg:top-28 lg:self-start"
+            className="order-first lg:order-none lg:sticky lg:top-28 lg:max-h-[calc(100dvh-8.5rem)] lg:self-start lg:overflow-y-auto"
           >
             <h2 id="sommaire" className="text-lg">
               {t("blog.toc")}
@@ -182,7 +197,7 @@ export function BlogPostView({
                 <li key={heading.id}>
                   <a
                     href={`#${heading.id}`}
-                    className="block py-1.5 underline-offset-4 hover:text-electric hover:underline"
+                    className="flex min-h-11 items-center py-1.5 underline-offset-4 hover:text-electric hover:underline"
                   >
                     {heading.title}
                   </a>

@@ -101,67 +101,6 @@ export function OrganizationJsonLd({ locale }: { locale: SiteLocale }) {
   return <JsonLd data={data} />;
 }
 
-interface BlogPostingJsonLdProps {
-  /** Chemin de l'article dans la langue de la page. */
-  path: string;
-  headline: string;
-  description: string;
-  publishedAt: string;
-  updatedAt: string;
-  author: string;
-  locale: string;
-  /** Sources externes citées dans l'article (propriété `citation`). */
-  citations?: { label: string; url: string }[];
-  /** Image de l'article, sous `public/`. */
-  image?: string;
-}
-
-/**
- * Schéma d'article. `datePublished` et `author` sont obligatoires côté Google
- * pour l'éligibilité aux résultats enrichis d'article — ils n'existaient pas
- * dans le contenu avant l'ajout des champs correspondants à `BlogPost`.
- */
-export function BlogPostingJsonLd({
-  path,
-  headline,
-  description,
-  publishedAt,
-  updatedAt,
-  author,
-  locale,
-  citations,
-  image,
-}: BlogPostingJsonLdProps) {
-  const url = absoluteUrl(path);
-
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": `${url}#article`,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    url,
-    headline,
-    description,
-    datePublished: publishedAt,
-    dateModified: updatedAt,
-    inLanguage: locale === "fr" ? "fr-FR" : "en-US",
-    author: { "@type": "Organization", name: author, url: SITE_URL },
-    publisher: { "@id": `${SITE_URL}/#organization` },
-    image: `${SITE_URL}${image ?? "/opengraph-image"}`,
-    ...(citations?.length
-      ? {
-          citation: citations.map((source) => ({
-            "@type": "CreativeWork",
-            name: source.label,
-            url: source.url,
-          })),
-        }
-      : {}),
-  };
-
-  return <JsonLd data={data} />;
-}
-
 /**
  * FAQ. À n'utiliser que si les questions/réponses sont réellement visibles
  * sur la page : Google exige que le contenu balisé soit présent à l'écran.

@@ -113,7 +113,7 @@
     }
   ],
   "services": [
-    "ia-automatisation"
+    "crm-back-office"
   ],
   "offre": "ia",
   "video": null,

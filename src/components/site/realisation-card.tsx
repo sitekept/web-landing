@@ -57,9 +57,10 @@ export function RealisationActions({
             const service = getService(id);
             return (
               <li key={id}>
+                {/* 48 px : la carte entre réduite à 96 % (`.reveal`), la pastille garde 44 px. */}
                 <Link
                   href={href(service.path)}
-                  className="inline-flex min-h-11 items-center rounded-full border-2 border-ink/20 px-4 text-base font-bold text-ink transition-colors hover:border-electric hover:text-electric focus-visible:outline-electric"
+                  className="inline-flex min-h-12 items-center rounded-full border-2 border-ink/20 px-4 text-base font-bold text-ink transition-colors hover:border-electric hover:text-electric focus-visible:outline-electric"
                 >
                   {service.label[locale]}
                 </Link>

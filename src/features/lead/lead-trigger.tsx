@@ -16,6 +16,7 @@ interface LeadTriggerProps {
   offerId?: string;
   cta: string;
   label: string;
+  accessibleLabel?: string;
   className: string;
   copy: FormCopy;
   dialog: LeadDialogCopy;
@@ -35,6 +36,7 @@ export function LeadTrigger({
   offerId,
   cta,
   label,
+  accessibleLabel,
   className,
   copy,
   dialog,
@@ -80,6 +82,7 @@ export function LeadTrigger({
         data-lead-offer={offerId}
         data-lead-cta={cta}
         aria-haspopup="dialog"
+        aria-label={accessibleLabel}
         onClick={handleClick}
         onPointerEnter={preload}
         onFocus={preload}

@@ -467,7 +467,7 @@ function english(href: LinkFn, f: Figures): ServiceContent {
               </li>
               <li>
                 <strong>Immersive 3D.</strong> It costs {f.price3d}: each 3D
-                page has at most 3 3D models and 5 animations between them.
+                page has up to three 3D models and five animations between them.
               </li>
               <li>
                 <strong>Maintenance.</strong> After delivery, any change is

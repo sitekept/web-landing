@@ -104,7 +104,11 @@ export function BookACallView({ locale }: { locale: SiteLocale }) {
       />
 
       <Sheet id="reservation">
-        <div className="mx-auto max-w-(--container-sheet) px-5 py-16 sm:px-8 sm:py-24">
+        {/* `data-no-whatsapp` : pas de bouton WhatsApp flottant sur le formulaire (`site.css`). */}
+        <div
+          data-no-whatsapp
+          className="mx-auto max-w-(--container-sheet) px-5 py-16 sm:px-8 sm:py-24"
+        >
           <div data-needs-js>
             <BookingPanel copy={copy} booking={getBookingCopy(locale)} />
           </div>

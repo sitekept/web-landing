@@ -48,8 +48,8 @@ export const SERVICES = {
     mainOffer: "site",
     articles: [
       "louer-ou-posseder-son-site-internet",
-      "checklist-seo-avant-mise-en-ligne",
-      "qu-est-ce-que-le-seo-et-le-geo",
+      "site-internet-dentiste-ce-que-l-on-peut-publier",
+      "site-restaurant-menu-prix-allergenes",
     ],
   },
   "crm-back-office": {
@@ -65,9 +65,9 @@ export const SERVICES = {
     next: "ia-automatisation",
     mainOffer: "site-crm",
     articles: [
-      "pourquoi-avoir-un-site-qui-nous-appartient-a-100-change-tout",
-      "comment-se-passe-la-livraison-d-un-site-web-chez-sitekept",
       "recuperer-son-site-web-chez-un-prestataire",
+      "comment-se-passe-la-livraison-d-un-site-web-chez-sitekept",
+      "posseder-son-site-sans-abonnement",
     ],
   },
   "ia-automatisation": {
@@ -85,7 +85,7 @@ export const SERVICES = {
     articles: [
       "site-optimise-seo-geo",
       "qu-est-ce-que-le-seo-et-le-geo",
-      "site-web-rapide-pme-independant",
+      "site-sans-referencement-peut-devenir-inutile",
     ],
   },
   "reseaux-sociaux-publicite": {
@@ -101,9 +101,9 @@ export const SERVICES = {
     next: "site-internet",
     mainOffer: "contenus-essentiel",
     articles: [
-      "site-sans-referencement-peut-devenir-inutile",
       "pourquoi-optimisation-referencement-naturel-importante",
-      "site-web-rapide-pme-independant",
+      "checklist-seo-avant-mise-en-ligne",
+      "site-sans-referencement-peut-devenir-inutile",
     ],
   },
 } as const satisfies Record<ServiceId, ServiceDefinition>;
