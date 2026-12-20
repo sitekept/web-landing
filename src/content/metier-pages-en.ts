@@ -35,7 +35,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Plumbing and heating demo",
     seoTitle: "Website for plumbers: what you need | Sitekept",
     seoDescription:
-      "A website for a plumbing and heating business: what customers look for in an emergency, what it must show, and our €500 offer delivered in 48 hours.",
+      "A website for a plumbing and heating business: what customers look for in an emergency, what it must show, and our €1,000 offer delivered in 48 hours.",
     h1: "Website for plumbing and heating contractors",
     intro:
       "Plumbing is one of the few trades where visitors don't compare. They have a leak, they look for a number, and they call the first business that inspires confidence and serves their town. A plumber's website is therefore not judged on its looks, but on how long it takes to find the phone number and see that you work in the visitor's area.",
@@ -96,7 +96,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Bistro restaurant demo",
     seoTitle: "Website for restaurants: the essentials | Sitekept",
     seoDescription:
-      "A restaurant website: an up-to-date menu, reservations, hours and directions. What customers really look for, and our offer delivered in 48 hours from €500.",
+      "A restaurant website: an up-to-date menu, reservations, hours and directions. What customers really look for, and our offer delivered in 48 hours from €1,000.",
     h1: "Website for restaurants",
     intro:
       "A restaurant website has three jobs, and only one real difficulty. The jobs: show the menu, take reservations, and say where and when you are open. The difficulty: staying up to date. An outdated menu or wrong hours cost more than having no website at all, because they make people travel for nothing.",
@@ -157,7 +157,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Hair salon demo",
     seoTitle: "Website for hair salons | Sitekept",
     seoDescription:
-      "Building a hair salon website: services and prices, online booking, a portfolio of your work. A professional website delivered in 48 hours from €500.",
+      "Building a hair salon website: services and prices, online booking, a portfolio of your work. A professional website delivered in 48 hours from €1,000.",
     h1: "Website for hair salons",
     intro:
       "In hairdressing, the website plays a role that few trades know: it is as much a portfolio as a shop window. People don't choose a salon for its address, they choose it for the work they see. It is also a trade where online booking has changed habits faster than anywhere else.",
@@ -218,7 +218,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Bakery demo",
     seoTitle: "Website for bakeries | Sitekept",
     seoDescription:
-      "Building a bakery website: hours and day closed, your products, special orders. What your customers look for, with a website delivered in 48 hours from €500.",
+      "Building a bakery website: hours and day closed, your products, special orders. What your customers look for, with a website delivered in 48 hours from €1,000.",
     h1: "Website for bakeries",
     intro:
       "A bakery runs on proximity and habit, not on outreach. Its website therefore doesn't have to persuade anyone: it has to answer three very practical questions quickly — are you open right now, do you make what I'm looking for, and can I place an order. Everything else is a bonus.",
@@ -279,7 +279,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Pastry shop demo",
     seoTitle: "Website for pastry shops | Sitekept",
     seoDescription:
-      "A pastry shop website: a portfolio of your creations, order lead times and prices, custom cakes. A professional website delivered in 48 hours from €500.",
+      "A pastry shop website: a portfolio of your creations, order lead times and prices, custom cakes. A professional website delivered in 48 hours from €1,000.",
     h1: "Website for pastry shops",
     intro:
       "Pastries don't sell the way bread does. Nobody orders a tiered celebration cake on a whim: people search, compare photos and picture the occasion. A pastry shop's website is therefore first and foremost a portfolio, and its main challenge is turning visual desire into an order — with lead times and prices shown before anyone has to ask.",
@@ -340,7 +340,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Florist demo",
     seoTitle: "Website for florists | Sitekept",
     seoDescription:
-      "Building a florist website: delivery, arrangements by occasion, funeral and wedding orders. A professional website delivered in 48 hours from €500.",
+      "Building a florist website: delivery, arrangements by occasion, funeral and wedding orders. A professional website delivered in 48 hours from €1,000.",
     h1: "Website for florists",
     intro:
       "Floristry has a feature that few trades share: people rarely come for you; they come for an occasion. A birth, a birthday, a wedding, a bereavement. The website should therefore be organized around those moments rather than around your catalog — and handle the most delicate of them with the restraint it demands.",
@@ -401,7 +401,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Computer repair demo",
     seoTitle: "Website for computer repair shops | Sitekept",
     seoDescription:
-      "A computer repair website: the problems you fix, prices, turnaround times and data confidentiality. A professional website delivered in 48 hours from €500.",
+      "A computer repair website: the problems you fix, prices, turnaround times and data confidentiality. A professional website delivered in 48 hours from €1,000.",
     h1: "Website for computer repair shops",
     intro:
       "Handing over your computer means handing over your photos, your documents and your passwords. A computer repair website therefore has a job other trades don't: easing concerns about confidentiality, while also reassuring visitors about your skills and your prices. It is a trade where opaque pricing is the norm, and where simply showing your prices is enough to stand out.",
@@ -462,7 +462,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Home and office cleaning demo",
     seoTitle: "Website for cleaning companies | Sitekept",
     seoDescription:
-      "Building a cleaning company website: services for households and businesses, service area, quotes. A website delivered in 48 hours from €500.",
+      "Building a cleaning company website: services for households and businesses, service area, quotes. A website delivered in 48 hours from €1,000.",
     h1: "Website for cleaning companies",
     intro:
       "Cleaning is one of the few trades that serves two audiences with almost nothing in common. A household is looking for someone trustworthy to hand their keys to; a business is looking for a provider who can follow a detailed scope of work and invoice properly. A website that mixes the two loses both.",
@@ -523,7 +523,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Interior designer demo",
     seoTitle: "Website for interior designers | Sitekept",
     seoDescription:
-      "A website for an interior designer: a project portfolio, how your fees work, how an engagement unfolds. A professional website delivered in 48 hours from €500.",
+      "A website for an interior designer: a project portfolio, how your fees work, how an engagement unfolds. A professional website delivered in 48 hours from €1,000.",
     h1: "Website for interior designers",
     intro:
       "An interior design project is decided slowly and costs a lot. A visitor who lands on your website isn't buying anything today: they are drawing up a shortlist they will check several times before getting in touch. Your website therefore has to stand up to those repeat visits, and answer the question almost none of your peers dare to address online — how much it costs, and how it is calculated.",
@@ -588,7 +588,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     },
     seoTitle: "Website for lawyers and law firms | Sitekept",
     seoDescription:
-      "Building a law firm website: practice areas, fees, the first consultation. Compliant with professional ethics rules. A website delivered in 48 hours from €500.",
+      "Building a law firm website: practice areas, fees, the first consultation. Compliant with professional ethics rules. A website delivered in 48 hours from €1,000.",
     h1: "Website for law firms",
     intro:
       "A lawyer's website doesn't have to sell, and in fact cannot do so freely: the profession's communication is regulated. What it must do is let someone going through a difficult time understand whether you handle their problem, what a first appointment will cost and who they will be dealing with. That is very different from a corporate brochure.",
@@ -649,7 +649,7 @@ export const metierPagesEn: Record<string, MetierPageEnglishCopy> = {
     demoName: "Real estate agency demo",
     seoTitle: "Website for real estate agencies | Sitekept",
     seoDescription:
-      "Building a real estate agency website: online valuation, up-to-date listings, published fees, areas covered. A website delivered in 48 hours from €500.",
+      "Building a real estate agency website: online valuation, up-to-date listings, published fees, areas covered. A website delivered in 48 hours from €1,000.",
     h1: "Website for real estate agencies",
     intro:
       "One mistake shapes most agency websites: they are built for buyers, when the client to win over is the seller. Buyers come through the listing portals anyway. What your website needs to capture is the owner wondering what their property is worth — and they always start with a valuation.",

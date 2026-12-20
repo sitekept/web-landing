@@ -74,7 +74,7 @@ const COPY = {
     priceTitle: (label: string) =>
       `Combien coûte un site pour ${label}${NBSP}?`,
     priceParagraphs: [
-      `Le site vitrine essentiel est à 500${NBSP}€ en tarif de lancement, au lieu de 600${NBSP}€. C'est un paiement unique${NBSP}: il n'y a pas d'abonnement à régler pour que le site reste en ligne, et le nom de domaine est offert la première année.`,
+      `Le site vitrine essentiel est à 1${NBSP}000${NBSP}€. C'est un paiement unique${NBSP}: il n'y a pas d'abonnement à régler pour que le site reste en ligne, et le nom de domaine est offert la première année. Un suivi est proposé en option, à 35${NBSP}€ par mois.`,
       "Ce tarif couvre la conception, le développement, la mise en ligne et une structure optimisée pour le référencement. Il ne couvre pas la rédaction complète de vos textes, les photographies, ni les fonctionnalités sur mesure — boutique, réservation propre, espace client — qui font l'objet d'un devis séparé.",
     ],
     priceLink: (href: LinkFn): ReactNode => (
@@ -132,7 +132,7 @@ const COPY = {
     priceTitle: (label: string) =>
       `How much does a website for ${label} cost?`,
     priceParagraphs: [
-      "The essential business website costs €500 at our launch price, instead of €600. It is a one-time payment: there is no subscription to pay to keep the website online, and the domain name is free for the first year.",
+      "The essential business website costs €1,000. It is a one-time payment: there is no subscription to pay to keep the website online, and the domain name is free for the first year. Ongoing support is available as an option, at €35 a month.",
       "This price covers design, development, launch and an SEO-friendly structure. It does not cover full copywriting, photography or custom features — an online store, your own booking system, a client portal — which are quoted separately.",
     ],
     priceLink: (href: LinkFn): ReactNode => (

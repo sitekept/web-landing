@@ -32,6 +32,7 @@ Pages de l'ancien site gardées à la même adresse, avec le nouveau design : `/
 | Les couleurs, les tailles, les arrondis | `src/styles/site-tokens.css` |
 | Les animations et les boutons | `src/styles/site.css` |
 | L'email, le téléphone, l'agenda, les adresses | `src/config/site.ts` |
+| Les prix du site et du suivi | `src/views/pricing.tsx` et `content/offres/cabinet-dentaire.json` en premier. Le montant est aussi cité dans `src/views/metier.tsx`, `src/content/metier-pages*.ts`, `messages/` et trois articles |
 | Une redirection | `src/lib/redirects.ts` |
 | Le menu, le footer | `src/components/site/site-header.tsx`, `site-footer.tsx` |
 

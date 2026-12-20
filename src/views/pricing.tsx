@@ -33,19 +33,18 @@ const COPY = {
   fr: {
     metaTitle: "Prix d'un site vitrine sans abonnement en 2026 | Sitekept",
     metaDescription:
-      "Combien coûte un site vitrine\u00a0? Notre offre dès 500\u00a0€ sans abonnement : ce qui est inclus, ce qui ne l'est pas, et les modalités de paiement.",
+      "Combien coûte un site vitrine\u00a0? Notre offre dès 1\u00a0000\u00a0€ sans abonnement : ce qui est inclus, ce qui ne l'est pas, et les modalités de paiement.",
     breadcrumbPage: "Tarifs",
     title: `Combien coûte un site internet professionnel${NBSP}?`,
-    intro: `Un site vitrine complet à partir de 500${NBSP}€, sans abonnement imposé, livré en 48h et transféré à votre nom. Cette page détaille ce que le prix couvre, ce qu'il ne couvre pas, et comment se déroule le paiement.`,
+    intro: `Un site vitrine complet à partir de 1${NBSP}000${NBSP}€, sans abonnement imposé, livré en 48h et transféré à votre nom. Cette page détaille ce que le prix couvre, ce qu'il ne couvre pas, et comment se déroule le paiement.`,
     plansTitle: "Nos deux formules",
     essential: {
-      badge: "Tarif de lancement",
+      badge: "Paiement unique",
       name: "Site vitrine essentiel",
       description:
-        "Pour démarrer une présence professionnelle sérieuse, sans coût récurrent.",
-      price: "500 €",
-      oldPrice: "600 €",
-      note: "TTC, paiement unique. Domaine offert 1 an.",
+        "Pour démarrer une présence professionnelle sérieuse, sans abonnement imposé.",
+      price: "1 000 €",
+      note: "TTC. Domaine offert la première année.",
       cta: "Demander un devis",
     },
     advanced: {
@@ -55,6 +54,13 @@ const COPY = {
       price: "Sur mesure",
       note: "Tarif établi selon la complexité technique réelle.",
       cta: "Décrire mon projet",
+    },
+    followUp: {
+      name: "Le suivi, en option",
+      description:
+        "2 modifications par mois, faites sous 5 jours ouvrés. Sans engagement\u00a0: si vous l'arrêtez, le site reste en ligne et reste à vous.",
+      price: "35\u00a0€",
+      period: "par mois",
     },
     includedTitle: "Ce que le prix comprend",
     includedLabel: "Inclus",
@@ -137,7 +143,8 @@ const COPY = {
     fiveYearParagraphs: [
       "Un site n'est pas un achat qu'on refait tous les six mois. La bonne unité de comparaison n'est donc pas le prix d'entrée, mais le total sur la durée de vie réelle du site — trois à cinq ans en général.",
       `L'arithmétique est simple, et vous pouvez la faire avec les chiffres de n'importe quelle offre. Un abonnement à 20${NBSP}€ par mois représente 1${NBSP}200${NBSP}€ sur cinq ans. À 30${NBSP}€${NBSP}: 1${NBSP}800${NBSP}€. À 50${NBSP}€${NBSP}: 3${NBSP}000${NBSP}€. Et à la fin de ces cinq ans, si vous arrêtez de payer, il ne vous reste rien${NBSP}: ni le site, ni le code, ni, parfois, le nom de domaine.`,
-      `Un paiement unique de 500${NBSP}€ reste 500${NBSP}€ la cinquième année. Le seul coût récurrent est le renouvellement du nom de domaine à partir de la deuxième année, payé directement au registrar, à son tarif public — de l'ordre de quelques dizaines d'euros par an, sans marge de notre part.`,
+      `Un paiement unique de 1${NBSP}000${NBSP}€ reste 1${NBSP}000${NBSP}€ la cinquième année. Le seul coût récurrent obligatoire est le renouvellement du nom de domaine à partir de la deuxième année, payé directement au registrar, à son tarif public — de l'ordre de quelques dizaines d'euros par an, sans marge de notre part.`,
+      `Le suivi, lui, est une option. À 35${NBSP}€ par mois, il ajoute 2${NBSP}100${NBSP}€ sur cinq ans. La différence avec une location${NBSP}: vous l'arrêtez quand vous voulez, et le site reste en ligne, à votre nom.`,
       `Ce raisonnement a une limite qu'il faut dire${NBSP}: un site qu'on ne touche jamais vieillit. Si votre activité change, il faudra le faire évoluer, et cela représente un coût. La différence est qu'il s'agit alors d'une dépense que vous décidez, quand vous le décidez, et que vous pouvez confier à qui vous voulez — puisque le code est à vous.`,
     ],
     modelsTitle: `Paiement unique ou abonnement${NBSP}: ce qui change vraiment`,
@@ -152,7 +159,7 @@ const COPY = {
     models: [
       {
         model: "Sitekept",
-        payment: "Paiement unique",
+        payment: "Paiement unique, suivi en option",
         ownership: "Code et domaine à votre nom",
         leaving: "Vous partez avec le site",
       },
@@ -187,12 +194,12 @@ const COPY = {
       {
         question: "Combien coûte un site internet chez Sitekept ?",
         answer:
-          "Le site vitrine essentiel est à 500\u00a0€ en tarif de lancement, au lieu de 600\u00a0€. Ce prix est public et ne comporte aucun abonnement obligatoire. Les projets nécessitant des fonctionnalités spécifiques font l'objet d'un devis personnalisé, établi selon la complexité technique.",
+          "Le site vitrine essentiel est à 1\u00a0000\u00a0€, en paiement unique. Le suivi est en option, à 35\u00a0€ par mois. Ces prix sont publics et il n'y a aucun abonnement obligatoire. Les projets nécessitant des fonctionnalités spécifiques font l'objet d'un devis personnalisé, établi selon la complexité technique.",
       },
       {
         question: "Y a-t-il un abonnement à payer chaque mois ?",
         answer:
-          "Non. Le prix couvre la réalisation et la mise en ligne du site. Il n'y a pas d'abonnement imposé pour que le site continue d'exister. Le nom de domaine est offert la première année ; son renouvellement les années suivantes reste à votre charge, directement auprès du registrar, à son tarif public.",
+          "Non. Le prix couvre la réalisation et la mise en ligne du site. Il n'y a pas d'abonnement imposé pour que le site continue d'exister. Si vous voulez qu'on s'occupe des mises à jour, un suivi est proposé en option à 35\u00a0€ par mois, sans engagement : 2 modifications par mois, faites sous 5 jours ouvrés. Le nom de domaine est offert la première année ; son renouvellement les années suivantes reste à votre charge, directement auprès du registrar, à son tarif public.",
       },
       {
         question: "Quelles sont les modalités de paiement ?",
@@ -215,14 +222,14 @@ const COPY = {
           "Les besoins spécifiques — boutique en ligne, système de réservation, espace client, intégrations métier — sortent du cadre du site vitrine essentiel et font l'objet d'un devis sur mesure, chiffré selon la complexité technique réelle.",
       },
       {
-        question: "Un site à 500 € est-il de moins bonne qualité ?",
+        question: "Un site à 1 000 € est-il de moins bonne qualité ?",
         answer:
           "Le prix vient de la méthode, pas d'un travail bâclé. Nous partons de bases éprouvées et adaptées à chaque métier plutôt que de redessiner chaque écran depuis une page blanche, et nous ne facturons pas de temps commercial ni de gestion de projet sur un site vitrine. Ce qui est réellement moins couvert qu'en agence, nous le disons : la production éditoriale, les photos et les fonctionnalités sur mesure ne sont pas comprises dans ce tarif.",
       },
       {
         question: "Faut-il payer l'hébergement en plus ?",
         answer:
-          "La mise en ligne et l'hébergement sont mis en place dans le cadre du projet, et les modalités précises figurent sur le devis. Le seul coût récurrent prévu est le renouvellement du nom de domaine à partir de la deuxième année : il est offert la première, puis payé directement au registrar à son tarif public, sans marge de notre part.",
+          "La mise en ligne et l'hébergement sont mis en place dans le cadre du projet, et les modalités précises figurent sur le devis. Le seul coût récurrent obligatoire est le renouvellement du nom de domaine à partir de la deuxième année : il est offert la première, puis payé directement au registrar à son tarif public, sans marge de notre part.",
       },
     ],
     ctaTitle: "Un devis clair, sous 24h",
@@ -231,20 +238,19 @@ const COPY = {
   en: {
     metaTitle: "Website cost with no subscription in 2026 | Sitekept",
     metaDescription:
-      "How much does a business website cost? Our offer from €500 with no subscription: what is included, what is not, and how payment works.",
+      "How much does a business website cost? Our offer from €1,000 with no subscription: what is included, what is not, and how payment works.",
     breadcrumbPage: "Pricing",
     title: "How much does a professional website cost?",
     intro:
-      "A complete business website from €500, with no mandatory subscription, delivered in 48 hours and transferred to your name. This page explains what the price covers, what it does not cover, and how payment works.",
+      "A complete business website from €1,000, with no mandatory subscription, delivered in 48 hours and transferred to your name. This page explains what the price covers, what it does not cover, and how payment works.",
     plansTitle: "Our two packages",
     essential: {
-      badge: "Launch price",
+      badge: "One-time payment",
       name: "Essential business website",
       description:
-        "To get a serious professional presence off the ground, with no recurring cost.",
-      price: "€500",
-      oldPrice: "€600",
-      note: "VAT included, one-time payment. Domain free for 1 year.",
+        "To get a serious professional presence off the ground, with no mandatory subscription.",
+      price: "€1,000",
+      note: "VAT included. Domain free for the first year.",
       cta: "Request a quote",
     },
     advanced: {
@@ -254,6 +260,13 @@ const COPY = {
       price: "Custom",
       note: "Priced according to actual technical complexity.",
       cta: "Describe my project",
+    },
+    followUp: {
+      name: "Ongoing support, optional",
+      description:
+        "2 changes a month, made within 5 business days. No commitment: if you stop, the website stays online and stays yours.",
+      price: "€35",
+      period: "per month",
     },
     includedTitle: "What the price includes",
     includedLabel: "Included",
@@ -341,7 +354,8 @@ const COPY = {
     fiveYearParagraphs: [
       "A website is not something you buy again every six months. The right basis for comparison is therefore not the initial price, but the total over the website's actual lifespan — usually three to five years.",
       "The arithmetic is simple, and you can do it with the figures from any offer. A €20-a-month subscription adds up to €1,200 over five years. At €30, it is €1,800. At €50, €3,000. And at the end of those five years, if you stop paying, you are left with nothing: not the website, not the code and sometimes not even the domain name.",
-      "A one-time payment of €500 is still €500 in year five. The only recurring cost is the domain name renewal from the second year onwards, paid directly to the registrar at its public rate — typically a few tens of euros per year, with no markup from us.",
+      "A one-time payment of €1,000 is still €1,000 in year five. The only mandatory recurring cost is the domain name renewal from the second year onwards, paid directly to the registrar at its public rate — typically a few tens of euros per year, with no markup from us.",
+      "Ongoing support is an option. At €35 a month, it adds €2,100 over five years. The difference with renting: you stop whenever you like, and the website stays online, in your name.",
       "This reasoning has a limit worth stating: a website that is never touched gets outdated. If your business changes, the website will need to evolve, and that comes at a cost. The difference is that it is then an expense you decide on, when you decide on it, and that you can entrust to anyone you like — since the code is yours.",
     ],
     modelsTitle: "One-time payment or subscription: what really changes",
@@ -356,7 +370,7 @@ const COPY = {
     models: [
       {
         model: "Sitekept",
-        payment: "One-time payment",
+        payment: "One-time payment, optional support",
         ownership: "Code and domain in your name",
         leaving: "You leave with the website",
       },
@@ -393,12 +407,12 @@ const COPY = {
       {
         question: "How much does a website cost at Sitekept?",
         answer:
-          "The essential business website costs €500 at our launch price, instead of €600. This price is public and comes with no mandatory subscription. Projects that require specific features are quoted individually, based on their technical complexity.",
+          "The essential business website costs €1,000, as a one-time payment. Ongoing support is optional, at €35 a month. These prices are public and there is no mandatory subscription. Projects that require specific features are quoted individually, based on their technical complexity.",
       },
       {
         question: "Is there a monthly subscription to pay?",
         answer:
-          "No. The price covers building the website and putting it online. There is no mandatory subscription to keep the website running. The domain name is free for the first year; renewing it in the following years is your responsibility, directly with the registrar, at its public rate.",
+          "No. The price covers building the website and putting it online. There is no mandatory subscription to keep the website running. If you want us to handle updates, ongoing support is available as an option at €35 a month, with no commitment: 2 changes a month, made within 5 business days. The domain name is free for the first year; renewing it in the following years is your responsibility, directly with the registrar, at its public rate.",
       },
       {
         question: "How does payment work?",
@@ -421,14 +435,14 @@ const COPY = {
           "Specific needs — an online store, a booking system, a client portal, industry-specific integrations — fall outside the scope of the essential business website and are quoted separately, based on their actual technical complexity.",
       },
       {
-        question: "Is a €500 website lower in quality?",
+        question: "Is a €1,000 website lower in quality?",
         answer:
           "The price comes from the method, not from cutting corners. We start from proven templates adapted to each trade rather than redesigning every screen from a blank page, and we do not bill sales time or project management on a business website. Where we genuinely cover less than an agency, we say so: content production, photos and custom features are not included in this price.",
       },
       {
         question: "Do I have to pay extra for hosting?",
         answer:
-          "Launch and hosting are set up as part of the project, and the exact terms are set out in the quote. The only planned recurring cost is the domain name renewal from the second year: it is free for the first year, then paid directly to the registrar at its public rate, with no markup from us.",
+          "Launch and hosting are set up as part of the project, and the exact terms are set out in the quote. The only mandatory recurring cost is the domain name renewal from the second year: it is free for the first year, then paid directly to the registrar at its public rate, with no markup from us.",
       },
     ],
     ctaTitle: "A clear quote within 24 hours",
@@ -478,12 +492,9 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
                 {copy.essential.name}
               </h3>
               <p className="mt-2">{copy.essential.description}</p>
-              <p className="mt-6 flex items-baseline gap-3">
+              <p className="mt-6">
                 <span className="text-hero font-extrabold tracking-tight">
                   {copy.essential.price}
-                </span>
-                <span className="text-lg line-through opacity-80">
-                  {copy.essential.oldPrice}
                 </span>
               </p>
               <p className="mt-1 text-base">{copy.essential.note}</p>
@@ -507,6 +518,21 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
               <Link href={href(ROUTES.book)} className="btn btn-night mt-8 w-full">
                   {copy.advanced.cta}
                 </Link>
+            </div>
+
+            <div className="flex flex-col gap-6 rounded-panel bg-ice-deep p-7 sm:flex-row sm:items-center sm:justify-between sm:p-10 lg:col-span-2">
+              <div>
+                <h3 className="text-title-sm">{copy.followUp.name}</h3>
+                <p className="mt-2 max-w-[52ch] text-ink-soft">
+                  {copy.followUp.description}
+                </p>
+              </div>
+              <p className="shrink-0">
+                <span className="text-title font-extrabold tracking-tight">
+                  {copy.followUp.price}
+                </span>{" "}
+                {copy.followUp.period}
+              </p>
             </div>
           </div>
         </div>
