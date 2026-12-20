@@ -1,67 +1,104 @@
 import { Vector3 } from "three";
-import { ramp, track } from "../track";
+import { LOGOS } from "../logo-ring";
+import { ramp, settle } from "../track";
 import type { Orientation } from "../types";
 import { LEVELS, PLACES, behind, type Place } from "../world";
 
 /**
  * Le téléphone des pubs et ses six logos, à un moment donné. La scène 5 les
  * place ainsi ; l'onde de choc part de la même pose, sans coupure.
+ *
+ * Les logos font une ronde lente autour du téléphone, sur une courbe tournée
+ * vers nous : large sur ordinateur, haute sur mobile. Le défilement la fait
+ * tourner, le temps la fait dériver un peu. Ils restent droits, face à nous.
  */
 interface Ring {
-  /** Place de chaque logo autour du téléphone, vu de face (x, y). */
-  spots: readonly (readonly [x: number, y: number])[];
+  /** Demi-largeur et demi-hauteur de la ronde, en unités de scène. */
+  width: number;
+  height: number;
+  /**
+   * Forme : 2 pour une ellipse ; plus, pour une ellipse aux flancs plus droits,
+   * qui longe un téléphone haut sans jamais passer devant son écran.
+   */
+  power: number;
   logo: number;
-  /** Part de la rotation du téléphone que suivent les logos. */
-  follow: number;
+  /**
+   * Ordre des logos sur la ronde, et angle de la ronde quand elle s'arrête :
+   * chacun finit du côté de sa place dans le réseau, qu'il rejoint sans croiser.
+   */
+  order: readonly (typeof LOGOS)[number][];
+  end: number;
 }
 
-/** Même ordre que `LOGOS`. Aucun ne passe devant ni derrière le téléphone. */
 const RINGS: Record<Orientation, Ring> = {
   landscape: {
-    spots: [[2.86, 0], [2.3, 1.16], [-2.86, 0], [-2.3, 1.16], [-2.3, -1.16], [2.3, -1.16]],
-    logo: 1,
-    follow: 1,
+    width: 3.6,
+    height: 2.06,
+    power: 2.4,
+    logo: 1.1,
+    order: ["meta", "tiktok", "instagram", "googleads", "muse", "linkedin"],
+    end: -0.23,
   },
   portrait: {
-    spots: [[1.38, 0.05], [1.38, 1.4], [-1.38, 0.05], [-1.38, 1.4], [-1.38, -1.3], [1.38, -1.3]],
-    logo: 0.58,
-    follow: 0.4,
+    width: 1.6,
+    height: 2.85,
+    power: 4,
+    logo: 0.68,
+    order: ["linkedin", "meta", "tiktok", "instagram", "googleads", "muse"],
+    end: -1.05,
   },
 };
 
-/** Le téléphone se tourne lentement d'un côté à l'autre, logos compris. */
-const yawAt = track([
-  [6.2, 0.3],
-  [7.7, -0.3],
-]);
+/** La ronde : plus d'un demi-tour sur la scène, et une lente dérive dans le temps. */
+const ROUND = { from: 5.8, to: 7.52, turns: 0.625, drift: 0.3 } as const;
+
+/** Point de la ronde à l'angle `angle`. */
+function onRing({ width, height, power }: Ring, angle: number): [number, number] {
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  const bend = 2 / power;
+  return [
+    width * Math.sign(c) * Math.abs(c) ** bend,
+    height * Math.sign(s) * Math.abs(s) ** bend,
+  ];
+}
 
 export function createAdsPose(orientation: Orientation) {
   const { at: center, scale } = PLACES[orientation].ads;
   const ring = RINGS[orientation];
   const { hub } = LEVELS[orientation];
+  const portrait = orientation === "portrait";
   /** Hauteur d'où part le téléphone : il entre avec la caméra qui descend. */
-  const entry = orientation === "portrait" ? -2.4 : -1.5;
+  const entry = portrait ? -2.4 : -1.1;
+  /** Sur ordinateur, il monte en place pendant que les panneaux partent. */
+  const lands: readonly [number, number] = portrait ? [5.72, 6.0] : [5.62, 5.94];
+  /** Angle de la ronde : `ring.end` à la fin de la scène, temps mis à part. */
+  const turned = (at: number, time: number) =>
+    ring.end +
+    ROUND.turns * 2 * Math.PI * (ramp(at, ROUND.from, ROUND.to) - 1) +
+    ROUND.drift * Math.sin(0.12 * time);
+  const slots = LOGOS.map((name) => ring.order.indexOf(name));
 
   return {
     logo: ring.logo,
     phone(at: number, time: number): { place: Place; lift: number; spin: number } {
+      const arrive = settle(at, ...lands, 2);
       return {
         place: { at: center, scale, turn: 0 },
-        lift: entry * (1 - ramp(at, 5.76, 6.34)) + 0.03 * Math.sin(time * 1.1),
-        // Il entre de dos et finit son tour face à nous.
-        spin: Math.PI + yawAt(at) - Math.PI * 1.5 * (1 - ramp(at, 5.86, 6.22)),
+        lift: entry * (1 - arrive) + 0.03 * Math.sin(time * 1.1),
+        // Presque de face dès son entrée ; il se balance à peine avec la ronde.
+        spin:
+          Math.PI +
+          0.45 * (1 - arrive) +
+          0.12 * Math.sin(2 * ramp(at, ROUND.from, ROUND.to) + 0.3 * time),
       };
     },
     /** Place du logo `i`, face à nous quel que soit l'angle. */
     spot(i: number, at: number, time: number, target: Vector3) {
-      const [x, y] = ring.spots[i];
-      const yaw = yawAt(at) * ring.follow;
+      const angle = (slots[i] / 6) * 2 * Math.PI + turned(at, time);
+      const [x, y] = onRing(ring, angle);
       return target.set(
-        ...behind(
-          x * Math.cos(yaw),
-          hub + y + 0.035 * Math.sin(time * 0.9 + i * 1.9),
-          x * Math.sin(yaw)
-        )
+        ...behind(x, hub + y + 0.035 * Math.sin(time * 0.9 + i * 1.9))
       );
     },
   };

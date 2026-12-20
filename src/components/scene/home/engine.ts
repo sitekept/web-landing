@@ -11,7 +11,7 @@ import { createTextureStore } from "./assets";
 import { LOGO_FRAME, applyShot, createCamera, createCameraPath } from "./camera";
 import type { Clock } from "./clock";
 import type { HomeDom } from "./dom";
-import { measureLayout } from "./layout";
+import { headerBar, measureLayout } from "./layout";
 import { buildRoute } from "./route";
 import { createAds } from "./scenes/ads";
 import { createCompanion, createCompanionPath } from "./scenes/companion";
@@ -121,6 +121,8 @@ export function createEngine({
     );
     renderer.setSize(width, height, false);
     backdrop.setAspect(width / height);
+    // Le haut de l'image s'efface sous la barre de navigation (`home.css`).
+    canvas.style.setProperty("--scene-nav", `${layout.nav.toFixed(1)}px`);
     lastKey = "";
   }
 
@@ -170,8 +172,8 @@ export function createEngine({
   }
 
   /**
-   * Le titre monte du même pas que le haut du S, juste au-dessus de lui : il
-   * glisse sous la navigation, et revient de même.
+   * Le titre monte avec le haut du S, un peu moins vite, et s'efface en
+   * montant : il n'est plus visible quand il atteint la barre de navigation.
    */
   function lead(at: number, shot: Shot) {
     const { style } = dom.headline;
@@ -179,12 +181,12 @@ export function createEngine({
     style.visibility = away ? "hidden" : "";
     if (away) return;
     const top = ({ y, scale, target }: Shot) => y - (LOGO_FRAME[1] / 2 - target.y) * scale;
-    const shift = top(shot) - top(shotAt(0, 0));
-    const { headline } = layout;
-    const under = Math.max(headline.hiddenBy - headline.top - shift, 0);
+    const shift = 0.75 * (top(shot) - top(shotAt(0, 0)));
+    const { headline, nav } = layout;
+    const room = Math.max(headline.top - nav - 4, 1);
+    const left = headline.top + shift - nav - 4;
     style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
-    // Rien ne ressort au-dessus de la barre de navigation.
-    style.clipPath = under > 0 ? `inset(${under.toFixed(1)}px -50vw 0)` : "";
+    style.opacity = String(Math.min(Math.max(left / room, 0), 1) ** 0.7);
   }
 
   /** Première image prête : elle apparaît sous le S en SVG, qui s'efface. */
@@ -322,6 +324,8 @@ export function createEngine({
   observer.observe(dom.story);
   observer.observe(dom.work);
   observer.observe(dom.method);
+  const header = headerBar();
+  if (header) observer.observe(header);
   canvas.addEventListener("webglcontextlost", onContextLost);
   document.addEventListener("visibilitychange", onVisibility);
   // Le fil et la sphère sont compilés avant la première image.
@@ -371,7 +375,8 @@ export function createEngine({
       dom.finaleStage.style.removeProperty("--pose");
       dom.headline.style.transform = "";
       dom.headline.style.visibility = "";
-      dom.headline.style.clipPath = "";
+      dom.headline.style.opacity = "";
+      canvas.style.removeProperty("--scene-nav");
     },
   };
 }

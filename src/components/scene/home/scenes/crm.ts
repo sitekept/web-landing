@@ -1,8 +1,8 @@
-import { CubicBezierCurve3, Group, Mesh, Vector3, type MeshBasicMaterial, type PlaneGeometry } from "three";
+import { CatmullRomCurve3, CubicBezierCurve3, Group, Mesh, Vector3, type MeshBasicMaterial, type PlaneGeometry } from "three";
 import { aspectOf, createCardGeometry, createCardMaterial } from "../assets";
 import { createPanel, type Panel } from "../panel";
 import { CART_ZONE, PRODUCTS, createProduct, onScreen, type Product } from "../products";
-import { clamp01, ramp, rush, settle, type Triple } from "../track";
+import { clamp01, ramp, rush, settle, track, type Triple } from "../track";
 import type { Orientation, Stage, StoryScene } from "../types";
 import { PLACES } from "../world";
 
@@ -54,14 +54,40 @@ const CART = { center: [0.344, 0.298, 0.014], width: 0.2 } as const;
  * ils montent un peu, pour laisser leur nom lisible.
  */
 const POP = { from: 2.86, every: 0.09, lasts: 0.42, lift: 0.62, rise: 0.12 } as const;
-const FLIGHT = { from: 3.66, every: 0.06, lasts: 1.06, settles: 0.22 } as const;
+const FLIGHT = { from: 3.6, every: 0.06, lasts: 1.06, settles: 0.22 } as const;
 /** La pastille suit les produits, et le compteur avance quand elle arrive. */
 const CART_FLIGHT = { pop: 3.42, from: 3.82, lasts: 1.08 } as const;
 const COUNT = [4.94, 5.12] as const;
 const STOCK: Record<Orientation, readonly [number, number]> = {
   landscape: [4.86, 5.3],
-  portrait: [5.42, 5.7],
+  portrait: [5.2, 5.5],
 };
+
+/**
+ * En plein vol, derrière l'ordinateur : hauteur et profondeur de chaque
+ * produit. Vus du côté pendant le virage, ils occupent le centre du cadre.
+ */
+const MIDAIR = [
+  [0.85, -2.9],
+  [-0.55, -4.2],
+  [0.5, -5.4],
+] as const;
+
+/**
+ * Ordre de départ : la tasse part la première et vole le plus loin, la lampe
+ * la dernière, au plus près. Ils restent côte à côte, sans se croiser.
+ */
+const DEPARTS = [2, 1, 0] as const;
+const departs = (i: number) => FLIGHT.from + DEPARTS[i] * FLIGHT.every;
+
+/** Avancée sur le trajet : le passage par-dessus l'écran est rapide. */
+const along = track([
+  [0, 0],
+  [0.1, 0.25],
+  [0.18, 0.5],
+  [0.45, 0.75],
+  [1, 1],
+]);
 
 /** Hauteur d'un produit en plein vol, en unités de scène. */
 const BIG = 1.66;
@@ -81,7 +107,7 @@ export function createCrm(stage: Stage): StoryScene {
 
   const places = PANELS[orientation];
   let panels: Panel[] = [];
-  let flyers: { product: Product; path: CubicBezierCurve3; small: number }[] = [];
+  let flyers: { product: Product; path: CatmullRomCurve3; small: number }[] = [];
   let cart: {
     mesh: Mesh<PlaneGeometry, MeshBasicMaterial>;
     path: CubicBezierCurve3;
@@ -126,12 +152,18 @@ export function createCrm(stage: Stage): StoryScene {
         const start = fromShop(product.home, POP.lift);
         start.y += POP.rise;
         const end = onBoard(slot.center);
-        const path = new CubicBezierCurve3(
+        // Par-dessus l'ordinateur : le produit ne traverse jamais son écran.
+        // Puis, en grand, au milieu du virage : chacun sur son couloir.
+        // En portrait, le cadre est étroit : ils volent moins loin.
+        const [mid, deep] = MIDAIR[i];
+        const depth = portrait ? 0.62 * deep : deep;
+        const path = new CatmullRomCurve3([
           start,
-          new Vector3(start.x * 0.75 + 0.5, start.y + 0.35, -3.4),
-          new Vector3(end.x + 2.1, end.y + 0.12, end.z - 1.9),
-          end
-        );
+          new Vector3(start.x * 0.7, shop[1] + 2.3, shop[2] + 0.9),
+          new Vector3(start.x * 0.5 + 0.3, shop[1] + 2, shop[2] - 1),
+          new Vector3(0.6, shop[1] + mid, shop[2] + depth),
+          end,
+        ]);
         return { product, path, small: slot.height * unit };
       });
 
@@ -143,11 +175,11 @@ export function createCrm(stage: Stage): StoryScene {
       cart = {
         mesh,
         aspect: aspectOf(pill),
-        // Par-dessus le panneau : elle ne croise pas le mot « Commandes ».
+        // Par-dessus l'écran, puis avec les produits, au-dessus du mot « Commandes ».
         path: new CubicBezierCurve3(
           start,
-          new Vector3(start.x + 0.4, Math.max(start.y, end.y) + 1.5, -3.6),
-          new Vector3(end.x + 0.3, end.y + 1.9, end.z - 1.2),
+          new Vector3(start.x + 0.4, start.y + 1.1, shop[2] - (portrait ? 3.2 : 1)),
+          new Vector3(portrait ? -1.2 : 0.9, shop[1] + (portrait ? 4 : 1.55), shop[2] - (portrait ? 3.8 : 3.6)),
           end
         ),
       };
@@ -158,18 +190,20 @@ export function createCrm(stage: Stage): StoryScene {
       for (const [i, { product }] of flyers.entries()) {
         const { uniforms, mesh } = product.patch;
         const pop = settle(at, POP.from + i * POP.every, POP.from + i * POP.every + POP.lasts);
-        const leave = ramp(at, FLIGHT.from + i * FLIGHT.every, FLIGHT.from + 0.17 + i * FLIGHT.every);
+        const leave = ramp(at, departs(i), departs(i) + 0.17);
         mesh.visible = pop > 0 && at < 4.8;
         uniforms.uEmpty.value = ramp(pop, 0, 0.05);
         uniforms.uLift.value = pop * (1 - leave);
         uniforms.uShade.value = ramp(pop, 0, 0.2) * (1 - ramp(leave, 0.55, 1));
       }
 
-      object.visible = at > POP.from && at < 6.45;
+      object.visible = at > POP.from && at < 6.02;
       if (!object.visible) return;
-      // En portrait, le téléphone des pubs arrive juste dessous : les cartes
-      // finissent de monter plus vite que la caméra ne descend.
-      object.position.y = portrait ? 4 * rush(at, 5.72, 6.4, 1.6) : 0;
+      // Le téléphone des pubs arrive juste dessous : les cartes montent plus
+      // vite que la caméra ne descend, et s'effacent avant la navigation. Sur
+      // ordinateur, elles restent à l'écran tant que le téléphone monte.
+      object.position.y = portrait ? 4 * rush(at, 5.68, 6.02, 1.6) : 1.6 * rush(at, 5.7, 6.02, 1.6);
+      const leaving = portrait ? 1 - ramp(at, 5.74, 5.98) : 1 - ramp(at, 5.86, 6.0);
 
       /** Les panneaux flottent à peine, chacun à son rythme. */
       const float = (i: number) => 0.0055 * Math.sin(time * 0.9 + i * 2.1);
@@ -177,14 +211,15 @@ export function createCrm(stage: Stage): StoryScene {
         const { center: spot, turn } = places[i];
         panel.mesh.position.set(spot[0], spot[1] + float(i), spot[2]);
         panel.mesh.rotation.y = turn + 0.014 * Math.sin(time * 0.6 + i);
-        // En portrait, la troisième carte attend que l'image ait glissé jusqu'à
-        // elle : avant, elle passerait sous le texte.
+        // En portrait, la troisième carte attend que la caméra recule pour
+        // montrer les trois : avant, elle passerait sous le texte.
         const shown =
-          portrait && i === 2
+          leaving *
+          (portrait && i === 2
             ? at < 4.4
               ? 1 - ramp(at, 4.2, 4.36)
-              : ramp(at, 5.36, 5.5)
-            : 1;
+              : ramp(at, 5.06, 5.24)
+            : 1);
         const sweep = clamp01((((time + 4) % 7) - i * 0.28) / 1.7);
         panel.set(shown, 1.15 * sweep - 0.2);
       });
@@ -194,14 +229,14 @@ export function createCrm(stage: Stage): StoryScene {
       flyers.forEach(({ product, path, small }, i) => {
         const { mesh, home, height } = product;
         const pop = settle(at, POP.from + i * POP.every, POP.from + i * POP.every + POP.lasts);
-        const start = FLIGHT.from + i * FLIGHT.every;
+        const start = departs(i);
         const landing = start + FLIGHT.lasts;
         const way = ramp(at, start, landing);
         const rest = clamp01((at - landing) / FLIGHT.settles);
         /** Petit rebond à l'arrivée. */
         const bounce = Math.sin(rest * Math.PI * 2) * Math.exp(-2.6 * rest);
 
-        if (way > 0) path.getPoint(way, mesh.position);
+        if (way > 0) path.getPoint(along(way), mesh.position);
         else
           mesh.position
             .copy(fromShop(home, 0.01 + (POP.lift - 0.01) * pop))
@@ -211,7 +246,8 @@ export function createCrm(stage: Stage): StoryScene {
         mesh.position.y += unit * (float(0) + 0.012 * bounce) * ramp(way, 0.9, 1);
 
         const near = height * (1 + 0.1 * pop);
-        const flying = near + (BIG - near) * ramp(way, 0.02, 0.34);
+        // Il ne grandit qu'une fois passé derrière l'écran.
+        const flying = near + (BIG - near) * ramp(way, 0.2, 0.36);
         const size = (flying + (small - flying) * ramp(way, 0.52, 1)) * (1 + 0.2 * bounce);
         mesh.scale.setScalar(size);
         // Toujours de trois quarts : le volume se lit, la photo ne s'étire pas.

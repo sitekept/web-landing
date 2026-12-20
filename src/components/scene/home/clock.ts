@@ -127,6 +127,35 @@ export function createClock(dom: HomeDom): Clock {
   };
   dom.arrow.addEventListener("click", toFirstStop);
 
+  // Après un changement de taille ou une rotation, la hauteur de l'histoire
+  // change : on se replace au même moment du récit, pas au même pixel.
+  // La position est lue au moment même du changement de taille, avant que
+  // ScrollTrigger ne recalcule ses bornes : c'est encore l'ancien récit.
+  // Elle ne vaut que pour le recalcul qui suit ce changement de taille.
+  let kept: number | null = null;
+  let keptAt = 0;
+  const keep = () => {
+    const { start, end } = story.scrollTrigger!;
+    const progress = (window.scrollY - start) / Math.max(end - start, 1);
+    if (frozen) return;
+    if (kept !== null && performance.now() - keptAt < 1500) return;
+    kept = progress > 0 && progress < 1 ? progress : null;
+    keptAt = performance.now();
+  };
+  const restore = () => {
+    if (kept !== null && performance.now() - keptAt > 1500) kept = null;
+    if (kept === null) return;
+    const trigger = story.scrollTrigger!;
+    const top = trigger.start + (trigger.end - trigger.start) * kept;
+    kept = null;
+    if (Math.abs(window.scrollY - top) < 2) return;
+    window.scrollTo({ top, behavior: "instant" });
+    trigger.update();
+    trigger.getTween()?.progress(1);
+  };
+  window.addEventListener("resize", keep);
+  ScrollTrigger.addEventListener("refresh", restore);
+
   return {
     at: () => story.time(),
     finale: () => finale.progress(),
@@ -148,6 +177,8 @@ export function createClock(dom: HomeDom): Clock {
     },
     dispose() {
       dom.arrow.removeEventListener("click", toFirstStop);
+      window.removeEventListener("resize", keep);
+      ScrollTrigger.removeEventListener("refresh", restore);
       context.revert();
     },
   };

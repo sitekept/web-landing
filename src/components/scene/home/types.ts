@@ -38,8 +38,8 @@ export interface PageMarks {
   gutter: number;
   /** Haut de la dernière section, dans la page. */
   finaleTop: number;
-    /** Bas du dernier texte avant l'écran final. */
-    textEnd: number;
+  /** Bas du dernier texte avant l'écran final. */
+  textEnd: number;
   /** Distance pendant laquelle la dernière section reste collée à l'écran. */
   finaleHold: number;
   /** Place du S final dans l'écran, une fois la section collée. */
@@ -51,8 +51,10 @@ export interface Layout {
   /** Taille du canvas : toute la fenêtre, barre d'adresse du mobile repliée. */
   width: number;
   height: number;
-  /** Haut du titre, et ligne sous laquelle la navigation le cache. */
-  headline: { top: number; hiddenBy: number };
+  /** Bas de la barre de navigation : rien de la scène ne se montre au-dessus. */
+  nav: number;
+  /** Haut du titre au repos. */
+  headline: { top: number };
   zones: Record<ZoneName, Box>;
   page: PageMarks;
 }

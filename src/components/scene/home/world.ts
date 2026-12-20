@@ -56,12 +56,12 @@ export const PLACES: Record<Orientation, Places> = {
   },
   portrait: {
     computer: { at: [0, U.shop, 0], scale: 1, turn: 0 },
-    phone: { at: [0.96, U.shop - 3.6, 1.5], scale: 1.7, turn: -0.14 },
+    phone: { at: [0.98, U.shop - 4.25, 1.5], scale: 1.8, turn: -0.14 },
     crm: { at: behind(0, U.shop - 0.6), scale: 4.5, turn: 0 },
     ads: { at: behind(0, U.hub), scale: 1.5, turn: 0 },
     network: {
-      computer: { at: behind(0, U.hub - 1.9), scale: 0.625, turn: 0 },
-      phone: { at: behind(0, U.hub + 2.12), scale: 0.97, turn: 0 },
+      computer: { at: behind(0, U.hub - 2.05), scale: 0.625, turn: 0 },
+      phone: { at: behind(0, U.hub + 2.3), scale: 0.97, turn: 0 },
     },
   },
 };

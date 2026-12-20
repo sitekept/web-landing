@@ -40,11 +40,32 @@ html:has(.home-backdrop) body {
     #13234d;
 }
 
+/*
+ * Rien de la scène ne se montre au-dessus du bas de la barre de navigation
+ * (`--scene-nav`, mesuré sur l'en-tête par `engine.ts`) : ce qui sort par le
+ * haut s'efface juste avant elle.
+ */
+/* Le voile de la charge, sur le fond resté visible sous la navigation. */
+.home-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(4 9 28);
+  opacity: var(--scene-veil, 0);
+}
+
 .home-canvas {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
   opacity: 0;
+  --scene-fade: 0.75rem;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--scene-nav, -4rem) - 0.25rem),
+    #000 calc(var(--scene-nav, -4rem) + var(--scene-fade))
+  );
 }
 
 .home-canvas.is-shown {

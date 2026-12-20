@@ -1,4 +1,4 @@
-import { Group, Vector3, type Texture } from "three";
+import { Group, Vector3, type Object3D, type Texture } from "three";
 import { createFront, createStreaks, createVeil } from "../blast";
 import { LINK_WIDTH, createLinks } from "../links";
 import { LOGOS, bendLink, stopAtLogo } from "../logo-ring";
@@ -38,11 +38,45 @@ const JOIN = { from: HANDOVER.network, to: 8.02 } as const;
 /** Du milieu d'un appareil à son bord tourné vers la sphère. */
 const NEAR = 0.9;
 
+/** Demi-largeur et demi-hauteur des coques, à l'échelle 1 (voir `devices/`). */
+const HULLS = { computer: [2.64, 1.684], phone: [0.664, 1.375] } as const;
+
+/**
+ * Arrête un fil net au bord d'un appareil, juste derrière sa coque : il ne
+ * passe jamais sur l'écran, même appareil tourné. `from` : d'où arrive le fil.
+ */
+function stopAtHull(
+  { position, rotation, scale }: Object3D,
+  from: Vector3,
+  [width, height]: readonly [number, number],
+  target: Vector3
+) {
+  const size = Math.max(scale.x, 1e-4);
+  const cos = Math.cos(rotation.y);
+  const sin = Math.sin(rotation.y);
+  // `from` dans le repère de l'appareil.
+  const dx = from.x - position.x;
+  const dz = from.z - position.z;
+  const x = (cos * dx - sin * dz) / size;
+  const y = (from.y - position.y) / size;
+  const edge =
+    0.97 *
+    Math.min(width / Math.max(Math.abs(x), 1e-4), height / Math.max(Math.abs(y), 1e-4), 1);
+  // Derrière l'écran : -z dans le repère de l'appareil.
+  const lx = x * edge;
+  const lz = -0.3;
+  return target.set(
+    position.x + size * (cos * lx + sin * lz),
+    position.y + size * y * edge,
+    position.z + size * (-sin * lx + cos * lz)
+  );
+}
+
 /** Défilement très rapide : l'onde s'efface avec la fin de l'histoire. */
 const GONE = STORY_SCREENS - 0.1;
 
 /** Lumière qui reste aux écrans et aux logos quand la sphère a tout aspiré. */
-const DIM = 0.22;
+const DIM = 0.5;
 
 export function createShockwave(stage: Stage): StoryScene {
   const { cast, orientation, quality, locale } = stage;
@@ -77,6 +111,18 @@ export function createShockwave(stage: Stage): StoryScene {
   const away = new Vector3();
   let lastWave = 0;
 
+  // Sous la navigation, le haut de l'image s'efface sur le fond de la page :
+  // le voile de la charge l'assombrit aussi, sinon une bande claire y reste.
+  const backdrop = stage.renderer.domElement.parentElement;
+  let shade = -1;
+  const shadeBackdrop = (force: number) => {
+    const value = Math.round(force * 70) / 100;
+    if (value === shade || !backdrop) return;
+    shade = value;
+    if (value > 0) backdrop.style.setProperty("--scene-veil", String(value));
+    else backdrop.style.removeProperty("--scene-veil");
+  };
+
   return {
     object,
     async prepare() {
@@ -97,7 +143,8 @@ export function createShockwave(stage: Stage): StoryScene {
       const dark = 1 - charge * (1 - DIM);
       const radius = radiusAt(wave, reach);
       const pull = rush(at, PULL.from, PULL.to, 2.6);
-      const left = 1 - rush(at, PULL.from + 0.1, PULL.to, 3);
+      // Tout rapetisse du même pas qu'il se rapproche : rien ne se chevauche.
+      const left = 1 - pull;
 
       /**
        * Passage du front : lumière, et poussée. `near` : du milieu de l'objet à
@@ -131,8 +178,10 @@ export function createShockwave(stage: Stage): StoryScene {
         const { at: home, scale, turn } = network.computer;
         rest.set(...home);
         const { lit, kick } = hit(rest, NEAR);
-        // Il monte par le bas, et finit de se poser avec le reste.
-        rest.y -= (orientation === "portrait" ? 3.4 : 4.6) * (1 - settle(at, 7.52, JOIN.to, 2.2));
+        // Il monte par le bas, et finit de se poser avec le reste. Sur mobile,
+        // il attend que la phrase des pubs ait disparu : il passe sous elle.
+        const [drop, from] = orientation === "portrait" ? [4.6, 7.6] : [4.6, 7.52];
+        rest.y -= drop * (1 - settle(at, from, JOIN.to, 2.2));
         rest.y += 0.02 * Math.sin(time * 0.8);
         move(rest, kick, 0.34);
         placeDevice(
@@ -143,7 +192,8 @@ export function createShockwave(stage: Stage): StoryScene {
         const light = Math.max(dark, lit);
         computer.setScreenMix(null, screens.site, light);
         computer.setGlow(EDGE + (1 - EDGE) * lit);
-        spot.copy(rest).setZ(rest.z + 0.8 * left);
+        bendLink(source, rest, bend);
+        stopAtHull(computer.object, bend, HULLS.computer, spot);
         bendLink(source, spot, bend);
         links.set(0, source, bend, spot, ramp(at, 7.8, 8) * ramp(left, 0.1, 0.3));
       }
@@ -155,14 +205,16 @@ export function createShockwave(stage: Stage): StoryScene {
         rest.z -= 1.3 * Math.sin(Math.PI * join) ** 0.8;
         const { lit, kick } = hit(rest, NEAR);
         move(rest, kick, 0.3);
+        const size = place.scale + (scale - place.scale) * join;
         placeDevice(
           phone,
-          { at: rest.toArray(), scale: place.scale + (scale - place.scale) * join, turn: turn * join },
+          { at: rest.toArray(), scale: size, turn: turn * join },
           { spin: spin + (Math.PI - spin) * join + 0.2 * kick + 2.4 * pull, size: left }
         );
         phone.setScreenMix(null, screens.board, Math.max(dark, lit));
         phone.setGlow(EDGE + (1 - EDGE) * lit);
-        spot.copy(rest).setZ(rest.z + 0.6 * left);
+        bendLink(source, rest, bend);
+        stopAtHull(phone.object, bend, HULLS.phone, spot);
         bendLink(source, spot, bend);
         links.set(1, source, bend, spot, ramp(join, 0.3, 0.6) * ramp(left, 0.1, 0.3));
       }
@@ -193,14 +245,15 @@ export function createShockwave(stage: Stage): StoryScene {
       links.setTime(time);
       // Pendant la charge, les fils pâlissent ; l'onde les rallume, plus forts.
       const relit = ramp(wave, 0, 0.3);
-      links.setGain((1 - 0.72 * charge) * (1 - relit) + 1.25 * relit);
+      links.setGain((1 - 0.45 * charge) * (1 - relit) + 1.25 * relit);
 
-      veil.uniforms.uForce.value = charge * (1 - ramp(wave, 0.04, 0.4));
+      veil.uniforms.uForce.value = 0.55 * charge * (1 - ramp(wave, 0.04, 0.4));
       veil.mesh.visible = veil.uniforms.uForce.value > 0;
+      shadeBackdrop(veil.uniforms.uForce.value);
 
       front.mesh.visible = blasting;
       front.uniforms.uRadius.value = radius;
-      front.uniforms.uForce.value = ramp(wave, 0, 0.03) * (1 - ramp(wave, 0.5, WAVE.lasts - 0.05)) * (1 - ramp(at, PULL.to, GONE));
+      front.uniforms.uForce.value = ramp(wave, 0, 0.03) * (1 - ramp(wave, 0.5, WAVE.lasts - 0.05)) * (1 - ramp(at, PULL.from, PULL.to));
       // Un seul éclair, très bref, et jamais quand l'onde se rembobine.
       const rewinding = wave < lastWave;
       lastWave = wave;
@@ -215,6 +268,7 @@ export function createShockwave(stage: Stage): StoryScene {
       streaks.mesh.visible = swallowed > 0 || (drawnIn > 0 && drawnIn < 1);
     },
     dispose() {
+      shadeBackdrop(0);
       links.dispose();
       for (const { mesh, material } of [front, veil, streaks]) {
         mesh.geometry.dispose();

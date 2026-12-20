@@ -1,4 +1,5 @@
 import type { HomeDom } from "./dom";
+import { STORY_SCREENS } from "./timeline";
 import type { Box, Layout } from "./types";
 
 /** Marge autour des objets, en part de la largeur de l'écran. */
@@ -32,20 +33,54 @@ function boxWithin(element: Element, ancestor: HTMLElement): Box {
   };
 }
 
-/** Bas de la barre de navigation, qui reste fixe en haut de l'écran. */
+/**
+ * Bas de la barre de navigation, mesuré sur l'en-tête réel du site : le premier
+ * `header` fixé en haut de l'écran, quel qu'il soit. Aucune hauteur supposée.
+ */
+export function headerBar(): HTMLElement | null {
+  return (
+    [...document.querySelectorAll<HTMLElement>("header")].find((header) => {
+      const { position } = getComputedStyle(header);
+      return position === "fixed" || position === "sticky";
+    }) ?? null
+  );
+}
+
 function headerBottom(): number {
-  const bar = document.querySelector<HTMLElement>("header.fixed > div");
-  // Menu mobile ouvert : seule compte la hauteur de la barre repliée.
-  return bar ? bar.offsetTop + Math.min(bar.offsetHeight, 72) : 0;
+  const bar = headerBar();
+  if (!bar) return 0;
+  const box = bar.getBoundingClientRect();
+  if (box.top > 1 || box.height <= 0) return 0;
+  // Menu mobile ouvert : seule compte la barre repliée, son premier enfant.
+  if (box.height > window.innerHeight * 0.4)
+    return bar.firstElementChild?.getBoundingClientRect().bottom ?? 0;
+  return box.bottom;
 }
 
 /** Mesure la page une fois pour toutes ; à refaire si sa taille change. */
+/** Décalage vertical d'un élément dans un ancêtre, transformations ignorées. */
+function offsetWithin(element: HTMLElement, ancestor: HTMLElement): number {
+  let top = 0;
+  let node: HTMLElement | null = element;
+  while (node && node !== ancestor) {
+    top += node.offsetTop;
+    const parent = node.offsetParent as HTMLElement | null;
+    if (parent && !ancestor.contains(parent) && parent !== ancestor) {
+      // L'ancêtre n'est pas un parent positionné : on retire son propre décalage.
+      return top - ancestor.offsetTop;
+    }
+    node = parent;
+  }
+  return top;
+}
+
 export function measureLayout(dom: HomeDom): Layout {
   const { stage } = dom;
   const width = dom.host.clientWidth;
   const height = dom.host.clientHeight;
   const screen = stage.clientHeight;
-  const top = headerBottom() + AIR;
+  const nav = headerBottom();
+  const top = nav + AIR;
   const scroll = window.scrollY;
   const pageTop = (element: HTMLElement) =>
     element.getBoundingClientRect().top + scroll;
@@ -67,15 +102,21 @@ export function measureLayout(dom: HomeDom): Layout {
   const methodInner = dom.method.lastElementChild as HTMLElement;
   const gapTop = pageTop(workInner) + workInner.offsetHeight;
   const gapBottom = workBottom + topWithin(methodInner, dom.method);
+  // Sur écran étroit, la sphère finit au-dessus du titre de la section qui
+  // monte : là où il se trouve à la dernière image de l'histoire.
+  // Place de repos, sans le décalage de son animation d'entrée.
+  const workTitle = dom.work.querySelector<HTMLElement>("h2") ?? dom.work;
+  const titleAtEnd =
+    pageTop(dom.work) +
+    offsetWithin(workTitle, dom.work) -
+    (storyTop + STORY_SCREENS * screen);
 
   return {
     orientation: width / screen > 0.95 ? "landscape" : "portrait",
     width,
     height,
-    headline: {
-      top: topWithin(dom.headline, stage),
-      hiddenBy: top - AIR - 24,
-    },
+    nav,
+    headline: { top: topWithin(dom.headline, stage) },
     zones: {
       letter: boxWithin(dom.letter, stage),
       full: zone(screen - AIR),
@@ -87,7 +128,12 @@ export function measureLayout(dom: HomeDom): Layout {
       end:
         width / screen > 0.95
           ? { x: width * 0.6, y: top, width: width * 0.24, height: screen * 0.4 - top }
-          : { x: 0, y: top, width, height: screen * 0.42 - top },
+          : {
+              x: 0,
+              y: top,
+              width,
+              height: Math.max(Math.min(screen * 0.42, titleAtEnd - AIR) - top, 80),
+            },
     },
     page: {
       storyEnd: storyTop + dom.story.offsetHeight - screen,

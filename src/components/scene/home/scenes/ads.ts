@@ -11,11 +11,19 @@ import { placeDevice } from "./place";
 /**
  * Scène 5 : le téléphone monte en se retournant, son écran passe aux pubs, la
  * courbe se dessine. La sphère est venue se loger derrière lui : de là, un fil
- * part vers chacun des six logos, qui tournent lentement avec le téléphone.
+ * part vers chacun des six logos, qui font une ronde lente autour de lui.
  */
 
 /** Moments : les fils partent, les logos naissent au bout, la courbe monte. */
-const DRAW = { links: [6.18, 6.56], curve: [6.34, 7] } as const;
+/**
+ * Les liens sortent du téléphone, et la courbe se dessine. Sur ordinateur, les
+ * logos ont déjà leur taille quand le téléphone se pose.
+ */
+const DRAW = {
+  landscape: { links: [5.62, 5.9], delay: 0.02 },
+  portrait: { links: [5.68, 6.0], delay: 0.03 },
+  curve: [6.0, 6.9],
+} as const;
 
 /**
  * La courbe. Les deux images du tableau de bord ne diffèrent que par elle : on
@@ -63,6 +71,7 @@ function createReveal(source: Mesh) {
 export function createAds(stage: Stage): StoryScene {
   const { cast, orientation, quality, locale } = stage;
   const pose = createAdsPose(orientation);
+  const draw = DRAW[orientation];
   const object = new Group();
   const links = createLinks(LOGOS.length, LINK_WIDTH);
   object.add(links.object);
@@ -113,15 +122,15 @@ export function createAds(stage: Stage): StoryScene {
       if (phone && images) {
         const { place: rest, lift, spin } = pose.phone(at, time);
         placeDevice(phone, rest, { lift, spin });
-        phone.setScreenMix(images.app, images.board, ramp(at, 5.9, 5.96));
+        phone.setScreenMix(images.app, images.board, ramp(at, 5.5, 5.56));
         phone.setGlow(EDGE);
       }
 
       links.setTime(time);
       if (!logos) return;
       LOGOS.forEach((_, i) => {
-        const delay = i * 0.03;
-        const grow = settle(at, DRAW.links[0] + delay, DRAW.links[1] + delay, 2);
+        const delay = i * draw.delay;
+        const grow = settle(at, draw.links[0] + delay, draw.links[1] + delay, 2);
         pose.spot(i, at, time, place).lerp(heart, 1 - grow);
         // Il contourne le téléphone par l'arrière.
         place.z += 0.9 * Math.sin(Math.PI * grow);
