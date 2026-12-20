@@ -13,12 +13,6 @@ export const SITE = {
 } as const;
 
 /**
- * Lien vers un agenda en ligne (Cal.com, Calendly…). Facultatif : sans lui, la
- * page « Réserver un appel » affiche le formulaire seul.
- */
-export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || null;
-
-/**
  * Les repères « À COMPLÉTER » s'affichent en local et sur les previews, jamais
  * sur le site en production.
  */
