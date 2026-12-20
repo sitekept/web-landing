@@ -5,7 +5,7 @@ import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
 /** Trois étapes, dans l'ordre : la numérotation dit vraiment quelque chose. */
 export function Method({ locale }: { locale: SiteLocale }) {
   return (
-    <Section id="methode" aria-labelledby="methode-titre">
+    <Section id="methode" aria-labelledby="methode-titre" className="home-section">
       <h2 id="methode-titre" className="reveal text-hero">
         {getLocalizedText(method.title, locale)}
       </h2>

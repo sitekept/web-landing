@@ -113,8 +113,13 @@ html:has(.home-backdrop) body {
 
 /* ---- Textes des scènes ------------------------------------------------ */
 
+/*
+ * Plafond (`cqi`, voir « Texte agrandi » en bas) : un peu plus grand que le
+ * texte qui suit, même avec le texte agrandi ; « automatisées » se coupe alors
+ * une fois. À taille normale, il reste au-dessus de la taille prévue.
+ */
 .story-caption h2 {
-  font-size: clamp(2rem, 1.2rem + 2.9vw, 3.75rem);
+  font-size: min(clamp(2rem, 1.2rem + 2.9vw, 3.75rem), calc(100cqi / 5.6));
   line-height: 1.02;
 }
 
@@ -215,16 +220,21 @@ html:has(.home-backdrop) body {
   text-align: center;
 }
 
+/*
+ * Texte agrandi : le S rend la place que prennent en plus le titre et les
+ * boutons (`22rem - 352px` vaut zéro à taille normale), pour que l'appel
+ * reste dans l'écran.
+ */
 .finale-letter {
   position: relative;
   isolation: isolate;
-  height: clamp(9rem, 46svh, 30rem);
+  height: clamp(min(9rem, 144px), calc(46svh - (22rem - 352px)), 30rem);
   padding-block: 1svh;
 }
 
 @media (width >= 64rem) {
   .finale-letter {
-    height: clamp(9rem, 56svh, 42rem);
+    height: clamp(min(9rem, 144px), calc(56svh - (22rem - 352px)), 42rem);
   }
 }
 
@@ -270,6 +280,10 @@ html:has(.home-backdrop) body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
+}
+
+.finale-actions .btn {
+  max-width: 100%;
 }
 
 /* ---- Mise en page épinglée -------------------------------------------- */
@@ -357,5 +371,82 @@ html:has(.home-backdrop) body {
       justify-content: space-between;
       gap: 3rem;
     }
+  }
+}
+
+/* ---- Texte agrandi (jusqu'à 200 % et au-delà) --------------------------- */
+
+/*
+ * Chaque bloc mesure sa propre largeur (`cqi`) : un titre ne dépasse jamais
+ * la place disponible, son mot le plus long tient sur une ligne. À taille de
+ * texte normale, ces plafonds restent au-dessus des tailles prévues et les
+ * requêtes ci-dessous ne s'appliquent pas : rien ne change.
+ */
+.story {
+  container: story / inline-size;
+}
+
+.finale {
+  container: finale / inline-size;
+}
+
+.story-panel,
+.finale-stage,
+.home-section {
+  container-type: inline-size;
+}
+
+/* « Réservez » : 4 fois la taille du texte. */
+.finale-stage > h2 {
+  font-size: min(var(--text-hero), calc(100cqi / 4.2));
+}
+
+/* « Comment » : 4,4 fois la taille du texte ; « construit » : 4,1. */
+.home-section h2.text-hero {
+  font-size: min(var(--text-hero), calc(100cqi / 4.6));
+}
+
+.home-section h3.text-title {
+  font-size: min(var(--text-title), calc(100cqi / 4.3));
+}
+
+/* Titre d'une réalisation, dans sa carte (marges de 1,75rem) : « IAFormaplus », 5,5. */
+.home-work h3.text-title {
+  font-size: min(var(--text-title), calc((100cqi - 3.5rem) / 5.7));
+}
+
+/* Peu de place pour la taille du texte : le fil des scènes se resserre. */
+@container story (width < 20rem) {
+  .story-panel {
+    padding-left: 2.5rem;
+  }
+
+  .story-panel::before,
+  .story-panel::after {
+    left: 1rem;
+  }
+}
+
+/* Écran final trop haut pour la fenêtre : il défile en entier avant le pied de page. */
+@container finale (width < 20rem) {
+  .finale[data-finale="live"] .finale-stage {
+    height: auto;
+  }
+}
+
+/* Peu de place : les mots longs se coupent avec un tiret, dans la langue de la page. */
+@container (width < 16rem) {
+  .story-caption > *,
+  .finale-stage > h2,
+  .finale-actions .btn,
+  .home-section :is(h2, h3, p) {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Les deux boutons passent l'un sous l'autre et gardent « WhatsApp » entier. */
+  .finale-actions .btn-lg {
+    padding-inline: 1em;
+    font-size: min(clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem), calc(100cqi / 8.8));
   }
 }
