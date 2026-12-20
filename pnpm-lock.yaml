@@ -84,6 +84,9 @@ importers:
       '@eslint/eslintrc':
         specifier: ^3
         version: 3.3.1
+      '@fontsource/gabarito':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@next/eslint-plugin-next':
         specifier: ^15.3.4
         version: 15.4.2
@@ -192,6 +195,9 @@ packages:
 
   '@floating-ui/utils@0.2.10':
     resolution: {integrity: sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ==}
+
+  '@fontsource/gabarito@5.3.1':
+    resolution: {integrity: sha512-W5S9d3eus/4yEyMyR0LIbcgTlSSAC09UmLNQoMntZL48c88l+elu+hFqirD/CnGXSBKkqcGTTbLGTakdaOK4mQ==}
 
   '@formatjs/ecma402-abstract@2.3.4':
     resolution: {integrity: sha512-qrycXDeaORzIqNhBOx0btnhpD1c+/qFIHAN9znofuMJX6QBwtbrmlpWfD4oiUUD2vJUOIYFA/gYtg2KAMGG7sA==}
@@ -3033,6 +3039,8 @@ snapshots:
       react-dom: 19.1.0(react@19.1.0)
 
   '@floating-ui/utils@0.2.10': {}
+
+  '@fontsource/gabarito@5.3.1': {}
 
   '@formatjs/ecma402-abstract@2.3.4':
     dependencies:

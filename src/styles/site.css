@@ -200,10 +200,10 @@
       animation-range: entry 0% entry 70%;
     }
 
+    /* Sans fondu : le bloc monte et se pose, le texte reste net et contrasté. */
     @keyframes site-reveal {
       from {
-        opacity: 0.15;
-        transform: translateY(3.5rem) scale(0.97);
+        transform: translateY(5rem) scale(0.96);
       }
     }
 

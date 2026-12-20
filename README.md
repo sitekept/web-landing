@@ -2,6 +2,8 @@
 
 Une page d'atterrissage moderne et haute performance pour une agence de développement web construite avec Next.js 15, TypeScript et Tailwind CSS. Met l'accent sur le développement rapide, un design épuré et une architecture prête pour la production.
 
+> **Refonte v2** : la structure du site, les fichiers de contenu et « où changer quoi » sont décrits dans [PLAN-REFONTE.md](PLAN-REFONTE.md). En cas d'écart avec ce README, c'est le plan qui est à jour.
+
 ## 🚀 Fonctionnalités
 
 - **Stack Technologique Moderne** : Next.js 15, TypeScript, Tailwind CSS, shadcn/ui

@@ -76,7 +76,7 @@ export function SiteHeader({
   );
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="mx-auto max-w-[84rem] rounded-[2rem] bg-night-raised">
         <div className="flex h-16 items-center justify-between gap-4 pl-3 pr-2.5">
           <Link
@@ -167,6 +167,6 @@ export function SiteHeader({
           </div>
         </nav>
       </div>
-    </div>
+    </header>
   );
 }

@@ -8,8 +8,7 @@ interface MetierPageProps {
   params: Promise<{ metier: string }>;
 }
 
-export const dynamicParams = false;
-
+// Une adresse inconnue passe par `notFound()` : page 404 du site, statut 404.
 export function generateStaticParams() {
   return getMetierStaticParams("fr");
 }
