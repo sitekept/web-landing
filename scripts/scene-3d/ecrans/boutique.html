@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Boutique, ordinateur (1280 × 800, capturée en ×2)</title>
+    <link rel="stylesheet" href="base.css" />
+    <script src="textes.js"></script>
+    <style>
+      body { width: 1280px; height: 800px; overflow: hidden; background: var(--papier); }
+      .haut { position: relative; height: 372px; background: linear-gradient(90deg, #e2ecff8c, #e2ecff00 52%), #b6ccf8 url(rendus/bandeau-lisse.png) center / cover; }
+      nav { display: flex; align-items: center; gap: 36px; padding: 26px 44px 0; font-size: 23px; }
+      nav .actif { position: relative; font-weight: 700; }
+      nav .actif::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 3px; border-radius: 2px; background: var(--encre); }
+      nav svg { margin-left: auto; width: 32px; stroke-width: 2; }
+      .pastille { display: flex; align-items: center; height: 52px; padding: 0 26px; margin-left: -6px; border-radius: 26px;
+        background: var(--panier); color: var(--blanc); font-size: 23px; font-weight: 600; }
+      h1 { position: absolute; left: 42px; bottom: 44px; font-size: 98px; line-height: 0.92; font-weight: 600; letter-spacing: -0.028em; }
+      ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 32px 44px 0; list-style: none; }
+      .photo { height: 272px; border-radius: 22px; }
+      .photo.lampe img { --h: 236px; --b: 16px; }
+      .photo.vase img { --h: 222px; --b: 22px; }
+      .photo.tasse img { --h: 159px; --b: 44px; }
+      .infos { display: flex; align-items: center; justify-content: space-between; padding: 18px 2px 0 4px; }
+      h2 { font-size: 27px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+      .prix { margin-top: 5px; font-size: 24px; line-height: 1.1; color: var(--encre-douce); }
+      .ajouter { height: 54px; padding: 0 26px; border-radius: 27px; background: var(--encre); color: var(--blanc);
+        font-size: 23px; font-weight: 600; line-height: 54px; }
+    </style>
+  </head>
+  <body>
+    <div class="haut">
+      <nav>
+        <span class="actif" data-t="tout"></span><span data-t="lampes"></span><span data-t="vases"></span><span data-t="tasses"></span>
+        <svg data-i="loupe"></svg>
+        <span class="pastille" data-zone="panier"><span data-t="panier"></span>&nbsp;·&nbsp;2</span>
+      </nav>
+      <h1><span data-t="nouvelle"></span><br /><span data-t="collection"></span></h1>
+    </div>
+    <ul>
+      <li data-zone="carte-lampe">
+        <div class="photo lampe"><img src="rendus/lampe-posee.png" data-zone="produit-lampe" /></div>
+        <div class="infos"><div><h2 data-t="lampe"></h2><p class="prix" data-t="prix-lampe"></p></div><span class="ajouter" data-t="ajouter" data-zone="ajouter-lampe"></span></div>
+      </li>
+      <li data-zone="carte-vase">
+        <div class="photo vase"><img src="rendus/vase-pose.png" data-zone="produit-vase" /></div>
+        <div class="infos"><div><h2 data-t="vase"></h2><p class="prix" data-t="prix-vase"></p></div><span class="ajouter" data-t="ajouter" data-zone="ajouter-vase"></span></div>
+      </li>
+      <li data-zone="carte-tasse">
+        <div class="photo tasse"><img src="rendus/tasse-posee.png" data-zone="produit-tasse" /></div>
+        <div class="infos"><div><h2 data-t="tasse"></h2><p class="prix" data-t="prix-tasse"></p></div><span class="ajouter" data-t="ajouter" data-zone="ajouter-tasse"></span></div>
+      </li>
+    </ul>
+  </body>
+</html>

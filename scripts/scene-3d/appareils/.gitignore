@@ -1,0 +1,4 @@
+# Refaits par construire.sh
+*.blend
+*.blend1
+__pycache__/
