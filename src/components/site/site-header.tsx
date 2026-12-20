@@ -68,6 +68,7 @@ export function SiteHeader({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
   const servicesToggleRef = useRef<HTMLButtonElement>(null);
@@ -101,9 +102,15 @@ export function SiteHeader({
         menuToggleRef.current?.focus();
       }
     };
+    // Le menu mobile vit dans la barre (bouton compris) : un clic ou un toucher
+    // hors de la barre le ferme. Le focus reste là où le visiteur a cliqué.
     const closeOnOutside = (event: PointerEvent) => {
-      if (!servicesRef.current?.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (!servicesRef.current?.contains(target)) {
         setIsServicesOpen(false);
+      }
+      if (!barRef.current?.contains(target)) {
+        setIsMenuOpen(false);
       }
     };
 
@@ -132,19 +139,20 @@ export function SiteHeader({
   );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 max-[24rem]:px-2 sm:px-5 sm:pt-4">
       <div
+        ref={barRef}
         data-scrolled={isScrolled && !isMenuOpen ? "" : undefined}
         className="site-bar mx-auto max-w-[84rem] rounded-[2rem]"
       >
-        <div className="flex h-16 items-center justify-between gap-2 px-2.5 sm:gap-4 sm:pl-3">
+        <div className="flex h-16 items-center justify-between gap-2 px-2.5 max-[24rem]:gap-1 max-[24rem]:px-2 sm:gap-4 sm:pl-3">
           <Link
             href={home.href}
             aria-label={home.label}
-            className="flex shrink-0 items-center gap-2.5 rounded-full pr-2 sm:gap-3 sm:pr-3"
+            className="flex shrink-0 items-center gap-2.5 rounded-full pr-2 max-[24rem]:gap-2 max-[24rem]:pr-0 sm:gap-3 sm:pr-3"
           >
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-ice">
-              <svg viewBox={LOGO_S.viewBox} aria-hidden="true" className="h-7 w-auto">
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-ice max-[24rem]:size-10">
+              <svg viewBox={LOGO_S.viewBox} aria-hidden="true" className="h-7 w-auto max-[24rem]:h-6">
                 <defs>
                   <linearGradient id="logo-s" x1="0.75" y1="0" x2="0.2" y2="1">
                     <stop offset="0" stopColor="var(--color-electric)" />
@@ -155,7 +163,7 @@ export function SiteHeader({
                 <path d={LOGO_S.path} fill="url(#logo-s)" />
               </svg>
             </span>
-            <span className="text-lg font-extrabold tracking-tight max-[24.3rem]:sr-only sm:text-2xl">
+            <span className="text-lg font-extrabold tracking-tight max-[24rem]:text-base sm:text-2xl">
               Sitekept
             </span>
           </Link>
@@ -241,10 +249,10 @@ export function SiteHeader({
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 max-[24rem]:gap-1.5 lg:hidden">
             <Link
               href={book.href}
-              className="btn btn-gold min-h-11 px-3.5 py-2 text-sm sm:px-5 sm:text-base"
+              className="btn btn-gold min-h-11 whitespace-nowrap px-3.5 py-2 text-sm max-[24rem]:px-3 max-[24rem]:text-[0.8125rem] sm:px-5 sm:text-base"
             >
               {book.label}
             </Link>

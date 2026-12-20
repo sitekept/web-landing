@@ -8,21 +8,21 @@ import { SITE_URL } from "@/lib/site-url";
 const ORGANIZATION_COPY = {
   fr: {
     knowsAbout: [
-      "CRM sur mesure",
-      "Intégration de l'intelligence artificielle",
-      "Publicité en ligne",
       "Création de sites internet",
-      "Applications web",
+      "CRM et back-office sur mesure",
+      "Intelligence artificielle et automatisation",
+      "Réseaux sociaux",
+      "Publicité en ligne",
     ],
     inLanguage: "fr-FR",
   },
   en: {
     knowsAbout: [
-      "Custom CRM",
-      "Artificial intelligence integration",
-      "Online advertising",
       "Website design",
-      "Web applications",
+      "Custom CRM and back office",
+      "Artificial intelligence and automation",
+      "Social media",
+      "Online advertising",
     ],
     inLanguage: "en-US",
   },

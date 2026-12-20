@@ -16,6 +16,7 @@ import {
   getService,
   getServiceBySlug,
   getServiceOfferIds,
+  type ServiceDefinition,
 } from "@/content/services";
 import { getServiceContent } from "@/content/services/index";
 import { LeadButton } from "@/features/lead";
@@ -27,11 +28,11 @@ import { getMessage } from "@/lib/site-messages";
 const COPY = {
   fr: {
     next: "À voir ensuite",
-    nextLink: (label: string) => `Découvrir le service ${label}`,
+    colon: " : ",
   },
   en: {
     next: "Up next",
-    nextLink: (label: string) => `Discover the ${label} service`,
+    colon: ": ",
   },
 } as const;
 
@@ -77,6 +78,17 @@ function serviceOffers(id: ServiceId, locale: SiteLocale): ServiceJsonLdOffer[] 
 }
 
 /**
+ * Service proposé dans « À voir ensuite » : `next` du registre, sauf s'il
+ * désigne la page elle-même (le registre est typé, mais rien n'interdit
+ * `next: <son propre id>`) ; on prend alors le service suivant dans l'ordre.
+ */
+function nextService(service: ServiceDefinition): ServiceDefinition {
+  if (service.next !== service.id) return getService(service.next);
+  const index = SERVICE_LIST.findIndex((item) => item.id === service.id);
+  return SERVICE_LIST[(index + 1) % SERVICE_LIST.length];
+}
+
+/**
  * Page d'un service. Composant serveur ; l'ordre des blocs est fixé ici, le
  * texte vient de `src/content/services/<id>.tsx`.
  */
@@ -85,7 +97,7 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
   if (!service) notFound();
 
   const content = getServiceContent(service.id, locale);
-  const next = getService(service.next);
+  const next = nextService(service);
   const href = linkLocalizer(locale);
   const t = (key: string) => getMessage(locale, key);
   const copy = COPY[locale];
@@ -104,7 +116,7 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
         compact
         title={content.h1}
         crumbs={[
-          { name: t("navigation.services"), path: ROUTES.offers },
+          { name: t("navigation.offers"), path: ROUTES.offers },
           { name: service.label[locale], path: service.path },
         ]}
       />
@@ -158,7 +170,7 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
               <h2 id="preuve-titre" className="max-w-[24ch] text-title-sm">
                 {content.proof.title}
               </h2>
-              <div className="rich mt-5 max-w-[62ch]">{content.proof.body}</div>
+              <div className="rich rich-wide mt-5">{content.proof.body}</div>
             </section>
           ) : null}
 
@@ -167,12 +179,15 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
           <ReadAlso service={service.id} locale={locale} />
 
           <p className="text-lead">
-            <span className="font-bold">{copy.next}</span>
-            {locale === "fr" ? " : " : ": "}
-            {next.description[locale]}{" "}
+            <span className="font-bold">
+              {copy.next}
+              {copy.colon}
+              {next.label[locale]}.
+            </span>{" "}
             <Link href={href(next.path)} className="link">
-              {copy.nextLink(next.label[locale])}
+              {next.description[locale].replace(/\.$/, "")}
             </Link>
+            .
           </p>
         </div>
       </Sheet>

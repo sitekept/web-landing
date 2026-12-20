@@ -7,7 +7,7 @@ import { linkLocalizer } from "@/lib/localized-routes";
 import { getMessage } from "@/lib/site-messages";
 
 const linkClassName =
-  "inline-flex min-h-11 items-center text-mist underline-offset-4 hover:text-white hover:underline";
+  "inline-flex min-h-11 min-w-11 items-center text-mist underline-offset-4 hover:text-white hover:underline";
 
 function FooterColumn({
   id,

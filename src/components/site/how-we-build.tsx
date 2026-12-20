@@ -35,8 +35,8 @@ const TOOLS: { name: string; text: LocalizedText }[] = [
   {
     name: "TypeScript",
     text: {
-      fr: "Le code est vérifié avant la mise en ligne : une bonne partie des erreurs s'arrête chez nous, pas chez vos clients.",
-      en: "The code is checked before it goes live: a good share of the mistakes stop with us, not with your customers.",
+      fr: "Le code est vérifié avant la mise en ligne : une bonne partie des erreurs est repérée à ce stade, avant d'atteindre vos clients.",
+      en: "The code is checked before it goes live: a good share of the mistakes are caught at that stage, before they reach your customers.",
     },
   },
   {
