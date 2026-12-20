@@ -403,7 +403,33 @@
     "links": "Pour aller plus loin",
     "sources": "Sources",
     "related": "À lire aussi",
-    "all": "Tous les articles"
+    "all": "Tous les articles",
+    "byService": "Parcourir par service",
+    "articleCount": "{count} articles",
+    "articleCountOne": "1 article",
+    "seeService": "Voir la page {service}",
+    "serviceLink": {
+      "site-internet": {
+        "before": "Pour passer de la lecture à votre propre projet, ",
+        "anchor": "voyez comment on conçoit et on livre un site à votre nom",
+        "after": "."
+      },
+      "crm-back-office": {
+        "before": "Si ces sujets touchent votre suivi client, ",
+        "anchor": "découvrez le CRM qu'on construit autour de votre activité",
+        "after": "."
+      },
+      "ia-automatisation": {
+        "before": "Pour aller plus loin chez vous, ",
+        "anchor": "voyez ce que l'IA peut prendre en charge dans vos outils",
+        "after": "."
+      },
+      "reseaux-sociaux-publicite": {
+        "before": "Si vous voulez être vu au-delà de votre site, ",
+        "anchor": "voyez comment on prépare et on suit vos publications et vos publicités",
+        "after": "."
+      }
+    }
   },
   "booking": {
     "metaTitle": "Réserver un appel | Sitekept",

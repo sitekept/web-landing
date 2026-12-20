@@ -6,17 +6,16 @@ import { ArticleBody } from "@/components/site/article-body";
 import { BookCall } from "@/components/site/book-call";
 import { PageHero } from "@/components/site/page-hero";
 import { Sheet } from "@/components/site/section";
-import { BlogPostingJsonLd } from "@/components/structured-data";
+import { ArticleJsonLd } from "@/components/site/blog/article-json-ld";
 import { ROUTES } from "@/config/site";
+import { getService } from "@/content/services";
 import type { SiteLocale } from "@/i18n/locale";
-import { getArticle, getArticles, type Article } from "@/lib/content/blog";
+import { getArticle, getArticles, getRelatedArticles } from "@/lib/content/blog";
 import { getHeadings } from "@/lib/content/headings";
 import { formatDate } from "@/lib/format-date";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
-
-const RELATED_COUNT = 3;
 
 /** Slugs à prérendre pour une langue : chaque article a un slug par langue. */
 export function getBlogStaticParams(locale: SiteLocale) {
@@ -40,23 +39,6 @@ export function blogPostMetadata(locale: SiteLocale, slug: string): Metadata {
   });
 }
 
-/** Même catégorie d'abord, puis les plus récents, sans ceux déjà cités. */
-function getRelated(article: Article): Article[] {
-  const linked = new Set(article.liens.map((lien) => lien.href));
-
-  return getArticles(article.locale)
-    .filter(
-      (other) =>
-        other.key !== article.key && !linked.has(`${ROUTES.blog}/${other.key}`)
-    )
-    .sort(
-      (a, b) =>
-        Number(b.categorie === article.categorie) -
-        Number(a.categorie === article.categorie)
-    )
-    .slice(0, RELATED_COUNT);
-}
-
 export function BlogPostView({
   locale,
   slug,
@@ -71,10 +53,17 @@ export function BlogPostView({
   const t = (key: string) => getMessage(locale, key);
   const path = `${ROUTES.blog}/${article.key}`;
   const wasUpdated = article.dateMiseAJour !== article.datePublication;
+  const service = getService(article.service);
+  const serviceLabel = service.label[locale];
+  const serviceLink = `blog.serviceLink.${article.service}`;
+  const related = getRelatedArticles(article);
+  // Un article du blog déjà proposé plus bas n'est pas répété dans « Pour aller plus loin ».
+  const shown = new Set(related.map((other) => `${ROUTES.blog}/${other.key}`));
+  const liens = article.liens.filter((lien) => !shown.has(lien.href));
 
   return (
     <>
-      <BlogPostingJsonLd
+      <ArticleJsonLd
         path={href(path)}
         headline={article.titre}
         description={article.seoDescription}
@@ -82,6 +71,7 @@ export function BlogPostView({
         updatedAt={article.dateMiseAJour}
         author={article.auteur}
         locale={locale}
+        section={serviceLabel}
         citations={article.sources}
         image={article.image?.src}
       />
@@ -95,6 +85,13 @@ export function BlogPostView({
         ]}
       >
         <p className="text-mist">
+          <Link
+            href={href(service.path)}
+            className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-2 underline-offset-4 hover:text-gold"
+          >
+            {serviceLabel}
+          </Link>
+          <span aria-hidden="true"> · </span>
           {article.categorie}, {article.auteur}
           <br />
           <time dateTime={article.datePublication}>
@@ -129,11 +126,19 @@ export function BlogPostView({
               <ArticleBody source={article.body} locale={locale} />
             </div>
 
-            {article.liens.length > 0 ? (
+            <p className="mt-12 max-w-[46rem] border-l-4 border-electric pl-5 text-lead">
+              {t(`${serviceLink}.before`)}
+              <Link href={href(service.path)} className="link">
+                {t(`${serviceLink}.anchor`)}
+              </Link>
+              {t(`${serviceLink}.after`)}
+            </p>
+
+            {liens.length > 0 ? (
               <section className="mt-16 max-w-[42rem] rounded-panel bg-ice-deep p-7 sm:p-9">
                 <h2 className="text-title-sm">{t("blog.links")}</h2>
                 <ul className="mt-4 space-y-2">
-                  {article.liens.map((lien) => (
+                  {liens.map((lien) => (
                     <li key={lien.href}>
                       <Link href={href(lien.href)} className="link">
                         {lien.label}
@@ -189,8 +194,8 @@ export function BlogPostView({
 
         <section className="mx-auto max-w-(--container-sheet) px-5 pb-section sm:px-8">
           <h2 className="text-title">{t("blog.related")}</h2>
-          <ul className="mt-8 grid gap-x-12 md:grid-cols-3">
-            {getRelated(article).map((other) => (
+          <ul className="mt-8 grid gap-x-12 md:grid-cols-2">
+            {related.map((other) => (
               <li key={other.slug} className="border-t-2 border-ice-line py-6">
                 <p className="text-base text-ink-soft">{other.categorie}</p>
                 <h3 className="mt-2 text-2xl leading-tight">

@@ -79,3 +79,43 @@ export function getArticleByKey(
 ): Article | undefined {
   return getArticles(locale).find((article) => article.key === key);
 }
+
+/**
+ * Articles proches d'un article, dans sa langue. Règle, calculée sur les
+ * versions françaises pour que les deux langues proposent la même paire :
+ *  1. les articles du blog cités dans son champ `liens`, dans leur ordre ;
+ *  2. puis les autres, classés par : même service, nombre de mots-clés
+ *     (`motsCles`) communs, même étiquette (`categorie`), date de publication
+ *     la plus récente, et enfin slug français (ordre stable d'un build à
+ *     l'autre).
+ * Jamais l'article lui-même.
+ */
+export function getRelatedArticles(article: Article, count = 2): Article[] {
+  const source = getArticleByKey(article.key, "fr")!;
+  const others = getArticles("fr").filter((other) => other.key !== source.key);
+
+  const linked = source.liens
+    .map((lien) => lien.href.match(/^\/blog\/([a-z0-9-]+)$/)?.[1])
+    .flatMap((key) => others.filter((other) => other.key === key));
+
+  const score = (other: Article) => [
+    Number(other.service === source.service),
+    other.motsCles.filter((mot) => source.motsCles.includes(mot)).length,
+    Number(other.categorie === source.categorie),
+  ];
+  const ranked = others
+    .filter((other) => !linked.includes(other))
+    .sort((a, b) => {
+      const [sa, sb] = [score(a), score(b)];
+      const diff = sa.findIndex((value, i) => value !== sb[i]);
+      if (diff !== -1) return sb[diff] - sa[diff];
+      return (
+        b.datePublication.localeCompare(a.datePublication) ||
+        a.key.localeCompare(b.key)
+      );
+    });
+
+  return [...linked, ...ranked]
+    .slice(0, count)
+    .map((other) => getArticleByKey(other.key, article.locale)!);
+}
