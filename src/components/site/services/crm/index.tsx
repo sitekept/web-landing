@@ -15,16 +15,14 @@ import { CrmRequests } from "./requests";
  * les lecteurs d'écran reçoivent le texte de remplacement (`role="img"` et
  * `aria-label`), puis la légende, qui dit que les données sont fictives.
  *
- * Largeur : la vue borne la preuve à 62 caractères. À partir de `lg`, la
- * grille dépasse cette colonne pour occuper le panneau (84rem de feuille moins
- * 10rem de marges, soit 74rem, et jamais plus que l'écran moins 12rem). Sous
- * `lg`, elle suit la colonne de texte.
+ * Largeur : la grille occupe toute la largeur du panneau de preuve (la vue ne
+ * borne que les paragraphes, classe `rich-wide`).
  */
 export function CrmCaptures({ locale }: { locale: SiteLocale }) {
   const { figures } = CRM_COPY[locale];
 
   return (
-    <div className="mt-8 grid gap-x-6 gap-y-8 lg:w-[min(calc(100vw-12rem),74rem)] xl:grid-cols-2">
+    <div className="mt-8 grid w-full gap-x-6 gap-y-8 xl:grid-cols-2">
       <Capture {...figures.dashboard} className="xl:col-span-2">
         <CrmDashboard locale={locale} />
       </Capture>
