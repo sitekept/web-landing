@@ -164,6 +164,15 @@
     color: var(--color-electric);
   }
 
+  /*
+   * Bloc libre qui prend toute la largeur (panneau « preuve » des pages
+   * service) : les figures et les grilles s'étalent, le texte courant garde
+   * une longueur de ligne lisible.
+   */
+  .rich-wide > :is(p, ul, ol, blockquote, h3, h4) {
+    max-width: 62ch;
+  }
+
   /* Lien dans un texte. */
   .link {
     font-weight: 600;
