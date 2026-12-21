@@ -48,7 +48,7 @@ const JOIN = { from: HANDOVER.network, to: 8.02 } as const;
  * le couloir laissé libre entre les logos du haut et celui du bas.
  */
 const GATHER = { from: HANDOVER.network, to: 7.8 } as const;
-const SLIDE = { from: 7.8, to: JOIN.to } as const;
+const SLIDE = { from: 7.7, to: JOIN.to } as const;
 
 /**
  * Dans ce premier temps, sur ordinateur, le téléphone part un peu après les

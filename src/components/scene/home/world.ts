@@ -98,7 +98,9 @@ export const ROUTES: Record<Orientation, Waypoint[]> = {
     { at: [4.1, L.shop + 2.7, -4.4] },
     { at: [0.8, L.shop + 3.1, -6.8] },
     { at: behind(2.1, L.shop + 2.7, 0.2) },
-    { at: behind(2.34, L.shop + 1.82, 0.3), mark: "crm" },
+    // Entre les panneaux, au-dessus de la pastille « Panier » : assez d'air
+    // entre elles deux, sans monter sous la barre.
+    { at: behind(2.34, L.shop + 1.85, 0.3), mark: "crm" },
     { at: behind(3.4, L.shop + 3.1, 0.1) },
     { at: behind(6.4, L.shop + 2, -0.5) },
     { at: behind(6.6, L.hub - 1.5, -0.6) },

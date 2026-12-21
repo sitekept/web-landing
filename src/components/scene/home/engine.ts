@@ -370,7 +370,7 @@ export function createEngine({
       textures: renderer.info.memory.textures,
       ratio: renderer.getPixelRatio(),
     }),
-    probe: () => probeRects(stage.cast, camera, layout.width, layout.height, layout.nav),
+    probe: () => probeRects(stage.cast, camera, layout.width, layout.height, layout.nav, scene),
     dispose() {
       disposed = true;
       renderer.setAnimationLoop(null);

@@ -1,4 +1,4 @@
-import { Box3, Mesh, Vector3, type Object3D, type PerspectiveCamera } from "three";
+import { Box3, Mesh, Vector3, type Object3D, type PerspectiveCamera, type Scene } from "three";
 import { LOGOS } from "./logo-ring";
 import type { Cast } from "./types";
 
@@ -99,7 +99,8 @@ export function probeRects(
   camera: PerspectiveCamera,
   width: number,
   height: number,
-  nav: number
+  nav: number,
+  scene: Scene
 ) {
   camera.updateMatrixWorld();
   const devices = [
@@ -123,5 +124,38 @@ export function probeRects(
     const rect = rectOf(LOGOS[i] ?? `logo${i}`, corners);
     if (rect) logos.push(rect);
   });
-  return { width, height, nav, devices, logos };
+  // Les pastilles « Panier » visibles, et la sphère (son verre).
+  const pills: ProbeRect[] = [];
+  for (const name of ["pastille-vol", "pastille"]) {
+    const mesh = scene.getObjectByName(name);
+    if (!(mesh instanceof Mesh) || !mesh.visible || mesh.material.opacity <= 0.02) continue;
+    mesh.updateMatrixWorld();
+    box.setFromObject(mesh);
+    const corners: [number, number][] = [];
+    for (let k = 0; k < 8; k++) {
+      point.set(
+        k & 1 ? box.max.x : box.min.x,
+        k & 2 ? box.max.y : box.min.y,
+        k & 4 ? box.max.z : box.min.z
+      );
+      corners.push([...project(camera, width, height)]);
+    }
+    const rect = rectOf(name, corners);
+    if (rect) pills.push(rect);
+  }
+  let sphere: ProbeRect | null = null;
+  const ball = cast.sphere.object;
+  if (ball.visible) {
+    ball.updateMatrixWorld();
+    const center = new Vector3().setFromMatrixPosition(ball.matrixWorld);
+    const radius = new Vector3().setFromMatrixScale(ball.matrixWorld).x;
+    const side = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(radius);
+    point.copy(center);
+    const [cx, cy] = project(camera, width, height);
+    point.copy(center).add(side);
+    const [ex, ey] = project(camera, width, height);
+    const r = Math.hypot(ex - cx, ey - cy);
+    sphere = { name: "sphere", x0: cx - r, y0: cy - r, x1: cx + r, y1: cy + r };
+  }
+  return { width, height, nav, devices, logos, pills, sphere };
 }

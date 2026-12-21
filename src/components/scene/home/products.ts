@@ -50,10 +50,14 @@ export interface Product {
  * être vide : elle est repeinte avec le fond de la carte, pris à gauche et à
  * droite de lui, puis l'ombre du produit s'y pose.
  */
-function createPatch(screen: Texture, product: Texture, zone: Zone) {
-  const [x, y, width, height] = zone;
+export function createPatch(
+  screen: Texture,
+  product: Texture,
+  zone: Zone,
   /** Marge autour du produit : ce qu'il faut pour couvrir aussi son ombre. */
-  const pad = { x: 0.022, top: 0.008, bottom: 0.022 };
+  pad = { x: 0.022, top: 0.008, bottom: 0.022 }
+) {
+  const [x, y, width, height] = zone;
   const box = new Vector4(
     x - pad.x,
     y - pad.top,
