@@ -330,13 +330,8 @@ export const SERVICE_WORK_LINK: Record<
   },
 };
 
-/** Lien vers `/offres`, sous la liste des sites par métier. */
+/** Lien vers `/offres`, sur la page service Site internet. */
 export const OFFERS_LINK: Record<SiteLocale, { before: string; anchor: string; after: string }> = {
   fr: { before: "Retrouvez aussi ", anchor: "toutes nos offres, par service et par métier", after: "." },
   en: { before: "See also ", anchor: "all our offers, by service and by trade", after: "." },
-};
-
-export const METIER_LIST_TITLE: LocalizedText = {
-  fr: "Des sites par métier",
-  en: "Websites by trade",
 };

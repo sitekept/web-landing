@@ -43,43 +43,54 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
 ];
 
 /**
+ * Pages par métier retirées le 2026-12-22 (français, anglais) : toutes vers la
+ * page service Site internet, en un seul saut.
+ */
+const PAGES_METIER: [string, string][] = [
+  ["plombier", "plumber-website"],
+  ["restaurant", "restaurant-website"],
+  ["salon-de-coiffure", "hair-salon-website"],
+  ["boulangerie", "bakery-website"],
+  ["patisserie", "pastry-shop-website"],
+  ["fleuriste", "florist-website"],
+  ["reparation-informatique", "computer-repair-website"],
+  ["entreprise-nettoyage", "cleaning-company-website"],
+  ["architecte-interieur", "interior-designer-website"],
+  ["avocat", "law-firm-website"],
+  ["agence-immobiliere", "real-estate-agency-website"],
+];
+
+/**
  * Démos de templates retirées de ce dépôt le 2026-12-20 (conservées dans le
  * dépôt `sitekept/template`). Pour chaque démo : l'accueil et toutes les
- * sous-pages, en français puis en anglais, vers la page métier correspondante
- * ou, à défaut, vers les réalisations. Une seule règle par motif suffirait
+ * sous-pages, en français puis en anglais, vers la page service Site internet,
+ * l'offre cabinet dentaire ou les réalisations. Une seule règle par motif suffirait
  * (`:path*` couvre aussi la racine), les deux sont écrites pour la lisibilité.
  */
+const SITE_INTERNET: [string, string] = [
+  "/services/site-internet",
+  "/en/services/website",
+];
 const REALISATIONS: [string, string] = ["/realisations", "/en/our-work"];
 const DENTISTE: [string, string] = [
   "/offres/site-cabinet-dentaire",
   "/en/offers/dental-practice-website",
 ];
-const metier = (fr: string, en: string): [string, string] => [
-  `/site-internet-${fr}`,
-  `/en/${en}`,
-];
-
 const RETIRED_DEMOS: Record<string, [string, string]> = {
-  boulangerie: metier("boulangerie", "bakery-website"),
-  fleuriste: metier("fleuriste", "florist-website"),
-  patisserie: metier("patisserie", "pastry-shop-website"),
-  pattiserie: metier("patisserie", "pastry-shop-website"),
-  "plombier-chauffagiste": metier("plombier", "plumber-website"),
-  "salon-coiffure": metier("salon-de-coiffure", "hair-salon-website"),
-  "menage-nettoyage": metier("entreprise-nettoyage", "cleaning-company-website"),
-  "restaurant-bistrot": metier("restaurant", "restaurant-website"),
-  "architecte-interieur": metier(
-    "architecte-interieur",
-    "interior-designer-website"
-  ),
-  "cabinet-avocat": metier("avocat", "law-firm-website"),
-  avocate: metier("avocat", "law-firm-website"),
-  "avocate-tel-aviv": metier("avocat", "law-firm-website"),
-  "agence-immobiliere": metier(
-    "agence-immobiliere",
-    "real-estate-agency-website"
-  ),
-  ordinateur: metier("reparation-informatique", "computer-repair-website"),
+  boulangerie: SITE_INTERNET,
+  fleuriste: SITE_INTERNET,
+  patisserie: SITE_INTERNET,
+  pattiserie: SITE_INTERNET,
+  "plombier-chauffagiste": SITE_INTERNET,
+  "salon-coiffure": SITE_INTERNET,
+  "menage-nettoyage": SITE_INTERNET,
+  "restaurant-bistrot": SITE_INTERNET,
+  "architecte-interieur": SITE_INTERNET,
+  "cabinet-avocat": SITE_INTERNET,
+  avocate: SITE_INTERNET,
+  "avocate-tel-aviv": SITE_INTERNET,
+  "agence-immobiliere": SITE_INTERNET,
+  ordinateur: SITE_INTERNET,
   dentiste: DENTISTE,
   "e-commerce": REALISATIONS,
   electricien: REALISATIONS,
@@ -94,6 +105,10 @@ const RETIRED_DEMOS: Record<string, [string, string]> = {
 };
 
 LEGACY_REDIRECTS.push(
+  ...PAGES_METIER.flatMap(([fr, en]) => [
+    { source: `/site-internet-${fr}`, destination: SITE_INTERNET[0] },
+    { source: `/en/${en}`, destination: SITE_INTERNET[1] },
+  ]),
   ...Object.entries(RETIRED_DEMOS).flatMap(([slug, [fr, en]]) => [
     { source: `/${slug}`, destination: fr },
     { source: `/${slug}/:path*`, destination: fr },
