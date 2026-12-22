@@ -1,9 +1,9 @@
 import type { SiteLocale } from "@/i18n/locale";
+import { hasWebGl, pickQuality, savesData } from "../support";
 import { createClock, type Frozen } from "./clock";
 import { readHomeDom, type HomeDom } from "./dom";
 import type { Engine } from "./engine";
 import { SCROLL_SCREENS, STORY_SCREENS, sceneAt } from "./timeline";
-import type { Quality } from "./types";
 
 /** Outil de contrôle : en développement, ou avec `?scene-debug`. */
 interface SceneDebug {
@@ -22,28 +22,6 @@ declare global {
   interface Window {
     __scene?: SceneDebug;
   }
-}
-
-/** Sans WebGL 2, la scène ne peut pas tourner. */
-function hasWebGl(): boolean {
-  const context = document.createElement("canvas").getContext("webgl2");
-  context?.getExtension("WEBGL_lose_context")?.loseContext();
-  return Boolean(context);
-}
-
-function savesData(): boolean {
-  const { connection } = navigator as Navigator & {
-    connection?: { saveData?: boolean };
-  };
-  return Boolean(connection?.saveData);
-}
-
-function pickQuality(): Quality {
-  const touch = window.matchMedia("(pointer: coarse)").matches;
-  const { deviceMemory = 8 } = navigator as Navigator & {
-    deviceMemory?: number;
-  };
-  return touch || window.innerWidth < 768 || deviceMemory < 4 ? "low" : "high";
 }
 
 /** Attend que la page soit chargée et calme, ou que la lecture commence. */

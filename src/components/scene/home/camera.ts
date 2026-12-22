@@ -135,7 +135,7 @@ export const createCamera = () => new PerspectiveCamera(FOV, 1, 0.1, 100);
 export function applyShot(
   camera: PerspectiveCamera,
   shot: Shot,
-  { width, height }: Layout
+  { width, height }: Pick<Layout, "width" | "height">
 ) {
   const distance = height / (2 * HALF * shot.scale);
   const flat = Math.cos(shot.tilt) * distance;
