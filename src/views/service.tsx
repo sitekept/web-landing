@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { SceneAnchor } from "@/components/scene";
 import { BookCall } from "@/components/site/book-call";
+import { Breadcrumb } from "@/components/site/breadcrumb";
 import { Faq } from "@/components/site/faq";
 import { HowWeBuild } from "@/components/site/how-we-build";
-import { PageHero } from "@/components/site/page-hero";
 import { ReadAlso } from "@/components/site/read-also";
-import { Section, Sheet } from "@/components/site/section";
-import { ServiceBanner } from "@/components/site/service-banner";
+import { Sheet } from "@/components/site/section";
+import { BannerScene, ServiceBanner } from "@/components/site/service-banner";
 import { ServiceJsonLd, type ServiceJsonLdOffer } from "@/components/structured-data";
 import { ROUTES } from "@/config/site";
 import {
@@ -112,6 +114,19 @@ function nextService(service: ServiceDefinition): ServiceDefinition {
   return SERVICE_LIST[(index + 1) % SERVICE_LIST.length];
 }
 
+/** Un mot composé (« back-office ») n'est jamais coupé à son trait d'union. */
+function keepHyphens(title: string): ReactNode[] {
+  return title.split(/(\S+-\S+)/).map((part, index) =>
+    index % 2 ? (
+      <span key={index} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
+
 /**
  * Page d'un service. Composant serveur ; l'ordre des blocs est fixé ici, le
  * texte vient de `src/content/services/<id>.tsx`.
@@ -125,6 +140,10 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
   const href = linkLocalizer(locale);
   const t = (key: string) => getMessage(locale, key);
   const copy = COPY[locale];
+  const crumbs = [
+    { name: t("navigation.offers"), path: ROUTES.offers },
+    { name: service.label[locale], path: service.path },
+  ];
   const workLink = SERVICE_WORK_LINK[service.id][locale];
 
   return (
@@ -136,20 +155,15 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
         description={content.metaDescription}
         offers={serviceOffers(service.id, locale)}
       />
-      <PageHero
-        locale={locale}
-        compact
-        title={content.h1}
-        crumbs={[
-          { name: t("navigation.offers"), path: ROUTES.offers },
-          { name: service.label[locale], path: service.path },
-        ]}
-      />
-
-      <Section id="presentation" className="pt-0 sm:pt-0">
-        <div className="grid items-center gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-          <div>
-            <ServiceBanner kind={service.banner} locale={locale} />
+      <header className="relative isolate px-5 pb-12 pt-20 sm:px-8 sm:pt-28 lg:flex lg:min-h-[min(100svh,56rem)] lg:items-center lg:pb-14">
+        <SceneAnchor id="entete" />
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-x-10 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+          <div className="relative z-10">
+            <Breadcrumb locale={locale} title={content.h1} crumbs={crumbs} />
+            <h1 className="enter mt-2 max-w-[18ch] text-title lg:mt-4">
+              {keepHyphens(content.h1)}
+            </h1>
+            <div className="rich mt-5 max-w-[46ch] text-lead text-mist lg:mt-7">{content.lead}</div>
             <LeadButton
               locale={locale}
               // Une offre n'est présélectionnée que si le service n'en a qu'une.
@@ -157,12 +171,15 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
               cta={`service-${service.id}-banniere`}
               label={t("navigation.book")}
               large
-              className="mt-6"
+              className="mt-8"
             />
           </div>
-          <div className="rich max-w-[46ch] text-lead text-mist">{content.lead}</div>
+          <div className="max-lg:order-first max-sm:-mx-5 lg:-mr-8">
+            <ServiceBanner kind={service.banner} locale={locale} />
+          </div>
         </div>
-      </Section>
+        <BannerScene kind={service.banner} locale={locale} />
+      </header>
 
       <Sheet id="contenu">
         <div className="mx-auto max-w-(--container-sheet) px-5 py-section sm:px-8">

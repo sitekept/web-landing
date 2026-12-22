@@ -11,7 +11,7 @@ import { OFFERS, SERVICE_PATHS, type OfferId, type ServiceId } from "@/content/p
  * `src/lib/content/service-articles.ts` : une clé inconnue arrête le build.
  */
 
-/** Dessin de la bannière (`src/components/site/service-banner/`). */
+/** Élément 3D en haut de la page (`src/components/site/service-banner/`). */
 export type ServiceBannerKind = "laptop" | "panels" | "sphere" | "phone";
 
 export interface ServiceDefinition {

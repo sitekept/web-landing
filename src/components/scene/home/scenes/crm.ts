@@ -6,6 +6,7 @@ import { CAPTIONS, CAPTION_MOTION } from "../timeline";
 import { clamp01, ramp, rush, settle, track, type Triple } from "../track";
 import type { Orientation, Stage, StoryScene, View } from "../types";
 import { PLACES } from "../world";
+import { CART, FEATURES, PANELS } from "./crm-board";
 import { floatAt } from "./showcase";
 
 /**
@@ -13,37 +14,8 @@ import { floatAt } from "./showcase";
  * s'y reposent avant que la page ne défile vers le site vitrine, puis ressortent
  * par l'arrière de l'écran pendant que la caméra tourne. Ils contournent le
  * panneau « Commandes » par la gauche, là où il n'y a pas de mot, et se posent
- * chacun dans leur case.
- *
- * Cotes reprises de `public/scene/ecrans/manifeste.json` (`assemblageCrm`) :
- * l'unité est la largeur du panneau « Commandes ».
+ * chacun dans leur case. Les places des panneaux sont dans `crm-board.ts`.
  */
-interface Place {
-  name: string;
-  center: Triple;
-  size: readonly [width: number, height: number];
-  turn: number;
-}
-
-const ORDERS = [1.08, 0.87] as const;
-const SIDE_LANDSCAPE = [0.7298, 0.4561] as const;
-const SIDE_PORTRAIT = [1.125, 0.7031] as const;
-
-const PANELS: Record<Orientation, readonly [Place, Place, Place]> = {
-  landscape: [
-    { name: "crm-commandes", center: [0, 0, 0], size: ORDERS, turn: 0 },
-    { name: "crm-commandes-en-attente", center: [0.864, 0.2075, 0.04], size: SIDE_LANDSCAPE, turn: -0.12 },
-    { name: "crm-stock-a-ecouler", center: [0.864, -0.2075, 0.04], size: SIDE_LANDSCAPE, turn: -0.12 },
-  ],
-  portrait: [
-    { name: "crm-commandes", center: [0, 0.64, 0], size: ORDERS, turn: 0 },
-    { name: "crm-commandes-en-attente", center: [0, -0.094, 0], size: SIDE_PORTRAIT, turn: 0 },
-    { name: "crm-stock-a-ecouler", center: [0, -0.712, 0], size: SIDE_PORTRAIT, turn: 0 },
-  ],
-};
-
-/** Ce que montre chaque panneau, dans le même ordre. */
-const FEATURES = ["slots", "counter", "bar"] as const satisfies readonly Feature[];
 
 /**
  * Aucun panneau ne descend jusqu'au texte de la scène : la pile se pose juste
@@ -64,9 +36,6 @@ const SLOTS = [
   { center: [-0.37, -0.074, 0.012], height: 0.118 },
   { center: [-0.37, -0.266, 0.012], height: 0.084 },
 ] as const;
-
-/** La pastille « Panier » se range en haut à droite du même panneau. */
-const CART = { center: [0.344, 0.298, 0.014], width: 0.2 } as const;
 
 /**
  * Les produits sortent de l'écran et flottent devant (`rise` : ils montent un

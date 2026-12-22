@@ -1,0 +1,73 @@
+/*
+ * Haut des pages service : l'image fixe de l'élément, puis la scène 3D qui prend
+ * sa place, au même endroit et dans la même pose. Rien n'a de fond : c'est celui
+ * de la page qu'on voit.
+ */
+
+/* Le cadre de l'élément : ses proportions viennent de `frames.ts`. */
+.service-banner {
+  --ratio: var(--ratio-compact);
+  position: relative;
+  width: min(100%, 46svh * var(--ratio));
+  margin-inline: auto;
+  aspect-ratio: var(--ratio);
+}
+
+@media (width >= 48rem) {
+  .service-banner {
+    --ratio: var(--ratio-wide);
+    width: min(100%, 36rem * var(--ratio), 64svh * var(--ratio));
+  }
+}
+
+.service-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+ * Le canvas couvre tout le haut de la page, derrière le texte, et passe sous le
+ * bord arrondi de la feuille qui suit : l'onde n'est coupée nulle part.
+ */
+.banner-scene {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--radius-panel));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Côté texte, l'onde passe plus doucement : les mots restent lisibles. */
+.banner-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 var(--banner-floor, 50%),
+    rgb(0 0 0 / 0.35) calc(var(--banner-floor, 50%) + 5rem)
+  );
+}
+
+@media (width >= 64rem) {
+  .banner-canvas {
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.35) 24%, #000 46%);
+  }
+}
+
+/* Passage de l'une à l'autre : les deux images s'ajoutent, sans creux. */
+.banner-scene[data-scene="on"] {
+  mix-blend-mode: plus-lighter;
+}
+
+.banner-scene[data-scene="on"] .banner-canvas {
+  opacity: 1;
+  transition: opacity 200ms linear;
+}
+
+.service-banner[data-scene="on"] img {
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
