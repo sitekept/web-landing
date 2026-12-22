@@ -36,7 +36,7 @@ export function LegalNoticeView({ locale }: { locale: SiteLocale }) {
             <p>
               {getMessage(locale, "legalNotice.sections.editor.content")}
             </p>
-            <div className="space-y-2 rounded-inset bg-ice-deep p-6">
+            <div className="space-y-2 rounded-lg bg-night-high p-6">
               <p>
                 {getMessage(locale, "legalNotice.sections.editor.companyName")}
               </p>
@@ -72,7 +72,7 @@ export function LegalNoticeView({ locale }: { locale: SiteLocale }) {
             <p>
               {getMessage(locale, "legalNotice.sections.hosting.content")}
             </p>
-            <div className="space-y-2 rounded-inset bg-ice-deep p-6">
+            <div className="space-y-2 rounded-lg bg-night-high p-6">
               <p>
                 {getMessage(locale, "legalNotice.sections.hosting.hostName")}
               </p>
@@ -115,7 +115,7 @@ export function LegalNoticeView({ locale }: { locale: SiteLocale }) {
             <p>
               {getMessage(locale, "legalNotice.sections.contact.content")}
             </p>
-            <div className="space-y-2 rounded-inset bg-ice-deep p-6">
+            <div className="space-y-2 rounded-lg bg-night-high p-6">
               <p>
                 {getMessage(locale, "legalNotice.sections.contact.email")}
               </p>

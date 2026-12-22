@@ -10,28 +10,26 @@ import { cn } from "@/lib/utils";
 import { getPricingCopy } from "./copy";
 import { Mark, OfferActions, OfferPrice } from "./offer-parts";
 
-/** Fond sur lequel le tableau est posé : la page (bleu nuit) ou une feuille claire. */
+/** Fond sur lequel le tableau est posé : la page (bleu marine) ou une feuille. */
 export type PricingTone = "night" | "sheet";
 
 /**
- * Sur le bleu nuit, un filet entoure chaque panneau : sans lui, il se
- * confondrait avec le dessin de fond de la page, de la même teinte.
+ * Sur le fond de la page, un filet entoure chaque panneau ; dans une feuille, le
+ * panneau prend le second niveau de bleu.
  */
 export const PANEL = {
   night: "border-2 border-night-line bg-night-raised",
-  sheet: "bg-ice-deep",
+  sheet: "bg-night-high",
 } as const satisfies Record<PricingTone, string>;
 
 const TONE = {
   night: {
     column: "border-x-2 border-night-line bg-night-raised",
     line: "border-night-line",
-    soft: "text-mist",
   },
   sheet: {
-    column: "bg-ice-deep",
-    line: "border-ice-line",
-    soft: "text-ink-soft",
+    column: "bg-night-high",
+    line: "border-night-line",
   },
 } as const satisfies Record<PricingTone, Record<string, string>>;
 
@@ -78,7 +76,7 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
     // Marges négatives : l'espace entre colonnes ne décale pas le tableau.
     <div className="-mx-3 hidden lg:block">
       <table className="w-full table-fixed border-separate border-spacing-x-3 border-spacing-y-0 text-left">
-        <caption className={cn("max-w-[64ch] caption-top px-3 pb-8 text-left", t.soft)}>
+        <caption className="max-w-[64ch] caption-top px-3 pb-8 text-left text-mist">
           {caption}
         </caption>
         <colgroup>
@@ -96,7 +94,7 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
                 scope="col"
                 className={cn(
                   column,
-                  "rounded-t-inset pb-3 pt-7 align-bottom text-xl font-extrabold leading-tight tracking-tight",
+                  "rounded-t-lg pb-3 pt-7 align-bottom text-xl font-extrabold leading-tight tracking-tight",
                   tone === "night" && "border-t-2"
                 )}
               >
@@ -109,7 +107,7 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
           <tr>
             <th
               scope="row"
-              className={cn(!info && line, "pb-5 pr-6 align-bottom font-semibold", t.soft)}
+              className={cn(!info && line, "pb-5 pr-6 align-bottom font-semibold text-mist")}
             >
               {copy.priceRow}
             </th>
@@ -121,11 +119,11 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
           </tr>
           {info ? (
             <tr>
-              <th scope="row" className={cn(line, "pb-5 pr-6 align-top font-semibold", t.soft)}>
+              <th scope="row" className={cn(line, "pb-5 pr-6 align-top font-semibold text-mist")}>
                 {info.label}
               </th>
               {offers.map((id) => (
-                <td key={id} className={cn(column, line, "pb-5 align-top text-base", t.soft)}>
+                <td key={id} className={cn(column, line, "pb-5 align-top text-base text-mist")}>
                   {info.value(id)}
                 </td>
               ))}
@@ -136,7 +134,7 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
               <th scope="row" className={rowHeader}>
                 {row.label[locale]}
                 {row.detail ? (
-                  <span className={cn("mt-1 block text-base font-normal leading-normal", t.soft)}>
+                  <span className="mt-1 block text-base font-normal leading-normal text-mist">
                     {row.detail[locale]}
                   </span>
                 ) : null}
@@ -157,7 +155,7 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
                 key={id}
                 className={cn(
                   column,
-                  "rounded-b-inset pb-5 pt-6 align-top",
+                  "rounded-b-lg pb-5 pt-6 align-top",
                   tone === "night" && "border-b-2"
                 )}
               >
@@ -185,13 +183,13 @@ function ComparisonCards({
 
   return (
     <div className="lg:hidden">
-      <p className={cn("max-w-[62ch]", t.soft)}>{caption}</p>
+      <p className="max-w-[62ch] text-mist">{caption}</p>
       <ul className="mt-6 grid gap-4">
         {offers.map((id, index) => (
           <li
             key={id}
             className={cn(
-              "grid gap-x-8 gap-y-5 rounded-inset p-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:p-7",
+              "grid gap-x-8 gap-y-5 rounded-lg p-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:p-7",
               PANEL[tone]
             )}
           >
@@ -202,7 +200,7 @@ function ComparisonCards({
               <p className="mt-3">
                 <OfferPrice id={id} locale={locale} />
               </p>
-              {info ? <p className={cn("mt-2 text-base", t.soft)}>{info.value(id)}</p> : null}
+              {info ? <p className="mt-2 text-base text-mist">{info.value(id)}</p> : null}
             </div>
             <ul className={cn("border-t-2 sm:row-span-2", t.line)}>
               {rows.map((row) => {
@@ -215,7 +213,7 @@ function ComparisonCards({
                     className={cn(
                       "flex gap-2 border-b-2 py-3 leading-snug",
                       t.line,
-                      !included && t.soft
+                      !included && "text-mist"
                     )}
                   >
                     <Mark cell={included} locale={locale} />
@@ -225,7 +223,7 @@ function ComparisonCards({
                         {typeof cell === "object" ? `${colon}${cell[locale]}` : null}
                       </span>
                       {row.detail ? (
-                        <span className={cn("mt-0.5 block text-base", t.soft)}>
+                        <span className="mt-0.5 block text-base text-mist">
                           {row.detail[locale]}
                         </span>
                       ) : null}

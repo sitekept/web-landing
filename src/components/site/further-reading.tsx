@@ -16,21 +16,21 @@ export interface FurtherGroup {
 
 /**
  * Bloc « Pour aller plus loin » : une ou deux listes de liens courtes, dans un
- * panneau. `tone="light"` dans une feuille claire, `tone="dark"` sur le fond de
- * nuit. Composant serveur, sans JavaScript. Chaque lien fait au moins 44 px de
+ * panneau. `tone="sheet"` dans une feuille, `tone="page"` sur le fond de la
+ * page. Composant serveur, sans JavaScript. Chaque lien fait au moins 44 px de
  * haut.
  */
 export function FurtherReading({
   id,
   locale,
   groups,
-  tone = "light",
+  tone = "sheet",
   className,
 }: {
   id: string;
   locale: SiteLocale;
   groups: FurtherGroup[];
-  tone?: "light" | "dark";
+  tone?: "sheet" | "page";
   className?: string;
 }) {
   const href = linkLocalizer(locale);
@@ -40,8 +40,8 @@ export function FurtherReading({
       id={id}
       aria-labelledby={groups.map((_, index) => `${id}-${index}`).join(" ")}
       className={cn(
-        "rounded-panel p-7 sm:p-9",
-        tone === "light" ? "bg-ice-deep text-ink" : "border-2 border-night-line",
+        "rounded-xl p-7 sm:p-9",
+        tone === "sheet" ? "bg-night-high" : "border-2 border-night-line",
         groups.length > 1 && "grid gap-x-12 gap-y-8 md:grid-cols-2",
         className
       )}
@@ -58,7 +58,7 @@ export function FurtherReading({
                   href={href(link.to)}
                   className={cn(
                     "link inline-flex min-h-11 items-center py-1",
-                    tone === "light" && "text-electric"
+                    tone === "page" && "text-sky"
                   )}
                 >
                   {link.label}

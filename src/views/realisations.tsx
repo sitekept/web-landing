@@ -37,7 +37,7 @@ export function RealisationsView({ locale }: { locale: SiteLocale }) {
         <FurtherReading
           id="plus-loin"
           locale={locale}
-          tone="dark"
+          tone="page"
           className="mt-16 max-w-[42rem] sm:mt-20"
           groups={[
             {

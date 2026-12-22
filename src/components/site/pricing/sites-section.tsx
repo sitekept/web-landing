@@ -69,7 +69,7 @@ export function SitesSection({ locale }: { locale: SiteLocale }) {
 
       <div
         className={cn(
-          "mt-10 grid items-center gap-x-10 gap-y-5 rounded-inset p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto_16rem]",
+          "mt-10 grid items-center gap-x-10 gap-y-5 rounded-lg p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto_16rem]",
           PANEL.night
         )}
       >

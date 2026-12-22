@@ -8,7 +8,7 @@
  *     cta="tarifs-carte-site"     // origine : où se trouve le bouton (kebab-case)
  *     label="Demander ce site"    // texte visible du bouton
  *     offerId="site"              // facultatif : `OfferId` de src/content/pricing.ts
- *     variant="gold"              // facultatif : "gold" (défaut) | "night" | "quiet" | "ice"
+ *     variant="primary"           // facultatif : "primary" (défaut) | "secondary"
  *     large                       // facultatif : grande taille
  *     className="mt-6"            // facultatif
  *   />
@@ -35,7 +35,7 @@ import { getMessage } from "@/lib/site-messages";
 import { cn } from "@/lib/utils";
 import { LeadTrigger, type LeadDialogCopy } from "./lead-trigger";
 
-export type LeadButtonVariant = "gold" | "night" | "quiet" | "ice";
+export type LeadButtonVariant = "primary" | "secondary";
 
 export interface LeadButtonProps {
   locale: SiteLocale;
@@ -56,10 +56,8 @@ export interface LeadButtonProps {
 }
 
 const VARIANT_CLASS: Record<LeadButtonVariant, string> = {
-  gold: "btn-gold",
-  night: "btn-night",
-  quiet: "btn-quiet",
-  ice: "btn-ice",
+  primary: "btn-primary",
+  secondary: "btn-secondary",
 };
 
 /** Adresse de prise d'appel pour une offre et une origine données. */
@@ -95,7 +93,7 @@ export function LeadButton({
   label,
   accessibleLabel,
   offerId,
-  variant = "gold",
+  variant = "primary",
   large = false,
   className,
 }: LeadButtonProps) {

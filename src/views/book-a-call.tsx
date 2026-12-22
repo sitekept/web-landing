@@ -98,7 +98,7 @@ function NoScriptForm({
               {field.label}
             </label>
             {field.hint ? (
-              <p id={`ns-${field.name}-hint`} className="mt-1 text-base text-ink-soft">
+              <p id={`ns-${field.name}-hint`} className="mt-1 text-base text-mist">
                 {field.hint}
               </p>
             ) : null}
@@ -127,7 +127,7 @@ function NoScriptForm({
             className={`${FIELD_CLASS} mt-2`}
           />
         </div>
-        <button type="submit" className="btn btn-lg btn-night w-full sm:w-auto">
+        <button type="submit" className="btn btn-lg btn-primary w-full sm:w-auto">
           {copy.lead.submit}
         </button>
       </form>
@@ -174,7 +174,7 @@ export function BookACallView({
           </div>
           <NoScriptForm locale={locale} copy={copy} query={query} />
 
-          <div className="mt-20 grid gap-x-20 gap-y-12 border-t-2 border-ice-line pt-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div className="mt-20 grid gap-x-20 gap-y-12 border-t-2 border-night-line pt-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
             <section>
               <h2 className="text-title-sm">{t("contact.nextTitle")}</h2>
               <ol className="mt-6 space-y-5">
@@ -182,7 +182,7 @@ export function BookACallView({
                   <li key={step} className="flex gap-4">
                     <span
                       aria-hidden="true"
-                      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-electric font-extrabold text-white"
+                      className="flex size-10 shrink-0 items-center justify-center rounded-md bg-electric font-extrabold text-white"
                     >
                       {index + 1}
                     </span>

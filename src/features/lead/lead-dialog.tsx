@@ -80,10 +80,10 @@ export default function LeadDialog({
         // Un clic sur le voile, hors de la fenêtre, la ferme.
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="sheet m-auto max-h-[calc(100dvh-1.5rem)] w-[min(100%-1.5rem,40rem)] max-w-none overflow-y-auto overscroll-contain rounded-panel bg-ice p-0 text-left text-body font-normal text-ink shadow-[0_28px_60px_-24px_rgb(6_3_38/0.85)] backdrop:bg-night/80 motion-safe:open:animate-[lead-dialog-in_320ms_var(--ease-settle)]"
+      className="sheet m-auto max-h-[calc(100dvh-1.5rem)] w-[min(100%-1.5rem,40rem)] max-w-none overflow-y-auto overscroll-contain rounded-xl bg-night-raised p-0 text-left text-body font-normal text-white shadow-[0_28px_60px_-24px_rgb(4_9_28/0.85)] backdrop:bg-night/80 motion-safe:open:animate-[lead-dialog-in_320ms_var(--ease-settle)]"
     >
       <style>{"@keyframes lead-dialog-in{from{opacity:0;transform:translateY(1.5rem)}}"}</style>
-      <div className="sticky top-0 z-10 flex items-start justify-between gap-4 bg-ice px-5 pt-5 pb-3 sm:px-8 sm:pt-7">
+      <div className="sticky top-0 z-10 flex items-start justify-between gap-4 bg-night-raised px-5 pt-5 pb-3 sm:px-8 sm:pt-7">
         <h2
           ref={title}
           id={`${id}-title`}
@@ -95,14 +95,14 @@ export default function LeadDialog({
         <button
           type="button"
           onClick={() => element.current?.close()}
-          className="-mt-1 -mr-2 flex size-12 shrink-0 items-center justify-center rounded-full bg-ice-deep text-ink hover:bg-ice-line"
+          className="-mt-1 -mr-2 flex size-12 shrink-0 items-center justify-center rounded-md bg-night-high text-white hover:bg-night-line"
         >
           <X aria-hidden="true" className="size-6" />
           <span className="sr-only">{dialog.close}</span>
         </button>
       </div>
       <div className="px-5 pb-6 sm:px-8 sm:pb-8">
-        <p id={`${id}-lead`} className="max-w-[44ch] text-ink-soft">
+        <p id={`${id}-lead`} className="max-w-[44ch] text-mist">
           {dialog.lead}
         </p>
         <div className="mt-6">

@@ -63,12 +63,12 @@ export function ConditionsView({ locale }: { locale: SiteLocale }) {
               <h2 id="conditions-sommaire" className="text-title-sm">
                 {copy.summary}
               </h2>
-              <ol className="mt-4 border-t-2 border-ice-line">
+              <ol className="mt-4 border-t-2 border-night-line">
                 {content.sections.map((section) => (
-                  <li key={section.id} className="border-b-2 border-ice-line">
+                  <li key={section.id} className="border-b-2 border-night-line">
                     <a
                       href={`#${section.id}`}
-                      className="flex min-h-11 items-center py-2 font-semibold underline-offset-4 hover:text-electric hover:underline"
+                      className="flex min-h-11 items-center py-2 font-semibold underline-offset-4 hover:text-sky hover:underline"
                     >
                       {section.title}
                     </a>
@@ -92,7 +92,7 @@ export function ConditionsView({ locale }: { locale: SiteLocale }) {
                 </section>
               ))}
 
-              <p className="rounded-panel bg-ice-deep p-7 text-lead sm:p-10">
+              <p className="rounded-xl bg-night-high p-7 text-lead sm:p-10">
                 {copy.pricingText}{" "}
                 <Link href={href(ROUTES.pricing)} className="link">
                   {copy.pricingLink}

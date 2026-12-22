@@ -150,7 +150,7 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
 
       <Section id="prix" className="pt-0 sm:pt-0">
         <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
-          <div className="reveal rounded-panel bg-electric p-7 sm:p-10">
+          <div className="reveal rounded-xl bg-electric p-7 sm:p-10">
             <h2 className="text-lead font-bold tracking-normal">{t("offers.price")}</h2>
             <p className="mt-2 text-title font-extrabold tracking-tight first-letter:uppercase">
               {offre.prix ? formatOfferPrice(offre.offre, locale) : t("offers.onQuote")}
@@ -160,7 +160,7 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
             </p>
           </div>
           {offre.delai && days !== undefined ? (
-            <div className="reveal rounded-panel bg-grape p-7 sm:p-10">
+            <div className="reveal rounded-xl bg-night-high p-7 sm:p-10">
               <h2 className="text-lead font-bold tracking-normal">{t("offers.delay")}</h2>
               <p className="mt-2 text-title font-extrabold tracking-tight first-letter:uppercase">
                 {t("offers.deliveredIn")} {formatDelay(days, locale)}
@@ -171,7 +171,7 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
           {(!offre.delai || days === undefined) && offre.illustration && Vignette ? (
             <div
               className={cn(
-                "reveal rounded-panel p-7 sm:p-10",
+                "reveal rounded-xl p-7 sm:p-10",
                 VIGNETTE_BACKGROUNDS[offre.illustration]
               )}
             >
@@ -191,7 +191,7 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
             <h2 className="max-w-[16ch] text-title">{text(offre.situations.titre)}</h2>
             <ul>
               {offre.situations.elements.map((item) => (
-                <li key={item.fr} className="border-t-2 border-ice-line py-6">
+                <li key={item.fr} className="border-t-2 border-night-line py-6">
                   {text(item)}
                 </li>
               ))}
@@ -202,24 +202,24 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
             <h2 className="max-w-[14ch] text-title">{text(offre.fonctionnalites.titre)}</h2>
             <dl>
               {offre.fonctionnalites.elements.map((item) => (
-                <div key={item.titre.fr} className="border-t-2 border-ice-line py-7">
+                <div key={item.titre.fr} className="border-t-2 border-night-line py-7">
                   <dt>
                     <h3 className="text-title-sm">{text(item.titre)}</h3>
                   </dt>
-                  <dd className="mt-3 max-w-[60ch] text-ink-soft">{text(item.texte)}</dd>
+                  <dd className="mt-3 max-w-[60ch] text-mist">{text(item.texte)}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <div className="mt-20 rounded-panel bg-ice-deep p-7 sm:p-12 lg:mt-28">
+          <div className="mt-20 rounded-xl bg-night-high p-7 sm:p-12 lg:mt-28">
             <h2 className="max-w-[20ch] text-title">{text(offre.preparation.titre)}</h2>
             <ul className="mt-8 grid gap-x-12 gap-y-3 md:grid-cols-2">
               {offre.preparation.elements.map((item) => (
                 <li key={item.fr} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-[0.55em] size-2.5 shrink-0 rounded-full bg-electric"
+                    className="mt-[0.55em] size-2.5 shrink-0 rounded-full bg-sky"
                   />
                   {text(item)}
                 </li>
@@ -228,12 +228,12 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
             {offre.horsTarif ? (
               <>
                 <h3 className="mt-10 text-title-sm">{t("offers.notIncluded")}</h3>
-                <p className="mt-3 max-w-[62ch] text-ink-soft">
+                <p className="mt-3 max-w-[62ch] text-mist">
                   {text(offre.horsTarif)}
                 </p>
               </>
             ) : null}
-            <p className="mt-6 max-w-[62ch] text-ink-soft">
+            <p className="mt-6 max-w-[62ch] text-mist">
               {SERVICE_LINE[locale](
                 <Link href={href(service.path)} className="link">
                   {SERVICE_ANCHOR[locale]}

@@ -37,7 +37,7 @@ interface SiteHeaderProps {
 }
 
 const navLinkClassName =
-  "inline-flex min-h-11 items-center rounded-full px-4 font-semibold text-white hover:bg-night-line aria-[current=page]:bg-night-line";
+  "inline-flex min-h-11 items-center rounded-md px-4 font-semibold text-white hover:bg-night-line aria-[current=page]:bg-night-line";
 
 const mobileLinkClassName =
   "flex min-h-11 items-center py-1.5 text-2xl font-extrabold tracking-tight";
@@ -77,7 +77,7 @@ const NO_SCRIPT_CSS = `
  *
  * Au défilement, la barre devient plus transparente (classe `site-bar`, voir
  * `src/styles/site.css`). Les libellés restent blancs : même au-dessus d'une
- * feuille claire, le fond mélangé garde un contraste d'au moins 6:1.
+ * image claire, le fond mélangé garde un contraste d'au moins 6:1.
  */
 export function SiteHeader({
   locale,
@@ -167,7 +167,7 @@ export function SiteHeader({
       hrefLang={alternateLocale}
       lang={alternateLocale}
       aria-label={labels.switchAria}
-      className="inline-flex size-11 items-center justify-center rounded-full text-base font-bold text-white hover:bg-night-line"
+      className="inline-flex size-11 items-center justify-center rounded-md text-base font-bold text-white hover:bg-night-line"
     >
       {labels.switchLabel}
     </a>
@@ -191,21 +191,21 @@ export function SiteHeader({
       <div
         ref={barRef}
         data-scrolled={isScrolled && !isMenuOpen ? "" : undefined}
-        className="site-bar relative mx-auto max-w-[84rem] rounded-[2rem]"
+        className="site-bar relative mx-auto max-w-[84rem] rounded-lg"
       >
-        <div className="flex h-16 items-center justify-between gap-2 px-2.5 max-[24rem]:gap-1 max-[24rem]:px-2 sm:gap-4 sm:pl-3">
+        <div className="flex min-h-16 flex-wrap items-center justify-between gap-2 px-2.5 max-[24rem]:gap-1 max-[24rem]:px-2 sm:gap-4 sm:pl-3">
           <Link
             href={home.href}
             aria-label={home.label}
-            className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-full pr-2 max-[24rem]:gap-2 max-[24rem]:pr-0 sm:gap-3 sm:pr-3"
+            className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md pr-2 max-[24rem]:gap-2 max-[24rem]:pr-0 sm:gap-3 sm:pr-3"
           >
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-ice max-[24rem]:size-10">
+            <span className="flex size-11 items-center justify-center rounded-md bg-white max-[24rem]:size-10">
               <svg viewBox={LOGO_S.viewBox} aria-hidden="true" className="h-7 w-auto max-[24rem]:h-6">
                 <defs>
                   <linearGradient id="logo-s" x1="0.75" y1="0" x2="0.2" y2="1">
-                    <stop offset="0" stopColor="var(--color-electric)" />
-                    <stop offset="0.55" stopColor="var(--color-grape)" />
-                    <stop offset="1" stopColor="var(--color-night)" />
+                    <stop offset="0" stopColor={LOGO_S.gradient[0]} />
+                    <stop offset="0.55" stopColor={LOGO_S.gradient[1]} />
+                    <stop offset="1" stopColor={LOGO_S.gradient[2]} />
                   </linearGradient>
                 </defs>
                 <path d={LOGO_S.path} fill="url(#logo-s)" />
@@ -287,7 +287,7 @@ export function SiteHeader({
               </button>
               <div
                 id={servicesPanelId}
-                className={`site-menu absolute ${isServicesOpen ? "" : "hidden"} left-0 top-full mt-4 w-[24rem] before:absolute before:inset-x-0 before:-top-4 before:h-4 before:content-[''] rounded-[1.75rem] bg-night-raised p-2 ring-1 ring-white/15`}
+                className={`site-menu absolute ${isServicesOpen ? "" : "hidden"} left-0 top-full mt-4 w-[24rem] before:absolute before:inset-x-0 before:-top-4 before:h-4 before:content-[''] rounded-lg bg-night-raised p-2 ring-1 ring-white/15`}
               >
                 <ul>
                   {services.map((service) => (
@@ -296,7 +296,7 @@ export function SiteHeader({
                         href={service.href}
                         onClick={() => setIsServicesOpen(false)}
                         aria-current={isCurrent(service.href) ? "page" : undefined}
-                        className="block rounded-[1.25rem] px-4 py-3 hover:bg-night-line aria-[current=page]:bg-night-line"
+                        className="block rounded-md px-4 py-3 hover:bg-night-line aria-[current=page]:bg-night-line"
                       >
                         <span className="block font-bold text-white">{service.label}</span>
                         <span className="mt-0.5 block text-base leading-snug text-mist">
@@ -319,15 +319,15 @@ export function SiteHeader({
               </Link>
             ))}
             {languageSwitch}
-            <Link href={book.href} className="btn btn-gold ml-2 min-h-11 py-2 text-base">
+            <Link href={book.href} className="btn btn-primary ml-2 min-h-11 py-2 text-base">
               {book.label}
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2 max-[24rem]:gap-1.5 lg:hidden">
+          <div className="flex max-w-full flex-wrap items-center justify-end gap-2 max-[24rem]:gap-1.5 lg:hidden">
             <Link
               href={book.href}
-              className="btn btn-gold min-h-11 whitespace-nowrap px-3.5 py-2 text-sm max-[24rem]:px-3 max-[24rem]:text-[0.8125rem] sm:px-5 sm:text-base"
+              className="btn btn-primary min-h-11 whitespace-nowrap px-3.5 py-2 text-sm max-[24rem]:px-3 max-[24rem]:text-[0.8125rem] sm:px-5 sm:text-base"
             >
               {book.label}
             </Link>
@@ -338,7 +338,7 @@ export function SiteHeader({
               aria-label={isMenuOpen ? labels.closeMenu : labels.openMenu}
               aria-expanded={isMenuOpen}
               aria-controls="menu-mobile"
-              className="menu-toggle-js relative size-11 shrink-0 rounded-full bg-night-line"
+              className="menu-toggle-js relative size-11 shrink-0 rounded-md bg-night-line"
             >
               <span
                 aria-hidden="true"
@@ -353,7 +353,7 @@ export function SiteHeader({
               <a
                 href="#menu-mobile"
                 aria-label={labels.openMenu}
-                className="menu-toggle-nojs menu-toggle-nojs-open hidden size-11 shrink-0 items-center justify-center rounded-full bg-night-line text-white"
+                className="menu-toggle-nojs menu-toggle-nojs-open hidden size-11 shrink-0 items-center justify-center rounded-md bg-night-line text-white"
               >
                 <svg viewBox="0 0 20 14" aria-hidden="true" className="w-5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
                   <path d="M1.5 2h17M1.5 12h17" />
@@ -362,7 +362,7 @@ export function SiteHeader({
               <a
                 href="#menu-ferme"
                 aria-label={labels.closeMenu}
-                className="menu-toggle-nojs menu-toggle-nojs-close hidden size-11 shrink-0 items-center justify-center rounded-full bg-night-line text-white"
+                className="menu-toggle-nojs menu-toggle-nojs-close hidden size-11 shrink-0 items-center justify-center rounded-md bg-night-line text-white"
               >
                 <svg viewBox="0 0 16 16" aria-hidden="true" className="w-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
                   <path d="M2 2l12 12M14 2 2 14" />

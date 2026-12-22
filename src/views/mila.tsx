@@ -51,14 +51,14 @@ export function MilaView({ locale }: { locale: SiteLocale }) {
           {getLocalizedText(mila.resume, locale)}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={mila.lien} target="_blank" rel="noopener noreferrer" className="btn btn-ice">
+          <a href={mila.lien} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
             {t("work.openMila")}
           </a>
           <LeadButton
             locale={locale}
             cta="realisation-mila-page"
             label={t("work.likeThis")}
-            variant="quiet"
+            variant="secondary"
           />
         </div>
       </PageHero>
@@ -71,7 +71,7 @@ export function MilaView({ locale }: { locale: SiteLocale }) {
             height={556}
             sizes="(min-width: 960px) 896px, 92vw"
             priority
-            className="h-auto w-full max-w-4xl rounded-panel"
+            className="h-auto w-full max-w-4xl rounded-lg"
           />
           <Link
             href={linkLocalizer(locale)(ROUTES.work)}

@@ -9,7 +9,7 @@ const LABEL = {
 } as const;
 
 /**
- * Bouton WhatsApp des blocs d'appel. Jamais en or : l'or reste réservé à
+ * Bouton WhatsApp des blocs d'appel. Secondaire : le blanc plein est réservé à
  * « Réserver un appel ».
  */
 export function WhatsAppButton({
@@ -26,7 +26,7 @@ export function WhatsAppButton({
       href={whatsappHref(locale)}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn("btn btn-quiet", large && "btn-lg", className)}
+      className={cn("btn btn-secondary", large && "btn-lg", className)}
     >
       <MessageCircle aria-hidden="true" className="size-[1.2em] shrink-0" />
       {LABEL[locale].text}

@@ -126,7 +126,7 @@ const COPY: Record<SiteLocale, Copy> = {
 /** Dessin d'une annonce, en formes simples : aucune photo, aucun logo. */
 function AdSketch({ kind }: { kind: AdKind }) {
   const frame =
-    "block size-16 shrink-0 overflow-hidden rounded-inset sm:aspect-[4/5] sm:size-auto sm:w-full";
+    "block size-16 shrink-0 overflow-hidden rounded-md sm:aspect-[4/5] sm:size-auto sm:w-full";
 
   if (kind === "photo") {
     return (
@@ -148,11 +148,11 @@ function AdSketch({ kind }: { kind: AdKind }) {
   return (
     <span
       aria-hidden
-      className={`${frame} flex flex-col justify-center gap-1.5 bg-ice px-2.5 sm:gap-2.5 sm:px-4`}
+      className={`${frame} flex flex-col justify-center gap-1.5 bg-white px-2.5 sm:gap-2.5 sm:px-4`}
     >
-      <span className="block h-1.5 rounded-full bg-ink-soft sm:h-2" />
-      <span className="block h-1.5 w-2/3 rounded-full bg-ice-line sm:h-2" />
-      <span className="mt-1 block h-3 w-3/4 rounded-full bg-grape sm:h-5" />
+      <span className="block h-1.5 rounded-sm bg-night-line sm:h-2" />
+      <span className="block h-1.5 w-2/3 rounded-sm bg-mist sm:h-2" />
+      <span className="mt-1 block h-3 w-3/4 rounded-sm bg-electric sm:h-5" />
     </span>
   );
 }
@@ -167,9 +167,9 @@ function Step({
   children: ReactNode;
 }) {
   return (
-    <div className="grid gap-x-8 gap-y-2 border-t-2 border-ice-line py-6 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
+    <div className="grid gap-x-8 gap-y-2 border-t-2 border-night-line py-6 sm:grid-cols-[9.5rem_minmax(0,1fr)]">
       <dt className="text-xl leading-tight font-extrabold tracking-tight">
-        <span className="mb-1 block text-sm font-bold tracking-normal text-electric tabular-nums">
+        <span className="mb-1 block text-sm font-bold tracking-normal text-sky tabular-nums">
           {String(number).padStart(2, "0")}
         </span>
         {label}
@@ -206,13 +206,13 @@ export function CampaignExample({ locale }: { locale: SiteLocale }) {
   return (
     <figure>
       <figcaption>
-        <span className="inline-flex rounded-full bg-night px-4 py-1.5 text-sm font-bold tracking-wide text-white uppercase">
+        <span className="inline-flex rounded-sm bg-electric px-3 py-1.5 text-sm font-bold tracking-wide text-white uppercase">
           {copy.badge}
         </span>
-        <span className="mt-4 block text-ink-soft">{copy.caption}</span>
+        <span className="mt-4 block text-mist">{copy.caption}</span>
       </figcaption>
 
-      <dl className="mt-8 border-b-2 border-ice-line">
+      <dl className="mt-8 border-b-2 border-night-line">
         <Step number={1} label={copy.goal.label}>
           <p>{copy.goal.text}</p>
         </Step>
@@ -241,7 +241,7 @@ export function CampaignExample({ locale }: { locale: SiteLocale }) {
           <table className="w-full border-collapse tabular-nums">
             <caption className="sr-only">{copy.budget.tableCaption}</caption>
             <thead>
-              <tr className="text-sm leading-tight text-ink-soft">
+              <tr className="text-sm leading-tight text-mist">
                 <th scope="col" className="pr-3 pb-2 text-left align-bottom font-semibold">
                   {columns[0]}
                 </th>
@@ -255,7 +255,7 @@ export function CampaignExample({ locale }: { locale: SiteLocale }) {
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.key} className="border-t-2 border-ice-line">
+                <tr key={row.key} className="border-t-2 border-night-line">
                   <td className="py-3 pr-3 whitespace-nowrap">{row.budget}</td>
                   <td className="px-3 py-3 text-right whitespace-nowrap">{row.share}</td>
                   <td className="py-3 pl-3 text-right text-xl font-extrabold whitespace-nowrap">
@@ -265,7 +265,7 @@ export function CampaignExample({ locale }: { locale: SiteLocale }) {
               ))}
             </tbody>
           </table>
-          <div className="space-y-2 text-ink-soft">
+          <div className="space-y-2 text-mist">
             {rows.map((row) => (
               <p key={row.key}>{row.note}</p>
             ))}

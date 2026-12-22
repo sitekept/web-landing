@@ -365,11 +365,11 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
 
       <section className="px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl lg:pr-64 space-y-10">
-          <section className="rounded-panel bg-ice-deep p-7 sm:p-10">
+          <section className="rounded-xl bg-night-high p-7 sm:p-10">
             <h2 className="text-title-sm">
               {getLocalizedText(seoGeoPageContent.importanceTitle, locale)}
             </h2>
-            <div className="mt-5 space-y-4 text-base leading-8 text-ink-soft">
+            <div className="mt-5 space-y-4 text-base leading-8 text-mist">
               {getLocalizedValue(seoGeoPageContent.importanceParagraphs, locale).map(
                 (paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -377,17 +377,17 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
               )}
             </div>
             {seoArticle ? (
-              <Link href={href(`/blog/${seoArticle.slug}`)} className="btn btn-night mt-6">
+              <Link href={href(`/blog/${seoArticle.slug}`)} className="btn btn-primary mt-6">
                   {getLocalizedText(seoGeoPageContent.primaryCta, locale)}
                 </Link>
             ) : null}
           </section>
 
-          <section className="rounded-panel bg-ice-deep p-7 sm:p-10">
+          <section className="rounded-xl bg-night-high p-7 sm:p-10">
             <h2 className="text-title-sm">
               {getLocalizedText(seoGeoPageContent.optimizationTitle, locale)}
             </h2>
-            <div className="mt-5 space-y-4 text-base leading-8 text-ink-soft">
+            <div className="mt-5 space-y-4 text-base leading-8 text-mist">
               {getLocalizedValue(seoGeoPageContent.optimizationParagraphs, locale).map(
                 (paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -395,7 +395,7 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
               )}
             </div>
             {visibilityArticle ? (
-              <Link href={href(`/blog/${visibilityArticle.slug}`)} className="btn btn-night mt-6">
+              <Link href={href(`/blog/${visibilityArticle.slug}`)} className="btn btn-primary mt-6">
                   {getLocalizedText(seoGeoPageContent.secondaryCta, locale)}
                 </Link>
             ) : null}
@@ -408,36 +408,36 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
           <h2 className="max-w-[24ch] text-title">
             {copy.differenceTitle}
           </h2>
-          <p className="mt-4 text-ink-soft">{copy.differenceIntro}</p>
+          <p className="mt-4 text-mist">{copy.differenceIntro}</p>
 
           <div className="mt-10 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left text-base">
               <thead>
-                <tr className="border-b border-ice-line">
-                  <th className="pb-3 pr-4 font-semibold text-ink"></th>
-                  <th className="pb-3 pr-4 font-semibold text-ink">
+                <tr className="border-b border-night-line">
+                  <th className="pb-3 pr-4 font-semibold text-white"></th>
+                  <th className="pb-3 pr-4 font-semibold text-white">
                     {copy.tableSeo}
                   </th>
-                  <th className="pb-3 font-semibold text-ink">
+                  <th className="pb-3 font-semibold text-white">
                     {copy.tableGeo}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {copy.seoVsGeo.map((row) => (
-                  <tr key={row.aspect} className="border-b border-ice-line">
-                    <td className="py-4 pr-4 font-medium text-ink">
+                  <tr key={row.aspect} className="border-b border-night-line">
+                    <td className="py-4 pr-4 font-medium text-white">
                       {row.aspect}
                     </td>
-                    <td className="py-4 pr-4 text-ink-soft">{row.seo}</td>
-                    <td className="py-4 text-ink-soft">{row.geo}</td>
+                    <td className="py-4 pr-4 text-mist">{row.seo}</td>
+                    <td className="py-4 text-mist">{row.geo}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <p className="mt-8 text-ink-soft">{copy.differenceOutro}</p>
+          <p className="mt-8 text-mist">{copy.differenceOutro}</p>
         </div>
       </section>
 
@@ -447,7 +447,7 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
             {copy.howTitle}
           </h2>
           {copy.howParagraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-ink-soft">
+            <p key={paragraph} className="mt-4 text-mist">
               {paragraph}
             </p>
           ))}
@@ -455,12 +455,12 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
             {copy.conditions.map((condition) => (
               <li
                 key={condition.title}
-                className="border-l-2 border-ice-line pl-5"
+                className="border-l-2 border-night-line pl-5"
               >
-                <span className="font-semibold text-ink">
+                <span className="font-semibold text-white">
                   {condition.title}
                 </span>{" "}
-                <span className="text-ink-soft">{condition.detail}</span>
+                <span className="text-mist">{condition.detail}</span>
               </li>
             ))}
           </ol>
@@ -472,14 +472,14 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
           <h2 className="max-w-[24ch] text-title">
             {copy.rulesTitle}
           </h2>
-          <p className="mt-4 text-ink-soft">{copy.rulesIntro}</p>
+          <p className="mt-4 text-mist">{copy.rulesIntro}</p>
           <dl className="mt-10 space-y-8">
             {copy.citable.map((item) => (
               <div key={item.title}>
-                <dt className="text-xl font-bold text-ink">
+                <dt className="text-xl font-bold text-white">
                   {item.title}
                 </dt>
-                <dd className="mt-2 text-ink-soft">{item.detail}</dd>
+                <dd className="mt-2 text-mist">{item.detail}</dd>
               </div>
             ))}
           </dl>
@@ -492,7 +492,7 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
             {copy.unchangedTitle}
           </h2>
           {copy.unchangedParagraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-ink-soft">
+            <p key={paragraph} className="mt-4 text-mist">
               {paragraph}
             </p>
           ))}
@@ -505,7 +505,7 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
             {copy.deliveryTitle}
           </h2>
           {copy.deliveryParagraphs.map((paragraph) => (
-            <p key={paragraph} className="mt-4 text-ink-soft">
+            <p key={paragraph} className="mt-4 text-mist">
               {paragraph}
             </p>
           ))}
@@ -515,7 +515,7 @@ export function SeoGeoView({ locale }: { locale: SiteLocale }) {
       <section className="px-5 py-12 sm:px-8 sm:py-16">
         <div className="mx-auto max-w-7xl lg:pr-64">
           <Faq title={copy.faqTitle} items={copy.faq} />
-          <p className="mt-12 text-ink-soft">{copy.closing(href)}</p>
+          <p className="mt-12 text-mist">{copy.closing(href)}</p>
         </div>
       </section>
       </Sheet>

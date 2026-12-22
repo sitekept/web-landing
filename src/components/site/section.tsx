@@ -36,7 +36,7 @@ export function Section({
   );
 }
 
-/** Feuille claire pour les textes longs : articles, pages légales, guides. */
+/** Feuille, un peu plus claire que le fond, pour les textes longs : articles, pages légales, guides. */
 export function Sheet({
   id = "contenu",
   children,
@@ -50,7 +50,7 @@ export function Sheet({
     <div
       id={id}
       className={cn(
-        "sheet relative scroll-mt-28 overflow-clip rounded-panel bg-ice text-ink",
+        "sheet relative scroll-mt-28 overflow-clip rounded-xl bg-night-raised",
         className
       )}
     >

@@ -11,7 +11,7 @@ import type { BookingCopy, SlotDay } from "./types";
  * et garde le clavier (flèches, espace) ; la case porte son contour de focus.
  */
 const CHOICE =
-  "flex cursor-pointer flex-col items-center justify-center rounded-inset border-2 border-ink/55 bg-white px-2 text-center font-bold peer-checked:border-electric peer-checked:bg-electric peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-electric motion-safe:transition-colors";
+  "flex cursor-pointer flex-col items-center justify-center rounded-md border-2 border-haze bg-night px-2 text-center font-bold hover:border-white peer-checked:border-white peer-checked:bg-white peer-checked:text-night peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-white motion-safe:transition-colors";
 
 interface SlotPickerProps {
   copy: BookingCopy;
@@ -91,7 +91,7 @@ export function SlotPicker({
         <p className="mt-2 font-semibold first-letter:uppercase">
           {formatDay(day.slots[0], locale)}
           {slotMinutes > 0 ? (
-            <span className="font-normal text-ink-soft">
+            <span className="font-normal text-mist">
               {" · "}
               {copy.duration.replace("{minutes}", String(slotMinutes))}
             </span>
@@ -101,7 +101,7 @@ export function SlotPicker({
           id={`${slotId}-zone`}
           className={
             abroad
-              ? "mt-4 flex gap-3 rounded-inset bg-ice-deep px-4 py-3 font-semibold"
+              ? "mt-4 flex gap-3 rounded-md bg-night-high px-4 py-3 font-semibold"
               : "mt-1 font-semibold"
           }
         >

@@ -21,7 +21,7 @@ function shortTitle(seoTitle: string, locale: SiteLocale): string {
 /**
  * Bloc « À lire aussi » d'une page service : les articles du registre
  * (`src/content/services.ts`), avec leur titre court et leur lien dans la
- * langue de la page. À poser dans une feuille claire (`Sheet`).
+ * langue de la page. À poser dans une feuille (`Sheet`).
  */
 export function ReadAlso({
   service,
@@ -41,17 +41,17 @@ export function ReadAlso({
       <h2 id="a-lire-titre" className="max-w-[12ch] text-title">
         {TITLE[locale]}
       </h2>
-      <ul className="border-t-2 border-ice-line">
+      <ul className="border-t-2 border-night-line">
         {articles.map((article) => (
-          <li key={article.key} className="border-b-2 border-ice-line">
+          <li key={article.key} className="border-b-2 border-night-line">
             <Link
               href={href(`${ROUTES.blog}/${article.key}`)}
-              className="group flex items-baseline justify-between gap-6 py-5 text-xl font-bold leading-snug tracking-tight hover:text-electric"
+              className="group flex items-baseline justify-between gap-6 py-5 text-xl font-bold leading-snug tracking-tight hover:text-sky"
             >
               <span className="underline-offset-4 group-hover:underline">
                 {shortTitle(article.seoTitre, locale)}
               </span>
-              <span aria-hidden="true" className="shrink-0 text-electric">
+              <span aria-hidden="true" className="shrink-0 text-sky">
                 →
               </span>
             </Link>

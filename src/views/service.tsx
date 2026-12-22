@@ -118,7 +118,7 @@ function nextService(service: ServiceDefinition): ServiceDefinition {
 function keepHyphens(title: string): ReactNode[] {
   return title.split(/(\S+-\S+)/).map((part, index) =>
     index % 2 ? (
-      <span key={index} className="whitespace-nowrap">
+      <span key={index} className="inline-block max-w-full">
         {part}
       </span>
     ) : (
@@ -208,7 +208,7 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
           {content.proof ? (
             <section
               aria-labelledby="preuve-titre"
-              className="rounded-panel bg-ice-deep p-7 sm:p-12"
+              className="rounded-xl bg-night-high p-7 sm:p-12"
             >
               <h2 id="preuve-titre" className="max-w-[24ch] text-title-sm">
                 {content.proof.title}

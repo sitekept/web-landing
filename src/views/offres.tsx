@@ -34,16 +34,16 @@ function OffreCard({ offre, locale }: { offre: Offre; locale: SiteLocale }) {
   const Vignette = offre.illustration && VIGNETTES[offre.illustration];
 
   return (
-    <li className="relative overflow-hidden rounded-panel bg-ice text-ink lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+    <li className="relative overflow-hidden rounded-xl bg-night-raised lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div className="flex flex-col items-start p-7 sm:p-10">
         <h3 className="text-title">{text(offre.nom)}</h3>
-        <p className="mt-4 max-w-[44ch] text-ink-soft">{text(offre.accroche)}</p>
+        <p className="mt-4 max-w-[44ch] text-mist">{text(offre.accroche)}</p>
         <p className="mt-6 text-title-sm font-extrabold first-letter:uppercase">
           {formatOfferPrice("site", locale)}
         </p>
         <Link
           href={linkLocalizer(locale)(`${ROUTES.offers}/${offre.slug.fr}`)}
-          className="btn btn-night mt-8 after:absolute after:inset-0 after:rounded-panel"
+          className="btn btn-primary mt-8 after:absolute after:inset-0 after:rounded-xl"
         >
           {t("offers.see")}
         </Link>
@@ -51,7 +51,7 @@ function OffreCard({ offre, locale }: { offre: Offre; locale: SiteLocale }) {
       {offre.illustration && Vignette ? (
         <div
           className={cn(
-            "mx-7 mb-7 flex items-center rounded-inset p-7 sm:mx-10 sm:mb-10 sm:p-10 lg:ml-0 lg:mt-10",
+            "mx-7 mb-7 flex items-center rounded-lg p-7 sm:mx-10 sm:mb-10 sm:p-10 lg:ml-0 lg:mt-10",
             VIGNETTE_BACKGROUNDS[offre.illustration]
           )}
         >
@@ -120,14 +120,14 @@ export function OffresView({ locale }: { locale: SiteLocale }) {
           ))}
         </ul>
 
-        <div className="mt-20 rounded-panel bg-electric p-7 sm:p-12 lg:mt-28">
+        <div className="mt-20 rounded-xl bg-electric p-7 sm:p-12 lg:mt-28">
           <h2 className="max-w-[18ch] text-title">{t("offers.pricingTitle")}</h2>
           <p className="mt-5 max-w-[52ch] text-lead">{t("offers.pricingText")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={href(ROUTES.pricing)} className="btn btn-night">
+            <Link href={href(ROUTES.pricing)} className="btn btn-primary">
               {t("offers.pricingLink")}
             </Link>
-            <Link href={href(ROUTES.conditions)} className="btn btn-ice">
+            <Link href={href(ROUTES.conditions)} className="btn btn-secondary">
               {t("offers.conditionsLink")}
             </Link>
           </div>

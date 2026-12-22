@@ -113,7 +113,7 @@ export default function Labo() {
                   tour: 0,
                 })
               }
-              className="min-h-11 rounded-lg bg-white px-3 text-ink"
+              className="min-h-11 rounded-lg bg-white px-3 text-night"
             >
               {Object.keys(VUES).map((nom) => (
                 <option key={nom}>{nom}</option>

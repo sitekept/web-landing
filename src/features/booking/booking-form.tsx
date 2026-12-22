@@ -124,7 +124,7 @@ export function BookingForm({
             ref={takenAlert}
             tabIndex={-1}
             role="alert"
-            className="mb-8 rounded-inset bg-red-700 px-5 py-4 font-semibold text-white outline-none"
+            className="mb-8 rounded-md bg-red-700 px-5 py-4 font-semibold text-white outline-none"
           >
             {booking.slotTaken}
           </p>
@@ -158,7 +158,7 @@ export function BookingForm({
         <h2 className="text-title-sm">{booking.detailsTitle}</h2>
         <div className="mt-6 space-y-6">
           <ContactFields copy={copy} form={form} emailRequired />
-          <p aria-live="polite" className="rounded-inset bg-white px-5 py-4">
+          <p aria-live="polite" className="rounded-md bg-night-high px-5 py-4">
             {slot ? (
               <>
                 <strong>
@@ -169,7 +169,7 @@ export function BookingForm({
                 {` (${booking.parisTime})`}
               </>
             ) : (
-              <span className="text-ink-soft">{booking.noneSelected}</span>
+              <span className="text-mist">{booking.noneSelected}</span>
             )}
           </p>
           <FormAlert copy={copy} problem={problem === "fields" && !hasErrors ? null : problem} />

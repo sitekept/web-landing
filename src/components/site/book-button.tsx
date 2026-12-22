@@ -6,8 +6,8 @@ import { getMessage } from "@/lib/site-messages";
 import { cn } from "@/lib/utils";
 
 /**
- * « Réserver un appel » : l'action du site, toujours en or, toujours avec le
- * même texte. `data-scene-target` marque le bouton autour duquel le fil de la
+ * « Réserver un appel » : l'action du site, toujours en blanc plein, toujours avec
+ * le même texte. `data-scene-target` marque le bouton autour duquel le fil de la
  * scène 3D viendra s'enrouler.
  */
 export function BookButton({
@@ -23,7 +23,7 @@ export function BookButton({
     <Link
       href={linkLocalizer(locale)(ROUTES.book)}
       data-scene-target="reserver"
-      className={cn("btn btn-gold", large && "btn-lg", className)}
+      className={cn("btn btn-primary", large && "btn-lg", className)}
     >
       {getMessage(locale, "navigation.book")}
     </Link>

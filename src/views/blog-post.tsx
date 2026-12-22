@@ -160,14 +160,14 @@ export function BlogPostView({
                 width={article.image.largeur}
                 height={article.image.hauteur}
                 sizes="(min-width: 1024px) 800px, 92vw"
-                className="mt-10 h-auto w-full rounded-panel"
+                className="mt-10 h-auto w-full rounded-lg"
               />
             ) : null}
             <div className="mt-12">
               <ArticleBody source={article.body} locale={locale} />
             </div>
 
-            <p className="mt-12 max-w-[46rem] border-l-4 border-electric pl-5 text-lead">
+            <p className="mt-12 max-w-[46rem] border-l-4 border-sky pl-5 text-lead">
               {t(`${serviceLink}.before`)}
               <Link href={href(service.path)} className="link">
                 {t(`${serviceLink}.anchor`)}
@@ -199,7 +199,7 @@ export function BlogPostView({
             {article.sources.length > 0 ? (
               <section className="mt-14 max-w-[42rem]">
                 <h2 className="text-title-sm">{t("blog.sources")}</h2>
-                <ol className="mt-4 list-decimal space-y-2 pl-6 text-base text-ink-soft">
+                <ol className="mt-4 list-decimal space-y-2 pl-6 text-base text-mist">
                   {article.sources.map((source) => (
                     <li key={source.url}>
                       <a
@@ -224,12 +224,12 @@ export function BlogPostView({
             <h2 id="sommaire" className="text-lg">
               {t("blog.toc")}
             </h2>
-            <ol className="mt-3 space-y-1 text-base leading-snug text-ink-soft">
+            <ol className="mt-3 space-y-1 text-base leading-snug text-mist">
               {getHeadings(article.body).map((heading) => (
                 <li key={heading.id}>
                   <a
                     href={`#${heading.id}`}
-                    className="flex min-h-11 items-center py-1.5 underline-offset-4 hover:text-electric hover:underline"
+                    className="flex min-h-11 items-center py-1.5 underline-offset-4 hover:text-sky hover:underline"
                   >
                     {typo(heading.title, locale)}
                   </a>
@@ -243,12 +243,12 @@ export function BlogPostView({
           <h2 className="text-title">{t("blog.related")}</h2>
           <ul className="mt-8 grid gap-x-12 md:grid-cols-2">
             {related.map((other) => (
-              <li key={other.slug} className="border-t-2 border-ice-line py-6">
-                <p className="text-base text-ink-soft">{other.categorie}</p>
+              <li key={other.slug} className="border-t-2 border-night-line py-6">
+                <p className="text-base text-mist">{other.categorie}</p>
                 <h3 className="mt-2 text-2xl leading-tight">
                   <Link
                     href={href(`${ROUTES.blog}/${other.key}`)}
-                    className="underline-offset-4 hover:text-electric hover:underline"
+                    className="underline-offset-4 hover:text-sky hover:underline"
                   >
                     {other.titre}
                   </Link>
@@ -256,7 +256,7 @@ export function BlogPostView({
               </li>
             ))}
           </ul>
-          <Link href={href(ROUTES.blog)} className="btn btn-ice mt-6">
+          <Link href={href(ROUTES.blog)} className="btn btn-secondary mt-6">
             {t("blog.all")}
           </Link>
         </section>

@@ -76,7 +76,7 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
         <FurtherReading
           id="plus-loin-titre"
           locale={locale}
-          tone="dark"
+          tone="page"
           groups={[PRICING_LINKS, PRICING_GUIDES].map((group) => ({
             title: group.title[locale],
             links: group.links.map((link) => ({ to: link.to, label: link.label[locale] })),

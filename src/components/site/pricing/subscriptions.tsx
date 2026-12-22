@@ -17,15 +17,15 @@ import { OfferActions, OfferPrice } from "./offer-parts";
  * JavaScript, la page s'affiche en mensuel et le sélecteur fonctionne quand
  * même.
  *
- * La pastille est posée dans le flux, sous l'aide, et non collée sous
- * l'en-tête : elle ne passe jamais sur un prix ou un texte pendant qu'on fait
+ * Le sélecteur est posé dans le flux, sous l'aide, et non collé sous
+ * l'en-tête : il ne passe jamais sur un prix ou un texte pendant qu'on fait
  * défiler les grilles.
  */
 export function BillingSwitch({ locale }: { locale: SiteLocale }) {
   const copy = getPricingCopy(locale).billing;
   const discount = formatPercent(ANNUAL_DISCOUNT, locale);
   const option =
-    "billing-option flex min-h-11 cursor-pointer items-center rounded-full px-4 text-base font-bold";
+    "billing-option flex min-h-11 cursor-pointer items-center rounded-sm px-4 text-base font-bold";
 
   return (
     <div id="abonnements" className="scroll-mt-28 px-5 pb-12 pt-20 sm:px-8 sm:pb-16 lg:pt-0">
@@ -38,7 +38,7 @@ export function BillingSwitch({ locale }: { locale: SiteLocale }) {
           </p>
           <fieldset
             aria-describedby="facturation-aide"
-            className="billing-switch mt-6 inline-flex rounded-full bg-night-raised p-1 ring-2 ring-night-line"
+            className="billing-switch mt-6 inline-flex rounded-md bg-night-raised p-1 ring-2 ring-night-line"
           >
             <legend className="sr-only">{copy.legend}</legend>
             <div className="flex flex-wrap gap-1">
@@ -88,18 +88,16 @@ export function OfferBand({
   priceNote?: string;
   children?: ReactNode;
 }) {
-  const soft = tone === "night" ? "text-mist" : "text-ink-soft";
-
   return (
     <div
       className={cn(
-        "grid gap-x-14 gap-y-8 rounded-panel p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_18rem]",
+        "grid gap-x-14 gap-y-8 rounded-xl p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_21rem]",
         PANEL[tone]
       )}
     >
       <div>
         {heading}
-        {lead ? <p className={cn("mt-4 max-w-[52ch]", soft)}>{lead}</p> : null}
+        {lead ? <p className="mt-4 max-w-[52ch] text-mist">{lead}</p> : null}
         <IncludedList items={includes} locale={locale} className="mt-6" />
         {children}
       </div>
@@ -107,14 +105,14 @@ export function OfferBand({
         <p>
           <OfferPrice id={id} locale={locale} large />
         </p>
-        {priceNote ? <p className={cn("mt-2 text-base", soft)}>{priceNote}</p> : null}
+        {priceNote ? <p className="mt-2 text-base text-mist">{priceNote}</p> : null}
         <OfferActions id={id} locale={locale} className="mt-6" />
       </div>
     </div>
   );
 }
 
-/** Feuille claire : les trois formules de maintenance, puis le SEO / GEO / AEO. */
+/** Feuille : les trois formules de maintenance, puis le SEO / GEO / AEO. */
 export function MaintenanceAndSeo({ locale }: { locale: SiteLocale }) {
   const { maintenance, seo } = getPricingCopy(locale);
 
@@ -129,7 +127,7 @@ export function MaintenanceAndSeo({ locale }: { locale: SiteLocale }) {
           <h2 id="maintenance-titre" className="text-title">
             {maintenance.title}
           </h2>
-          <p className="mt-5 max-w-[52ch] text-lead text-ink-soft">{maintenance.lead}</p>
+          <p className="mt-5 max-w-[52ch] text-lead text-mist">{maintenance.lead}</p>
           <div className="mt-8 lg:mt-6">
             <ComparisonTable
               locale={locale}
@@ -138,7 +136,7 @@ export function MaintenanceAndSeo({ locale }: { locale: SiteLocale }) {
               caption={maintenance.caption}
             />
           </div>
-          <Notes notes={maintenance.notes} className="text-ink-soft">
+          <Notes notes={maintenance.notes} className="text-mist">
             <ConditionsLink locale={locale} anchor="maintenance" section={maintenance.link} />
           </Notes>
         </section>
@@ -156,7 +154,7 @@ export function MaintenanceAndSeo({ locale }: { locale: SiteLocale }) {
             lead={seo.lead}
             includes={seo.includes}
           >
-            <Notes notes={[seo.note]} className="text-ink-soft">
+            <Notes notes={[seo.note]} className="text-mist">
               <ConditionsLink locale={locale} anchor="seo-geo" section={seo.link} />
             </Notes>
           </OfferBand>

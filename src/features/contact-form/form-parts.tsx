@@ -16,12 +16,12 @@ export function FormAlert({ copy, problem }: { copy: FormCopy; problem: FormProb
   return (
     <div role="alert">
       {problem === "fields" ? (
-        <p className="rounded-inset bg-red-700 px-5 py-4 font-semibold text-white">
+        <p className="rounded-md bg-red-700 px-5 py-4 font-semibold text-white">
           {errors.summary}
         </p>
       ) : null}
       {problem === "rate" || problem === "error" ? (
-        <p className="rounded-inset bg-red-700 px-5 py-4 font-semibold text-white [&_a]:underline [&_a]:underline-offset-4">
+        <p className="rounded-md bg-red-700 px-5 py-4 font-semibold text-white [&_a]:underline [&_a]:underline-offset-4">
           {problem === "rate" ? errors.rate : errors.generic}{" "}
           <a href={`mailto:${direct.email}`} className="inline-block py-2">
             {direct.email}
@@ -50,7 +50,7 @@ export function SubmitButton({
     <button
       type="submit"
       aria-disabled={pending}
-      className="btn btn-lg btn-night w-full aria-disabled:cursor-progress aria-disabled:opacity-70 sm:w-auto"
+      className="btn btn-lg btn-primary w-full aria-disabled:cursor-progress sm:w-auto"
     >
       {pending ? pendingLabel : label}
     </button>
@@ -59,7 +59,7 @@ export function SubmitButton({
 
 export function PrivacyNote({ copy }: { copy: FormCopy }) {
   return (
-    <p className="text-base text-ink-soft">
+    <p className="text-base text-mist">
       {copy.privacy.text}{" "}
       <Link href={copy.privacy.href} className="link inline-block py-2.5">
         {copy.privacy.link}

@@ -45,7 +45,7 @@ const SLOTS = [0.2793, 0.5, 0.7207].map((y) => new Vector4(0.0889, y, 0.137, 0.1
 const BAR = { box: new Vector4(0.3917, 0.7294, 0.4861, 0.0423), full: 0.7997, track: 0.84 };
 const DIGIT = new Vector4(0.118, 0.45, 0.146, 0.33);
 
-/** Le « 1 » qui précède le « 2 » de l'image, dans la police du site. */
+/** Le « 1 » qui précède le « 2 » de l'image, dans la police du site (l'image garde la sienne). */
 function drawOne(): CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 210;

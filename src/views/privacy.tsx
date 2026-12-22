@@ -168,7 +168,7 @@ export function PrivacyView({ locale }: { locale: SiteLocale }) {
             <p>
               {getMessage(locale, "privacy.sections.contact.content")}
             </p>
-            <div className="space-y-2 rounded-inset bg-ice-deep p-6">
+            <div className="space-y-2 rounded-lg bg-night-high p-6">
               <p>
                 {getMessage(locale, "privacy.sections.contact.email")}
               </p>

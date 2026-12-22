@@ -54,7 +54,7 @@ function Capture({
           {children}
         </div>
       </div>
-      <figcaption className="mt-3 text-[0.9375rem] leading-snug text-ink-soft">
+      <figcaption className="mt-3 text-[0.9375rem] leading-snug text-mist">
         {caption}
       </figcaption>
     </figure>

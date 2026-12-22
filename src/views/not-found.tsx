@@ -38,7 +38,7 @@ export function NotFoundView({ locale }: { locale: SiteLocale }) {
         <ul className="mt-9 flex flex-wrap gap-3">
           {links.map(([path, key]) => (
             <li key={path}>
-              <Link href={href(path)} className="btn btn-quiet">
+              <Link href={href(path)} className="btn btn-secondary">
                 {getMessage(locale, key)}
               </Link>
             </li>

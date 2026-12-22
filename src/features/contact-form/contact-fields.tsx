@@ -32,11 +32,11 @@ function Field({ id, label, optional, hint, error, children }: FieldProps) {
       <label htmlFor={id} className={LABEL_CLASS}>
         {label}
         {optional ? (
-          <span className="font-normal text-ink-soft"> ({optional})</span>
+          <span className="font-normal text-mist"> ({optional})</span>
         ) : null}
       </label>
       {hint ? (
-        <p id={`${id}-hint`} className="mt-1 text-base text-ink-soft">
+        <p id={`${id}-hint`} className="mt-1 text-base text-mist">
           {hint}
         </p>
       ) : null}
@@ -64,7 +64,7 @@ function MessageCounter({ copy, length }: { copy: FormCopy; length: number }) {
     <div className="-mt-4">
       <p
         aria-hidden="true"
-        className={`text-right text-base tabular-nums ${atLimit ? "font-semibold text-ink" : "text-ink-soft"}`}
+        className={`text-right text-base tabular-nums ${atLimit ? "font-semibold text-white" : "text-mist"}`}
       >
         {format.format(length)} / {max}
       </p>
@@ -112,7 +112,7 @@ export function ContactFields({ copy, form, emailRequired }: ContactFieldsProps)
       <div>
         <label htmlFor={id("offer")} className={LABEL_CLASS}>
           {labels.offer}
-          <span className="font-normal text-ink-soft"> ({labels.optional})</span>
+          <span className="font-normal text-mist"> ({labels.optional})</span>
         </label>
         {/* `appearance-none` : sans lui, Safari ignore la hauteur d'un `<select>`. La flèche est dessinée à part. */}
         <div className="relative mt-2">
@@ -133,7 +133,7 @@ export function ContactFields({ copy, form, emailRequired }: ContactFieldsProps)
           <svg
             viewBox="0 0 12 8"
             aria-hidden="true"
-            className="pointer-events-none absolute right-4 top-1/2 h-2 w-3 -translate-y-1/2 text-ink"
+            className="pointer-events-none absolute right-4 top-1/2 h-2 w-3 -translate-y-1/2 text-white"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.25"

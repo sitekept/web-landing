@@ -75,9 +75,9 @@ export function LeadForm({ copy, form, cta, onSent }: LeadFormProps) {
         ref={confirmation}
         tabIndex={-1}
         role="status"
-        className="scroll-mt-32 rounded-inset bg-white p-6 outline-none sm:p-8"
+        className="scroll-mt-32 rounded-lg bg-night-high p-6 outline-none sm:p-8"
       >
-        <CircleCheck aria-hidden="true" className="size-12 text-electric" />
+        <CircleCheck aria-hidden="true" className="size-12 text-sky" />
         <p className="mt-4 text-title-sm font-extrabold">{copy.lead.successTitle}</p>
         <p className="mt-3 max-w-[46ch]">{copy.lead.successText}</p>
       </div>

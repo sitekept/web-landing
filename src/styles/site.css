@@ -8,7 +8,18 @@
     font-size: var(--text-body);
     line-height: 1.6;
     color: white;
+    color-scheme: dark;
     -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+
+  /*
+   * Texte agrandi (jusqu'à 200 %) : un mot long ne pousse jamais un bloc hors
+   * de l'écran, il se coupe. Sans effet quand le mot tient.
+   */
+  .site .grid > *,
+  .site .flex > :is(span:not([aria-hidden]), p, h2, h3) {
+    min-width: 0;
   }
 
   .site :is(h1, h2, h3) {
@@ -21,13 +32,14 @@
     text-wrap: pretty;
   }
 
+  /*
+   * Focus clavier : un anneau blanc, séparé de l'élément par un anneau marine.
+   * Il se voit sur les bleus de la page comme autour d'un bouton blanc.
+   */
   .site :focus-visible {
-    outline: 3px solid var(--color-gold);
+    outline: 3px solid white;
     outline-offset: 3px;
-  }
-
-  .sheet :focus-visible {
-    outline-color: var(--color-electric);
+    box-shadow: 0 0 0 3px var(--color-night);
   }
 
   /* Boutons : ils s'écrasent un peu quand on appuie, puis reprennent leur forme. */
@@ -36,15 +48,23 @@
     align-items: center;
     justify-content: center;
     gap: 0.6em;
+    max-width: 100%;
     min-height: 3.25rem;
-    padding: 0.7em 1.5em;
-    border-radius: 999px;
-    font-weight: 700;
+    padding: 0.7em 1.35em;
+    border-radius: var(--radius-md);
+    font-weight: 600;
     line-height: 1.2;
     text-align: center;
     transition:
       transform 320ms var(--ease-bounce),
       background-color 160ms linear;
+  }
+
+  /* Petit écran : « Discuter d'un projet similaire » tient sur une ligne. */
+  @media (width < 30rem) {
+    .btn {
+      padding-inline: 1em;
+    }
   }
 
   .btn-lg {
@@ -53,24 +73,21 @@
     font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
   }
 
-  .btn-gold {
-    background-color: var(--color-gold);
-    color: var(--color-ink);
+  .btn-primary {
+    background-color: white;
+    color: var(--color-night);
   }
 
-  .btn-night {
-    background-color: var(--color-night);
+  /* Contour clair, sans fond : lisible sur chaque bleu du site. */
+  .btn-secondary {
+    box-shadow: inset 0 0 0 2px var(--color-mist);
     color: white;
   }
 
-  .btn-quiet {
-    background-color: var(--color-night-line);
-    color: white;
-  }
-
-  .btn-ice {
-    background-color: var(--color-ice-deep);
-    color: var(--color-ink);
+  .site .btn-secondary:focus-visible {
+    box-shadow:
+      inset 0 0 0 2px var(--color-mist),
+      0 0 0 3px var(--color-night);
   }
 
   .btn:active {
@@ -87,18 +104,21 @@
       transform: scale(1.04, 0.92);
     }
 
-    .btn-gold:hover {
-      background-color: var(--color-gold-deep);
+    .btn-primary:hover {
+      background-color: var(--color-sky);
     }
 
-    .btn-night:hover,
-    .btn-quiet:hover {
-      background-color: var(--color-electric);
+    .btn-secondary:hover {
+      background-color: rgb(255 255 255 / 0.18);
     }
+  }
 
-    .btn-ice:hover {
-      background-color: var(--color-ice-line);
-    }
+  /* Désactivé ou envoi en cours : bleu éteint, sans mouvement. */
+  .btn:is(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-night-line);
+    color: var(--color-mist);
+    cursor: not-allowed;
+    transform: none;
   }
 
   /* Réglage « réduire les animations » : ni échelle ni transition de forme, la couleur seule change. */
@@ -117,15 +137,15 @@
   /*
    * Barre de l'en-tête. Pleine en haut de page ; au défilement, plus
    * transparente, avec un flou d'arrière-plan. À 72 %, un texte blanc garde un
-   * contraste d'au moins 6:1, même au-dessus d'une feuille claire.
+   * contraste d'au moins 6:1, même au-dessus d'une image blanche.
    */
   .site-bar {
-    background-color: var(--color-night-raised);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    background-color: var(--color-night);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
   }
 
   .site-bar[data-scrolled] {
-    background-color: color-mix(in srgb, var(--color-night-raised) 72%, transparent);
+    background-color: color-mix(in srgb, var(--color-night) 72%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     backdrop-filter: blur(18px) saturate(1.4);
   }
@@ -133,19 +153,19 @@
   /* Sans flou d'arrière-plan, le fond reste presque plein. */
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .site-bar[data-scrolled] {
-      background-color: color-mix(in srgb, var(--color-night-raised) 94%, transparent);
+      background-color: color-mix(in srgb, var(--color-night) 94%, transparent);
     }
   }
 
   /* Panneau du menu déroulant : détaché de la page par une ombre teintée. */
   .site-menu {
-    box-shadow: 0 28px 60px -24px rgb(6 3 38 / 0.85);
+    box-shadow: 0 28px 60px -24px rgb(4 9 28 / 0.85);
   }
 
   /*
    * Texte libre des contenus (pages service, conditions, FAQ) : paragraphes,
-   * listes, liens. La couleur vient du parent ; dans une feuille claire, les
-   * liens et les puces passent au bleu.
+   * listes, liens. La couleur vient du parent ; dans une feuille, les
+   * liens passent au bleu ciel.
    */
   .rich > * + * {
     margin-top: 1em;
@@ -172,9 +192,8 @@
     text-underline-offset: 0.2em;
   }
 
-  .sheet .rich li::marker,
   .sheet .rich a {
-    color: var(--color-electric);
+    color: var(--color-sky);
   }
 
   /*
@@ -195,7 +214,7 @@
   }
 
   .sheet .link {
-    color: var(--color-electric);
+    color: var(--color-sky);
   }
 
   /* Corps d'article (MDX). */
@@ -242,7 +261,7 @@
   }
 
   .prose-article li::marker {
-    color: var(--color-electric);
+    color: var(--color-sky);
     font-weight: 700;
   }
 
@@ -252,7 +271,7 @@
 
   .prose-article a {
     font-weight: 600;
-    color: var(--color-electric);
+    color: var(--color-sky);
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.2em;
@@ -295,6 +314,23 @@
   @keyframes site-enter {
     from {
       transform: translateY(1.5rem);
+    }
+  }
+
+  /*
+   * Slogan de l'accueil : un mot après l'autre, en fondu avec une légère montée,
+   * 0,86 s en tout. Le départ n'est pas tout à fait transparent : le texte
+   * compte comme peint dès la première image (LCP).
+   */
+  .tagline-word {
+    animation: tagline-word 500ms var(--ease-settle) backwards;
+    animation-delay: calc(var(--word) * 90ms);
+  }
+
+  @keyframes tagline-word {
+    from {
+      opacity: 0.05;
+      transform: translateY(0.3em);
     }
   }
 

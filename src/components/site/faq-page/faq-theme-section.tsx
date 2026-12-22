@@ -16,16 +16,16 @@ function FaqQuestion({ item }: { item: FaqItem }) {
   return (
     <details
       id={item.id}
-      className="group scroll-mt-28 border-b-2 border-ice-line [&:target_h3]:text-electric"
+      className="group scroll-mt-28 border-b-2 border-night-line [&:target_h3]:text-sky"
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-6 py-5 hover:text-electric [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-6 py-5 hover:text-sky [&::-webkit-details-marker]:hidden">
         <h3 className="text-xl leading-snug tracking-tight">{item.question}</h3>
         <span
           aria-hidden="true"
           className="relative mt-1 size-5 shrink-0 before:absolute before:inset-x-0 before:top-[calc(50%-1.5px)] before:h-[3px] before:rounded-full before:bg-current after:absolute after:inset-y-0 after:left-[calc(50%-1.5px)] after:w-[3px] after:rounded-full after:bg-current group-open:rotate-45 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-settle"
         />
       </summary>
-      <div className="rich max-w-[62ch] pb-7 text-ink-soft">{item.answer}</div>
+      <div className="rich max-w-[62ch] pb-7 text-mist">{item.answer}</div>
     </details>
   );
 }
@@ -50,11 +50,11 @@ export function FaqThemeSection({
         >
           {theme.title}
         </h2>
-        <p className="text-base text-ink-soft">
+        <p className="text-base text-mist">
           {theme.items.length} {copy.questions}
         </p>
       </div>
-      <div className="mt-5 border-t-2 border-ice-line">
+      <div className="mt-5 border-t-2 border-night-line">
         {theme.items.map((item) => (
           <FaqQuestion key={item.id} item={item} />
         ))}

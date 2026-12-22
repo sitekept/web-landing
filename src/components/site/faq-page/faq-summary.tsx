@@ -46,20 +46,20 @@ export function FaqSummary({
       >
         {copy.title}
       </p>
-      <p className="mt-1 text-base text-ink-soft">
+      <p className="mt-1 text-base text-mist">
         {copy.total(total, themes.length)}
       </p>
-      <ol className="mt-5 border-t-2 border-ice-line">
+      <ol className="mt-5 border-t-2 border-night-line">
         {themes.map((theme) => (
-          <li key={theme.id} className="border-b-2 border-ice-line">
+          <li key={theme.id} className="border-b-2 border-night-line">
             <a
               href={`#${theme.id}`}
-              className="group flex min-h-11 items-center justify-between gap-4 py-2 font-semibold hover:text-electric"
+              className="group flex min-h-11 items-center justify-between gap-4 py-2 font-semibold hover:text-sky"
             >
               <span className="underline-offset-4 group-hover:underline">
                 {theme.title}
               </span>
-              <span className="shrink-0 text-base font-medium tabular-nums text-ink-soft">
+              <span className="shrink-0 text-base font-medium tabular-nums text-mist">
                 {theme.items.length}
                 <span className="sr-only"> {copy.questions}</span>
               </span>

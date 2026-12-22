@@ -33,7 +33,7 @@
  */
 .banner-scene {
   position: absolute;
-  inset: 0 0 calc(-1 * var(--radius-panel));
+  inset: 0 0 calc(-1 * var(--radius-xl));
   overflow: hidden;
   pointer-events: none;
 }

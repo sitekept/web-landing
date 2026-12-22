@@ -5,10 +5,10 @@ import { CrmHeading, CrmWindow } from "./window";
 
 /** Pastille de couleur d'un statut : le libellé reste écrit à côté. */
 const STATUS_DOT: Record<RequestStatus, string> = {
-  new: "bg-electric",
-  quoted: "bg-grape",
-  meeting: "bg-sky ring-1 ring-ink-soft",
-  confirmed: "bg-night",
+  new: "bg-electric ring-1 ring-mist",
+  quoted: "bg-sky",
+  meeting: "ring-2 ring-mist ring-inset",
+  confirmed: "bg-white",
 };
 
 /**
@@ -31,7 +31,7 @@ export function CrmRequests({ locale }: { locale: SiteLocale }) {
     <CrmWindow locale={locale} active="requests">
       <CrmHeading
         title={copy.title}
-        aside={<span className="text-xs text-ink-soft">{copy.source}</span>}
+        aside={<span className="text-xs text-mist">{copy.source}</span>}
       />
 
       <div className="mt-3 flex flex-wrap gap-1.5">
@@ -39,10 +39,10 @@ export function CrmRequests({ locale }: { locale: SiteLocale }) {
           <span
             key={filter}
             className={cn(
-              "rounded-full px-2.5 py-1 text-xs",
+              "rounded-sm px-2.5 py-1 text-xs",
               index === 0
-                ? "bg-night font-bold text-white"
-                : "border border-ice-line bg-white text-ink-soft",
+                ? "bg-electric font-bold text-white"
+                : "border border-night-line bg-night-raised text-mist",
               index === 3 && "hidden @md:inline-block"
             )}
           >
@@ -51,11 +51,11 @@ export function CrmRequests({ locale }: { locale: SiteLocale }) {
         ))}
       </div>
 
-      <div className="mt-3 rounded-xl border border-ice-line bg-white @3xl:mt-4">
+      <div className="mt-3 rounded-md border border-night-line bg-night-raised @3xl:mt-4">
         <div
           className={cn(
             ROW,
-            "hidden py-2 text-xs font-bold text-ink-soft @lg:grid"
+            "hidden py-2 text-xs font-bold text-mist @lg:grid"
           )}
         >
           <span>{copy.columns.ref}</span>
@@ -71,24 +71,24 @@ export function CrmRequests({ locale }: { locale: SiteLocale }) {
               key={row.ref}
               className={cn(
                 ROW,
-                "border-t border-ice-line py-2.5 first:border-t-0 @lg:first:border-t",
+                "border-t border-night-line py-2.5 first:border-t-0 @lg:first:border-t",
                 index >= NARROW_ROWS && "hidden @lg:grid"
               )}
             >
-              <span className="hidden text-ink-soft tabular-nums @lg:block">
+              <span className="hidden text-mist tabular-nums @lg:block">
                 {row.ref}
               </span>
               <span className="min-w-0">
                 <span className="block font-bold">{row.request}</span>
-                <span className="block text-xs text-ink-soft @lg:hidden">
+                <span className="block text-xs text-mist @lg:hidden">
                   {copy.columns.ref} {row.ref} · {row.client}
                 </span>
               </span>
               <span className="hidden @lg:block">{row.client}</span>
-              <span className="hidden text-ink-soft @4xl:block">
+              <span className="hidden text-mist @4xl:block">
                 {row.received}
               </span>
-              <span className="flex items-center gap-1.5 justify-self-start rounded-full bg-ice px-2 py-1 text-xs font-bold whitespace-nowrap @[17rem]:justify-self-end @lg:justify-self-start">
+              <span className="flex items-center gap-1.5 justify-self-start rounded-sm bg-night-high px-2 py-1 text-xs font-bold whitespace-nowrap @[17rem]:justify-self-end @lg:justify-self-start">
                 <span
                   className={cn(
                     "size-2 shrink-0 rounded-full",

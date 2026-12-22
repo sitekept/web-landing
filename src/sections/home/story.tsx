@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { OVERLAP, SCROLL_SCREENS } from "@/components/scene/home/timeline";
 import { LogoNeon } from "@/components/site/logo-neon";
 import { heroScroll, heroTagline, story } from "@/content/accueil";
@@ -36,8 +36,20 @@ export function HomeStory({
       <div className="story-stage" data-story-stage>
         <div className="story-hero">
           <div data-story-headline>
-            <h1 id="accueil-titre" className="enter story-tagline">
-              {getLocalizedText(heroTagline, locale)}
+            <h1 id="accueil-titre" className="story-tagline">
+              {getLocalizedText(heroTagline, locale)
+                .split(" ")
+                .map((word, index) => (
+                  <Fragment key={index}>
+                    {index > 0 ? " " : null}
+                    <span
+                      className="tagline-word"
+                      style={{ "--word": index } as CSSProperties}
+                    >
+                      {word}
+                    </span>
+                  </Fragment>
+                ))}
             </h1>
           </div>
           <div className="story-letter" data-scene-letter>

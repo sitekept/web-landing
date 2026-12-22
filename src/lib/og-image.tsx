@@ -11,12 +11,12 @@ const SUBTITLE = {
   en: "CRM, AI, advertising, websites and apps",
 };
 
-/** Gabarito au format `.woff` : `ImageResponse` ne lit pas les `.woff2`. */
+/** Geist au format `.woff` : `ImageResponse` ne lit pas les `.woff2`. */
 function readFont(weight: 500 | 800) {
   return readFile(
     path.join(
       process.cwd(),
-      `node_modules/@fontsource/gabarito/files/gabarito-latin-${weight}-normal.woff`
+      `node_modules/@fontsource/geist-sans/files/geist-sans-latin-${weight}-normal.woff`
     )
   );
 }
@@ -41,9 +41,9 @@ export async function buildOgImage(locale: SiteLocale) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "70px 80px",
-          background: "#130a52",
+          background: "#13234d",
           color: "#ffffff",
-          fontFamily: "Gabarito",
+          fontFamily: "Geist",
           fontWeight: 500,
         }}
       >
@@ -79,8 +79,8 @@ export async function buildOgImage(locale: SiteLocale) {
       width: 1200,
       height: 630,
       fonts: [
-        { name: "Gabarito", data: medium, weight: 500 },
-        { name: "Gabarito", data: extraBold, weight: 800 },
+        { name: "Geist", data: medium, weight: 500 },
+        { name: "Geist", data: extraBold, weight: 800 },
       ],
     }
   );

@@ -23,21 +23,21 @@ export function CrmWindow({
   const copy = CRM_COPY[locale];
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-inset bg-ice text-[0.8125rem] leading-snug text-ink @3xl:text-sm">
-      <div className="flex items-center gap-3 bg-night px-4 py-2.5">
+    <div className="flex h-full flex-col overflow-hidden rounded-lg bg-night text-[0.8125rem] leading-snug @3xl:text-sm">
+      <div className="flex items-center gap-3 border-b border-night-line bg-night-raised px-4 py-2.5">
         <span className="flex shrink-0 gap-1.5">
           <span className="size-2.5 rounded-full bg-electric" />
-          <span className="size-2.5 rounded-full bg-grape" />
           <span className="size-2.5 rounded-full bg-sky" />
+          <span className="size-2.5 rounded-full bg-mist" />
         </span>
-        <span className="mx-auto min-w-0 truncate rounded-full bg-night-raised px-4 py-1 text-xs text-mist">
+        <span className="mx-auto min-w-0 truncate rounded-sm bg-night px-4 py-1 text-xs text-mist">
           {CRM_ADDRESS}
         </span>
         <span className="hidden w-10 shrink-0 @[17rem]:block" />
       </div>
 
       <div className="flex min-h-0 flex-1">
-        <div className="hidden w-44 shrink-0 flex-col border-r border-ice-line bg-white p-3 @3xl:flex">
+        <div className="hidden w-44 shrink-0 flex-col border-r border-night-line bg-night-raised p-3 @3xl:flex">
           <div className="flex items-center gap-2 px-2 pb-3 font-extrabold">
             <AppMark />
             {copy.appName}
@@ -46,23 +46,23 @@ export function CrmWindow({
             <div
               key={module}
               className={cn(
-                "rounded-lg px-2 py-1.5",
+                "rounded-md px-2 py-1.5",
                 module === active
-                  ? "bg-night font-bold text-white"
-                  : "text-ink-soft"
+                  ? "bg-electric font-bold text-white"
+                  : "text-mist"
               )}
             >
               {copy.modules[module]}
             </div>
           ))}
-          <div className="mt-auto flex items-center gap-2 px-2 pt-4 text-xs text-ink-soft">
+          <div className="mt-auto flex items-center gap-2 px-2 pt-4 text-xs text-mist">
             <span className="size-5 rounded-full bg-sky" />
             {copy.account}
           </div>
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex items-center justify-between gap-3 border-b border-ice-line bg-white px-3 py-2 @md:px-4 @3xl:hidden">
+          <div className="flex items-center justify-between gap-3 border-b border-night-line bg-night-raised px-3 py-2 @md:px-4 @3xl:hidden">
             <span className="flex min-w-0 items-center gap-2 font-extrabold">
               <AppMark />
               <span className="truncate">{copy.modules[active]}</span>
@@ -79,14 +79,14 @@ export function CrmWindow({
 /** Pictogramme neutre de l'application : deux barres, aucun logo. */
 function AppMark() {
   return (
-    <span className="grid size-5 shrink-0 place-content-center gap-0.5 rounded-md bg-grape">
+    <span className="grid size-5 shrink-0 place-content-center gap-0.5 rounded-sm bg-electric">
       <span className="h-0.5 w-2.5 rounded-full bg-white" />
       <span className="h-0.5 w-1.5 rounded-full bg-white" />
     </span>
   );
 }
 
-/** Bloc blanc d'un écran : un titre court, puis son contenu. */
+/** Bloc d'un écran : un titre court, puis son contenu. */
 export function CrmPanel({
   title,
   className,
@@ -99,11 +99,11 @@ export function CrmPanel({
   return (
     <div
       className={cn(
-        "rounded-xl border border-ice-line bg-white p-3 @md:p-4",
+        "rounded-md border border-night-line bg-night-raised p-3 @md:p-4",
         className
       )}
     >
-      <div className="text-xs font-bold text-ink-soft">{title}</div>
+      <div className="text-xs font-bold text-mist">{title}</div>
       {children}
     </div>
   );

@@ -38,7 +38,7 @@ export function HomeFinale({
             href={`https://wa.me/${SITE.phone.e164.replace("+", "")}`}
             target="_blank"
             rel="noopener"
-            className="btn btn-lg btn-ice"
+            className="btn btn-lg btn-secondary"
           >
             <WhatsappGlyph className="size-[1.3em] shrink-0" />
             {getLocalizedText(finale.whatsapp, locale)}

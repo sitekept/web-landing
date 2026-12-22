@@ -13,10 +13,10 @@ export function CrmDashboard({ locale }: { locale: SiteLocale }) {
     <CrmWindow locale={locale} active="dashboard">
       <CrmHeading
         title={copy.title}
-        aside={<span className="text-xs text-ink-soft">{copy.period}</span>}
+        aside={<span className="text-xs text-mist">{copy.period}</span>}
       />
 
-      <div className="mt-3 grid divide-y divide-ice-line rounded-xl border border-ice-line bg-white @[17rem]:grid-cols-[1fr_0.85fr_1.15fr] @[17rem]:divide-x @[17rem]:divide-y-0 @md:grid-cols-3 @3xl:mt-4">
+      <div className="mt-3 grid divide-y divide-night-line rounded-md border border-night-line bg-night-raised @[17rem]:grid-cols-[1fr_0.85fr_1.15fr] @[17rem]:divide-x @[17rem]:divide-y-0 @md:grid-cols-3 @3xl:mt-4">
         {copy.stats.map((stat) => (
           <div
             key={stat.label}
@@ -26,7 +26,7 @@ export function CrmDashboard({ locale }: { locale: SiteLocale }) {
               {stat.value}
             </div>
             <div className="mt-1.5 text-xs font-bold">{stat.label}</div>
-            <div className="text-xs text-ink-soft">{stat.note}</div>
+            <div className="text-xs text-mist">{stat.note}</div>
           </div>
         ))}
       </div>
@@ -39,13 +39,13 @@ export function CrmDashboard({ locale }: { locale: SiteLocale }) {
                 key={index}
                 className="flex flex-1 flex-col items-center justify-end"
               >
-                <span className="h-5 text-xs text-ink-soft tabular-nums">
+                <span className="h-5 text-xs text-mist tabular-nums">
                   {day.count > 0 ? day.count : ""}
                 </span>
                 <span
                   className={cn(
-                    "w-full rounded-t-md",
-                    day.count > 0 ? "bg-electric" : "bg-ice-line"
+                    "w-full rounded-t-sm",
+                    day.count > 0 ? "bg-electric" : "bg-night-line"
                   )}
                   style={{
                     height:
@@ -61,7 +61,7 @@ export function CrmDashboard({ locale }: { locale: SiteLocale }) {
             {copy.week.map((day, index) => (
               <span
                 key={index}
-                className="flex-1 text-center text-xs text-ink-soft"
+                className="flex-1 text-center text-xs text-mist"
               >
                 {day.day}
               </span>
@@ -70,18 +70,18 @@ export function CrmDashboard({ locale }: { locale: SiteLocale }) {
         </CrmPanel>
 
         <CrmPanel title={copy.meetingsTitle}>
-          <div className="mt-1 divide-y divide-ice-line">
+          <div className="mt-1 divide-y divide-night-line">
             {copy.meetings.map((meeting) => (
               <div key={meeting.title} className="flex items-center gap-3 py-2">
-                <div className="w-11 shrink-0 rounded-lg bg-ice py-1 text-center">
-                  <div className="text-xs text-ink-soft">{meeting.weekday}</div>
+                <div className="w-11 shrink-0 rounded-sm bg-night-high py-1 text-center">
+                  <div className="text-xs text-mist">{meeting.weekday}</div>
                   <div className="text-base leading-none font-extrabold tabular-nums">
                     {meeting.date}
                   </div>
                 </div>
                 <div className="min-w-0">
                   <div className="truncate font-bold">{meeting.title}</div>
-                  <div className="truncate text-xs text-ink-soft">
+                  <div className="truncate text-xs text-mist">
                     {meeting.detail}
                   </div>
                 </div>
@@ -93,7 +93,7 @@ export function CrmDashboard({ locale }: { locale: SiteLocale }) {
           title={copy.quotesTitle}
           className="hidden @md:block @xl:col-span-2 @5xl:col-span-1"
         >
-          <div className="mt-1 divide-y divide-ice-line">
+          <div className="mt-1 divide-y divide-night-line">
             {copy.quotes.map((quote) => (
               <div
                 key={quote.ref}
@@ -103,7 +103,7 @@ export function CrmDashboard({ locale }: { locale: SiteLocale }) {
                   <div className="truncate font-bold">
                     {quote.ref} · {quote.client}
                   </div>
-                  <div className="truncate text-xs text-ink-soft">
+                  <div className="truncate text-xs text-mist">
                     {quote.note}
                   </div>
                 </div>

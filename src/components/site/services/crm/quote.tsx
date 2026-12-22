@@ -13,17 +13,17 @@ export function CrmQuote({ locale }: { locale: SiteLocale }) {
       <CrmHeading
         title={copy.title}
         aside={
-          <span className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-bold ring-1 ring-ice-line">
-            <span className="size-2 rounded-full bg-grape" />
+          <span className="flex items-center gap-1.5 rounded-sm bg-night-raised px-2.5 py-1 text-xs font-bold ring-1 ring-night-line">
+            <span className="size-2 rounded-full bg-sky" />
             {copy.status}
           </span>
         }
       />
-      <div className="mt-1.5 text-xs text-ink-soft">{copy.context}</div>
+      <div className="mt-1.5 text-xs text-mist">{copy.context}</div>
 
       <div className="mt-3 grid gap-3 @3xl:mt-4 @3xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] @3xl:gap-4">
         <CrmPanel title={copy.linesTitle}>
-          <div className="mt-1 divide-y divide-ice-line">
+          <div className="mt-1 divide-y divide-night-line">
             {copy.lines.map((line) => (
               <div
                 key={line.label}
@@ -36,7 +36,7 @@ export function CrmQuote({ locale }: { locale: SiteLocale }) {
               </div>
             ))}
           </div>
-          <div className="flex items-baseline justify-between gap-3 border-t-2 border-ink pt-2.5 text-base font-extrabold">
+          <div className="flex items-baseline justify-between gap-3 border-t-2 border-mist pt-2.5 text-base font-extrabold">
             <span>{copy.total}</span>
             <span className="tabular-nums">
               {formatEuro(copy.totalCents, locale)}
@@ -52,13 +52,13 @@ export function CrmQuote({ locale }: { locale: SiteLocale }) {
                   className={cn(
                     "mt-1 size-2.5 shrink-0 rounded-full",
                     step.done
-                      ? "bg-electric"
-                      : "ring-2 ring-ice-line ring-inset"
+                      ? "bg-sky"
+                      : "ring-2 ring-haze ring-inset"
                   )}
                 />
                 <span className="min-w-0">
                   <span className="block font-bold">{step.label}</span>
-                  <span className="block text-xs text-ink-soft">
+                  <span className="block text-xs text-mist">
                     {step.detail}
                   </span>
                 </span>
@@ -66,10 +66,10 @@ export function CrmQuote({ locale }: { locale: SiteLocale }) {
             ))}
           </div>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
-            <span className="rounded-full bg-night px-3 py-1.5 text-white">
+            <span className="rounded-md bg-white px-3 py-1.5 text-night">
               {copy.primaryAction}
             </span>
-            <span className="rounded-full px-3 py-1.5 ring-1 ring-ice-line ring-inset">
+            <span className="rounded-md px-3 py-1.5 ring-1 ring-mist ring-inset">
               {copy.secondaryAction}
             </span>
           </div>

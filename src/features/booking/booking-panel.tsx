@@ -18,7 +18,7 @@ interface BookingPanelProps {
 
 /** Forme de la page pendant le chargement des créneaux. */
 function Skeleton({ label }: { label: string }) {
-  const bar = "rounded-inset bg-ice-deep motion-safe:animate-pulse";
+  const bar = "rounded-md bg-night-high motion-safe:animate-pulse";
 
   return (
     <div role="status" className="grid gap-x-16 gap-y-14 lg:grid-cols-2 xl:gap-x-24">
@@ -95,7 +95,7 @@ export function BookingPanel({ copy, booking }: BookingPanelProps) {
       <h2 id="rappel-titre" className="text-title-sm">
         {booking.callbackTitle}
       </h2>
-      <p className="mt-3 text-ink-soft">
+      <p className="mt-3 text-mist">
         {state.status === "empty" ? booking.emptyLead : booking.callbackLead}
       </p>
       <div className="mt-8">

@@ -69,7 +69,7 @@ export async function ArticleBody({
               width={largeur}
               height={hauteur}
               sizes="(min-width: 768px) 672px, 92vw"
-              className="h-auto w-full rounded-inset"
+              className="h-auto w-full rounded-lg"
             />
           ),
         }}

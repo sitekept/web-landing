@@ -6,7 +6,7 @@
  *    (`.when-monthly`, `.when-annual`) ; le mensuel est coché, donc affiché, par
  *    défaut.
  * 2. Les couleurs des coches et des croix, qui n'ont pas de jeton dans
- *    `site-tokens.css` : vert pour « inclus », gris pour « non inclus », avec
+ *    `site-tokens.css` : vert pour « inclus », bleu pâle pour « non inclus », avec
  *    un contraste d'au moins 3:1 sur chaque fond.
  */
 
@@ -23,20 +23,21 @@
   }
 }
 
-/* Option du sélecteur : la pastille claire marque le choix en cours. */
+/* Option du sélecteur : le fond blanc marque le choix en cours. */
 .billing-option:has(input:checked) {
   background-color: #fff;
-  color: var(--color-ink, #130a52);
+  color: var(--color-night);
 }
 
 .billing-option:has(input:focus-visible) {
-  outline: 3px solid var(--color-gold, #ffd23f);
+  outline: 3px solid white;
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--color-night);
 }
 
 @media (hover: hover) {
   .billing-option:not(:has(input:checked)):hover {
-    background-color: var(--color-night-line, #3a2fa0);
+    background-color: var(--color-night-line);
   }
 }
 
@@ -46,21 +47,13 @@
   }
 }
 
-/* Coches et croix. Sur le bleu nuit d'abord, puis sur une feuille claire. */
+/* Coches et croix. */
 .pricing-yes {
   color: #5ee2a0;
 }
 
 .pricing-no {
-  color: #8e8cc7;
-}
-
-.sheet .pricing-yes {
-  color: #0a7a4c;
-}
-
-.sheet .pricing-no {
-  color: #736e9f;
+  color: var(--color-haze);
 }
 
 /* Flèche du paragraphe dépliable : elle se retourne quand il est ouvert. */

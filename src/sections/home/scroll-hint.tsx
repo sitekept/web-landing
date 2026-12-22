@@ -26,7 +26,7 @@ export function ScrollHint({
       href="#construire"
       aria-label={SCROLL_HINT[locale]}
       className={cn(
-        "flex size-11 shrink-0 items-center justify-center rounded-full text-mist hover:bg-night-line hover:text-white",
+        "flex size-11 shrink-0 items-center justify-center rounded-md text-mist hover:bg-night-line hover:text-white",
         className
       )}
     >

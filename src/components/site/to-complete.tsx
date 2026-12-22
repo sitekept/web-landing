@@ -10,7 +10,7 @@ export function ToComplete({ items }: { items: string[] }) {
   return (
     <aside
       data-nosnippet
-      className="rounded-inset border-2 border-dashed border-gold-deep bg-gold/15 p-5 text-base"
+      className="rounded-lg border-2 border-dashed border-haze bg-night-high p-5 text-base"
     >
       <p className="font-bold">À COMPLÉTER (visible hors production)</p>
       <ul className="mt-2 list-disc space-y-1 pl-5">

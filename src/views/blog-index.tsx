@@ -58,10 +58,10 @@ export function BlogIndexView({ locale }: { locale: SiteLocale }) {
                 <li key={group.service.id}>
                   <a
                     href={`#${group.service.id}`}
-                    className="btn btn-ice"
+                    className="btn btn-secondary"
                   >
                     {group.label}
-                    <span className="font-normal text-ink-soft">
+                    <span className="font-normal text-mist">
                       {count(group.articles.length)}
                     </span>
                   </a>
@@ -92,10 +92,10 @@ export function BlogIndexView({ locale }: { locale: SiteLocale }) {
                 {group.articles.map((article) => (
                   <li
                     key={article.slug}
-                    className="group relative grid gap-x-12 gap-y-3 border-t-2 border-ice-line py-9 last:border-b-2 lg:grid-cols-[13rem_minmax(0,1fr)] lg:py-11"
+                    className="group relative grid gap-x-12 gap-y-3 border-t-2 border-night-line py-9 last:border-b-2 lg:grid-cols-[13rem_minmax(0,1fr)] lg:py-11"
                   >
-                    <p className="text-ink-soft">
-                      <span className="font-bold text-ink">{group.label}</span>
+                    <p className="text-mist">
+                      <span className="font-bold text-white">{group.label}</span>
                       <br />
                       {article.categorie}
                       <br />
@@ -104,7 +104,7 @@ export function BlogIndexView({ locale }: { locale: SiteLocale }) {
                       </time>
                     </p>
                     <div>
-                      <h3 className="max-w-[26ch] text-title-sm transition-colors group-hover:text-electric sm:text-[2.25rem]">
+                      <h3 className="max-w-[26ch] text-title-sm transition-colors group-hover:text-sky sm:text-[2.25rem]">
                         <Link
                           href={href(`${ROUTES.blog}/${article.key}`)}
                           className="after:absolute after:inset-0"
@@ -112,7 +112,7 @@ export function BlogIndexView({ locale }: { locale: SiteLocale }) {
                           {article.titre}
                         </Link>
                       </h3>
-                      <p className="mt-4 max-w-[62ch] text-ink-soft">{article.extrait}</p>
+                      <p className="mt-4 max-w-[62ch] text-mist">{article.extrait}</p>
                     </div>
                   </li>
                 ))}

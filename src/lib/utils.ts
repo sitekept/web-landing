@@ -14,7 +14,6 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: ["body", "lead", "title-sm", "title", "hero", "giant"],
-      radius: ["panel", "inset"],
       spacing: ["section"],
     },
   },

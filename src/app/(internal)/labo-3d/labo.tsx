@@ -79,7 +79,7 @@ export default function Labo() {
             type="button"
             aria-pressed={talk > 0}
             onClick={() => setTalk(talk > 0 ? 0 : 1)}
-            className="min-h-11 rounded-full bg-white px-5 font-semibold text-ink"
+            className="min-h-11 rounded-full bg-white px-5 font-semibold text-night"
           >
             {talk > 0 ? "Se taire" : "Parler"}
           </button>

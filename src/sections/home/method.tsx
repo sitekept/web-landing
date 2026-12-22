@@ -17,7 +17,7 @@ export function Method({ locale }: { locale: SiteLocale }) {
           >
             <span
               aria-hidden="true"
-              className="flex size-16 items-center justify-center rounded-full bg-electric text-3xl font-extrabold"
+              className="flex size-16 items-center justify-center rounded-md bg-electric text-3xl font-extrabold"
             >
               {index + 1}
             </span>

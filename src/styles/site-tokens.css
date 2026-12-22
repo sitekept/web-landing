@@ -1,29 +1,24 @@
 /*
- * Jetons du site commercial. Les teintes viennent du logo, mesurées sur le S :
- * bleu électrique en haut, violet au milieu, bleu nuit au pied. L'or est celui
- * des cheveux du Vegeta du footer : il est réservé au bouton « Réserver un
- * appel », pour qu'il n'y ait jamais de doute sur l'action principale.
+ * Jetons du site commercial : une seule famille de bleus. Le fond est le bleu
+ * marine de la scène 3D de l'accueil (`MARINE.marine`, dans
+ * `components/scene/sphere/palette.ts`) ; les blocs sont un peu plus clairs. Le
+ * blanc plein est réservé aux boutons principaux. Le violet n'existe que dans
+ * le logo et la scène 3D.
  *
- * Changer le site de couleur = changer ces lignes.
+ * Changer le site de couleur ou d'arrondi = changer ces lignes.
  */
 @theme {
-  --color-night: #130a52;
-  --color-night-raised: #1d1272;
-  --color-night-line: #3a2fa0;
-  --color-mist: #cbceff;
+  /* Fond, bloc, bloc dans un bloc, filet. */
+  --color-night: #13234d;
+  --color-night-raised: #1b3166;
+  --color-night-high: #27427f;
+  --color-night-line: #3f5a94;
+  /* Texte secondaire ; bord des champs et texte d'exemple (3:1 au moins). */
+  --color-mist: #c9d6f5;
+  --color-haze: #9db2e3;
 
   --color-electric: #1f50f4;
-  --color-grape: #7336f5;
   --color-sky: #a9c4ff;
-
-  --color-ice: #eef1ff;
-  --color-ice-deep: #dde3ff;
-  --color-ice-line: #c3ccfb;
-  --color-ink: #130a52;
-  --color-ink-soft: #453f7d;
-
-  --color-gold: #ffd23f;
-  --color-gold-deep: #f2b900;
 
   --text-body: 1.125rem;
   --text-body--line-height: 1.6;
@@ -41,8 +36,15 @@
   /* Largeur des en-têtes (80rem) plus leurs marges latérales. */
   --container-sheet: 84rem;
 
-  --radius-panel: clamp(1.75rem, 1.2rem + 2vw, 3rem);
-  --radius-inset: 1.25rem;
+  /*
+   * Arrondis, la seule échelle du site (`components/ui` comprise) :
+   * sm : étiquettes et petits éléments ; md : boutons, champs, vignettes ;
+   * lg : cartes, navigation, menus ; xl : grands blocs.
+   */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
 
   --spacing-section: clamp(5rem, 3rem + 9vw, 11rem);
 

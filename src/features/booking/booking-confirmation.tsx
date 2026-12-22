@@ -48,7 +48,7 @@ export function BookingConfirmation({ copy, locale, result }: BookingConfirmatio
 
   return (
     <div ref={block} tabIndex={-1} role="status" className="max-w-3xl scroll-mt-32 outline-none">
-      <CircleCheck aria-hidden="true" className="size-14 text-electric" />
+      <CircleCheck aria-hidden="true" className="size-14 text-sky" />
       <h2 className="mt-5 text-title">{booked ? copy.confirmedTitle : copy.pendingTitle}</h2>
 
       {booked ? (
@@ -69,7 +69,7 @@ export function BookingConfirmation({ copy, locale, result }: BookingConfirmatio
         <p className="mt-6 max-w-[52ch] text-lead">{copy.pendingText}</p>
       )}
 
-      <Link href={copy.workHref} className="btn btn-ice mt-10">
+      <Link href={copy.workHref} className="btn btn-secondary mt-10">
         {copy.workLink}
       </Link>
     </div>

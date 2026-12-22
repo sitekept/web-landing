@@ -40,7 +40,7 @@ export function SiteShell({
       <OrganizationJsonLd locale={locale} />
       <a
         href="#page"
-        className="btn btn-gold fixed left-4 top-4 z-[60] -translate-y-32 focus:translate-y-0"
+        className="btn btn-primary fixed left-4 top-4 z-[60] -translate-y-32 focus:translate-y-0"
       >
         {t("navigation.skip")}
       </a>

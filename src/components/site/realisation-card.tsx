@@ -9,7 +9,7 @@ import { getMessage } from "@/lib/site-messages";
 
 export function Etiquette({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-grape px-3.5 py-1 text-base font-bold text-white">
+    <span className="inline-flex items-center rounded-sm bg-electric px-3 py-1 text-base font-bold text-white">
       {label}
     </span>
   );
@@ -32,8 +32,8 @@ function RealisationCard({
   const page = `${ROUTES.work}/${slug}` === ROUTES.mila ? ROUTES.mila : undefined;
 
   return (
-    <li className="reveal relative flex flex-col overflow-hidden rounded-panel bg-ice text-ink">
-      <div className="relative aspect-[19/10] bg-ice-deep">
+    <li className="reveal relative flex flex-col overflow-hidden rounded-lg bg-night-raised">
+      <div className="relative aspect-[19/10] bg-night-high">
         <Image
           src={image}
           alt={t("work.preview")}
@@ -48,7 +48,7 @@ function RealisationCard({
             {page ? (
               <Link
                 href={linkLocalizer(locale)(page)}
-                className="link after:absolute after:inset-0 after:rounded-panel focus-visible:outline-electric"
+                className="link after:absolute after:inset-0 after:rounded-lg"
               >
                 {titre}
               </Link>
@@ -58,7 +58,7 @@ function RealisationCard({
           </h3>
           {etiquette ? <Etiquette label={etiquette} /> : null}
         </div>
-        <p className="mt-4 text-ink-soft">
+        <p className="mt-4 text-mist">
           {getLocalizedText(realisation.resume, locale)}
         </p>
         <div className="relative z-10 mt-auto flex flex-wrap gap-3 pt-7">
@@ -67,7 +67,7 @@ function RealisationCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t("work.visitName")}
-            className="btn btn-ice grow focus-visible:outline-electric"
+            className="btn btn-secondary grow"
           >
             {t("work.visit")}
           </a>
@@ -76,8 +76,7 @@ function RealisationCard({
             cta={`realisation-${slug}`}
             label={t("work.likeThis")}
             accessibleLabel={`${t("work.likeThis")} : ${titre}`}
-            variant="night"
-            className="grow focus-visible:outline-electric"
+            className="grow"
           />
         </div>
       </div>

@@ -14,7 +14,7 @@ export function ScenePlaceholder() {
     >
       <svg
         viewBox={LOGO_S.viewBox}
-        className="absolute -right-[38vw] top-[8vh] h-[105vh] w-auto text-night-raised sm:-right-[8vw]"
+        className="absolute -right-[38vw] top-[8vh] h-[105vh] w-auto text-night-raised/55 sm:-right-[8vw]"
         fill="currentColor"
       >
         <path d={LOGO_S.path} />

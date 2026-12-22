@@ -29,12 +29,13 @@ export function htmlReply(status: number, locale: SiteLocale): Response {
 <meta name="robots" content="noindex">
 <title>${title} | ${SITE.name}</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#130a52;color:#130a52;font:1.125rem/1.6 system-ui,sans-serif}
-main{margin:1rem;max-width:34rem;padding:2rem;border-radius:1.75rem;background:#eef1ff}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#13234d;color:#fff;font:1.125rem/1.6 system-ui,sans-serif}
+main{margin:1rem;max-width:34rem;padding:2rem;border-radius:1rem;background:#1b3166}
 h1{margin:0 0 .75rem;font-size:1.75rem;line-height:1.15}
 p{margin:0 0 1.5rem}
-a{display:inline-block;padding:.9rem 1.5rem;border-radius:999px;background:#130a52;color:#fff;font-weight:700;text-decoration:none}
-a:focus-visible{outline:3px solid #1f50f4;outline-offset:3px}
+a{display:inline-block;padding:.9rem 1.5rem;border-radius:.5rem;background:#fff;color:#13234d;font-weight:700;text-decoration:none}
+a:hover{background:#a9c4ff}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>

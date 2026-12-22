@@ -70,7 +70,7 @@ const PhoneInputControl = forwardRef<HTMLInputElement, ComponentProps<"input">>(
  * contour de focus est donc porté par la case.
  */
 const COUNTRY_BOX =
-  "[&_.PhoneInputCountry]:mr-2 [&_.PhoneInputCountry]:min-h-14 [&_.PhoneInputCountry]:min-w-16 [&_.PhoneInputCountry]:justify-center [&_.PhoneInputCountry]:rounded-inset [&_.PhoneInputCountry]:border-2 [&_.PhoneInputCountry]:border-ink/55 [&_.PhoneInputCountry]:bg-white [&_.PhoneInputCountry]:px-3 [&_.PhoneInputCountry]:text-xl [&_.PhoneInputCountry:focus-within]:outline-3 [&_.PhoneInputCountry:focus-within]:outline-offset-3 [&_.PhoneInputCountry:focus-within]:outline-electric";
+  "[&_.PhoneInputCountry]:mr-2 [&_.PhoneInputCountry]:min-h-14 [&_.PhoneInputCountry]:min-w-16 [&_.PhoneInputCountry]:justify-center [&_.PhoneInputCountry]:rounded-md [&_.PhoneInputCountry]:border-2 [&_.PhoneInputCountry]:border-haze [&_.PhoneInputCountry]:bg-night [&_.PhoneInputCountry]:px-3 [&_.PhoneInputCountry]:text-xl [&_.PhoneInputCountry:focus-within]:outline-3 [&_.PhoneInputCountry:focus-within]:outline-offset-3 [&_.PhoneInputCountry:focus-within]:outline-white";
 
 interface PhoneFieldProps {
   locale: SiteLocale;

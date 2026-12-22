@@ -102,8 +102,18 @@ html:has(.home-backdrop) body {
 }
 
 .story-tagline {
-  font-size: min(clamp(2.6rem, 1.6rem + 3.6vw, 5.25rem), 11svh);
+  /* Plafond (`cqi`) : « business » tient sur la ligne, même avec le texte agrandi. */
+  font-size: min(
+    clamp(2.6rem, 1.6rem + 3.6vw, 5.25rem),
+    11svh,
+    calc((100cqi - 2.5rem) / 5.1)
+  );
   line-height: 1;
+}
+
+/* Chaque mot arrive à son tour (`tagline-word`, dans `site.css`). */
+.tagline-word {
+  display: inline-block;
 }
 
 .story-letter {
@@ -126,8 +136,8 @@ html:has(.home-backdrop) body {
   place-items: center;
   width: 3.25rem;
   height: 3.25rem;
-  border: 2px solid rgb(203 206 255 / 0.55);
-  border-radius: 999px;
+  border: 2px solid rgb(201 214 245 / 0.6);
+  border-radius: var(--radius-md);
   color: white;
 }
 
@@ -220,8 +230,8 @@ html:has(.home-backdrop) body {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 2rem;
-  box-shadow: 0 0 0 1px rgb(203 206 255 / 0.16);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px rgb(201 214 245 / 0.16);
 }
 
 .story-network .story-still {

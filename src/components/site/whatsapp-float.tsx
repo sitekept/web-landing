@@ -28,7 +28,7 @@ export function WhatsAppFloat({ locale }: { locale: SiteLocale }) {
         href={whatsappHref(locale)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mx-auto flex min-h-12 w-full max-w-md items-center justify-center gap-2.5 rounded-full bg-electric px-5 font-bold text-white"
+        className="mx-auto flex min-h-12 w-full max-w-md items-center justify-center gap-2.5 rounded-md bg-electric px-5 font-bold text-white"
       >
         <MessageCircle aria-hidden="true" className="size-6 shrink-0" />
         <span>
