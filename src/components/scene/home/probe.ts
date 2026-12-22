@@ -157,5 +157,53 @@ export function probeRects(
     const r = Math.hypot(ex - cx, ey - cy);
     sphere = { name: "sphere", x0: cx - r, y0: cy - r, x1: cx + r, y1: cy + r };
   }
-  return { width, height, nav, devices, logos, pills, sphere };
+  // Le téléphone entier, halo compris : sa boîte englobante.
+  let phoneBox: ProbeRect | null = null;
+  if (cast.phone?.object.visible) {
+    cast.phone.object.updateMatrixWorld(true);
+    box.setFromObject(cast.phone.object);
+    const corners: [number, number][] = [];
+    for (let k = 0; k < 8; k++) {
+      point.set(
+        k & 1 ? box.max.x : box.min.x,
+        k & 2 ? box.max.y : box.min.y,
+        k & 4 ? box.max.z : box.min.z
+      );
+      corners.push([...project(camera, width, height)]);
+    }
+    phoneBox = rectOf("telephone-boite", corners);
+  }
+  // Les fils visibles (groupe et parents visibles) : points le long de la
+  // partie tirée, et présence.
+  const links: (ProbeRect & { index: number; count: number; show: number })[] = [];
+  scene.traverseVisible((object) => {
+    if (object.name !== "liens" || !(object instanceof Mesh)) return;
+    const material = object.material as { uniforms?: Record<string, { value: unknown }> };
+    const u = material.uniforms;
+    if (!u?.uFrom) return;
+    const from = u.uFrom.value as Vector3[];
+    const bend = u.uBend.value as Vector3[];
+    const to = u.uTo.value as Vector3[];
+    const grow = u.uGrow.value as number[];
+    const show = (u.uShow?.value as number[] | undefined) ?? from.map(() => 1);
+    object.updateMatrixWorld();
+    from.forEach((start, index) => {
+      if (grow[index] <= 0 || show[index] <= 0) return;
+      const corners: [number, number][] = [];
+      for (let k = 0; k <= 16; k++) {
+        const t = (k / 16) * Math.min(grow[index], 1);
+        const s = 1 - t;
+        point
+          .copy(start)
+          .multiplyScalar(s * s)
+          .addScaledVector(bend[index], 2 * s * t)
+          .addScaledVector(to[index], t * t)
+          .applyMatrix4(object.matrixWorld);
+        corners.push([...project(camera, width, height)]);
+      }
+      const rect = rectOf(`lien${index}`, corners);
+      if (rect) links.push({ ...rect, index, count: from.length, show: show[index] });
+    });
+  });
+  return { width, height, nav, devices, logos, pills, sphere, phoneBox, links };
 }

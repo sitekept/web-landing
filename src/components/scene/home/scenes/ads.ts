@@ -101,6 +101,36 @@ function sinkBelow(object: Object3D, camera: PerspectiveCamera, height: number) 
   return perUnit > 0 ? (limit - top) / perUnit : 0;
 }
 
+const center = new Vector3();
+const side = new Vector3();
+
+/**
+ * Part d'un logo (largeur et hauteur en unités de scène) qui est dans l'image,
+ * de 0 (dehors, ou à peine un liseré) à 1 (entier dedans).
+ */
+function partInFrame(
+  at: Vector3,
+  [across, tall]: readonly [number, number],
+  camera: PerspectiveCamera,
+  width: number,
+  height: number
+) {
+  if (across <= 0) return 0;
+  center.copy(at).project(camera);
+  const x = ((center.x + 1) / 2) * width;
+  const y = ((1 - center.y) / 2) * height;
+  side.setFromMatrixColumn(camera.matrixWorld, 1).add(at).project(camera);
+  const perUnit = Math.max(Math.abs(((1 - side.y) / 2) * height - y), 1e-3);
+  const [w, h] = [(across / 2) * perUnit, (tall / 2) * perUnit];
+  /** Un liseré de quelques pixels ne compte pas. */
+  const sliver = 3;
+  const part = Math.min(
+    (Math.min(x + w, width + w - x) - sliver) / (2 * w),
+    (Math.min(y + h, height + h - y) - sliver) / (2 * h)
+  );
+  return Math.min(Math.max(part, 0), 1);
+}
+
 export function createAds(stage: Stage): StoryScene {
   const { cast, orientation, quality, locale } = stage;
   const pose = createAdsPose(orientation, stage.view);
@@ -116,6 +146,7 @@ export function createAds(stage: Stage): StoryScene {
 
   const heart = new Vector3(...behind(0, LEVELS[orientation].hub, -0.5));
   const bend = new Vector3();
+  const source = new Vector3();
   const place = new Vector3();
 
   return {
@@ -152,14 +183,18 @@ export function createAds(stage: Stage): StoryScene {
       }
       if (!object.visible) return;
 
+      // Les fils partent de derrière le téléphone : leur départ le suit tant
+      // qu'il monte, et rejoint la sphère quand il est en place.
+      source.copy(heart);
       if (phone && images) {
-        const { place: rest, lift, spin, shown } = pose.phone(at, time);
+        const { place: rest, lift, spin, shown, low } = pose.phone(at, time);
         placeDevice(phone, rest, { lift, spin });
         // Tant qu'il ne monte pas, il reste tout entier sous l'image : il entre
         // en continu, sans qu'un bout n'apparaisse d'un coup en bas.
-        if (shown < 1)
-          phone.object.position.y -=
-            sinkBelow(phone.object, stage.camera, stage.view.height) * (1 - shown);
+        const sink =
+          shown < 1 ? sinkBelow(phone.object, stage.camera, stage.view.height) * (1 - shown) : 0;
+        phone.object.position.y -= sink;
+        source.y += low - sink;
         phone.setScreenMix(images.app, images.board, ramp(at, 5.5, 5.56));
         phone.setGlow(EDGE);
       }
@@ -169,14 +204,22 @@ export function createAds(stage: Stage): StoryScene {
       LOGOS.forEach((_, i) => {
         const delay = i * draw.delay;
         const grow = settle(at, draw.links[0] + delay, draw.links[1] + delay, 2);
-        pose.spot(i, at, time, place).lerp(heart, 1 - grow);
+        pose.spot(i, at, time, place).lerp(source, 1 - grow);
         // Il contourne le téléphone par l'arrière.
         place.z += 0.9 * Math.sin(Math.PI * grow);
-        const size = pose.logo * ramp(grow, 0.45, 0.95);
+        // Le fil et son logo apparaissent ensemble : jamais de fil qui pend
+        // sans logo au bout, ni de point lumineux seul.
+        const born = ramp(grow, 0.45, 0.95);
+        const size = pose.logo * born;
         logos.set(i, place, size, shot.turn);
-        bendLink(heart, place, bend);
+        // Un fil n'est visible que si son logo l'est : celui qui entre par
+        // un bord de l'image apparaît avec lui.
+        const { width, height } = stage.view;
+        const extent = [logos.widthOf(i) * size, logos.heightOf(i) * size] as const;
+        const seen = partInFrame(place, extent, stage.camera, width, height);
+        bendLink(source, place, bend);
         stopAtLogo(place, bend, size);
-        links.set(i, heart, bend, place, grow > 0 ? 1 : 0);
+        links.set(i, source, bend, place, grow > 0 ? 1 : 0, born * seen);
       });
     },
     dispose() {

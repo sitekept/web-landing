@@ -98,7 +98,7 @@ export function createClock(dom: HomeDom): Clock {
       story.fromTo(title, enterFrom, settled, enter);
       story.fromTo(line, enterFrom, settled, enter + CAPTION_MOTION.line);
       story.to(title, leaveTo, exit);
-      story.to(line, leaveTo, exit + 0.04);
+      story.to(line, leaveTo, exit + CAPTION_MOTION.lineExit);
     }
 
     finale = gsap.timeline({

@@ -20,6 +20,7 @@ const VERTEX = /* glsl */ `
   uniform vec3 uBend[COUNT];
   uniform vec3 uTo[COUNT];
   uniform float uGrow[COUNT];
+  uniform float uShow[COUNT];
   uniform float uPulse[COUNT];
   uniform float uWidth;
   uniform float uTime;
@@ -35,6 +36,7 @@ const VERTEX = /* glsl */ `
   varying vec2 vRadiusB;
   varying vec3 vLightA;
   varying vec3 vLightB;
+  varying float vShow;
 
   vec3 pointAt(int link, float t) {
     vec3 a = mix(uFrom[link], uBend[link], t);
@@ -60,6 +62,7 @@ const VERTEX = /* glsl */ `
   void main() {
     int link = int(aSpan.z + 0.5);
     float grow = uGrow[link];
+    vShow = uShow[link];
     vec3 a = endAt(link, min(aSpan.x, grow), vRadiusA, vLightA);
     vec3 b = endAt(link, min(aSpan.y, grow), vRadiusB, vLightB);
     vec2 along = b.xy - a.xy;
@@ -75,7 +78,7 @@ const VERTEX = /* glsl */ `
       + vec2(-dir.y, dir.x) * position.y * reach;
     float away = 0.5 * (a.z + b.z);
     gl_Position = projectionMatrix * vec4(vAt * away, -away, 1.0);
-    if (aSpan.x >= grow) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+    if (aSpan.x >= grow || vShow <= 0.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
   }
 `;
 
@@ -91,6 +94,7 @@ const FRAGMENT = /* glsl */ `
   varying vec2 vRadiusB;
   varying vec3 vLightA;
   varying vec3 vLightB;
+  varying float vShow;
 
   void main() {
     vec2 along = vB - vA;
@@ -105,7 +109,8 @@ const FRAGMENT = /* glsl */ `
     float core = smoothstep(radii.x + soft, radii.x - soft, away);
     vec3 light = neon * glow + uBackdrop * smoothstep(0.0, 0.35, fade);
     light = mix(light, mix(neon, uCore * uGain, 0.6), core);
-    gl_FragColor = vec4(min(light, 1.0), 1.0);
+    // Mélange au maximum : assombrir, c'est effacer.
+    gl_FragColor = vec4(min(light, 1.0) * vShow, 1.0);
     #include <colorspace_fragment>
   }
 `;
@@ -117,8 +122,13 @@ export const LINK_WIDTH = 0.075;
 
 export interface Links {
   object: Mesh;
-  /** Place un lien. `grow` : part déjà tirée, de 0 à 1. */
-  set(index: number, from: Vector3, bend: Vector3, to: Vector3, grow: number): void;
+  /**
+   * Place un lien. `grow` : part déjà tirée, de 0 à 1. `show` : sa présence,
+   * de 0 (effacé) à 1.
+   */
+  set(index: number, from: Vector3, bend: Vector3, to: Vector3, grow: number, show?: number): void;
+  /** Ce que la sonde lit : bouts et présence de chaque lien. */
+  readonly state: { from: Vector3[]; to: Vector3[]; grow: number[]; show: number[] };
   /** Décharge lancée le long d'un lien : sa place, de 0 à 1. Au-delà : rien. */
   setPulse(index: number, along: number): void;
   setTime(time: number): void;
@@ -133,6 +143,7 @@ export function createLinks(count: number, width: number): Links {
     uBend: { value: points() },
     uTo: { value: points() },
     uGrow: { value: new Array<number>(count).fill(0) },
+    uShow: { value: new Array<number>(count).fill(1) },
     uPulse: { value: new Array<number>(count).fill(9) },
     uWidth: { value: width },
     uTime: { value: 0 },
@@ -174,11 +185,18 @@ export function createLinks(count: number, width: number): Links {
 
   return {
     object,
-    set(index, from, bend, to, grow) {
+    set(index, from, bend, to, grow, show = 1) {
       uniforms.uFrom.value[index].copy(from);
       uniforms.uBend.value[index].copy(bend);
       uniforms.uTo.value[index].copy(to);
       uniforms.uGrow.value[index] = grow;
+      uniforms.uShow.value[index] = show;
+    },
+    state: {
+      from: uniforms.uFrom.value,
+      to: uniforms.uTo.value,
+      grow: uniforms.uGrow.value,
+      show: uniforms.uShow.value,
     },
     setPulse(index, along) {
       uniforms.uPulse.value[index] = along;

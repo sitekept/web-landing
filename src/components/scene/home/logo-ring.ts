@@ -40,6 +40,8 @@ export interface LogoRing {
   set(index: number, position: Vector3, scale: number, turn: number, light?: number): void;
   /** Largeur du logo `index` à l'échelle 1, en unités de scène. */
   widthOf(index: number): number;
+  /** Hauteur du logo `index` à l'échelle 1, en unités de scène. */
+  heightOf(index: number): number;
   hide(): void;
   dispose(): void;
 }
@@ -71,6 +73,9 @@ export function createLogoRing(textures: Texture[]): LogoRing {
     },
     widthOf(index) {
       return logos[index].width;
+    },
+    heightOf(index) {
+      return logos[index].height;
     },
     hide() {
       for (const { mesh } of logos) mesh.visible = false;

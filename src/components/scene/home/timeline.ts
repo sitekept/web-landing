@@ -35,12 +35,17 @@ export const HERO_EXIT = [0.06, 0.46] as const;
 export const CAPTIONS: Record<StoryPanelId, { enter: number; exit: number }> = {
   sphere: { enter: 0.98, exit: 1.8 },
   shop: { enter: 2.56, exit: 3.48 },
-  crm: { enter: 4.5, exit: 5.5 },
+  // Le texte du CRM a disparu avant que le téléphone des pubs n'entre (5,62).
+  crm: { enter: 4.5, exit: 5.38 },
   ads: { enter: 6.08, exit: 7.32 },
 };
 
 /** Durée d'une arrivée et d'un départ, et retard de la ligne sur le titre. */
-export const CAPTION_MOTION = { enter: 0.26, exit: 0.2, line: 0.1 } as const;
+export const CAPTION_MOTION = { enter: 0.26, exit: 0.2, line: 0.1, lineExit: 0.04 } as const;
+
+/** Le texte d'un panneau a complètement disparu (opacité 0) à ce moment. */
+export const captionGone = (id: StoryPanelId) =>
+  CAPTIONS[id].exit + CAPTION_MOTION.lineExit + CAPTION_MOTION.exit;
 
 /**
  * L'onde de choc. Franchir `at` la déclenche ; elle joue ensuite en temps réel

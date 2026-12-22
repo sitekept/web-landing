@@ -1,5 +1,6 @@
 import { Vector3 } from "three";
 import { LOGOS } from "../logo-ring";
+import { captionGone } from "../timeline";
 import { ramp, settle } from "../track";
 import type { Orientation, View } from "../types";
 import { LEVELS, PLACES, behind, type Place } from "../world";
@@ -106,6 +107,7 @@ export function createAdsPose(orientation: Orientation, view: View) {
   const entry = portrait ? -2.4 : -1.1;
   /** Sur ordinateur, il monte en place pendant que les panneaux partent. */
   const lands: readonly [number, number] = portrait ? [5.72, 6.0] : [5.62, 5.94];
+  const gone = captionGone("crm");
   /** Angle de la ronde : `ring.end` à la fin de la scène, temps mis à part. */
   const turned = (at: number, time: number) =>
     ring.end +
@@ -115,13 +117,18 @@ export function createAdsPose(orientation: Orientation, view: View) {
 
   return {
     logo: ring.logo,
-    phone(at: number, time: number): { place: Place; lift: number; spin: number; shown: number } {
+    phone(
+      at: number,
+      time: number
+    ): { place: Place; lift: number; spin: number; shown: number; low: number } {
       const arrive = settle(at, ...lands, 2);
       return {
-        // Avant de monter, il attend sous l'image (voir `ads.ts`), et la quitte
-        // juste avant : à 1, il est à sa hauteur d'entrée, les fils qui partent
-        // de derrière lui ne sont jamais à nu.
-        shown: ramp(at, lands[0] - 0.12, lands[0] + 0.04),
+        // Avant de monter, il attend sous l'image (voir `ads.ts`). Il ne la
+        // quitte qu'une fois le texte du CRM complètement effacé : rien de lui
+        // ne passe jamais sous ce texte, sur aucun format.
+        shown: ramp(at, gone, Math.max(lands[0] + 0.04, gone + 0.06)),
+        /** Son décalage vertical, sans le léger flottement. */
+        low: entry * (1 - arrive),
         place: { at: center, scale, turn: 0 },
         lift: entry * (1 - arrive) + 0.03 * Math.sin(time * 1.1),
         // Presque de face dès son entrée ; il se balance à peine avec la ronde.
