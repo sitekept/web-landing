@@ -32,7 +32,7 @@ export function SocialSection({ locale }: { locale: SiteLocale }) {
         <OfferBand
           locale={locale}
           id="reseaux-automatisation"
-          tone="night"
+          tone="page"
           heading={<h3 className="max-w-[22ch] text-title-sm">{automation.title}</h3>}
           includes={automation.includes(SOCIAL_AUTOMATION_FREE_MAINTENANCE_MONTHS)}
           priceNote={`${automation.setup(
@@ -47,7 +47,7 @@ export function SocialSection({ locale }: { locale: SiteLocale }) {
         <ComparisonTable
           locale={locale}
           group="contenus"
-          tone="night"
+          tone="page"
           caption={packs.caption}
           cardHeading="h4"
         />
