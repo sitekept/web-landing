@@ -5,6 +5,7 @@ import { PageHero } from "@/components/site/page-hero";
 import { Section } from "@/components/site/section";
 import { AdsSection, ConditionsPanel } from "@/components/site/pricing/ads-section";
 import { getPricingCopy } from "@/components/site/pricing/copy";
+import { PricingBackdrop } from "@/components/site/pricing/pricing-backdrop";
 import { PricingIndex } from "@/components/site/pricing/pricing-index";
 import { SitesSection } from "@/components/site/pricing/sites-section";
 import { SocialSection } from "@/components/site/pricing/social-section";
@@ -46,12 +47,16 @@ export function pricingMetadata(locale: SiteLocale): Metadata {
  *
  * `.pricing-billing` entoure le sélecteur et toutes les grilles qu'il
  * commande : c'est la portée du `:has()` de `pricing.css`.
+ *
+ * `data-page-claire` est le seul marqueur du thème blanc de cette page, en-tête
+ * compris : `pricing.css` y inverse les jetons de couleur. Il part avec la vue.
  */
 export function PricingView({ locale }: { locale: SiteLocale }) {
   const copy = getPricingCopy(locale);
 
   return (
-    <>
+    <div data-page-claire>
+      <PricingBackdrop />
       <PageHero
         locale={locale}
         compact
@@ -84,6 +89,6 @@ export function PricingView({ locale }: { locale: SiteLocale }) {
         />
       </Section>
       <BookCall locale={locale} />
-    </>
+    </div>
   );
 }

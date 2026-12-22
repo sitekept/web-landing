@@ -8,7 +8,87 @@
  * 2. Les couleurs des coches et des croix, qui n'ont pas de jeton dans
  *    `site-tokens.css` : vert pour « inclus », bleu pâle pour « non inclus », avec
  *    un contraste d'au moins 3:1 sur chaque fond.
+ * 3. Le thème blanc de la page, en-tête compris. Tout le site se colore avec les
+ *    jetons : on les inverse sous le marqueur `data-page-claire`, puis on les
+ *    rétablit dans les blocs marine, bleu vif, le pied de page, la barre WhatsApp
+ *    et la fenêtre du formulaire. Le marqueur est dans le HTML de la vue : le
+ *    thème marche sans JavaScript et part avec elle.
  */
+
+/* Valeurs d'origine, lues sur `<html>` : les blocs marine les reprennent. */
+:root {
+  --marine-white: var(--color-white);
+  --marine-night: var(--color-night);
+  --marine-night-raised: var(--color-night-raised);
+  --marine-night-high: var(--color-night-high);
+  --marine-night-line: var(--color-night-line);
+  --marine-mist: var(--color-mist);
+  --marine-haze: var(--color-haze);
+  --marine-sky: var(--color-sky);
+}
+
+html:has([data-page-claire]) {
+  background-color: #fff;
+}
+
+/* Sur le blanc : « blanc » devient marine et « nuit » devient blanc. */
+:is(body.site:has([data-page-claire]), [data-page-claire]) {
+  --color-white: var(--marine-night);
+  --color-night: #fff;
+  --color-night-raised: #f0f4fd;
+  --color-night-high: #e3eafa;
+  --color-night-line: #cad5ec;
+  --color-mist: #40507a;
+  --color-haze: #5f6f9c;
+  --color-sky: #1a43cf;
+  color: var(--color-white);
+  color-scheme: light;
+}
+
+/* Blocs marine, et tout ce qui garde le thème du site. */
+.pricing-marine,
+.pricing-vif,
+[data-page-claire] .sheet,
+body.site:has([data-page-claire]) > :is(dialog, [data-whatsapp-float]),
+body.site:has([data-page-claire]) footer {
+  --color-white: var(--marine-white);
+  --color-night: var(--marine-night);
+  --color-night-raised: var(--marine-night-raised);
+  --color-night-high: var(--marine-night-high);
+  --color-night-line: var(--marine-night-line);
+  --color-mist: var(--marine-mist);
+  --color-haze: var(--marine-haze);
+  --color-sky: var(--marine-sky);
+  color: var(--color-white);
+  color-scheme: dark;
+}
+
+/* Les grandes feuilles prennent le marine de l'accueil. */
+[data-page-claire] .sheet {
+  background-color: var(--color-night);
+}
+
+/* Bleu vif : textes secondaires, filets et croix éclaircis pour rester lisibles. */
+.pricing-vif {
+  --color-night-line: #8ea9fb;
+  --color-mist: #e6edff;
+  --color-haze: #dbe5ff;
+  --color-sky: #dbe5ff;
+}
+
+/* En-tête : assez opaque pour rester lisible au-dessus d'un bloc marine ou vif. */
+body.site:has([data-page-claire]) .site-bar[data-scrolled] {
+  background-color: color-mix(in srgb, var(--color-night) 84%, transparent);
+}
+
+body.site:has([data-page-claire]) .site-menu {
+  box-shadow: 0 28px 60px -24px rgb(19 35 77 / 0.45);
+}
+
+/* S du logo : léger, un texte secondaire posé dessus garde 4,5:1. */
+.pricing-s {
+  opacity: 0.16;
+}
 
 .pricing-billing:not(:has(input[value="annual"]:checked)) .when-annual,
 .pricing-billing:has(input[value="annual"]:checked) .when-monthly {
@@ -23,14 +103,14 @@
   }
 }
 
-/* Option du sélecteur : le fond blanc marque le choix en cours. */
+/* Option du sélecteur : le fond plein (marine) marque le choix en cours. */
 .billing-option:has(input:checked) {
-  background-color: #fff;
+  background-color: var(--color-white);
   color: var(--color-night);
 }
 
 .billing-option:has(input:focus-visible) {
-  outline: 3px solid white;
+  outline: 3px solid var(--color-white);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--color-night);
 }
@@ -50,6 +130,10 @@
 /* Coches et croix. */
 .pricing-yes {
   color: #5ee2a0;
+}
+
+.pricing-vif .pricing-yes {
+  color: #a6f7cd;
 }
 
 .pricing-no {

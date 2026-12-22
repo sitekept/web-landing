@@ -1,4 +1,5 @@
 import { Color } from "three";
+import { LOGO_STOPS } from "@/config/logo";
 
 /**
  * Couleurs de la scène 3D. Le fond bleu marine se change ICI et nulle part
@@ -23,24 +24,6 @@ export const NEON = {
  * tournerait au vert d'eau ; il est gardé pour le liseré.
  */
 export const VERRE = "#3f86ff";
-
-/**
- * Le S du logo du haut vers le pied, mesuré sur `public/logo-sitekept-rond.webp`
- * le long du trait. `at` : position sur le fil, de 0 (pointe du haut) à 1.
- */
-export const LOGO_STOPS = [
-  { at: 0, color: "#2f32ff" },
-  { at: 0.14, color: "#1a42ff" },
-  { at: 0.24, color: "#0258ff" },
-  { at: 0.34, color: "#016dff" },
-  { at: 0.43, color: "#0157ff" },
-  { at: 0.5, color: "#0645ff" },
-  { at: 0.57, color: "#2e24ff" },
-  { at: 0.65, color: "#371dff" },
-  { at: 0.74, color: "#142be0" },
-  { at: 0.84, color: "#0a30b0" },
-  { at: 1, color: "#003295" },
-] as const;
 
 const stops = LOGO_STOPS.map((stop) => ({
   at: stop.at,

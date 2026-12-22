@@ -77,7 +77,8 @@ const NO_SCRIPT_CSS = `
  *
  * Au défilement, la barre devient plus transparente (classe `site-bar`, voir
  * `src/styles/site.css`). Les libellés restent blancs : même au-dessus d'une
- * image claire, le fond mélangé garde un contraste d'au moins 6:1.
+ * image claire, le fond mélangé garde un contraste d'au moins 6:1. Sur la page
+ * Tarifs, `pricing.css` inverse ces couleurs (barre blanche, textes marine).
  */
 export function SiteHeader({
   locale,
@@ -199,7 +200,7 @@ export function SiteHeader({
             aria-label={home.label}
             className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md pr-2 max-[24rem]:gap-2 max-[24rem]:pr-0 sm:gap-3 sm:pr-3"
           >
-            <span className="flex size-11 items-center justify-center rounded-md bg-white max-[24rem]:size-10">
+            <span className="flex size-11 items-center justify-center rounded-md bg-[#fff] max-[24rem]:size-10">
               <svg viewBox={LOGO_S.viewBox} aria-hidden="true" className="h-7 w-auto max-[24rem]:h-6">
                 <defs>
                   <linearGradient id="logo-s" x1="0.75" y1="0" x2="0.2" y2="1">
@@ -327,7 +328,7 @@ export function SiteHeader({
           <div className="flex max-w-full flex-wrap items-center justify-end gap-2 max-[24rem]:gap-1.5 lg:hidden">
             <Link
               href={book.href}
-              className="btn btn-primary min-h-11 whitespace-nowrap px-3.5 py-2 text-sm max-[24rem]:px-3 max-[24rem]:text-[0.8125rem] sm:px-5 sm:text-base"
+              className="btn btn-primary min-h-11 whitespace-nowrap px-3.5 py-2 text-sm max-[24rem]:px-3 max-[24rem]:text-[0.8125rem] max-[21rem]:px-2 max-[21rem]:text-xs sm:px-5 sm:text-base"
             >
               {book.label}
             </Link>
