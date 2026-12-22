@@ -3,7 +3,7 @@
 import { Globe } from "lucide-react";
 import { ERROR_CLASS } from "@/features/contact-form/styles";
 import type { SiteLocale } from "@/i18n/locale";
-import { PARIS, dayParts, formatDay, formatTime, zoneLabel } from "./time";
+import { dayParts, formatDay, formatTime, isOffParisTime } from "./time";
 import type { BookingCopy, SlotDay } from "./types";
 
 /**
@@ -18,7 +18,6 @@ interface SlotPickerProps {
   locale: SiteLocale;
   days: SlotDay[];
   slotMinutes: number;
-  zone: string;
   day: SlotDay;
   onDayChange: (key: string) => void;
   slot: string | null;
@@ -28,13 +27,12 @@ interface SlotPickerProps {
   error?: string;
 }
 
-/** Le jour, puis l'horaire, dans le fuseau du visiteur. */
+/** Le jour, puis l'horaire, à l'heure de Paris. */
 export function SlotPicker({
   copy,
   locale,
   days,
   slotMinutes,
-  zone,
   day,
   onDayChange,
   slot,
@@ -42,11 +40,7 @@ export function SlotPicker({
   slotId,
   error,
 }: SlotPickerProps) {
-  const abroad = zone !== PARIS;
-  const zoneText = (abroad ? copy.zoneWarning : copy.zoneNote).replace(
-    "{zone}",
-    zoneLabel(zone, locale, new Date(day.slots[0]))
-  );
+  const abroad = isOffParisTime(day.slots[0]);
 
   return (
     <div className="space-y-10">
@@ -56,7 +50,7 @@ export function SlotPicker({
         </legend>
         <div className="mt-5 grid grid-cols-3 gap-2 min-[26rem]:grid-cols-4 sm:grid-cols-5">
           {days.map(({ key, slots }) => {
-            const parts = dayParts(slots[0], zone, locale);
+            const parts = dayParts(slots[0], locale);
             return (
               <label key={key} className="relative">
                 <input
@@ -68,7 +62,7 @@ export function SlotPicker({
                   className="peer sr-only"
                 />
                 <span className={`${CHOICE} min-h-20 py-2 leading-tight`}>
-                  <span className="sr-only">{formatDay(slots[0], zone, locale)}</span>
+                  <span className="sr-only">{formatDay(slots[0], locale)}</span>
                   <span aria-hidden="true" className="text-base font-semibold">
                     {parts.weekday}
                   </span>
@@ -95,7 +89,7 @@ export function SlotPicker({
           <h2 className="text-title-sm">{copy.timeLegend}</h2>
         </legend>
         <p className="mt-2 font-semibold first-letter:uppercase">
-          {formatDay(day.slots[0], zone, locale)}
+          {formatDay(day.slots[0], locale)}
           {slotMinutes > 0 ? (
             <span className="font-normal text-ink-soft">
               {" · "}
@@ -108,11 +102,11 @@ export function SlotPicker({
           className={
             abroad
               ? "mt-4 flex gap-3 rounded-inset bg-ice-deep px-4 py-3 font-semibold"
-              : "mt-1 text-base text-ink-soft"
+              : "mt-1 font-semibold"
           }
         >
           {abroad ? <Globe aria-hidden="true" className="mt-0.5 size-6 shrink-0" /> : null}
-          <span>{zoneText}</span>
+          <span>{abroad ? copy.zoneWarning : copy.zoneNote}</span>
         </p>
         <div className="mt-5 grid grid-cols-3 gap-2 min-[26rem]:grid-cols-4">
           {day.slots.map((value, index) => (
@@ -127,7 +121,7 @@ export function SlotPicker({
                 className="peer sr-only"
               />
               <span className={`${CHOICE} min-h-13 text-lg tabular-nums`}>
-                {formatTime(value, zone, locale)}
+                {formatTime(value, locale)}
               </span>
             </label>
           ))}

@@ -25,7 +25,7 @@
   "contact": {
     "nextTitle": "Ce qui se passe ensuite",
     "next": [
-      "On vous appelle, par téléphone ou WhatsApp.",
+      "On vous appelle par téléphone.",
       "On vous pose des questions sur votre activité et sur les outils que vous utilisez déjà.",
       "On vous dit ce qu'on construirait, et on vous envoie un devis."
     ],
@@ -472,7 +472,7 @@
   },
   "booking": {
     "metaTitle": "Réserver un appel | Sitekept",
-    "metaDescription": "Parlez de votre projet avec Sitekept : CRM, IA, publicités, site ou application. Choisissez un créneau en ligne, on vous appelle par téléphone ou WhatsApp.",
+    "metaDescription": "Parlez de votre projet avec Sitekept : CRM, IA, publicités, site ou application. Choisissez un créneau en ligne, on vous appelle par téléphone.",
     "title": "Réserver un appel",
     "lead": "Choisissez un créneau et laissez vos coordonnées. On vous appelle pour comprendre votre activité, et vous dire ce qu'on construirait.",
     "leadCallback": "Laissez vos coordonnées. On vous rappelle pour comprendre votre activité, et vous dire ce qu'on construirait.",
@@ -481,9 +481,9 @@
     "timeLegend": "Choisissez un horaire",
     "detailsTitle": "Vos coordonnées",
     "duration": "L'appel dure {minutes} minutes.",
-    "zoneNote": "Horaires affichés dans votre fuseau horaire : {zone}.",
-    "zoneWarning": "Vous n'êtes pas à l'heure de Paris. Les horaires ci-dessous sont convertis dans votre fuseau horaire : {zone}.",
-    "parisTime": "soit {time} à Paris",
+    "zoneNote": "Tous les horaires sont à l'heure de Paris.",
+    "zoneWarning": "Vous n'êtes pas à l'heure de Paris. Tous les horaires affichés ici sont à l'heure de Paris, pas à votre heure locale.",
+    "parisTime": "heure de Paris",
     "selected": "Votre créneau : {date} à {time}",
     "noneSelected": "Aucun horaire choisi pour l'instant.",
     "submit": "Confirmer le rendez-vous",
@@ -494,7 +494,7 @@
     "emptyLead": "Aucun créneau n'est libre ces prochains jours. Laissez-nous vos coordonnées : on vous rappelle pendant les heures ouvrables.",
     "confirmedTitle": "Rendez-vous confirmé",
     "confirmedWhen": "{date} à {time}",
-    "confirmedCall": "On vous appelle au numéro que vous avez donné, par téléphone ou WhatsApp.",
+    "confirmedCall": "On vous appelle au numéro que vous avez donné, par téléphone.",
     "confirmedMail": "Un mail de confirmation arrive à {email}, avec un fichier à ajouter à votre agenda.",
     "remindersBoth": "On vous envoie aussi un rappel la veille et un autre 1 heure avant l'appel.",
     "remindersHour": "On vous envoie aussi un rappel 1 heure avant l'appel.",

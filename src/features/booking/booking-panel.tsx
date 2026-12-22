@@ -51,7 +51,7 @@ function Skeleton({ label }: { label: string }) {
  * là où les pose le lien d'un bouton d'offre suivi sans JavaScript.
  */
 export function BookingPanel({ copy, booking }: BookingPanelProps) {
-  const { state, zone, reload } = useSlots();
+  const { state, reload } = useSlots();
   const [origin, setOrigin] = useState({ offer: "", cta: PAGE_CTA });
   const [result, setResult] = useState<BookingResult | null>(null);
   const form = useContactForm("booking", origin.offer);
@@ -69,12 +69,7 @@ export function BookingPanel({ copy, booking }: BookingPanelProps) {
 
   if (result) {
     return (
-      <BookingConfirmation
-        copy={booking}
-        locale={copy.locale}
-        zone={zone}
-        result={result}
-      />
+      <BookingConfirmation copy={booking} locale={copy.locale} result={result} />
     );
   }
 
@@ -88,7 +83,6 @@ export function BookingPanel({ copy, booking }: BookingPanelProps) {
         form={form}
         cta={origin.cta}
         data={state.data}
-        zone={zone}
         onReload={reload}
         onDone={setResult}
       />

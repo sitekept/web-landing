@@ -25,7 +25,7 @@
   "contact": {
     "nextTitle": "What happens next",
     "next": [
-      "We call you, by phone or WhatsApp.",
+      "We call you by phone.",
       "We ask about your business and the tools you already use.",
       "We tell you what we would build, and send you a quote."
     ],
@@ -472,7 +472,7 @@
   },
   "booking": {
     "metaTitle": "Book a call | Sitekept",
-    "metaDescription": "Talk about your project with Sitekept: CRM, AI, advertising, website or app. Pick a time online and we call you by phone or WhatsApp.",
+    "metaDescription": "Talk about your project with Sitekept: CRM, AI, advertising, website or app. Pick a time online and we call you by phone.",
     "title": "Book a call",
     "lead": "Pick a time and leave us your details. We call you to understand your business and tell you what we would build.",
     "leadCallback": "Leave us your details. We call you back to understand your business and tell you what we would build.",
@@ -481,9 +481,9 @@
     "timeLegend": "Choose a time",
     "detailsTitle": "Your details",
     "duration": "The call lasts {minutes} minutes.",
-    "zoneNote": "Times are shown in your time zone: {zone}.",
-    "zoneWarning": "You are not on Paris time. The times below are converted to your time zone: {zone}.",
-    "parisTime": "that is {time} in Paris",
+    "zoneNote": "All times are Paris time.",
+    "zoneWarning": "You are not on Paris time. All times shown here are Paris time, not your local time.",
+    "parisTime": "Paris time",
     "selected": "Your slot: {date} at {time}",
     "noneSelected": "No time chosen yet.",
     "submit": "Confirm the appointment",
@@ -494,7 +494,7 @@
     "emptyLead": "No slot is free in the coming days. Leave us your details: we call you back during business hours.",
     "confirmedTitle": "Appointment confirmed",
     "confirmedWhen": "{date} at {time}",
-    "confirmedCall": "We call you on the number you gave us, by phone or WhatsApp.",
+    "confirmedCall": "We call you on the number you gave us, by phone.",
     "confirmedMail": "A confirmation email is on its way to {email}, with a file to add to your calendar.",
     "remindersBoth": "We also send you a reminder the day before and another 1 hour before the call.",
     "remindersHour": "We also send you a reminder 1 hour before the call.",

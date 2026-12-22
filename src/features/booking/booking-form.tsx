@@ -15,7 +15,7 @@ import type { ContactFormState } from "@/features/contact-form/use-contact-form"
 import { errorText } from "@/features/contact-form/validate";
 import type { BookingResult } from "./booking-confirmation";
 import { SlotPicker } from "./slot-picker";
-import { PARIS, formatDay, formatTime } from "./time";
+import { formatDay, formatTime, getVisitorZone } from "./time";
 import type { BookingCopy, SlotsData } from "./types";
 
 interface BookingFormProps {
@@ -24,7 +24,6 @@ interface BookingFormProps {
   form: ContactFormState;
   cta: string;
   data: SlotsData;
-  zone: string;
   /** Recharge les créneaux après un créneau pris entre-temps. */
   onReload: () => Promise<unknown>;
   onDone: (result: BookingResult) => void;
@@ -41,7 +40,6 @@ export function BookingForm({
   form,
   cta,
   data,
-  zone,
   onReload,
   onDone,
 }: BookingFormProps) {
@@ -91,7 +89,7 @@ export function BookingForm({
           idempotencyKey: form.getKey(),
           honeypot: form.honeypotRef.current?.value ?? "",
         },
-        { startsAt: slot, timezone: zone }
+        { startsAt: slot, timezone: getVisitorZone() }
       )
     );
 
@@ -136,7 +134,6 @@ export function BookingForm({
           locale={locale}
           days={data.days}
           slotMinutes={data.slotMinutes}
-          zone={zone}
           day={day}
           onDayChange={(key) => {
             setDayKey(key);
@@ -166,12 +163,10 @@ export function BookingForm({
               <>
                 <strong>
                   {booking.selected
-                    .replace("{date}", formatDay(slot, zone, locale))
-                    .replace("{time}", formatTime(slot, zone, locale))}
+                    .replace("{date}", formatDay(slot, locale))
+                    .replace("{time}", formatTime(slot, locale))}
                 </strong>
-                {zone === PARIS
-                  ? null
-                  : `, ${booking.parisTime.replace("{time}", formatTime(slot, PARIS, locale))}`}
+                {` (${booking.parisTime})`}
               </>
             ) : (
               <span className="text-ink-soft">{booking.noneSelected}</span>

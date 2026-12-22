@@ -6,6 +6,7 @@ export interface BookingCopy {
   detailsTitle: string;
   duration: string;
   zoneNote: string;
+  /** À la place de `zoneNote`, quand le visiteur n'est pas à l'heure de Paris. */
   zoneWarning: string;
   parisTime: string;
   selected: string;
@@ -30,9 +31,9 @@ export interface BookingCopy {
   workHref: string;
 }
 
-/** Créneaux d'un jour, dans le fuseau du visiteur. */
+/** Créneaux d'un jour, à l'heure de Paris. */
 export interface SlotDay {
-  /** `YYYY-MM-DD` dans le fuseau du visiteur. */
+  /** `YYYY-MM-DD` à Paris. */
   key: string;
   /** Débuts de créneau, ISO UTC, tels que le CRM les donne. */
   slots: string[];
