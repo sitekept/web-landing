@@ -8,12 +8,17 @@ import styles from "./hero.module.css";
 
 export function Hero() {
   return (
-    <section data-scene="hero" aria-labelledby="titre-accueil">
+    <section
+      className={styles.section}
+      data-scene="hero"
+      aria-labelledby="titre-accueil"
+    >
+      {/* Hors de l'étage : le nom part avec la page, l'étage reste. */}
+      <p className={styles.name} data-bar-name>
+        <Mark className={styles.mark} />
+        <span>{CABINET.name}</span>
+      </p>
       <div className={`stage ${styles.stage}`} data-stage>
-        <p className={styles.name} data-bar-name>
-          <Mark className={styles.mark} />
-          <span>{CABINET.name}</span>
-        </p>
         <div className={styles.copy} data-hero-copy>
           <h1 id="titre-accueil" className={styles.title}>
             {HERO.titleLines.map((line, index) => (
@@ -35,11 +40,13 @@ export function Hero() {
         </div>
         <div className={styles.photo} data-hero-photo>
           {/* Le cadre s'ouvrira à tout l'écran : largeur utile de l'étage. */}
-          <PhotoImage
-            photo={PHOTOS.hero}
-            sizes="(max-width: 56.24rem) 150vw, 100vw"
-            priority
-          />
+          <div className={styles.layer} data-hero-layer>
+            <PhotoImage
+              photo={PHOTOS.hero}
+              sizes="(max-width: 56.24rem) 150vw, 100vw"
+              priority
+            />
+          </div>
         </div>
       </div>
     </section>

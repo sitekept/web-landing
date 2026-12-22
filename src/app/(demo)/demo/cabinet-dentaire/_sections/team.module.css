@@ -124,3 +124,20 @@
     margin-top: 7rem;
   }
 }
+
+/* Rideaux fermés ; leur ouverture est dans `_motion/scenes.ts`. */
+:global(html[data-motion="on"]) .photo {
+  clip-path: inset(0 0 100% 0);
+}
+
+:global(html[data-motion="on"]) .place1 {
+  clip-path: inset(0 100% 0 0);
+}
+
+:global(html[data-motion="on"]) .place2 {
+  clip-path: inset(0 0 0 100%);
+}
+
+.section[data-live] .image {
+  will-change: transform;
+}

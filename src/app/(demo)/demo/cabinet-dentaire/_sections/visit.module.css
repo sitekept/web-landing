@@ -90,3 +90,147 @@
     font-size: 1.375rem;
   }
 }
+
+/*
+ * Scène : étage fixe, photos superposées, textes au même endroit. `contents`
+ * place photos et textes de la liste directement dans la grille de l'étage.
+ */
+:global(html[data-motion="on"]) .section {
+  position: relative;
+  z-index: 1;
+  background-color: var(--creme);
+}
+
+@media (max-width: 56.24rem) and (min-height: 30rem),
+  (min-width: 56.25rem) and (min-height: 36rem) {
+  :global(html[data-motion="on"]) .section {
+    height: 480svh;
+    padding: 0;
+    /* L'ancre arrive étape 1 allumée, étage déjà fixe. */
+    scroll-margin-top: -14svh;
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "titre" "photo" "trait" "texte";
+    height: 100svh;
+    padding: 1.25rem var(--marge-page)
+      calc(5.75rem + env(safe-area-inset-bottom));
+    overflow: clip;
+  }
+
+  :global(html[data-motion="on"]) .title {
+    grid-area: titre;
+    padding: 0;
+    font-size: clamp(1.5rem, 7vw, 2.25rem);
+    white-space: nowrap;
+  }
+
+  :global(html[data-motion="on"]) .steps,
+  :global(html[data-motion="on"]) .step {
+    display: contents;
+  }
+
+  :global(html[data-motion="on"]) .photo {
+    grid-area: photo;
+    margin-top: 1rem;
+    aspect-ratio: auto;
+  }
+
+  :global(html[data-motion="on"]) .copy {
+    grid-area: texte;
+    margin-top: 1.25rem;
+    padding: 0;
+  }
+
+  :global(html[data-motion="on"]) .text {
+    line-height: 1.4;
+  }
+
+  /* Quatre segments, remplis d'un seul trait continu. */
+  :global(html[data-motion="on"]) .progress {
+    position: relative;
+    grid-area: trait;
+    display: block;
+    height: 3px;
+    margin-top: 1.25rem;
+    background-color: #d8c9ab;
+  }
+
+  :global(html[data-motion="on"]) .progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--creme) 0 0) 25% 0 / 8px 100% no-repeat;
+    background-image:
+      linear-gradient(var(--creme) 0 0), linear-gradient(var(--creme) 0 0),
+      linear-gradient(var(--creme) 0 0);
+    background-position:
+      25% 0,
+      50% 0,
+      75% 0;
+  }
+
+  :global(html[data-motion="on"]) .bar {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
+  :global(html[data-motion="on"]) .step:not(:first-child) .photo,
+  :global(html[data-motion="on"]) .step:not(:first-child) .copy {
+    opacity: 0;
+  }
+
+  :global(html[data-motion="on"]) .step [data-word] {
+    opacity: 0.18;
+  }
+
+  .section[data-live] .photo,
+  .section[data-live] .copy {
+    will-change: opacity;
+  }
+
+  .section[data-live] .photo img,
+  .section[data-live] .bar {
+    will-change: transform;
+  }
+}
+
+@media (min-width: 56.25rem) and (min-height: 36rem) {
+  :global(html[data-motion="on"]) .section {
+    height: 540svh;
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas: "photo titre" "photo texte" "photo trait";
+    column-gap: clamp(2.5rem, 5vw, 6rem);
+    /* Le titre passe sous le bouton fixe de la barre. */
+    padding: 6.5rem max(var(--marge), calc((100vw - 85rem) / 2)) 3.5rem 0;
+  }
+
+  :global(html[data-motion="on"]) .title {
+    font-size: clamp(2rem, 1.2rem + 1.4vw, 2.75rem);
+  }
+
+  :global(html[data-motion="on"]) .photo {
+    margin: -5.5rem 0 -2.5rem 1rem;
+  }
+
+  :global(html[data-motion="on"]) .copy {
+    align-self: center;
+    margin: 0;
+  }
+
+  :global(html[data-motion="on"]) .step:nth-child(even) .copy {
+    padding: 0;
+  }
+
+  :global(html[data-motion="on"]) .step .photo {
+    order: 0;
+  }
+}

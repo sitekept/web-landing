@@ -1,3 +1,7 @@
+.section {
+  position: relative;
+}
+
 .stage {
   display: grid;
   align-items: center;
@@ -22,4 +26,50 @@
 .title {
   font-size: clamp(3rem, 1.2rem + 8vw, 8.5rem);
   line-height: 1;
+}
+
+.mark {
+  position: absolute;
+  top: 52%;
+  left: 0;
+  width: 1px;
+  height: 12%;
+  pointer-events: none;
+}
+
+/*
+ * Scène : le vert monte par-dessus le crème pendant que l'étage est fixe. Son
+ * bord haut est un dégradé : aucune ligne nette sous les infos pratiques.
+ */
+@media (max-width: 56.24rem) and (min-height: 30rem),
+  (min-width: 56.25rem) and (min-height: 36rem) {
+  :global(html[data-motion="on"]) .section {
+    height: 220svh;
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  :global(html[data-motion="on"]) .veil {
+    background: linear-gradient(transparent, var(--vert) 50svh);
+    opacity: 0;
+  }
+
+  :global(html[data-motion="on"]) .title,
+  :global(html[data-motion="on"]) .action {
+    opacity: 0;
+  }
+
+  :global(html[data-motion="on"]) .mark {
+    top: 160svh;
+    height: auto;
+    bottom: 0;
+  }
+
+  .section[data-live] .veil {
+    will-change: opacity;
+  }
 }

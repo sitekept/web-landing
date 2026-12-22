@@ -1,3 +1,7 @@
+.section {
+  position: relative;
+}
+
 /* Mobile : le texte, puis la photo encadrée dans toute la hauteur qui reste. */
 .stage {
   display: grid;
@@ -93,6 +97,19 @@
   overflow: clip;
   border-radius: var(--rayon);
   background-color: var(--sable);
+  container-type: size;
+}
+
+/*
+ * La photo entière (3/2), à la taille qui couvre le cadre : même coupe que
+ * `object-fit: cover`, mais ce qui dépasse existe et peut se découvrir.
+ */
+.layer {
+  position: absolute;
+  top: calc((100cqh - max(100cqh, 66.6667cqw)) * 0.5);
+  left: calc((100cqw - max(100cqw, 150cqh)) * 0.38);
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
 }
 
 @media (min-width: 56.25rem) {
@@ -148,6 +165,64 @@
   .line:nth-child(3) > span {
     animation-delay: 220ms;
   }
+}
+
+/*
+ * Scène : l'étage se fige, le cadre s'ouvre à tout l'écran. Le découpage part
+ * du cadre, d'où aucun saut quand l'animation démarre. Écran trop bas : flux
+ * normal.
+ */
+@media (max-width: 56.24rem) and (min-height: 30rem) {
+  :global(html[data-motion="on"]) .section {
+    height: 170svh;
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    padding-bottom: calc(1.5rem + var(--ligne-demo));
+  }
+}
+
+@media (min-width: 56.25rem) and (min-height: 36rem) {
+  :global(html[data-motion="on"]) .section {
+    height: 200svh;
+  }
+
+  :global(html[data-motion="on"]) .stage {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+  }
+
+  :global(html[data-motion="on"]) .copy {
+    padding-bottom: calc(3rem + var(--ligne-demo));
+  }
+
+  :global(html[data-motion="on"]) .photo {
+    margin-bottom: calc(1rem + var(--ligne-demo));
+  }
+}
+
+/* `clip` : la photo agrandie n'élargit pas la page, et l'étage reste fixe. */
+:global(html[data-motion="on"]) .section {
+  overflow: clip;
+}
+
+:global(html[data-motion="on"]) .photo {
+  overflow: visible;
+  border-radius: 0;
+  clip-path: inset(0 round var(--rayon));
+}
+
+:global(html[data-motion="on"]) .layer img {
+  transform-origin: 0 0;
+}
+
+.section[data-live] .layer img,
+.section[data-live] .copy {
+  will-change: transform;
 }
 
 @keyframes rise {

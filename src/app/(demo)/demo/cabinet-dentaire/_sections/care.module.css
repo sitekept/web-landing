@@ -79,3 +79,12 @@
     font-size: 1.125rem;
   }
 }
+
+/* Départ des cartes ; leur course est dans `_motion/scenes.ts`. */
+:global(html[data-motion="on"]) .card {
+  opacity: 0;
+}
+
+.section[data-live] .card {
+  will-change: transform, opacity;
+}

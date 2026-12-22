@@ -1,0 +1,49 @@
+.bar {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 0;
+  padding: 0 var(--marge-page) calc(1rem + env(safe-area-inset-bottom));
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 240ms ease-out,
+    transform 240ms ease-out,
+    visibility 0s 240ms;
+  pointer-events: none;
+}
+
+.bar[data-shown="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.bar > * {
+  width: 100%;
+  pointer-events: auto;
+}
+
+/* Filet crème : le bouton reste lisible sur une photo ou sur le vert. */
+.bar > :not(:focus-visible) {
+  outline: 2px solid var(--creme);
+}
+
+@media (min-width: 40rem) {
+  .bar > * {
+    width: auto;
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .bar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

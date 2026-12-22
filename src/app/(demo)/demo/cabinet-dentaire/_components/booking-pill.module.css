@@ -15,6 +15,24 @@
   pointer-events: auto;
 }
 
+.pill[data-shown="false"] > button {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill > button[data-size] {
+    transition:
+      background-color 160ms linear,
+      opacity 240ms ease-out,
+      visibility 0s;
+  }
+
+  .pill[data-shown="false"] > button[data-size] {
+    transition-delay: 0s, 0s, 240ms;
+  }
+}
+
 .pill > :focus-visible {
   outline: 3px solid var(--terracotta);
 }

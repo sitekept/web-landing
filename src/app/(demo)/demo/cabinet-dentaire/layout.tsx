@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Atkinson_Hyperlegible, Marcellus } from "next/font/google";
 import { SITE_URL } from "@/lib/site-url";
+import { MOTION_BOOT_SCRIPT } from "./_motion/boot-script";
 import { CABINET, DEMO_PATH } from "./content";
 import { PHOTOS } from "./photos";
 import "./demo.css";
@@ -73,8 +74,16 @@ export const viewport: Viewport = {
 
 export default function DemoLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${titleFont.variable} ${textFont.variable}`}>
-      <body>{children}</body>
+    // Le script pose `data-motion` avant l'hydratation : écart attendu.
+    <html
+      lang="fr"
+      className={`${titleFont.variable} ${textFont.variable}`}
+      suppressHydrationWarning
+    >
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,5 +1,7 @@
 import { BookingPill } from "./_components/booking-pill";
 import { DemoLine } from "./_components/demo-line";
+import { StickyBooking } from "./_components/sticky-booking";
+import { ScrollMotion } from "./_motion/scroll-motion";
 import { Care } from "./_sections/care";
 import { Final } from "./_sections/final";
 import { Hero } from "./_sections/hero";
@@ -23,7 +25,8 @@ export default function CabinetDentairePage() {
         <Info />
         <Final />
       </main>
-      {/* Place du bouton mobile fixé en bas de l'écran (`StickyBooking`). */}
+      <StickyBooking />
+      <ScrollMotion />
     </>
   );
 }
