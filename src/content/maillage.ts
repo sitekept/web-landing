@@ -317,12 +317,12 @@ export const SERVICE_WORK_LINK: Record<
     en: { before: "To judge for yourself, browse ", anchor: "the websites we have already delivered", after: "." },
   },
   "crm-back-office": {
-    fr: { before: "Pour voir à quoi ressemble un outil interne, regardez ", anchor: "les CRM et back-offices qu'on a construits", after: "." },
-    en: { before: "To see what an internal tool looks like, take a look at ", anchor: "the CRMs and back offices we have built", after: "." },
+    fr: { before: "Pour voir ce que l'agence a déjà mis en ligne, regardez ", anchor: "nos projets livrés", after: "." },
+    en: { before: "To see what the agency has already put online, take a look at ", anchor: "our delivered projects", after: "." },
   },
   "ia-automatisation": {
-    fr: { before: "Pour un exemple concret, voyez ", anchor: "les projets d'IA et d'outils internes de l'agence", after: "." },
-    en: { before: "For a concrete example, see ", anchor: "the agency's AI and internal tool projects", after: "." },
+    fr: { before: "Pour découvrir notre travail, voyez ", anchor: "les projets de l'agence", after: "." },
+    en: { before: "To discover our work, see ", anchor: "the agency's projects", after: "." },
   },
   "reseaux-sociaux-publicite": {
     fr: { before: "Vos publications renvoient vers un site ou un outil\u00a0: ", anchor: "voyez ceux qu'on a construits", after: "." },
