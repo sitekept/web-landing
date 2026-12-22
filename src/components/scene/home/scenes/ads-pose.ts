@@ -115,9 +115,13 @@ export function createAdsPose(orientation: Orientation, view: View) {
 
   return {
     logo: ring.logo,
-    phone(at: number, time: number): { place: Place; lift: number; spin: number } {
+    phone(at: number, time: number): { place: Place; lift: number; spin: number; shown: number } {
       const arrive = settle(at, ...lands, 2);
       return {
+        // Avant de monter, il attend sous l'image (voir `ads.ts`), et la quitte
+        // juste avant : à 1, il est à sa hauteur d'entrée, les fils qui partent
+        // de derrière lui ne sont jamais à nu.
+        shown: ramp(at, lands[0] - 0.12, lands[0] + 0.04),
         place: { at: center, scale, turn: 0 },
         lift: entry * (1 - arrive) + 0.03 * Math.sin(time * 1.1),
         // Presque de face dès son entrée ; il se balance à peine avec la ronde.

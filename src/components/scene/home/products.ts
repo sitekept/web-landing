@@ -11,7 +11,7 @@ import { createCardGeometry } from "./assets";
 import { createRelief } from "./relief";
 
 /** Écran de l'ordinateur, en unités de scène (voir `devices/`). */
-const SCREEN = { width: 5.1, height: 3.1875 } as const;
+export const SCREEN = { width: 5.1, height: 3.1875 } as const;
 
 /** Zone d'une image : coin haut gauche, largeur et hauteur, de 0 à 1. */
 type Zone = readonly [x: number, y: number, width: number, height: number];
@@ -22,9 +22,6 @@ export const PRODUCTS = [
   { name: "produit-vase", zone: [0.4323, 0.54, 0.1353, 0.2775], depth: 0.9 },
   { name: "produit-tasse", zone: [0.7217, 0.5912, 0.192, 0.1987], depth: 0.3 },
 ] as const satisfies readonly { name: string; zone: Zone; depth: number }[];
-
-/** La pastille « Panier · 2 » de la boutique. */
-export const CART_ZONE: Zone = [0.858, 0.0325, 0.105, 0.065];
 
 /** Centre d'une zone de l'écran, dans le repère de l'ordinateur. */
 export const onScreen = ([x, y, width, height]: Zone) =>

@@ -32,6 +32,8 @@ export interface Clock {
 }
 
 export function createClock(dom: HomeDom): Clock {
+  /** Même règle que l'orientation de la scène (`layout.ts`). */
+  const wide = () => dom.stage.clientWidth / Math.max(dom.stage.clientHeight, 1) > 0.95;
   gsap.registerPlugin(ScrollTrigger);
   // La barre d'adresse du mobile qui se replie n'est pas un changement de taille.
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -84,8 +86,11 @@ export function createClock(dom: HomeDom): Clock {
         ease: "power2.out",
         immediateRender: true,
       };
+      // Sur ordinateur, le texte des pubs s'efface sur place : en montant, il
+      // irait au-devant des logos du bas de la ronde, qui passent juste au-dessus.
+      const still = id === "ads";
       const leaveTo = {
-        y: -56,
+        y: () => (still && wide() ? 0 : -56),
         opacity: 0,
         duration: CAPTION_MOTION.exit,
         ease: "power1.in",

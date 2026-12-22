@@ -1,4 +1,4 @@
-import { Color, Group, Mesh, ShaderMaterial, Vector3 } from "three";
+import { Box3, Color, Group, Mesh, ShaderMaterial, Vector3, type Object3D, type PerspectiveCamera } from "three";
 import { LINK_WIDTH, createLinks } from "../links";
 import { LOGOS, bendLink, createLogoRing, stopAtLogo } from "../logo-ring";
 import { ramp, settle } from "../track";
@@ -68,6 +68,39 @@ function createReveal(source: Mesh) {
   return { mesh, uniforms, material };
 }
 
+/** Air sous le bas de l'image, en pixels, pour un téléphone qui attend d'entrer. */
+const BELOW = 32;
+
+const box = new Box3();
+const corner = new Vector3();
+
+/**
+ * De combien descendre un appareil pour qu'il soit tout entier sous le bas de
+ * l'image, halo compris. 0 s'il y est déjà.
+ */
+function sinkBelow(object: Object3D, camera: PerspectiveCamera, height: number) {
+  object.updateMatrixWorld(true);
+  box.setFromObject(object);
+  let top = Infinity;
+  for (let k = 0; k < 8; k++) {
+    corner.set(
+      k & 1 ? box.max.x : box.min.x,
+      k & 2 ? box.max.y : box.min.y,
+      k & 4 ? box.max.z : box.min.z
+    );
+    corner.project(camera);
+    top = Math.min(top, ((1 - corner.y) / 2) * height);
+  }
+  const limit = height + BELOW;
+  if (top >= limit) return 0;
+  // Pixels par unité, à la hauteur du haut de l'appareil.
+  corner.set(object.position.x, box.max.y, object.position.z).project(camera);
+  const y0 = ((1 - corner.y) / 2) * height;
+  corner.set(object.position.x, box.max.y + 1, object.position.z).project(camera);
+  const perUnit = y0 - ((1 - corner.y) / 2) * height;
+  return perUnit > 0 ? (limit - top) / perUnit : 0;
+}
+
 export function createAds(stage: Stage): StoryScene {
   const { cast, orientation, quality, locale } = stage;
   const pose = createAdsPose(orientation, stage.view);
@@ -120,8 +153,13 @@ export function createAds(stage: Stage): StoryScene {
       if (!object.visible) return;
 
       if (phone && images) {
-        const { place: rest, lift, spin } = pose.phone(at, time);
+        const { place: rest, lift, spin, shown } = pose.phone(at, time);
         placeDevice(phone, rest, { lift, spin });
+        // Tant qu'il ne monte pas, il reste tout entier sous l'image : il entre
+        // en continu, sans qu'un bout n'apparaisse d'un coup en bas.
+        if (shown < 1)
+          phone.object.position.y -=
+            sinkBelow(phone.object, stage.camera, stage.view.height) * (1 - shown);
         phone.setScreenMix(images.app, images.board, ramp(at, 5.5, 5.56));
         phone.setGlow(EDGE);
       }
