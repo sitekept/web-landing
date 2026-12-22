@@ -101,6 +101,8 @@ export interface View {
   nav: number;
   /** Pixels par unité de scène au palier des pubs. */
   adsScale: number;
+  /** Bas de la zone des panneaux du CRM : juste au-dessus de leur texte. */
+  crmFloor: number;
 }
 
 /** Les objets partagés par plusieurs scènes. */

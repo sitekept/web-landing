@@ -15,7 +15,18 @@ import {
  * s'allume quand un produit s'y pose, le stock se remplit, le compteur avance.
  * Rien n'est écrit ici : tout part des images de `public/scene/ecrans/`.
  */
-type Feature = "slots" | "bar" | "counter";
+export type Feature = "slots" | "bar" | "counter";
+
+/**
+ * Marge invisible de chaque image de panneau (part de sa largeur et de sa
+ * hauteur, de chaque côté) : tout ce qui dépasse 2 % d'opacité, liseré et halo
+ * compris, est à l'intérieur.
+ */
+export const PANEL_INSET: Record<Feature, readonly [x: number, y: number]> = {
+  slots: [0.017, 0.021],
+  counter: [0.025, 0.041],
+  bar: [0.025, 0.041],
+};
 
 export interface Panel {
   mesh: Mesh<PlaneGeometry, ShaderMaterial>;
@@ -182,6 +193,7 @@ export function createPanel(
     fragmentShader: FRAGMENT,
   });
   const mesh = new Mesh(geometry, material);
+  mesh.name = material.name;
   mesh.scale.set(size[0], size[1], 1);
   mesh.renderOrder = 3;
 

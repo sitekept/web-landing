@@ -78,7 +78,7 @@ export function createClock(dom: HomeDom): Clock {
       const panel = dom.panels[id as keyof typeof CAPTIONS];
       const title = panel.querySelector("h2");
       const line = panel.querySelector("p");
-      const enterFrom = { y: 72, opacity: 0 };
+      const enterFrom = { y: CAPTION_MOTION.rise, opacity: 0 };
       const settled = {
         y: 0,
         opacity: 1,
@@ -86,11 +86,12 @@ export function createClock(dom: HomeDom): Clock {
         ease: "power2.out",
         immediateRender: true,
       };
-      // Sur ordinateur, le texte des pubs s'efface sur place : en montant, il
-      // irait au-devant des logos du bas de la ronde, qui passent juste au-dessus.
-      const still = id === "ads";
+      // Le texte du CRM s'efface sur place : les panneaux sont juste au-dessus.
+      // Sur ordinateur, celui des pubs aussi : en montant, il irait au-devant
+      // des logos du bas de la ronde, qui passent juste au-dessus.
+      const still = () => id === "crm" || (id === "ads" && wide());
       const leaveTo = {
-        y: () => (still && wide() ? 0 : -56),
+        y: () => (still() ? 0 : -56),
         opacity: 0,
         duration: CAPTION_MOTION.exit,
         ease: "power1.in",

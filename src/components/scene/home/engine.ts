@@ -114,7 +114,7 @@ export function createEngine({
 
   const started = performance.now();
   /** Partagé avec les scènes : un seul objet, mis à jour sur place. */
-  const view: View = { width: 1, height: 1, nav: 0, adsScale: 1 };
+  const view: View = { width: 1, height: 1, nav: 0, adsScale: 1, crmFloor: 1 };
 
   function aim() {
     shotAt = createCameraPath(layout);
@@ -123,6 +123,7 @@ export function createEngine({
     view.height = layout.height;
     view.nav = layout.nav;
     view.adsScale = shotAt(ADS_REST, 0).scale;
+    view.crmFloor = layout.zones.crm.y + layout.zones.crm.height;
     const { ratio, pixels } = DENSITY[quality];
     const { width, height } = layout;
     renderer.setPixelRatio(

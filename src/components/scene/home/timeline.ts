@@ -40,8 +40,11 @@ export const CAPTIONS: Record<StoryPanelId, { enter: number; exit: number }> = {
   ads: { enter: 6.08, exit: 7.32 },
 };
 
-/** Durée d'une arrivée et d'un départ, et retard de la ligne sur le titre. */
-export const CAPTION_MOTION = { enter: 0.26, exit: 0.2, line: 0.1, lineExit: 0.04 } as const;
+/**
+ * Durée d'une arrivée et d'un départ, et retard de la ligne sur le titre.
+ * `rise` : le texte arrive de plus bas, de ce nombre de pixels.
+ */
+export const CAPTION_MOTION = { enter: 0.26, exit: 0.2, line: 0.1, lineExit: 0.04, rise: 72 } as const;
 
 /** Le texte d'un panneau a complètement disparu (opacité 0) à ce moment. */
 export const captionGone = (id: StoryPanelId) =>
