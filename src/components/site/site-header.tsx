@@ -328,7 +328,7 @@ export function SiteHeader({
           <div className="flex max-w-full flex-wrap items-center justify-end gap-2 max-[24rem]:gap-1.5 lg:hidden">
             <Link
               href={book.href}
-              className="btn btn-primary min-h-11 whitespace-nowrap px-3.5 py-2 text-sm max-[24rem]:px-3 max-[24rem]:text-[0.8125rem] sm:px-5 sm:text-base"
+              className="btn btn-primary min-h-11 whitespace-nowrap px-3.5 py-2 text-sm max-[24rem]:px-3 max-[24rem]:text-[0.8125rem] max-[21rem]:px-2 max-[21rem]:text-xs sm:px-5 sm:text-base"
             >
               {book.label}
             </Link>
