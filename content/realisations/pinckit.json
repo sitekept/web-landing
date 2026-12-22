@@ -2,8 +2,8 @@
   "titre": "PinckIt",
   "ordre": 4,
   "resume": {
-    "fr": "Application web de gestion collaborative permettant aux équipes de planifier, suivre et optimiser leurs projets avec des outils visuels innovants et des tableaux de bord personnalisés.",
-    "en": "Collaborative management web application that lets teams plan, track and optimize their projects with innovative visual tools and customized dashboards."
+    "fr": "Application pour découvrir en vidéo les bonnes adresses food autour de soi : on fait défiler les reels des restaurants du quartier, sans enregistrer des centaines d'adresses.",
+    "en": "App for discovering good places to eat nearby through video: scroll through food reels from around you, with no need to save hundreds of addresses."
   },
   "image": "/realisations/pinckit.webp",
   "lien": "https://pinckit.com"
