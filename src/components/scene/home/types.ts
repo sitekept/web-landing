@@ -26,22 +26,18 @@ export interface Box {
 /** Zones de l'image où cadrer un objet. Mesurées dans la page. */
 export type ZoneName = "letter" | "full" | "sphere" | "shop" | "crm" | "ads" | "end";
 
-/** Après l'histoire : de quoi faire voyager la petite sphère dans la page. */
+/** Après l'histoire : de quoi amener la petite sphère jusqu'au S final. */
 export interface PageMarks {
   /** Défilement auquel l'histoire se termine. */
   storyEnd: number;
-  /** Marge libre à droite des sections. */
-  gutter: number;
   /** Haut de la dernière section, dans la page. */
   finaleTop: number;
-  /** Bas du dernier texte avant l'écran final. */
-  textEnd: number;
   /** Distance pendant laquelle la dernière section reste collée à l'écran. */
   finaleHold: number;
   /** Place du S final dans l'écran, une fois la section collée. */
   finaleLetter: Box;
-  /** Titre de la méthode, à sa place de repos, dans la page. */
-  methodTitle: number;
+  /** Titre de la dernière section, à sa place de repos, dans la page. */
+  finaleTitle: number;
 }
 
 export interface Layout {
@@ -83,7 +79,7 @@ export interface Frame {
   /** Secondes depuis le départ de l'onde de choc (voir `wave.ts`). */
   wave: number;
   /**
-   * Le titre de la section suivante est à l'écran, de 0 à 1. Lu sur le vrai
+   * Le titre de la section suivante (l'écran final) est à l'écran, de 0 à 1. Lu sur le vrai
    * défilement : après un geste très rapide, l'histoire n'a pas encore rattrapé.
    */
   covered: number;

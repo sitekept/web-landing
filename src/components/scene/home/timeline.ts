@@ -48,8 +48,8 @@ export const showcaseAt = (scroll: number) =>
   Math.min(Math.max((scroll - SHOWCASE.at) / SHOWCASE.lasts, 0), 1);
 
 /**
- * « Comment on travaille » monte par-dessus la fin de l'histoire, sur cette part
- * d'écran : il entre pendant que tout s'engouffre dans la sphère.
+ * L'écran final monte par-dessus la fin de l'histoire, sur cette part d'écran :
+ * il entre pendant que tout s'engouffre dans la sphère.
  */
 export const OVERLAP = 0.8;
 

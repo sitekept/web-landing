@@ -2,6 +2,7 @@ import { Group, Vector3 } from "three";
 import { clamp01, ramp, settle, track } from "../track";
 import { BLAST, PULL, STORY_SCREENS } from "../timeline";
 import type { Frame, Stage, StoryScene } from "../types";
+import { handedToFinale } from "./companion";
 
 /**
  * Scènes 1 et 2, puis le guide : le S se déroule, son fil descend et s'enroule
@@ -135,7 +136,7 @@ export function createThreadAndSphere(stage: Stage): StoryScene {
       const glass = ramp(at, WIND.glass[0], WIND.glass[1]);
       const scale = before(at) + (after(at) - before(at)) * burst(wave);
       route.pointAt(traveling ? head : marks.sphere, position);
-      if (finale === 0)
+      if (!handedToFinale({ at, finale }))
         sphere.set({
           position,
           scale,

@@ -8,9 +8,9 @@ export interface HomeDom {
   letter: SVGElement;
   arrow: HTMLAnchorElement;
   panels: Record<StoryPanelId, HTMLElement>;
-  method: HTMLElement;
   finale: HTMLElement;
   finaleStage: HTMLElement;
+  finaleTitle: HTMLElement;
   finaleLetter: SVGElement;
   /** Conteneur fixe du canvas, derrière le texte. */
   host: HTMLElement;
@@ -27,8 +27,6 @@ export function readHomeDom(host: HTMLElement): HomeDom {
   const finale = find<HTMLElement>("[data-finale]");
   const panel = (id: StoryPanelId) =>
     find<HTMLElement>(`[data-story-panel="${id}"]`, story);
-  const section = (id: string) =>
-    find<HTMLElement>(`[data-scene-anchor="${id}"]`).parentElement!;
   return {
     host,
     story,
@@ -42,9 +40,9 @@ export function readHomeDom(host: HTMLElement): HomeDom {
       crm: panel("crm"),
       ads: panel("ads"),
     },
-    method: section("methode"),
     finale,
     finaleStage: find("[data-finale-stage]", finale),
+    finaleTitle: find("h2", finale),
     finaleLetter: find("[data-scene-letter] svg", finale),
   };
 }

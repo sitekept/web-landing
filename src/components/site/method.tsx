@@ -2,10 +2,13 @@ import { Section } from "@/components/site/section";
 import { method } from "@/content/accueil";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
 
-/** Trois étapes, dans l'ordre : la numérotation dit vraiment quelque chose. */
+/**
+ * « Comment on travaille », sous les réalisations. Trois étapes, dans l'ordre :
+ * la numérotation dit vraiment quelque chose. Plafonds de taille dans `site.css`.
+ */
 export function Method({ locale }: { locale: SiteLocale }) {
   return (
-    <Section id="methode" aria-labelledby="methode-titre" className="home-section">
+    <Section id="methode" aria-labelledby="methode-titre" className="method-section">
       <h2 id="methode-titre" className="reveal text-hero">
         {getLocalizedText(method.title, locale)}
       </h2>

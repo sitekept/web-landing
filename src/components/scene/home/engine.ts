@@ -146,7 +146,9 @@ export function createEngine({
     const scroll = window.scrollY;
     const blast = wave.update(at, performance.now());
     const time = frozenTime ?? (performance.now() - started) / 1000;
-    const after = scroll > layout.page.storyEnd || finale > 0;
+    // L'écran final monte par-dessus la fin de l'histoire : seul le vrai
+    // défilement dit qu'elle est finie.
+    const after = scroll > layout.page.storyEnd;
     const told = shotAt(at, blast);
     const shot = after ? companionAt(scroll, told) : told;
 
@@ -173,8 +175,8 @@ export function createEngine({
     if (cast.phone) cast.phone.object.visible = false;
     cast.logos?.hide();
     sphere.object.visible = false;
-    const { methodTitle } = layout.page;
-    const covered = clamp01((scroll - (methodTitle - layout.height)) / (layout.height * 0.15));
+    const { finaleTitle } = layout.page;
+    const covered = clamp01((scroll - (finaleTitle - layout.height)) / (layout.height * 0.15));
     const frame = { at, showcase: clock.showcase(), finale, time, wave: blast, covered, shot };
     for (const item of scenes) if (ready.has(item)) item.update(frame);
     if (resting) sphere.object.visible = false;
@@ -337,7 +339,7 @@ export function createEngine({
   let readyAll = prepare(build()).catch(report);
   observer.observe(dom.host);
   observer.observe(dom.story);
-  observer.observe(dom.method);
+  observer.observe(dom.finale);
   const header = headerBar();
   if (header) observer.observe(header);
   canvas.addEventListener("webglcontextlost", onContextLost);

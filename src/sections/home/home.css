@@ -365,7 +365,7 @@ html:has(.home-backdrop) body {
     height: calc((var(--story-screens) + 1) * 100svh);
   }
 
-  /* La section suivante monte par-dessus la fin de l'histoire. */
+  /* L'écran final monte par-dessus la fin de l'histoire. */
   .story[data-story="live"] {
     margin-bottom: calc(var(--story-overlap) * -100svh);
   }
@@ -435,13 +435,6 @@ html:has(.home-backdrop) body {
     height: 100svh;
   }
 
-  /* Écran large : l'appel final suit de près la dernière section. */
-  @media (width >= 64rem) {
-    .finale[data-finale="live"] {
-      margin-top: -5.5rem;
-    }
-  }
-
   @media (width >= 40rem) {
     .story[data-story="live"] .story-panel {
       padding-inline: 2rem;
@@ -484,8 +477,7 @@ html:has(.home-backdrop) body {
 }
 
 .story-panel,
-.finale-stage,
-.home-section {
+.finale-stage {
   container-type: inline-size;
 }
 
@@ -498,15 +490,6 @@ html:has(.home-backdrop) body {
   font-size: calc(var(--fit) * min(var(--text-hero), 100cqi / 3.9));
   line-height: calc(var(--text-hero--line-height) / var(--fit));
   letter-spacing: -0.04em;
-}
-
-/* « Comment » : 4,4 fois la taille du texte ; « construit » : 4,1. */
-.home-section h2.text-hero {
-  font-size: min(var(--text-hero), calc(100cqi / 4.6));
-}
-
-.home-section h3.text-title {
-  font-size: min(var(--text-title), calc(100cqi / 4.3));
 }
 
 /* Peu de place pour la taille du texte : le fil des scènes se resserre. */
@@ -532,8 +515,7 @@ html:has(.home-backdrop) body {
 @container (width < 16rem) {
   .story-caption > *,
   .finale-stage > h2,
-  .finale-actions .btn,
-  .home-section :is(h2, h3, p) {
+  .finale-actions .btn {
     overflow-wrap: break-word;
     hyphens: auto;
   }

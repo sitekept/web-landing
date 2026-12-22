@@ -344,7 +344,7 @@ export function createShockwave(stage: Stage): StoryScene {
       links.setGain((1 - 0.45 * charge) * (1 - relit) + 1.25 * relit);
 
       // Après un geste très rapide, l'onde peut encore courir quand le titre
-      // de la méthode arrive : elle s'efface devant lui.
+      // de l'écran final arrive : elle s'efface devant lui.
       const clear = 1 - covered;
       veil.uniforms.uForce.value = 0.55 * charge * (1 - ramp(wave, 0.04, 0.4)) * clear;
       veil.mesh.visible = veil.uniforms.uForce.value > 0;

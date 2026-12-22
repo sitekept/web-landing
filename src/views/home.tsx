@@ -4,7 +4,6 @@ import type { SiteLocale } from "@/i18n/locale";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
 import { HomeFinale } from "@/sections/home/finale";
-import { Method } from "@/sections/home/method";
 import { HomeStory } from "@/sections/home/story";
 
 /** `NEXT_PUBLIC_SCENE=off` coupe la scène 3D : la page garde sa version fixe. */
@@ -21,13 +20,12 @@ export function homeMetadata(locale: SiteLocale): Metadata {
 
 /**
  * La scène 3D passe derrière tout (voir `home.css`). Elle mesure elle-même la
- * place des sections : leur ordre se change ici sans la toucher.
+ * place de l'histoire et de l'écran final, qui la suit directement.
  */
 export function HomeView({ locale }: { locale: SiteLocale }) {
   return (
     <>
       <HomeStory locale={locale} animated={SCENE_ENABLED} />
-      <Method locale={locale} />
       <HomeFinale locale={locale} animated={SCENE_ENABLED} />
       <HomeScene locale={locale} enabled={SCENE_ENABLED} />
     </>

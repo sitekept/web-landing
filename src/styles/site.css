@@ -481,6 +481,32 @@ html:has([data-booking-callback]) [data-lead-callback] {
 }
 
 /*
+ * « Comment on travaille » (`method.tsx`), texte agrandi : ses titres se
+ * plafonnent sur la largeur du bloc. Hors des calques, pour passer devant les
+ * classes de taille.
+ */
+.method-section {
+  container-type: inline-size;
+}
+
+/* « Comment » : 4,4 fois la taille du texte ; « construit » : 4,1. */
+.method-section h2.text-hero {
+  font-size: min(var(--text-hero), calc(100cqi / 4.6));
+}
+
+.method-section h3.text-title {
+  font-size: min(var(--text-title), calc(100cqi / 4.3));
+}
+
+/* Peu de place : les mots longs se coupent avec un tiret. */
+@container (width < 16rem) {
+  .method-section :is(h2, h3, p) {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}
+
+/*
  * Arrivée par une ancre (`#…`) : le titre visé s'arrête sous l'en-tête collant
  * au lieu de passer dessous. Dans `@layer base` : un `scroll-mt-*` posé sur
  * l'élément garde la main.

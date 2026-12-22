@@ -1,5 +1,4 @@
 import type { HomeDom } from "./dom";
-import { SCROLL_SCREENS } from "./timeline";
 import type { Box, Layout } from "./types";
 
 /** Marge autour des objets, en part de la largeur de l'écran. */
@@ -58,22 +57,6 @@ function headerBottom(): number {
 }
 
 /** Mesure la page une fois pour toutes ; à refaire si sa taille change. */
-/** Décalage vertical d'un élément dans un ancêtre, transformations ignorées. */
-function offsetWithin(element: HTMLElement, ancestor: HTMLElement): number {
-  let top = 0;
-  let node: HTMLElement | null = element;
-  while (node && node !== ancestor) {
-    top += node.offsetTop;
-    const parent = node.offsetParent as HTMLElement | null;
-    if (parent && !ancestor.contains(parent) && parent !== ancestor) {
-      // L'ancêtre n'est pas un parent positionné : on retire son propre décalage.
-      return top - ancestor.offsetTop;
-    }
-    node = parent;
-  }
-  return top;
-}
-
 export function measureLayout(dom: HomeDom): Layout {
   const { stage } = dom;
   const width = dom.host.clientWidth;
@@ -96,22 +79,24 @@ export function measureLayout(dom: HomeDom): Layout {
     return zone(topWithin(caption, stage) - AIR);
   };
 
-  const storyTop = pageTop(dom.story);
-  const methodInner = dom.method.lastElementChild as HTMLElement;
-  // La sphère finit au-dessus du titre de la section qui monte : là où il se
-  // trouve à la dernière image de l'histoire. Sur ordinateur, elle est à sa
-  // droite ; seulement si un titre long arrive jusqu'à elle, elle reste au-dessus.
-  // Place de repos, sans le décalage de son animation d'entrée.
-  const title = dom.method.querySelector<HTMLElement>("h2") ?? dom.method;
-  const titleTop = pageTop(dom.method) + offsetWithin(title, dom.method);
-  const titleAtEnd = titleTop - (storyTop + SCROLL_SCREENS * screen);
-  const words = document.createRange();
-  words.selectNodeContents(title);
-  const reaches = words.getBoundingClientRect().right > width * 0.6 - AIR;
-  const endFloor = (part: number) => Math.min(screen * part, titleAtEnd - AIR);
+  const storyEnd = pageTop(dom.story) + dom.story.offsetHeight - screen;
+  const finaleTop = pageTop(dom.finale);
+  const finaleLetter = boxWithin(dom.finaleLetter, dom.finaleStage);
+  const landscape = width / screen > 0.95;
+  // La sphère finit à la place du S final, là où il se trouve à la dernière
+  // image de l'histoire : au-dessus du titre de l'écran final, qui monte.
+  const size = {
+    width: landscape ? width * 0.24 : width,
+    height: Math.max(screen * (landscape ? 0.4 : 0.42) - top, 80),
+  };
+  const end: Box = {
+    x: finaleLetter.x + (finaleLetter.width - size.width) / 2,
+    y: finaleTop - storyEnd + finaleLetter.y + (finaleLetter.height - size.height) / 2,
+    ...size,
+  };
 
   return {
-    orientation: width / screen > 0.95 ? "landscape" : "portrait",
+    orientation: landscape ? "landscape" : "portrait",
     width,
     height,
     nav,
@@ -123,30 +108,14 @@ export function measureLayout(dom: HomeDom): Layout {
       shop: above(dom.panels.shop),
       crm: above(dom.panels.crm),
       ads: above(dom.panels.ads),
-      // La sphère finit là, pendant que la section suivante monte.
-      end:
-        width / screen > 0.95
-          ? {
-              x: width * 0.6,
-              y: top,
-              width: width * 0.24,
-              height: Math.max((reaches ? endFloor(0.4) : screen * 0.4) - top, 80),
-            }
-          : {
-              x: 0,
-              y: top,
-              width,
-              height: Math.max(endFloor(0.42) - top, 80),
-            },
+      end,
     },
     page: {
-      storyEnd: storyTop + dom.story.offsetHeight - screen,
-      gutter: (width - methodInner.offsetWidth) / 2,
-      textEnd: pageTop(methodInner) + methodInner.offsetHeight,
-      finaleTop: pageTop(dom.finale),
+      storyEnd,
+      finaleTop,
       finaleHold: dom.finale.offsetHeight - dom.finaleStage.offsetHeight,
-      finaleLetter: boxWithin(dom.finaleLetter, dom.finaleStage),
-      methodTitle: titleTop,
+      finaleLetter,
+      finaleTitle: finaleTop + topWithin(dom.finaleTitle, dom.finaleStage),
     },
   };
 }
