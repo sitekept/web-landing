@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { HtmlDocument } from "@/components/html-document";
 import { ScenePlaceholder } from "@/components/scene";
+import { AiBubble } from "@/components/scene/bubble/ai-bubble";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { WhatsAppFloat } from "@/components/site/whatsapp-float";
@@ -20,7 +21,9 @@ import { getMessage } from "@/lib/site-messages";
  * (groupes `(offre)` et `(offer-en)`).
  *
  * Trois plans : la scène, fixe, au fond ; la page, au-dessus ; l'en-tête, fixe,
- * au-dessus de tout. Le bouton WhatsApp rond, fixe, reste en bas à droite (sous
+ * au-dessus de tout. La bulle IA est dans le plan de la page, sous ses textes et
+ * ses blocs, pour passer aussi devant les fonds propres à l'accueil et aux
+ * Tarifs. Le bouton WhatsApp rond, fixe, reste en bas à droite (sous
  * l'en-tête et son menu).
  */
 export function SiteShell({
@@ -79,6 +82,7 @@ export function SiteShell({
           {children}
         </main>
         <SiteFooter locale={locale} />
+        <AiBubble />
       </div>
       <WhatsAppFloat locale={locale} />
     </HtmlDocument>

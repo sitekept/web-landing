@@ -425,6 +425,50 @@
 }
 
 /*
+ * Trois plans derrière les textes : le fond de la page, la couleur des grandes
+ * feuilles, puis la bulle IA. Les cartes et le pied de page passent devant elle.
+ */
+.sheet-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background-color: var(--sheet-ground, var(--color-night-raised));
+}
+
+/*
+ * La bulle IA (`scene/bubble`) : une boule de verre marine, le même fil que la
+ * sphère de l'accueil. Fixe, sous tout le contenu, ignorée par la souris. Sa
+ * place et son opacité sont écrites par `bubble.ts`.
+ */
+.ai-bubble {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ai-bubble-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 0 1.75rem rgb(58 108 255 / 0.32);
+}
+
+.ai-bubble-ball > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/*
  * Page de réservation sans créneau proposé (CRM indisponible ou vide) : le
  * chapeau des créneaux laisse place à celui du rappel. Sans JavaScript, la même
  * bascule est faite par le `<noscript>` du formulaire de rappel.
