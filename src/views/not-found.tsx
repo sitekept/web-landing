@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ROUTES } from "@/config/site";
 import type { SiteLocale } from "@/i18n/locale";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { getMessage } from "@/lib/site-messages";
+
+/**
+ * Métadonnées de la page 404 : le `not-found.tsx` de chaque langue (HTML servi)
+ * et toute page qui appelle `notFound()` (titre affiché ensuite par le
+ * navigateur). Sans elles, la 404 reprend le titre de l'accueil et le
+ * `index, follow` du layout racine, à côté du `noindex` que Next ajoute.
+ */
+export function notFoundMetadata(locale: SiteLocale): Metadata {
+  return {
+    title: `${getMessage(locale, "notFound.title")} | Sitekept`,
+    description: getMessage(locale, "notFound.text"),
+    robots: { index: false, follow: true },
+  };
+}
 
 export function NotFoundView({ locale }: { locale: SiteLocale }) {
   const href = linkLocalizer(locale);

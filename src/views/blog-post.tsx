@@ -23,6 +23,7 @@ import { formatDate } from "@/lib/format-date";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage, getRawMessage } from "@/lib/site-messages";
+import { notFoundMetadata } from "@/views/not-found";
 
 /**
  * Lien de l'article vers sa page service : une des formulations de
@@ -50,7 +51,7 @@ export function getBlogStaticParams(locale: SiteLocale) {
 
 export function blogPostMetadata(locale: SiteLocale, slug: string): Metadata {
   const article = getArticle(slug, locale);
-  if (!article) return {};
+  if (!article) return notFoundMetadata(locale);
 
   return buildPageMetadata({
     title: article.seoTitre,

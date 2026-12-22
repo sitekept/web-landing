@@ -16,6 +16,7 @@ import { getRealisation, getRealisations } from "@/lib/content/realisations";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
+import { notFoundMetadata } from "@/views/not-found";
 
 export function getRealisationStaticParams() {
   return getRealisations().map(({ slug }) => ({ slug }));
@@ -23,7 +24,7 @@ export function getRealisationStaticParams() {
 
 export function realisationMetadata(locale: SiteLocale, slug: string): Metadata {
   const realisation = getRealisation(slug);
-  if (!realisation) return {};
+  if (!realisation) return notFoundMetadata(locale);
 
   const title = getLocalizedText(realisation.titre, locale);
   const type = getLocalizedText(realisation.type, locale);

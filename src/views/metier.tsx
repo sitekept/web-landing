@@ -28,6 +28,7 @@ import { getArticleByKey } from "@/lib/content/blog";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { getMessage } from "@/lib/site-messages";
+import { notFoundMetadata } from "@/views/not-found";
 
 type LinkFn = (frenchPath: string) => string;
 
@@ -219,7 +220,7 @@ export function metierMetadata(locale: SiteLocale, urlSlug: string): Metadata {
   const page = findMetierPageBySlug(urlSlug, locale);
 
   if (!page) {
-    return {};
+    return notFoundMetadata(locale);
   }
 
   return buildPageMetadata({

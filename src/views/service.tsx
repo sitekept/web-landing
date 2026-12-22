@@ -33,6 +33,7 @@ import type { SiteLocale } from "@/i18n/locale";
 import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
+import { notFoundMetadata } from "@/views/not-found";
 
 const COPY = {
   fr: {
@@ -51,7 +52,7 @@ export function getServiceStaticParams(locale: SiteLocale) {
 
 export function serviceMetadata(locale: SiteLocale, slug: string): Metadata {
   const service = getServiceBySlug(slug, locale);
-  if (!service) return {};
+  if (!service) return notFoundMetadata(locale);
 
   const content = getServiceContent(service.id, locale);
 

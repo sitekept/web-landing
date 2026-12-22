@@ -26,6 +26,7 @@ import { linkLocalizer } from "@/lib/localized-routes";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
 import { cn } from "@/lib/utils";
+import { notFoundMetadata } from "@/views/not-found";
 
 /** Délai de l'offre en jours ouvrés, ou `undefined` s'il n'est pas fixé. */
 function deliveryDays(offre: Offre): number | undefined {
@@ -88,7 +89,7 @@ export function getOffreStaticParams(locale: SiteLocale) {
 
 export function offreMetadata(locale: SiteLocale, slug: string): Metadata {
   const offre = getOffre(slug, locale);
-  if (!offre) return {};
+  if (!offre) return notFoundMetadata(locale);
 
   return buildPageMetadata({
     title: getLocalizedText(offre.seoTitre, locale),
