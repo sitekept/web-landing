@@ -125,7 +125,7 @@
   /* WhatsApp : vert plein, texte et logo marine (du blanc y serait illisible). */
   .btn-whatsapp {
     background-color: var(--color-whatsapp);
-    color: var(--color-night);
+    color: var(--color-whatsapp-ink);
   }
 
   @media (hover: hover) {
@@ -453,12 +453,22 @@ html:has([data-booking-callback]) [data-lead-callback] {
   height: 56px;
   border-radius: 999px;
   background-color: var(--color-whatsapp);
-  color: var(--color-night);
+  color: var(--color-whatsapp-ink);
   box-shadow: 0 10px 24px -8px rgb(4 9 28 / 0.75);
   transition:
     opacity 200ms linear,
     transform 320ms var(--ease-bounce),
     background-color 160ms linear;
+}
+
+/*
+ * L'ombre ci-dessus écraserait le halo de focus : on le remet. Avec le contour,
+ * le double anneau se voit sur le marine comme sur le blanc de la page Tarifs.
+ */
+.site .whatsapp-float:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--color-night),
+    0 10px 24px -8px rgb(4 9 28 / 0.75);
 }
 
 .whatsapp-float[data-masked] {

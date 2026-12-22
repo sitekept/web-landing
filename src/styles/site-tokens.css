@@ -19,8 +19,13 @@
 
   --color-electric: #1f50f4;
   --color-sky: #a9c4ff;
-  /* Vert officiel de WhatsApp : ses boutons seulement, texte et logo en marine. */
+  /*
+   * Vert officiel de WhatsApp : ses boutons seulement, texte et logo en marine.
+   * L'encre est lue sur `<html>` : elle reste marine sur la page Tarifs, qui
+   * inverse les jetons.
+   */
   --color-whatsapp: #25d366;
+  --color-whatsapp-ink: var(--color-night);
 
   --text-body: 1.125rem;
   --text-body--line-height: 1.6;

@@ -10,9 +10,9 @@
  *    un contraste d'au moins 3:1 sur chaque fond.
  * 3. Le thème blanc de la page, en-tête compris. Tout le site se colore avec les
  *    jetons : on les inverse sous le marqueur `data-page-claire`, puis on les
- *    rétablit dans les blocs marine, bleu vif, le pied de page, la barre WhatsApp
- *    et la fenêtre du formulaire. Le marqueur est dans le HTML de la vue : le
- *    thème marche sans JavaScript et part avec elle.
+ *    rétablit dans les blocs marine, bleu vif, le pied de page et la fenêtre du
+ *    formulaire. Le marqueur est dans le HTML de la vue : le thème marche sans
+ *    JavaScript et part avec elle.
  */
 
 /* Valeurs d'origine, lues sur `<html>` : les blocs marine les reprennent. */
@@ -49,7 +49,7 @@ html:has([data-page-claire]) {
 .pricing-marine,
 .pricing-vif,
 [data-page-claire] .sheet,
-body.site:has([data-page-claire]) > :is(dialog, [data-whatsapp-float]),
+body.site:has([data-page-claire]) > dialog,
 body.site:has([data-page-claire]) footer {
   --color-white: var(--marine-white);
   --color-night: var(--marine-night);

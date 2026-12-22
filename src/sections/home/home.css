@@ -74,17 +74,16 @@ html:has(.home-backdrop) body {
 }
 
 /*
- * Bouton WhatsApp rond (`site.css`), en bas à droite : les textes de scène
- * épinglés s'arrêtent au-dessus de lui (16 + 56 + 4 px), tant qu'ils iraient
- * sous lui. La scène mesure la place des textes (`layout.ts`) : ses objets
- * remontent d'autant.
+ * Bouton WhatsApp rond (`site.css`), en bas à droite (16 + 56 px) : sur petit
+ * écran, les textes de scène épinglés s'arrêtent au-dessus de lui. Plus large,
+ * ils gardent leur hauteur et la scène sa place : la place du bouton est prise
+ * en largeur (voir la mise en page épinglée).
  */
 .story {
   --story-room: 0px;
 }
 
-/* Au-delà, la colonne des textes (80rem) s'arrête avant le bouton. */
-@media (width < 89rem) {
+@media (width < 48rem) {
   .story {
     --story-room: calc(4.75rem + env(safe-area-inset-bottom));
   }
@@ -456,6 +455,37 @@ html:has(.home-backdrop) body {
     /* Quatre mots courts : ils tiennent sur une ligne. */
     .story[data-story="live"] [data-story-panel="shop"] .story-caption {
       grid-template-columns: auto minmax(16rem, max-content);
+    }
+  }
+
+  /*
+   * La ligne sous le titre, seule au niveau du bouton rond, s'arrête 76 px
+   * avant le bord droit. Au-delà de 89,5rem, la marge naturelle suffit.
+   * Sur une colonne, elle se resserre ; à côté du titre, elle glisse vers la
+   * gauche sans changer de largeur, pour garder ses coupes et sa hauteur.
+   */
+  @media (48rem <= width < 89.5rem) {
+    .story[data-story="live"] .story-caption p {
+      --aside: calc(
+        4.75rem - max(2rem, (100vw - 80rem) / 2) + env(safe-area-inset-right)
+      );
+      margin-right: var(--aside);
+    }
+  }
+
+  @media (64rem <= width < 89.5rem) {
+    .story[data-story="live"] .story-caption p {
+      position: relative;
+      right: var(--aside);
+      margin-right: 0;
+    }
+
+    /*
+     * En français, la ligne de la sphère finit déjà avant le bouton : la
+     * glisser ne ferait que la coller à son titre.
+     */
+    .story[data-story="live"] [data-story-panel="sphere"] .story-caption p:lang(fr) {
+      right: 0;
     }
   }
 }
