@@ -36,7 +36,11 @@ export function Section({
   );
 }
 
-/** Feuille, un peu plus claire que le fond, pour les textes longs : articles, pages légales, guides. */
+/**
+ * Feuille, un peu plus claire que le fond, pour les textes longs : articles, pages légales, guides.
+ * Sa couleur est peinte sous la bulle IA (`scene/bubble`), qui passe ainsi entre
+ * la feuille et ses textes ; voir `.sheet-ground` dans `site.css`.
+ */
 export function Sheet({
   id = "contenu",
   children,
@@ -50,7 +54,7 @@ export function Sheet({
     <div
       id={id}
       className={cn(
-        "sheet relative scroll-mt-28 overflow-clip rounded-xl bg-night-raised",
+        "sheet sheet-ground relative scroll-mt-28 overflow-clip rounded-xl",
         className
       )}
     >

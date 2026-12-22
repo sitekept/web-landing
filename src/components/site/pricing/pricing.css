@@ -64,8 +64,8 @@ body.site:has([data-page-claire]) footer {
 }
 
 /* Les grandes feuilles prennent le marine de l'accueil. */
-[data-page-claire] .sheet {
-  background-color: var(--color-night);
+[data-page-claire] .sheet-ground {
+  --sheet-ground: var(--color-night);
 }
 
 /* Bleu vif : textes secondaires, filets et croix éclaircis pour rester lisibles. */

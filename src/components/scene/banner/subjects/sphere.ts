@@ -1,19 +1,35 @@
-import { Group } from "three";
-import type { Subject } from "../types";
+import { Vector3 } from "three";
+import { createSphereRig } from "../../home/sphere-rig";
+import { createBackdrop } from "../../sphere";
+import type { BannerStage, Subject } from "../types";
 
-/** Page « IA et automatisation » : la sphère seule (voir `opening.ts`). */
-export function createSphereAlone(): Subject {
-  const spot = { at: [0, 0, 0], radius: 1 } as const;
+/** Intensité de la parole : elle murmure. */
+const TALK = 0.35;
+
+/** Page « IA et automatisation » : la sphère seule. */
+export function createSphereAlone({ quality, page }: BannerStage): Subject {
+  // Jamais dessiné : seules ses couleurs servent, au verre de la sphère.
+  const backdrop = createBackdrop();
+  for (const { value } of [backdrop.uniforms.uBase, backdrop.uniforms.uHalo, backdrop.uniforms.uEdge])
+    value.copy(page);
+  const sphere = createSphereRig(quality, backdrop);
+  const position = new Vector3();
+
   return {
-    object: new Group(),
+    object: sphere.object,
     target: { wide: [0, 0, 0], compact: [0, 0, 0] },
     turn: 0,
     tilt: 0,
-    sphere: { wide: spot, compact: spot },
-    wave: { wide: 1, compact: 0.8 },
-    stays: true,
+    still: true,
     async prepare() {},
-    update() {},
-    dispose() {},
+    update({ time, turn }) {
+      position.setY(0.035 * Math.sin(time * 0.8));
+      sphere.set({ position, scale: 1, turn, time, talk: TALK });
+    },
+    beforeDraw: sphere.prepare,
+    dispose() {
+      sphere.dispose();
+      backdrop.dispose();
+    },
   };
 }

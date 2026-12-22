@@ -5,14 +5,13 @@ import type { SiteLocale } from "@/i18n/locale";
 import { createTextureStore } from "../home/assets";
 import { applyShot, createCamera } from "../home/camera";
 import type { Quality, View } from "../home/types";
-import { createBackdrop } from "../sphere";
-import { OPENING, createOpening } from "./opening";
+import { ramp } from "../home/track";
 import { layOverPage } from "./over-page";
 import { createAdsRing } from "./subjects/ads";
 import { createCrmPanels } from "./subjects/crm";
 import { createSite } from "./subjects/site";
 import { createSphereAlone } from "./subjects/sphere";
-import type { BannerStage, Subject } from "./types";
+import type { BannerFrame, BannerStage, Subject } from "./types";
 
 /** Densité d'image, et plafond de pixels calculés par image. */
 const DENSITY: Record<Quality, { ratio: number; pixels: number }> = {
@@ -27,14 +26,20 @@ const SUBJECTS: Record<ServiceBannerKind, (stage: BannerStage) => Subject> = {
   phone: createAdsRing,
 };
 
-/** Une image en retard ne doit pas faire sauter un morceau de l'ouverture. */
+/** Une image en retard ne doit pas faire sauter le mouvement. */
 const LONGEST_STEP = 0.05;
+
+/** Le mouvement lent part de la pose de l'image fixe, et s'installe. En secondes. */
+const LIFE = [0.25, 2] as const;
+
+/** Instant dessiné une fois avant de se montrer : les deux écrans s'y croisent. */
+const WARM = 6.2;
 
 export interface BannerOptions {
   kind: ServiceBannerKind;
   locale: SiteLocale;
   quality: Quality;
-  /** Couvre tout le haut de la page, derrière le texte : l'onde le traverse. */
+  /** Couvre tout le haut de la page, derrière le texte : les lueurs n'y sont pas coupées. */
   host: HTMLElement;
   /** Le cadre de l'image fixe : l'élément s'y pose. */
   box: HTMLElement;
@@ -48,7 +53,7 @@ export interface BannerOptions {
 export interface Banner {
   /** Fige le temps, en secondes depuis la première image ; `null` : en direct. */
   freeze(time: number | null): void;
-  state(): { time: number; running: boolean; ends: number; calls: number; triangles: number; textures: number };
+  state(): { time: number; running: boolean; calls: number; triangles: number; textures: number };
   dispose(): void;
 }
 
@@ -64,16 +69,11 @@ export function createBanner({ kind, locale, quality, host, box, signal, onShown
   const scene = new Scene();
   const camera = createCamera();
   const page = new Color(getComputedStyle(host).getPropertyValue("--color-night").trim());
-  // Jamais dessiné : seules ses couleurs servent, au verre de la sphère.
-  const backdrop = createBackdrop();
-  for (const { value } of [backdrop.uniforms.uBase, backdrop.uniforms.uHalo, backdrop.uniforms.uEdge])
-    value.copy(page);
 
   const textures = createTextureStore(renderer, signal);
   const view: View = { width: 1, height: 1, nav: 0, adsScale: 1, crmFloor: 1 };
-  const subject = SUBJECTS[kind]({ quality, locale, view, texture: textures.get });
-  const opening = createOpening(quality, backdrop, subject);
-  scene.add(subject.object, opening.object);
+  const subject = SUBJECTS[kind]({ quality, locale, page, view, texture: textures.get });
+  scene.add(subject.object);
 
   const wide = window.matchMedia(WIDE_QUERY);
   const size = { width: 1, height: 1 };
@@ -136,15 +136,14 @@ export function createBanner({ kind, locale, quality, host, box, signal, onShown
 
   function draw() {
     const at = frozen ?? time;
-    const still = opening.read(at, format, 0);
+    const life = ramp(at, ...LIFE);
     const turn =
-      MathUtils.degToRad(subject.turn) + (subject.stays ? 0 : 0.075 * still.life * Math.sin(at * 0.42));
-    const frame = opening.read(at, format, turn);
-    aim(turn, frame.life);
+      MathUtils.degToRad(subject.turn) + (subject.still ? 0 : 0.075 * life * Math.sin(at * 0.42));
+    const frame: BannerFrame = { format, time: at, life, turn };
+    aim(turn, life);
     subject.update(frame);
-    opening.update(frame);
     renderer.info.reset();
-    opening.prepare(renderer, camera);
+    subject.beforeDraw?.(renderer, camera);
     renderer.render(scene, camera);
   }
 
@@ -196,11 +195,9 @@ export function createBanner({ kind, locale, quality, host, box, signal, onShown
     await subject.prepare();
     // Page quittée pendant le chargement : ce qui vient d'arriver est libéré.
     if (disposed) return subject.dispose();
-    // Une image au milieu de l'onde, jamais montrée : tout part au GPU.
-    frozen = OPENING.blast + 0.2;
-    const middle = opening.read(frozen, format, 0);
-    subject.update(middle);
-    opening.update(middle);
+    // Une image d'avance, jamais montrée : tout part au GPU.
+    frozen = WARM;
+    subject.update({ format, time: WARM, life: 1, turn: 0 });
     layOverPage(scene, page);
     await renderer.compileAsync(scene, camera);
     if (disposed) return;
@@ -220,7 +217,6 @@ export function createBanner({ kind, locale, quality, host, box, signal, onShown
     state: () => ({
       time,
       running,
-      ends: OPENING.end,
       calls: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
       textures: renderer.info.memory.textures,
@@ -234,8 +230,6 @@ export function createBanner({ kind, locale, quality, host, box, signal, onShown
       canvas.removeEventListener("webglcontextlost", onContextLost);
       document.removeEventListener("visibilitychange", schedule);
       subject.dispose();
-      opening.dispose();
-      backdrop.dispose();
       textures.dispose();
       renderer.dispose();
       if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
