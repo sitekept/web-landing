@@ -74,17 +74,19 @@ html:has(.home-backdrop) body {
 }
 
 /*
- * Barre WhatsApp fixe du mobile (`site.css`) : la flèche et les textes épinglés
- * s'arrêtent au-dessus d'elle. La scène mesure la place des textes
- * (`layout.ts`) : ses objets remontent d'autant.
+ * Bouton WhatsApp rond (`site.css`), en bas à droite : les textes de scène
+ * épinglés s'arrêtent au-dessus de lui (16 + 56 + 4 px), tant qu'ils iraient
+ * sous lui. La scène mesure la place des textes (`layout.ts`) : ses objets
+ * remontent d'autant.
  */
 .story {
-  --story-bar: 0px;
+  --story-room: 0px;
 }
 
-@media (width < 48rem) {
+/* Au-delà, la colonne des textes (80rem) s'arrête avant le bouton. */
+@media (width < 89rem) {
   .story {
-    --story-bar: calc(var(--whatsapp-bar, 0px) + env(safe-area-inset-bottom));
+    --story-room: calc(4.75rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -96,8 +98,7 @@ html:has(.home-backdrop) body {
   justify-items: center;
   gap: clamp(0.75rem, 2.6svh, 1.75rem);
   height: 100svh;
-  padding: calc(5rem + 2.4svh) 1.25rem
-    calc(clamp(0.75rem, 2svh, 1.5rem) + var(--story-bar));
+  padding: calc(5rem + 2.4svh) 1.25rem clamp(0.75rem, 2svh, 1.5rem);
   text-align: center;
 }
 
@@ -384,7 +385,8 @@ html:has(.home-backdrop) body {
     position: absolute;
     inset: auto 0 0;
     max-width: none;
-    padding: 0 1.25rem calc(clamp(1.25rem, 4.2svh, 2.75rem) + var(--story-bar));
+    padding: 0 1.25rem
+      max(clamp(1.25rem, 4.2svh, 2.75rem), var(--story-room));
   }
 
   .story[data-story="live"] .story-panel::before,

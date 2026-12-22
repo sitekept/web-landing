@@ -121,6 +121,18 @@
     }
   }
 
+  /* WhatsApp : vert plein, texte et logo marine (du blanc y serait illisible). */
+  .btn-whatsapp {
+    background-color: var(--color-whatsapp);
+    color: var(--color-night);
+  }
+
+  @media (hover: hover) {
+    .btn-whatsapp:hover {
+      background-color: color-mix(in srgb, var(--color-whatsapp) 78%, white);
+    }
+  }
+
   /* Désactivé ou envoi en cours : bleu éteint, sans mouvement. */
   .btn:is(:disabled, [aria-disabled="true"]) {
     background-color: var(--color-night-line);
@@ -425,33 +437,47 @@ html:has([data-booking-callback]) [data-lead-callback] {
 }
 
 /*
- * Barre WhatsApp du bas de l'écran (mobile, sous `md`) : hauteur fixe, rendue
- * en marge basse à la page pour que le pied de page reste atteignable. Masquée
- * sur la page de réservation (le formulaire occupe l'écran, et la page perd
- * aussi sa marge) et tant qu'une fenêtre de formulaire est ouverte.
+ * Bouton WhatsApp rond, en bas à droite de toutes les pages. Masqué
+ * (`data-masked`, voir `whatsapp-float.tsx`), il s'efface en fondu puis sort de
+ * la page. Sans JavaScript, il reste visible.
  */
-.whatsapp-bar {
-  box-sizing: border-box;
-  height: calc(var(--whatsapp-bar) + env(safe-area-inset-bottom));
+.whatsapp-float {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background-color: var(--color-whatsapp);
+  color: var(--color-night);
+  box-shadow: 0 10px 24px -8px rgb(4 9 28 / 0.75);
+  transition:
+    opacity 200ms linear,
+    transform 320ms var(--ease-bounce),
+    background-color 160ms linear;
 }
 
-.site {
-  --whatsapp-bar: 4rem;
+.whatsapp-float[data-masked] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 140ms linear,
+    visibility 0s 140ms;
 }
 
-@media (width < 48rem) {
-  body.site {
-    padding-bottom: calc(var(--whatsapp-bar) + env(safe-area-inset-bottom));
+@media (hover: hover) {
+  .whatsapp-float:hover {
+    background-color: color-mix(in srgb, var(--color-whatsapp) 78%, white);
+    transform: scale(1.06);
   }
-
-  html:has([data-no-whatsapp]) body.site {
-    padding-bottom: 0;
-  }
 }
 
-html:has([data-no-whatsapp]) [data-whatsapp-float],
-html:has(dialog[open]) [data-whatsapp-float] {
-  display: none;
+.whatsapp-float:active {
+  transform: scale(0.96);
 }
 
 /*

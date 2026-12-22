@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { WhatsappGlyph } from "@/components/site/whatsapp-glyph";
 import { whatsappHref } from "@/config/site";
 import type { SiteLocale } from "@/i18n/locale";
 import { cn } from "@/lib/utils";
@@ -9,8 +9,8 @@ const LABEL = {
 } as const;
 
 /**
- * Bouton WhatsApp des blocs d'appel. Secondaire : le blanc plein est réservé à
- * « Réserver un appel ».
+ * Bouton WhatsApp des blocs d'appel : vert de WhatsApp et logo, pour le
+ * reconnaître tout de suite. Le blanc plein reste à « Réserver un appel ».
  */
 export function WhatsAppButton({
   locale,
@@ -26,9 +26,9 @@ export function WhatsAppButton({
       href={whatsappHref(locale)}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn("btn btn-secondary", large && "btn-lg", className)}
+      className={cn("btn btn-whatsapp", large && "btn-lg", className)}
     >
-      <MessageCircle aria-hidden="true" className="size-[1.2em] shrink-0" />
+      <WhatsappGlyph className="size-[1.3em] shrink-0" />
       {LABEL[locale].text}
       <span className="sr-only"> {LABEL[locale].newTab}</span>
     </a>

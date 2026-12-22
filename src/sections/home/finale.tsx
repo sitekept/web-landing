@@ -2,7 +2,7 @@ import { SceneAnchor } from "@/components/scene";
 import { BookButton } from "@/components/site/book-button";
 import { LogoNeon } from "@/components/site/logo-neon";
 import { WhatsappGlyph } from "@/components/site/whatsapp-glyph";
-import { SITE } from "@/config/site";
+import { WHATSAPP_CHAT_HREF } from "@/config/site";
 import { finale } from "@/content/accueil";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
 
@@ -35,10 +35,10 @@ export function HomeFinale({
         <div className="finale-actions">
           <BookButton locale={locale} large />
           <a
-            href={`https://wa.me/${SITE.phone.e164.replace("+", "")}`}
+            href={WHATSAPP_CHAT_HREF}
             target="_blank"
             rel="noopener"
-            className="btn btn-lg btn-secondary"
+            className="btn btn-lg btn-whatsapp"
           >
             <WhatsappGlyph className="size-[1.3em] shrink-0" />
             {getLocalizedText(finale.whatsapp, locale)}

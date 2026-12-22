@@ -19,6 +19,8 @@
 
   --color-electric: #1f50f4;
   --color-sky: #a9c4ff;
+  /* Vert officiel de WhatsApp : ses boutons seulement, texte et logo en marine. */
+  --color-whatsapp: #25d366;
 
   --text-body: 1.125rem;
   --text-body--line-height: 1.6;

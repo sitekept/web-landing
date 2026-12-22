@@ -20,8 +20,8 @@ import { getMessage } from "@/lib/site-messages";
  * (groupes `(offre)` et `(offer-en)`).
  *
  * Trois plans : la scène, fixe, au fond ; la page, au-dessus ; l'en-tête, fixe,
- * au-dessus de tout. Sur mobile, la barre WhatsApp, fixe, ferme le bas de
- * l'écran (sous l'en-tête et son menu).
+ * au-dessus de tout. Le bouton WhatsApp rond, fixe, reste en bas à droite (sous
+ * l'en-tête et son menu).
  */
 export function SiteShell({
   locale,

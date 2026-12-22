@@ -56,6 +56,12 @@ export const WHATSAPP = {
   },
 } as const;
 
+/**
+ * Lien direct vers la conversation avec le numéro du site, sans message
+ * prérempli : bouton rond et écran final de l'accueil.
+ */
+export const WHATSAPP_CHAT_HREF = `https://wa.me/${SITE.phone.e164.replace("+", "")}`;
+
 /** Lien `https://wa.me/<numéro>` avec le message d'ouverture dans la langue. */
 export function whatsappHref(locale: SiteLocale): string {
   return `https://wa.me/${WHATSAPP.number}?text=${encodeURIComponent(
