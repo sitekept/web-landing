@@ -1,0 +1,480 @@
+/*
+ * Accueil : le fond bleu marine, l'histoire et l'écran final.
+ *
+ * Par défaut, tout est à la suite, visible et immobile : c'est ce que voient un
+ * navigateur sans JavaScript, un visiteur qui a réduit les animations, ou une
+ * machine sans 3D. La mise en page épinglée est ajoutée ensuite, seulement si
+ * rien ne s'y oppose.
+ */
+
+/* ---- Fond ------------------------------------------------------------- */
+
+html:has(.home-backdrop),
+html:has(.home-backdrop) body {
+  background-color: #13234d;
+}
+
+/* Même dégradé que le fond de la scène 3D (`sphere/backdrop.ts`). */
+.home-backdrop {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(
+      118.75vmin 95vmin at 50% 47%,
+      rgb(24 45 98) 0%,
+      rgb(23.6 44.3 96.5) 10.5%,
+      rgb(23 43 93.8) 18.4%,
+      rgb(22.1 41.3 90.3) 26.3%,
+      rgb(21.1 39.3 86.1) 34.2%,
+      rgb(20 37 81.4) 42.1%,
+      rgb(18.7 34.7 76.7) 50%,
+      rgb(17.7 32.7 72.8) 57.9%,
+      rgb(16.8 31.1 69.8) 68.4%,
+      rgb(15.9 29.6 67) 78.9%,
+      rgb(15.3 28.5 64.9) 89.5%,
+      rgb(15 28 64) 100%
+    )
+    #13234d;
+}
+
+/*
+ * Rien de la scène ne se montre au-dessus du bas de la barre de navigation
+ * (`--scene-nav`, mesuré sur l'en-tête par `engine.ts`) : ce qui sort par le
+ * haut s'efface juste avant elle.
+ */
+/* Le voile de la charge, sur le fond resté visible sous la navigation. */
+.home-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(4 9 28);
+  opacity: var(--scene-veil, 0);
+}
+
+.home-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  --scene-fade: 0.75rem;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--scene-nav, -4rem) - 0.25rem),
+    #000 calc(var(--scene-nav, -4rem) + var(--scene-fade))
+  );
+}
+
+.home-canvas.is-shown {
+  opacity: 1;
+  transition: opacity 320ms linear;
+}
+
+/* ---- Premier écran ---------------------------------------------------- */
+
+.story-hero {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: clamp(0.75rem, 2.6svh, 1.75rem);
+  height: 100svh;
+  padding: calc(5rem + 2.4svh) 1.25rem clamp(0.75rem, 2svh, 1.5rem);
+  text-align: center;
+}
+
+.story-tagline {
+  font-size: min(clamp(2.6rem, 1.6rem + 3.6vw, 5.25rem), 11svh);
+  line-height: 1;
+}
+
+.story-letter {
+  min-height: 0;
+  width: 100%;
+  padding-block: 1.2svh;
+}
+
+.story-letter svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: min(100%, 82vw);
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.story-arrow {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid rgb(203 206 255 / 0.55);
+  border-radius: 999px;
+  color: white;
+}
+
+.story-arrow svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .story-arrow:hover {
+    border-color: white;
+    background-color: rgb(255 255 255 / 0.1);
+  }
+}
+
+/* ---- Textes des scènes ------------------------------------------------ */
+
+/*
+ * Plafond (`cqi`, voir « Texte agrandi » en bas) : un peu plus grand que le
+ * texte qui suit, même avec le texte agrandi ; « automatisées » se coupe alors
+ * une fois. À taille normale, il reste au-dessus de la taille prévue.
+ */
+.story-caption h2 {
+  font-size: min(clamp(2rem, 1.2rem + 2.9vw, 3.75rem), calc(100cqi / 5.6));
+  line-height: 1.02;
+}
+
+.story-caption p {
+  font-size: var(--text-lead);
+  line-height: 1.35;
+  color: #dfe3ff;
+}
+
+/* À la suite : un fil néon relie les textes, du S au bouton final. */
+.story-panel {
+  position: relative;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(2.25rem, 7svh, 4.5rem) 1.25rem clamp(2.25rem, 7svh, 4.5rem)
+    3.5rem;
+}
+
+.story-panel::before,
+.story-panel::after {
+  content: "";
+  position: absolute;
+  left: 1.6rem;
+}
+
+.story-panel::before {
+  inset-block: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(#2ee6ff, #8a5cff 50%, #2ee6ff);
+  box-shadow: 0 0 18px 2px rgb(110 150 255 / 0.55);
+}
+
+.story-panel::after {
+  top: clamp(3rem, calc(7svh + 0.9rem), 5.6rem);
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: calc(1.5px - 0.55rem);
+  border-radius: 999px;
+  background: #f3f8ff;
+  box-shadow: 0 0 22px 5px rgb(46 230 255 / 0.75);
+}
+
+.story-caption {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Images fixes des scènes : seulement dans cette version. */
+.story-still {
+  display: block;
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
+}
+
+.story-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2rem;
+  box-shadow: 0 0 0 1px rgb(203 206 255 / 0.16);
+}
+
+.story-network .story-still {
+  margin-top: 0;
+}
+
+.story-network::after {
+  content: none;
+}
+
+@media (width >= 64rem) {
+  .story-panel {
+    padding-left: 8rem;
+  }
+
+  .story-panel::before,
+  .story-panel::after {
+    left: 3.5rem;
+  }
+}
+
+/* ---- Écran final ------------------------------------------------------ */
+
+.finale {
+  position: relative;
+  /* La lueur du S dépasse : elle ne doit pas élargir la page. */
+  overflow-x: clip;
+  scroll-margin-top: 5rem;
+}
+
+.finale-stage {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1rem, 3svh, 2rem);
+  min-height: 100svh;
+  padding: 6.5rem 1.25rem 3rem;
+  text-align: center;
+}
+
+/*
+ * Texte agrandi : le S rend la place que prennent en plus le titre et les
+ * boutons (`22rem - 352px` vaut zéro à taille normale), pour que l'appel
+ * reste dans l'écran.
+ */
+.finale-letter {
+  position: relative;
+  isolation: isolate;
+  height: clamp(min(9rem, 144px), calc(46svh - (22rem - 352px)), 30rem);
+  padding-block: 1svh;
+}
+
+@media (width >= 64rem) {
+  .finale-letter {
+    height: clamp(min(9rem, 144px), calc(56svh - (22rem - 352px)), 42rem);
+  }
+}
+
+/* Lueur derrière le S, une fois posé (`--pose`, voir `engine.ts`). */
+.finale-letter::before {
+  content: "";
+  position: absolute;
+  inset: -22% -42%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgb(92 110 255 / 0.42),
+    rgb(58 108 255 / 0.2) 42%,
+    rgb(46 120 255 / 0.06) 72%,
+    transparent
+  );
+  opacity: calc(var(--pose, 1) * 0.6);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .finale-letter::before {
+    animation: finale-breath 5.2s ease-in-out infinite;
+  }
+}
+
+@keyframes finale-breath {
+  50% {
+    opacity: var(--pose, 1);
+    transform: scale(1.06);
+  }
+}
+
+.finale-letter svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+
+.finale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.finale-actions .btn {
+  max-width: 100%;
+}
+
+/* ---- Mise en page épinglée -------------------------------------------- */
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .story[data-story="live"] {
+    height: calc((var(--story-screens) + 1) * 100svh);
+  }
+
+  /* La section suivante monte par-dessus la fin de l'histoire. */
+  .story[data-story="live"] {
+    margin-bottom: calc(var(--story-overlap) * -100svh);
+  }
+
+  .story[data-story="live"] + * {
+    z-index: 1;
+  }
+
+  .story[data-story="live"] .story-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .story[data-story="live"] .story-panel {
+    position: absolute;
+    inset: auto 0 0;
+    max-width: none;
+    padding: 0 1.25rem clamp(1.25rem, 4.2svh, 2.75rem);
+  }
+
+  .story[data-story="live"] .story-panel::before,
+  .story[data-story="live"] .story-panel::after {
+    content: none;
+  }
+
+  .story[data-story="live"] .story-still,
+  .story[data-story="live"] .story-network {
+    display: none;
+  }
+
+  .story[data-story="live"] .story-caption {
+    max-width: 80rem;
+    margin-inline: auto;
+    gap: 0.5rem;
+  }
+
+  /* Avant l'arrivée de chaque scène. GSAP prend ensuite la main. */
+  .story[data-story="live"] .story-caption > * {
+    opacity: 0;
+  }
+
+  /* Texte de scène caché : il ne doit pas gêner le clic sur la flèche. */
+  .story[data-story="live"] .story-panel {
+    pointer-events: none;
+  }
+
+  /* La 3D est là : le S en SVG lui laisse la place. */
+  .story[data-scene="on"] .story-letter svg {
+    opacity: 0;
+    transition: opacity 360ms linear 300ms;
+  }
+
+  .finale[data-finale="live"] {
+    height: 190svh;
+  }
+
+  .finale[data-finale="live"] .finale-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  /* Écran large : l'appel final suit de près la dernière section. */
+  @media (width >= 64rem) {
+    .finale[data-finale="live"] {
+      margin-top: -5.5rem;
+    }
+  }
+
+  @media (width >= 40rem) {
+    .story[data-story="live"] .story-panel {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .story[data-story="live"] .story-caption {
+      grid-template-columns: auto minmax(16rem, 25rem);
+      align-items: end;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+  }
+}
+
+/* ---- Texte agrandi (jusqu'à 200 % et au-delà) --------------------------- */
+
+/*
+ * Chaque bloc mesure sa propre largeur (`cqi`) : un titre ne dépasse jamais
+ * la place disponible, son mot le plus long tient sur une ligne. À taille de
+ * texte normale, ces plafonds restent au-dessus des tailles prévues et les
+ * requêtes ci-dessous ne s'appliquent pas : rien ne change.
+ */
+.story {
+  container: story / inline-size;
+}
+
+.finale {
+  container: finale / inline-size;
+}
+
+.story-panel,
+.finale-stage,
+.home-section {
+  container-type: inline-size;
+}
+
+/* « Réservez » : 4 fois la taille du texte. */
+.finale-stage > h2 {
+  font-size: min(var(--text-hero), calc(100cqi / 4.2));
+}
+
+/* « Comment » : 4,4 fois la taille du texte ; « construit » : 4,1. */
+.home-section h2.text-hero {
+  font-size: min(var(--text-hero), calc(100cqi / 4.6));
+}
+
+.home-section h3.text-title {
+  font-size: min(var(--text-title), calc(100cqi / 4.3));
+}
+
+/* Titre d'une réalisation, dans sa carte (marges de 1,75rem) : « IAFormaplus », 5,5. */
+.home-work h3.text-title {
+  font-size: min(var(--text-title), calc((100cqi - 3.5rem) / 5.7));
+}
+
+/* Peu de place pour la taille du texte : le fil des scènes se resserre. */
+@container story (width < 20rem) {
+  .story-panel {
+    padding-left: 2.5rem;
+  }
+
+  .story-panel::before,
+  .story-panel::after {
+    left: 1rem;
+  }
+}
+
+/* Écran final trop haut pour la fenêtre : il défile en entier avant le pied de page. */
+@container finale (width < 20rem) {
+  .finale[data-finale="live"] .finale-stage {
+    height: auto;
+  }
+}
+
+/* Peu de place : les mots longs se coupent avec un tiret, dans la langue de la page. */
+@container (width < 16rem) {
+  .story-caption > *,
+  .finale-stage > h2,
+  .finale-actions .btn,
+  .home-section :is(h2, h3, p) {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Les deux boutons passent l'un sous l'autre et gardent « WhatsApp » entier. */
+  .finale-actions .btn-lg {
+    padding-inline: 1em;
+    font-size: min(clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem), calc(100cqi / 8.8));
+  }
+}

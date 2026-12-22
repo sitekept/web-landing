@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Boutique en appli (390 × 844, capturée en ×3)</title>
+    <link rel="stylesheet" href="base.css" />
+    <script src="textes.js"></script>
+    <style>
+      body { width: 390px; height: 844px; overflow: hidden; background: var(--papier); }
+      .haut { position: relative; height: 402px; background: #b6ccf8 url(rendus/bandeau-appli-lisse.png) center bottom / cover; }
+      h1 { position: absolute; left: 26px; top: 38px; font-size: 53px; line-height: 0.92; font-weight: 600; letter-spacing: -0.028em; }
+      ul { list-style: none; padding: 12px 22px 0; }
+      li { display: flex; align-items: center; height: 107px; }
+      .photo { flex: none; width: 92px; height: 92px; border-radius: 18px; }
+      .photo.lampe img { --h: 79px; --b: 6px; }
+      .photo.vase img { --h: 76px; --b: 7px; }
+      .photo.tasse img { --h: 53px; --b: 16px; }
+      .infos { flex: 1; padding-left: 18px; }
+      h2 { font-size: 25px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+      .prix { margin-top: 4px; font-size: 23px; line-height: 1.1; color: var(--encre-douce); }
+      .ajouter { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--encre); color: var(--blanc); }
+      .ajouter svg { width: 29px; stroke-width: 2.4; }
+      footer { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; padding: 0 18px; display: grid;
+        grid-template-columns: repeat(4, 1fr); background: var(--blanc); box-shadow: 0 -1px 0 #dbe3f8; }
+      footer div { position: relative; padding-top: 10px; color: var(--encre-douce); font-size: 17px; text-align: center; }
+      footer svg { width: 31px; margin: 0 auto 2px; stroke-width: 1.9; }
+      footer .actif { color: var(--encre); font-weight: 700; }
+      .actif svg { fill: currentColor; }
+      .compte { position: absolute; top: 4px; left: 50%; margin-left: 5px; width: 25px; height: 25px; border-radius: 50%;
+        background: var(--panier); color: var(--blanc); font-size: 17px; font-weight: 700; line-height: 25px; box-shadow: 0 0 0 2.5px var(--blanc); }
+    </style>
+  </head>
+  <body>
+    <div class="haut"><h1><span data-t="nouvelle"></span><br /><span data-t="collection"></span></h1></div>
+    <ul>
+      <li>
+        <div class="photo lampe"><img src="rendus/lampe-posee.png" data-zone="produit-lampe" /></div>
+        <div class="infos"><h2 data-t="lampe"></h2><p class="prix" data-t="prix-lampe"></p></div>
+        <span class="ajouter" data-zone="ajouter-lampe"><svg data-i="plus"></svg></span>
+      </li>
+      <li>
+        <div class="photo vase"><img src="rendus/vase-pose.png" data-zone="produit-vase" /></div>
+        <div class="infos"><h2 data-t="vase"></h2><p class="prix" data-t="prix-vase"></p></div>
+        <span class="ajouter" data-zone="ajouter-vase"><svg data-i="plus"></svg></span>
+      </li>
+      <li>
+        <div class="photo tasse"><img src="rendus/tasse-posee.png" data-zone="produit-tasse" /></div>
+        <div class="infos"><h2 data-t="tasse"></h2><p class="prix" data-t="prix-tasse"></p></div>
+        <span class="ajouter" data-zone="ajouter-tasse"><svg data-i="plus"></svg></span>
+      </li>
+    </ul>
+    <footer>
+      <div class="actif"><svg data-i="maison"></svg><span data-t="accueil"></span></div>
+      <div><svg data-i="loupe"></svg><span data-t="recherche"></span></div>
+      <div><svg data-i="coeur"></svg><span data-t="favoris"></span></div>
+      <div data-zone="panier"><svg data-i="sac"></svg><span class="compte">2</span><span data-t="panier"></span></div>
+    </footer>
+  </body>
+</html>

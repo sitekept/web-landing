@@ -3,7 +3,7 @@
  * dit seulement à la scène où commence la section, et sous quel nom.
  *
  * Doit être un enfant direct de la section : c'est la boîte de son parent qui
- * est mesurée (voir `scroll-progress.ts`).
+ * est mesurée (voir `home/dom.ts`).
  */
 export function SceneAnchor({ id }: { id: string }) {
   return (

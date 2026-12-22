@@ -1,0 +1,76 @@
+/* Base commune des écrans : police du site, couleurs, remise à zéro. */
+@import url("../../../node_modules/@fontsource/gabarito/latin-400.css");
+@import url("../../../node_modules/@fontsource/gabarito/latin-500.css");
+@import url("../../../node_modules/@fontsource/gabarito/latin-600.css");
+@import url("../../../node_modules/@fontsource/gabarito/latin-700.css");
+@import url("rendus/cadrage.css");
+
+:root {
+  --encre: #111d4a;
+  --encre-douce: #46527f;
+  --papier: #f5f8ff;
+  --blanc: #fdfdff;
+  --panier: #5a3df0;
+  --cyan: #2ee6ff;
+  --violet: #8a5cff;
+  --marine: #13234d;
+  /* Fonds des photos produits : un par objet, partout le même. */
+  --fond-lampe: #324fc4;
+  --fond-vase: #cfe0ff;
+  --fond-tasse: #b9b2f3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: transparent;
+  color: var(--encre);
+  font-family: "Gabarito", sans-serif;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+
+svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.photo {
+  position: relative;
+  overflow: hidden;
+}
+/* --h : hauteur visible de l'objet, --b : distance au bas de la photo.
+   --r (rendus/cadrage.css) : part de la marge d'ombre autour de l'objet. */
+.photo img {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: calc(var(--h) * (1 + 2 * var(--r)));
+  bottom: calc(var(--b) - var(--h) * var(--r));
+}
+.photo.lampe {
+  background: var(--fond-lampe);
+}
+.photo.vase {
+  background: var(--fond-vase);
+}
+.photo.tasse {
+  background: var(--fond-tasse);
+}
+/* Halo de la lampe allumée : la seule lueur de la boutique. */
+.photo.lampe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% var(--halo-y, 32%), #ffb877b0 0%, #ff9d6a57 24%, #c06a7a1f 42%, #0000 60%);
+  mix-blend-mode: screen;
+}

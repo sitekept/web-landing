@@ -1,0 +1,1149 @@
+{
+  "description": "Écrans et éléments de la scène 3D. Zones normalisées 0..1 dans l'image, origine en haut à gauche.",
+  "conseils": [
+    "Textures : colorSpace SRGB, matériau sans éclairage (MeshBasicMaterial, toneMapped false) pour garder les couleurs.",
+    "Fonds transparents : alpha non prémultiplié dans les fichiers, couleur prolongée sous le transparent (pas de frange).",
+    "Vue de biais : anisotropie au maximum, mipmaps actives."
+  ],
+  "images": [
+    {
+      "nom": "produit-lampe",
+      "langue": null,
+      "usage": "Lampe globe, détouré sans ombre : sort de l'ordinateur par l'arrière.",
+      "transparent": true,
+      "plein": {
+        "fichier": "produit-lampe.webp",
+        "largeur": 546,
+        "hauteur": 1328,
+        "poidsKo": 33.6,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "produit-lampe-mobile.webp",
+        "largeur": 273,
+        "hauteur": 664,
+        "poidsKo": 15.4,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "produit-vase",
+      "langue": null,
+      "usage": "Vase cannelé, détouré sans ombre : sort de l'ordinateur par l'arrière.",
+      "transparent": true,
+      "plein": {
+        "fichier": "produit-vase.webp",
+        "largeur": 824,
+        "hauteur": 1056,
+        "poidsKo": 54.0,
+        "qualite": 92
+      },
+      "mobile": {
+        "fichier": "produit-vase-mobile.webp",
+        "largeur": 412,
+        "hauteur": 528,
+        "poidsKo": 27.6,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "produit-tasse",
+      "langue": null,
+      "usage": "Tasse en grès et sa soucoupe, détouré sans ombre : sort de l'ordinateur par l'arrière.",
+      "transparent": true,
+      "plein": {
+        "fichier": "produit-tasse.webp",
+        "largeur": 1037,
+        "hauteur": 671,
+        "poidsKo": 51.2,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "produit-tasse-mobile.webp",
+        "largeur": 518,
+        "hauteur": 336,
+        "poidsKo": 24.0,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "boutique-ordinateur-fr",
+      "langue": "fr",
+      "usage": "Écran de l'ordinateur, 16:10.",
+      "transparent": false,
+      "plein": {
+        "fichier": "boutique-ordinateur-fr.webp",
+        "largeur": 2560,
+        "hauteur": 1600,
+        "poidsKo": 151.6,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "boutique-ordinateur-fr-mobile.webp",
+        "largeur": 1280,
+        "hauteur": 800,
+        "poidsKo": 68.6,
+        "qualite": 94
+      },
+      "zones": {
+        "panier": {
+          "x": 0.852,
+          "y": 0.0325,
+          "largeur": 0.1136,
+          "hauteur": 0.065
+        },
+        "carte-lampe": {
+          "x": 0.0344,
+          "y": 0.505,
+          "largeur": 0.2958,
+          "hauteur": 0.4388
+        },
+        "produit-lampe": {
+          "x": 0.1444,
+          "y": 0.53,
+          "largeur": 0.0758,
+          "hauteur": 0.295
+        },
+        "ajouter-lampe": {
+          "x": 0.2289,
+          "y": 0.8719,
+          "largeur": 0.0998,
+          "hauteur": 0.0675
+        },
+        "carte-vase": {
+          "x": 0.3521,
+          "y": 0.505,
+          "largeur": 0.2958,
+          "hauteur": 0.4388
+        },
+        "produit-vase": {
+          "x": 0.4323,
+          "y": 0.54,
+          "largeur": 0.1353,
+          "hauteur": 0.2775
+        },
+        "ajouter-vase": {
+          "x": 0.5466,
+          "y": 0.8719,
+          "largeur": 0.0998,
+          "hauteur": 0.0675
+        },
+        "carte-tasse": {
+          "x": 0.6698,
+          "y": 0.505,
+          "largeur": 0.2958,
+          "hauteur": 0.4388
+        },
+        "produit-tasse": {
+          "x": 0.7217,
+          "y": 0.5912,
+          "largeur": 0.192,
+          "hauteur": 0.1987
+        },
+        "ajouter-tasse": {
+          "x": 0.8643,
+          "y": 0.8719,
+          "largeur": 0.0998,
+          "hauteur": 0.0675
+        }
+      }
+    },
+    {
+      "nom": "boutique-appli-fr",
+      "langue": "fr",
+      "usage": "Écran du téléphone, scène boutique, 9:19,5.",
+      "transparent": false,
+      "plein": {
+        "fichier": "boutique-appli-fr.webp",
+        "largeur": 1170,
+        "hauteur": 2532,
+        "poidsKo": 134.7,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "boutique-appli-fr-mobile.webp",
+        "largeur": 585,
+        "hauteur": 1266,
+        "poidsKo": 61.2,
+        "qualite": 94
+      },
+      "zones": {
+        "produit-lampe": {
+          "x": 0.1327,
+          "y": 0.5077,
+          "largeur": 0.0833,
+          "hauteur": 0.0936
+        },
+        "ajouter-lampe": {
+          "x": 0.8051,
+          "y": 0.5219,
+          "largeur": 0.1385,
+          "hauteur": 0.064
+        },
+        "produit-vase": {
+          "x": 0.0983,
+          "y": 0.6368,
+          "largeur": 0.152,
+          "hauteur": 0.09
+        },
+        "ajouter-vase": {
+          "x": 0.8051,
+          "y": 0.6487,
+          "largeur": 0.1385,
+          "hauteur": 0.064
+        },
+        "produit-tasse": {
+          "x": 0.0694,
+          "y": 0.7802,
+          "largeur": 0.21,
+          "hauteur": 0.0628
+        },
+        "ajouter-tasse": {
+          "x": 0.8051,
+          "y": 0.7755,
+          "largeur": 0.1385,
+          "hauteur": 0.064
+        },
+        "panier": {
+          "x": 0.7269,
+          "y": 0.891,
+          "largeur": 0.2269,
+          "hauteur": 0.109
+        }
+      }
+    },
+    {
+      "nom": "dashboard-pubs-fr",
+      "langue": "fr",
+      "usage": "Écran du téléphone, scène pubs, courbe dessinée.",
+      "transparent": false,
+      "plein": {
+        "fichier": "dashboard-pubs-fr.webp",
+        "largeur": 1170,
+        "hauteur": 2532,
+        "poidsKo": 81.2,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "dashboard-pubs-fr-mobile.webp",
+        "largeur": 585,
+        "hauteur": 1266,
+        "poidsKo": 38.5,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "dashboard-pubs-sans-courbe-fr",
+      "langue": "fr",
+      "usage": "Même écran sans la courbe, sa nappe ni son point : la scène les dessine (courbe-pubs.json).",
+      "transparent": false,
+      "plein": {
+        "fichier": "dashboard-pubs-sans-courbe-fr.webp",
+        "largeur": 1170,
+        "hauteur": 2532,
+        "poidsKo": 67.8,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "dashboard-pubs-sans-courbe-fr-mobile.webp",
+        "largeur": 585,
+        "hauteur": 1266,
+        "poidsKo": 30.0,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "crm-commandes-fr",
+      "langue": "fr",
+      "usage": "Panneau principal « Commandes », vignettes posées.",
+      "transparent": true,
+      "plein": {
+        "fichier": "crm-commandes-fr.webp",
+        "largeur": 2160,
+        "hauteur": 1740,
+        "poidsKo": 138.4,
+        "qualite": 92
+      },
+      "mobile": {
+        "fichier": "crm-commandes-fr-mobile.webp",
+        "largeur": 1080,
+        "hauteur": 870,
+        "poidsKo": 82.6,
+        "qualite": 93
+      },
+      "zones": {
+        "verre": {
+          "x": 0.037,
+          "y": 0.046,
+          "largeur": 0.9259,
+          "hauteur": 0.908
+        },
+        "ligne-lampe": {
+          "x": 0.0889,
+          "y": 0.2529,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-lampe": {
+          "x": 0.0889,
+          "y": 0.2793,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        },
+        "ligne-vase": {
+          "x": 0.0889,
+          "y": 0.4736,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-vase": {
+          "x": 0.0889,
+          "y": 0.5,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        },
+        "ligne-tasse": {
+          "x": 0.0889,
+          "y": 0.6943,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-tasse": {
+          "x": 0.0889,
+          "y": 0.7207,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        }
+      }
+    },
+    {
+      "nom": "crm-commandes-en-attente-fr",
+      "langue": "fr",
+      "usage": "Carte « Commandes en attente ».",
+      "transparent": true,
+      "plein": {
+        "fichier": "crm-commandes-en-attente-fr.webp",
+        "largeur": 1440,
+        "hauteur": 900,
+        "poidsKo": 69.9,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "crm-commandes-en-attente-fr-mobile.webp",
+        "largeur": 720,
+        "hauteur": 450,
+        "poidsKo": 37.1,
+        "qualite": 94
+      },
+      "zones": {
+        "verre": {
+          "x": 0.0556,
+          "y": 0.0889,
+          "largeur": 0.8889,
+          "hauteur": 0.8222
+        },
+        "emplacement-lampe": {
+          "x": 0.3944,
+          "y": 0.4356,
+          "largeur": 0.2278,
+          "hauteur": 0.3644
+        },
+        "emplacement-vase": {
+          "x": 0.65,
+          "y": 0.4356,
+          "largeur": 0.2278,
+          "hauteur": 0.3644
+        }
+      }
+    },
+    {
+      "nom": "crm-stock-a-ecouler-fr",
+      "langue": "fr",
+      "usage": "Carte « Stock à écouler ».",
+      "transparent": true,
+      "plein": {
+        "fichier": "crm-stock-a-ecouler-fr.webp",
+        "largeur": 1440,
+        "hauteur": 900,
+        "poidsKo": 63.4,
+        "qualite": 92
+      },
+      "mobile": {
+        "fichier": "crm-stock-a-ecouler-fr-mobile.webp",
+        "largeur": 720,
+        "hauteur": 450,
+        "poidsKo": 39.3,
+        "qualite": 94
+      },
+      "zones": {
+        "verre": {
+          "x": 0.0556,
+          "y": 0.0889,
+          "largeur": 0.8889,
+          "hauteur": 0.8222
+        },
+        "emplacement-tasse": {
+          "x": 0.1222,
+          "y": 0.4356,
+          "largeur": 0.2278,
+          "hauteur": 0.3644
+        }
+      }
+    },
+    {
+      "nom": "crm-commandes-vide-fr",
+      "langue": "fr",
+      "usage": "Panneau « Commandes » aux emplacements vides : à afficher avant que les produits se posent, puis fondu vers crm-commandes.",
+      "transparent": true,
+      "plein": {
+        "fichier": "crm-commandes-vide-fr.webp",
+        "largeur": 2160,
+        "hauteur": 1740,
+        "poidsKo": 137.7,
+        "qualite": 93
+      },
+      "mobile": {
+        "fichier": "crm-commandes-vide-fr-mobile.webp",
+        "largeur": 1080,
+        "hauteur": 870,
+        "poidsKo": 78.4,
+        "qualite": 94
+      },
+      "zones": {
+        "verre": {
+          "x": 0.037,
+          "y": 0.046,
+          "largeur": 0.9259,
+          "hauteur": 0.908
+        },
+        "ligne-lampe": {
+          "x": 0.0889,
+          "y": 0.2529,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-lampe": {
+          "x": 0.0889,
+          "y": 0.2793,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        },
+        "ligne-vase": {
+          "x": 0.0889,
+          "y": 0.4736,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-vase": {
+          "x": 0.0889,
+          "y": 0.5,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        },
+        "ligne-tasse": {
+          "x": 0.0889,
+          "y": 0.6943,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-tasse": {
+          "x": 0.0889,
+          "y": 0.7207,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        }
+      }
+    },
+    {
+      "nom": "carte-lampe-fr",
+      "langue": "fr",
+      "usage": "Élément volant.",
+      "transparent": true,
+      "plein": {
+        "fichier": "carte-lampe-fr.webp",
+        "largeur": 776,
+        "hauteur": 1016,
+        "poidsKo": 29.5,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "carte-lampe-fr-mobile.webp",
+        "largeur": 388,
+        "hauteur": 508,
+        "poidsKo": 14.6,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "carte-vase-fr",
+      "langue": "fr",
+      "usage": "Élément volant.",
+      "transparent": true,
+      "plein": {
+        "fichier": "carte-vase-fr.webp",
+        "largeur": 778,
+        "hauteur": 1016,
+        "poidsKo": 41.1,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "carte-vase-fr-mobile.webp",
+        "largeur": 389,
+        "hauteur": 508,
+        "poidsKo": 17.4,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "carte-tasse-fr",
+      "langue": "fr",
+      "usage": "Élément volant.",
+      "transparent": true,
+      "plein": {
+        "fichier": "carte-tasse-fr.webp",
+        "largeur": 778,
+        "hauteur": 1016,
+        "poidsKo": 37.3,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "carte-tasse-fr-mobile.webp",
+        "largeur": 389,
+        "hauteur": 508,
+        "poidsKo": 18.0,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "pastille-panier-fr",
+      "langue": "fr",
+      "usage": "Élément volant.",
+      "transparent": true,
+      "plein": {
+        "fichier": "pastille-panier-fr.webp",
+        "largeur": 654,
+        "hauteur": 256,
+        "poidsKo": 8.3,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "pastille-panier-fr-mobile.webp",
+        "largeur": 327,
+        "hauteur": 128,
+        "poidsKo": 5.4,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "boutique-ordinateur-en",
+      "langue": "en",
+      "usage": "Écran de l'ordinateur, 16:10.",
+      "transparent": false,
+      "plein": {
+        "fichier": "boutique-ordinateur-en.webp",
+        "largeur": 2560,
+        "hauteur": 1600,
+        "poidsKo": 153.9,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "boutique-ordinateur-en-mobile.webp",
+        "largeur": 1280,
+        "hauteur": 800,
+        "poidsKo": 64.7,
+        "qualite": 94
+      },
+      "zones": {
+        "panier": {
+          "x": 0.8666,
+          "y": 0.0325,
+          "largeur": 0.099,
+          "hauteur": 0.065
+        },
+        "carte-lampe": {
+          "x": 0.0344,
+          "y": 0.505,
+          "largeur": 0.2958,
+          "hauteur": 0.4388
+        },
+        "produit-lampe": {
+          "x": 0.1444,
+          "y": 0.53,
+          "largeur": 0.0758,
+          "hauteur": 0.295
+        },
+        "ajouter-lampe": {
+          "x": 0.2564,
+          "y": 0.8719,
+          "largeur": 0.0723,
+          "hauteur": 0.0675
+        },
+        "carte-vase": {
+          "x": 0.3521,
+          "y": 0.505,
+          "largeur": 0.2958,
+          "hauteur": 0.4388
+        },
+        "produit-vase": {
+          "x": 0.4323,
+          "y": 0.54,
+          "largeur": 0.1353,
+          "hauteur": 0.2775
+        },
+        "ajouter-vase": {
+          "x": 0.5741,
+          "y": 0.8719,
+          "largeur": 0.0723,
+          "hauteur": 0.0675
+        },
+        "carte-tasse": {
+          "x": 0.6698,
+          "y": 0.505,
+          "largeur": 0.2958,
+          "hauteur": 0.4388
+        },
+        "produit-tasse": {
+          "x": 0.7217,
+          "y": 0.5912,
+          "largeur": 0.192,
+          "hauteur": 0.1987
+        },
+        "ajouter-tasse": {
+          "x": 0.8918,
+          "y": 0.8719,
+          "largeur": 0.0723,
+          "hauteur": 0.0675
+        }
+      }
+    },
+    {
+      "nom": "boutique-appli-en",
+      "langue": "en",
+      "usage": "Écran du téléphone, scène boutique, 9:19,5.",
+      "transparent": false,
+      "plein": {
+        "fichier": "boutique-appli-en.webp",
+        "largeur": 1170,
+        "hauteur": 2532,
+        "poidsKo": 130.2,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "boutique-appli-en-mobile.webp",
+        "largeur": 585,
+        "hauteur": 1266,
+        "poidsKo": 58.3,
+        "qualite": 94
+      },
+      "zones": {
+        "produit-lampe": {
+          "x": 0.1327,
+          "y": 0.5077,
+          "largeur": 0.0833,
+          "hauteur": 0.0936
+        },
+        "ajouter-lampe": {
+          "x": 0.8051,
+          "y": 0.5219,
+          "largeur": 0.1385,
+          "hauteur": 0.064
+        },
+        "produit-vase": {
+          "x": 0.0983,
+          "y": 0.6368,
+          "largeur": 0.152,
+          "hauteur": 0.09
+        },
+        "ajouter-vase": {
+          "x": 0.8051,
+          "y": 0.6487,
+          "largeur": 0.1385,
+          "hauteur": 0.064
+        },
+        "produit-tasse": {
+          "x": 0.0694,
+          "y": 0.7802,
+          "largeur": 0.21,
+          "hauteur": 0.0628
+        },
+        "ajouter-tasse": {
+          "x": 0.8051,
+          "y": 0.7755,
+          "largeur": 0.1385,
+          "hauteur": 0.064
+        },
+        "panier": {
+          "x": 0.7269,
+          "y": 0.891,
+          "largeur": 0.2269,
+          "hauteur": 0.109
+        }
+      }
+    },
+    {
+      "nom": "dashboard-pubs-en",
+      "langue": "en",
+      "usage": "Écran du téléphone, scène pubs, courbe dessinée.",
+      "transparent": false,
+      "plein": {
+        "fichier": "dashboard-pubs-en.webp",
+        "largeur": 1170,
+        "hauteur": 2532,
+        "poidsKo": 76.1,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "dashboard-pubs-en-mobile.webp",
+        "largeur": 585,
+        "hauteur": 1266,
+        "poidsKo": 35.9,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "dashboard-pubs-sans-courbe-en",
+      "langue": "en",
+      "usage": "Même écran sans la courbe, sa nappe ni son point : la scène les dessine (courbe-pubs.json).",
+      "transparent": false,
+      "plein": {
+        "fichier": "dashboard-pubs-sans-courbe-en.webp",
+        "largeur": 1170,
+        "hauteur": 2532,
+        "poidsKo": 63.1,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "dashboard-pubs-sans-courbe-en-mobile.webp",
+        "largeur": 585,
+        "hauteur": 1266,
+        "poidsKo": 27.1,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "crm-commandes-en",
+      "langue": "en",
+      "usage": "Panneau principal « Commandes », vignettes posées.",
+      "transparent": true,
+      "plein": {
+        "fichier": "crm-commandes-en.webp",
+        "largeur": 2160,
+        "hauteur": 1740,
+        "poidsKo": 130.7,
+        "qualite": 92
+      },
+      "mobile": {
+        "fichier": "crm-commandes-en-mobile.webp",
+        "largeur": 1080,
+        "hauteur": 870,
+        "poidsKo": 79.7,
+        "qualite": 94
+      },
+      "zones": {
+        "verre": {
+          "x": 0.037,
+          "y": 0.046,
+          "largeur": 0.9259,
+          "hauteur": 0.908
+        },
+        "ligne-lampe": {
+          "x": 0.0889,
+          "y": 0.2529,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-lampe": {
+          "x": 0.0889,
+          "y": 0.2793,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        },
+        "ligne-vase": {
+          "x": 0.0889,
+          "y": 0.4736,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-vase": {
+          "x": 0.0889,
+          "y": 0.5,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        },
+        "ligne-tasse": {
+          "x": 0.0889,
+          "y": 0.6943,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-tasse": {
+          "x": 0.0889,
+          "y": 0.7207,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        }
+      }
+    },
+    {
+      "nom": "crm-commandes-en-attente-en",
+      "langue": "en",
+      "usage": "Carte « Commandes en attente ».",
+      "transparent": true,
+      "plein": {
+        "fichier": "crm-commandes-en-attente-en.webp",
+        "largeur": 1440,
+        "hauteur": 900,
+        "poidsKo": 65.6,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "crm-commandes-en-attente-en-mobile.webp",
+        "largeur": 720,
+        "hauteur": 450,
+        "poidsKo": 32.5,
+        "qualite": 94
+      },
+      "zones": {
+        "verre": {
+          "x": 0.0556,
+          "y": 0.0889,
+          "largeur": 0.8889,
+          "hauteur": 0.8222
+        },
+        "emplacement-lampe": {
+          "x": 0.3944,
+          "y": 0.4356,
+          "largeur": 0.2278,
+          "hauteur": 0.3644
+        },
+        "emplacement-vase": {
+          "x": 0.65,
+          "y": 0.4356,
+          "largeur": 0.2278,
+          "hauteur": 0.3644
+        }
+      }
+    },
+    {
+      "nom": "crm-stock-a-ecouler-en",
+      "langue": "en",
+      "usage": "Carte « Stock à écouler ».",
+      "transparent": true,
+      "plein": {
+        "fichier": "crm-stock-a-ecouler-en.webp",
+        "largeur": 1440,
+        "hauteur": 900,
+        "poidsKo": 68.6,
+        "qualite": 93
+      },
+      "mobile": {
+        "fichier": "crm-stock-a-ecouler-en-mobile.webp",
+        "largeur": 720,
+        "hauteur": 450,
+        "poidsKo": 38.4,
+        "qualite": 94
+      },
+      "zones": {
+        "verre": {
+          "x": 0.0556,
+          "y": 0.0889,
+          "largeur": 0.8889,
+          "hauteur": 0.8222
+        },
+        "emplacement-tasse": {
+          "x": 0.1222,
+          "y": 0.4356,
+          "largeur": 0.2278,
+          "hauteur": 0.3644
+        }
+      }
+    },
+    {
+      "nom": "crm-commandes-vide-en",
+      "langue": "en",
+      "usage": "Panneau « Commandes » aux emplacements vides : à afficher avant que les produits se posent, puis fondu vers crm-commandes.",
+      "transparent": true,
+      "plein": {
+        "fichier": "crm-commandes-vide-en.webp",
+        "largeur": 2160,
+        "hauteur": 1740,
+        "poidsKo": 139.0,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "crm-commandes-vide-en-mobile.webp",
+        "largeur": 1080,
+        "hauteur": 870,
+        "poidsKo": 72.6,
+        "qualite": 94
+      },
+      "zones": {
+        "verre": {
+          "x": 0.037,
+          "y": 0.046,
+          "largeur": 0.9259,
+          "hauteur": 0.908
+        },
+        "ligne-lampe": {
+          "x": 0.0889,
+          "y": 0.2529,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-lampe": {
+          "x": 0.0889,
+          "y": 0.2793,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        },
+        "ligne-vase": {
+          "x": 0.0889,
+          "y": 0.4736,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-vase": {
+          "x": 0.0889,
+          "y": 0.5,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        },
+        "ligne-tasse": {
+          "x": 0.0889,
+          "y": 0.6943,
+          "largeur": 0.8222,
+          "hauteur": 0.2207
+        },
+        "emplacement-tasse": {
+          "x": 0.0889,
+          "y": 0.7207,
+          "largeur": 0.137,
+          "hauteur": 0.1701
+        }
+      }
+    },
+    {
+      "nom": "carte-lampe-en",
+      "langue": "en",
+      "usage": "Élément volant.",
+      "transparent": true,
+      "plein": {
+        "fichier": "carte-lampe-en.webp",
+        "largeur": 776,
+        "hauteur": 1016,
+        "poidsKo": 28.7,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "carte-lampe-en-mobile.webp",
+        "largeur": 388,
+        "hauteur": 508,
+        "poidsKo": 14.2,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "carte-vase-en",
+      "langue": "en",
+      "usage": "Élément volant.",
+      "transparent": true,
+      "plein": {
+        "fichier": "carte-vase-en.webp",
+        "largeur": 778,
+        "hauteur": 1016,
+        "poidsKo": 39.2,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "carte-vase-en-mobile.webp",
+        "largeur": 389,
+        "hauteur": 508,
+        "poidsKo": 16.7,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "carte-tasse-en",
+      "langue": "en",
+      "usage": "Élément volant.",
+      "transparent": true,
+      "plein": {
+        "fichier": "carte-tasse-en.webp",
+        "largeur": 778,
+        "hauteur": 1016,
+        "poidsKo": 37.8,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "carte-tasse-en-mobile.webp",
+        "largeur": 389,
+        "hauteur": 508,
+        "poidsKo": 18.0,
+        "qualite": 94
+      }
+    },
+    {
+      "nom": "pastille-panier-en",
+      "langue": "en",
+      "usage": "Élément volant.",
+      "transparent": true,
+      "plein": {
+        "fichier": "pastille-panier-en.webp",
+        "largeur": 566,
+        "hauteur": 256,
+        "poidsKo": 7.5,
+        "qualite": 94
+      },
+      "mobile": {
+        "fichier": "pastille-panier-en-mobile.webp",
+        "largeur": 283,
+        "hauteur": 128,
+        "poidsKo": 4.9,
+        "qualite": 94
+      }
+    }
+  ],
+  "courbe": "courbe-pubs.json",
+  "assemblageCrm": {
+    "unite": "1 = largeur du verre du panneau « Commandes ». x à droite, y en haut, z vers la caméra, rotationY en radians.",
+    "note": "largeurPlan et hauteurPlan comptent la marge transparente de l'image (halo). largeurVerre et hauteurVerre, non.",
+    "paysage": {
+      "pieces": [
+        {
+          "nom": "crm-commandes",
+          "centre": [
+            0,
+            0,
+            0
+          ],
+          "rotationY": 0,
+          "largeurPlan": 1.08,
+          "hauteurPlan": 0.87,
+          "largeurVerre": 1.0,
+          "hauteurVerre": 0.79
+        },
+        {
+          "nom": "crm-commandes-en-attente",
+          "centre": [
+            0.864,
+            0.2075,
+            0.04
+          ],
+          "rotationY": -0.12,
+          "largeurPlan": 0.7298,
+          "hauteurPlan": 0.4561,
+          "largeurVerre": 0.6487,
+          "hauteurVerre": 0.375
+        },
+        {
+          "nom": "crm-stock-a-ecouler",
+          "centre": [
+            0.864,
+            -0.2075,
+            0.04
+          ],
+          "rotationY": -0.12,
+          "largeurPlan": 0.7298,
+          "hauteurPlan": 0.4561,
+          "largeurVerre": 0.6487,
+          "hauteurVerre": 0.375
+        }
+      ],
+      "poses": {
+        "lampe": {
+          "centre": [
+            -0.37,
+            0.118,
+            0.01
+          ],
+          "largeur": 0.148
+        },
+        "vase": {
+          "centre": [
+            -0.37,
+            -0.074,
+            0.01
+          ],
+          "largeur": 0.148
+        },
+        "tasse": {
+          "centre": [
+            -0.37,
+            -0.266,
+            0.01
+          ],
+          "largeur": 0.148
+        }
+      }
+    },
+    "portrait": {
+      "pieces": [
+        {
+          "nom": "crm-commandes",
+          "centre": [
+            0,
+            0.64,
+            0
+          ],
+          "rotationY": 0,
+          "largeurPlan": 1.08,
+          "hauteurPlan": 0.87,
+          "largeurVerre": 1.0,
+          "hauteurVerre": 0.79
+        },
+        {
+          "nom": "crm-commandes-en-attente",
+          "centre": [
+            0,
+            -0.094,
+            0
+          ],
+          "rotationY": 0,
+          "largeurPlan": 1.125,
+          "hauteurPlan": 0.7031,
+          "largeurVerre": 1.0,
+          "hauteurVerre": 0.5781
+        },
+        {
+          "nom": "crm-stock-a-ecouler",
+          "centre": [
+            0,
+            -0.712,
+            0
+          ],
+          "rotationY": 0,
+          "largeurPlan": 1.125,
+          "hauteurPlan": 0.7031,
+          "largeurVerre": 1.0,
+          "hauteurVerre": 0.5781
+        }
+      ],
+      "poses": {
+        "lampe": {
+          "centre": [
+            -0.37,
+            0.758,
+            0.01
+          ],
+          "largeur": 0.148
+        },
+        "vase": {
+          "centre": [
+            -0.37,
+            0.566,
+            0.01
+          ],
+          "largeur": 0.148
+        },
+        "tasse": {
+          "centre": [
+            -0.37,
+            0.374,
+            0.01
+          ],
+          "largeur": 0.148
+        }
+      }
+    }
+  }
+}

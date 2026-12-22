@@ -1,16 +1,9 @@
 import { LOGO_S } from "@/config/logo";
-import { SceneSlot } from "./scene-slot";
 
 /**
- * Fond de toutes les pages, et future place de la scène 3D.
- *
- * Fixe, derrière le contenu, ignoré par les lecteurs d'écran et par la souris.
- * Il vit dans le layout : il ne se démonte pas d'une page à l'autre, la scène
- * non plus. Tout le texte reste du HTML rendu au-dessus : la page se lit et
- * s'indexe sans elle.
- *
- * En attendant : un fond uni et le S du logo, à plat. C'est ce S que la scène
- * déroulera ; il reste comme repli quand elle ne se charge pas.
+ * Fond de toutes les pages : un fond uni et le S du logo, à plat. Fixe, derrière
+ * le contenu, ignoré par les lecteurs d'écran et par la souris. L'accueil pose
+ * son propre fond par-dessus, avec la scène 3D (`home/home-scene.tsx`).
  */
 export function ScenePlaceholder() {
   return (
@@ -26,7 +19,6 @@ export function ScenePlaceholder() {
       >
         <path d={LOGO_S.path} />
       </svg>
-      <SceneSlot />
     </div>
   );
 }

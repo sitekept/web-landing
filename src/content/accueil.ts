@@ -6,29 +6,131 @@ import type { LocalizedText } from "@/i18n/locale";
  */
 
 /**
- * ACCROCHE DU HÉROS : trois propositions, une seule active.
- * Pour changer : commenter celle-ci, décommenter une autre.
+ * H1 de l'accueil, sous la navigation. Repris sur l'image de partage
+ * (`src/lib/og-image.tsx`).
  */
 export const heroTagline: LocalizedText = {
-  fr: "Les outils qui font tourner votre business.",
-  en: "The tools that run your business.",
+  fr: "On relie tout votre business",
+  en: "We connect your whole business",
 };
 
-// export const heroTagline: LocalizedText = {
-//   fr: "Arrêtez de bricoler. On construit.",
-//   en: "Stop patching things together. We build.",
-// };
-
-// export const heroTagline: LocalizedText = {
-//   fr: "Votre business, sans les tâches qui le ralentissent.",
-//   en: "Your business, without the chores that slow it down.",
-// };
-
-export const heroText: LocalizedText = {
-  fr: "On construit des CRM, on intègre l'IA, on pilote vos pubs, on livre vos sites et vos applications. Sur mesure, pour les entreprises qui ont mieux à faire que de recopier des tableurs.",
-  en: "We build CRMs, integrate AI, run your ads and deliver your websites and apps. Custom-made, for companies with better things to do than copy spreadsheets.",
+/** Flèche du premier écran (nom lu par les lecteurs d'écran). */
+export const heroScroll: LocalizedText = {
+  fr: "Découvrir la suite",
+  en: "See what comes next",
 };
 
+/** Les scènes qui portent un texte, dans l'ordre de lecture. */
+export type StoryPanelId = "sphere" | "shop" | "crm" | "ads";
+
+/**
+ * L'histoire racontée au défilement : un titre et une ligne par scène. L'onde
+ * de choc n'a pas de texte. Les moments d'apparition sont dans
+ * `src/components/scene/home/timeline.ts`.
+ */
+export const story: {
+  id: StoryPanelId;
+  title: LocalizedText;
+  text: LocalizedText;
+}[] = [
+  {
+    id: "sphere",
+    title: {
+      fr: "Intégrez l'IA dans votre business",
+      en: "Bring AI into your business",
+    },
+    text: {
+      fr: "Automatisations, workflows et intégrations sur mesure.",
+      en: "Custom automations, workflows and integrations.",
+    },
+  },
+  {
+    id: "shop",
+    title: { fr: "Site internet", en: "Website" },
+    text: {
+      fr: "Vitrine, boutique, catalogue.",
+      en: "Showcase, online store, catalog.",
+    },
+  },
+  {
+    id: "crm",
+    title: { fr: "Back-office et CRM", en: "Back office and CRM" },
+    text: {
+      fr: "Base de données, gestion, logistique, automatisations.",
+      en: "Database, management, logistics, automations.",
+    },
+  },
+  {
+    id: "ads",
+    title: {
+      fr: "Toutes vos pubs, automatisées",
+      en: "All your ads, automated",
+    },
+    text: {
+      fr: "Campagnes payantes, SMS, mails et réseaux sociaux.",
+      en: "Paid campaigns, text messages, emails and social media.",
+    },
+  },
+];
+
+/**
+ * Les images fixes de l'histoire, montrées quand la scène 3D ne l'est pas
+ * (animations réduites, pas de 3D). Tirées de la vraie scène et rangées dans
+ * `public/accueil/`. `localized` : du texte apparaît dans l'image.
+ */
+export const storyStills: Record<
+  StoryPanelId | "wave",
+  { file: string; localized: boolean; alt: LocalizedText }
+> = {
+  sphere: {
+    file: "sphere",
+    localized: false,
+    alt: {
+      fr: "Une sphère de verre dans laquelle un fil lumineux s'enroule en pelote.",
+      en: "A glass sphere with a glowing thread wound into a ball inside.",
+    },
+  },
+  shop: {
+    file: "boutique",
+    localized: true,
+    alt: {
+      fr: "Une boutique en ligne sur un ordinateur et sur un téléphone ; une lampe, un vase et une tasse se détachent de l'écran.",
+      en: "An online store on a computer and on a phone; a lamp, a vase and a cup stand out from the screen.",
+    },
+  },
+  crm: {
+    file: "crm",
+    localized: true,
+    alt: {
+      fr: "Un back-office : la liste des commandes avec leur état, et le nombre de commandes en attente.",
+      en: "A back office: the list of orders with their status, and the number of pending orders.",
+    },
+  },
+  ads: {
+    file: "pubs",
+    localized: true,
+    alt: {
+      fr: "Un téléphone affiche des ventes en hausse, relié par des fils à Instagram, TikTok, Google Ads, Meta, LinkedIn et Muse.",
+      en: "A phone shows rising sales, wired to Instagram, TikTok, Google Ads, Meta, LinkedIn and Muse.",
+    },
+  },
+  wave: {
+    file: "reseau",
+    localized: true,
+    alt: {
+      fr: "Au centre, la sphère envoie une onde de lumière vers le site, le tableau des pubs et les réseaux : tout est relié.",
+      en: "At the center, the sphere sends a wave of light to the website, the ads dashboard and the networks: everything is connected.",
+    },
+  },
+};
+
+/** Dernier écran : le S, le titre, les deux boutons. */
+export const finale: { title: LocalizedText; whatsapp: LocalizedText } = {
+  title: { fr: "Réservez votre appel", en: "Book your call" },
+  whatsapp: { fr: "Écrire sur WhatsApp", en: "Message us on WhatsApp" },
+};
+
+/** Ce que fait Sitekept, en clair. Publié dans `/llms.txt`, pas sur l'accueil. */
 export const whatWeBuild: {
   title: LocalizedText;
   items: {

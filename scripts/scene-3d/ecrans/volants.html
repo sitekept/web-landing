@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Éléments volants (fond transparent, capturés un par un en ×2)</title>
+    <link rel="stylesheet" href="base.css" />
+    <script src="textes.js"></script>
+    <style>
+      body { width: 1300px; }
+      /* Marge transparente de 4 px : le bord reste lissé quand la texture est étirée. */
+      .piece { display: inline-block; padding: 4px; vertical-align: top; }
+      .carte { width: 380px; height: 500px; border-radius: 34px; background: var(--blanc); overflow: hidden; }
+      .photo { height: 352px; }
+      .photo.lampe img { --h: 306px; --b: 20px; }
+      .photo.vase img { --h: 292px; --b: 26px; }
+      .photo.tasse img { --h: 204px; --b: 60px; }
+      h2 { padding: 27px 28px 0; font-size: 42px; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+      p { padding: 7px 28px 0; font-size: 37px; line-height: 1.1; color: var(--encre-douce); }
+      .pastille { display: flex; align-items: center; gap: 20px; height: 120px; padding: 0 48px 0 40px; border-radius: 60px;
+        background: var(--panier); color: var(--blanc); font-size: 56px; font-weight: 600; letter-spacing: -0.01em; }
+      .pastille svg { width: 60px; stroke-width: 2.1; }
+    </style>
+  </head>
+  <body>
+    <div class="piece" id="carte-lampe"><div class="carte"><div class="photo lampe"><img src="rendus/lampe-posee.png" /></div><h2 data-t="lampe"></h2><p data-t="prix-lampe"></p></div></div>
+    <div class="piece" id="carte-vase"><div class="carte"><div class="photo vase"><img src="rendus/vase-pose.png" /></div><h2 data-t="vase"></h2><p data-t="prix-vase"></p></div></div>
+    <div class="piece" id="carte-tasse"><div class="carte"><div class="photo tasse"><img src="rendus/tasse-posee.png" /></div><h2 data-t="tasse"></h2><p data-t="prix-tasse"></p></div></div>
+    <div class="piece" id="pastille-panier"><div class="pastille"><svg data-i="sac"></svg><span data-t="panier"></span></div></div>
+  </body>
+</html>

@@ -9,7 +9,11 @@ import { linkLocalizer } from "@/lib/localized-routes";
 
 export function FeaturedWork({ locale }: { locale: SiteLocale }) {
   return (
-    <Section id="realisations" aria-labelledby="realisations-titre">
+    <Section
+      id="realisations"
+      aria-labelledby="realisations-titre"
+      className="home-section home-work"
+    >
       <div className="reveal flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 id="realisations-titre" className="text-hero">

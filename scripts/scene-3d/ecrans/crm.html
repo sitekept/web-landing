@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Panneaux CRM (fond transparent, capturés un par un en ×2)</title>
+    <link rel="stylesheet" href="base.css" />
+    <script src="textes.js"></script>
+    <style>
+      body { width: 1200px; color: var(--blanc); }
+      /* Marge transparente de 40 px autour du verre : place du halo. */
+      .piece { display: inline-block; padding: 40px; vertical-align: top; }
+      .verre { position: relative; border-radius: 40px; background: linear-gradient(160deg, #2c4aa8d9 0%, #1b3180d9 45%, #16286cd9 100%);
+        box-shadow: 0 0 34px #4f7dff3d; }
+      .verre::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 3px;
+        background: linear-gradient(120deg, var(--cyan) 8%, #5c9bff 45%, var(--violet) 88%);
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+      h1 { font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+      .photo { flex: none; border-radius: 26px; }
+
+      #commandes .verre { width: 1000px; height: 790px; padding: 56px 56px 0; }
+      #commandes h1 { font-size: 84px; padding-bottom: 40px; }
+      .ligne { display: flex; align-items: center; height: 192px; border-top: 2px solid #9db4ff45; }
+      .ligne .photo { width: 148px; height: 148px; }
+      .ligne .lampe img { --h: 127px; --b: 10px; }
+      .ligne .vase img { --h: 122px; --b: 12px; }
+      .ligne .tasse img { --h: 85px; --b: 26px; }
+      .qui { flex: 1; padding-left: 34px; }
+      h2 { font-size: 50px; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
+      .origine { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 38px; line-height: 1.1; color: #ccd8ff; }
+      .origine svg { width: 38px; stroke-width: 1.9; }
+      .statut { display: flex; align-items: center; gap: 16px; font-size: 38px; line-height: 1; }
+      .statut::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--c); }
+      /* Version d'attente : l'emplacement est creusé, le produit vient s'y poser. */
+      .vide .photo { background: #0e1b4f99 !important; box-shadow: inset 0 0 0 2px #9db4ff59; }
+      .vide .photo::before, .vide .photo img { visibility: hidden; }
+
+      .carte .verre { width: 640px; height: 370px; padding: 48px 48px 0; }
+      .carte h1 { font-size: 54px; white-space: nowrap; }
+      .attente { display: flex; align-items: center; gap: 20px; margin-top: 54px; }
+      .attente b { flex: 1; font-size: 200px; line-height: 150px; font-weight: 600; letter-spacing: -0.04em; }
+      .attente .photo { width: 164px; height: 164px; }
+      .attente .lampe img { --h: 141px; --b: 11px; }
+      .attente .vase img { --h: 134px; --b: 14px; }
+      .reste { display: flex; align-items: center; gap: 30px; margin-top: 54px; }
+      .reste .photo { width: 164px; height: 164px; }
+      .reste .tasse img { --h: 94px; --b: 30px; }
+      .reste h2 { font-size: 44px; white-space: nowrap; }
+      .reste p { margin: 8px 0 22px; font-size: 38px; line-height: 1.1; color: #ccd8ff; }
+      .jauge { width: 350px; height: 18px; border-radius: 9px; background: #8fa8ff47; }
+      .jauge i { display: block; width: 84%; height: 100%; border-radius: 9px; background: var(--cyan); }
+    </style>
+  </head>
+  <body>
+    <div class="piece" id="commandes">
+      <div class="verre" data-zone="verre">
+        <h1 data-t="commandes"></h1>
+        <div class="ligne" data-zone="ligne-lampe">
+          <div class="photo lampe" data-zone="emplacement-lampe"><img src="rendus/lampe-posee.png" /></div>
+          <div class="qui"><h2 data-t="lampe"></h2><p class="origine"><svg data-i="ecran"></svg><span data-t="site"></span></p></div>
+          <span class="statut" style="--c: #2ee6ff" data-t="nouvellecmd"></span>
+        </div>
+        <div class="ligne" data-zone="ligne-vase">
+          <div class="photo vase" data-zone="emplacement-vase"><img src="rendus/vase-pose.png" /></div>
+          <div class="qui"><h2 data-t="vase"></h2><p class="origine"><svg data-i="mobile"></svg><span data-t="appli"></span></p></div>
+          <span class="statut" style="--c: #ffc65c" data-t="preparation"></span>
+        </div>
+        <div class="ligne" data-zone="ligne-tasse">
+          <div class="photo tasse" data-zone="emplacement-tasse"><img src="rendus/tasse-posee.png" /></div>
+          <div class="qui"><h2 data-t="tasse"></h2><p class="origine"><svg data-i="ecran"></svg><span data-t="site"></span></p></div>
+          <span class="statut" style="--c: #43eda0" data-t="expediee"></span>
+        </div>
+      </div>
+    </div>
+    <div class="piece carte" id="attente">
+      <div class="verre" data-zone="verre">
+        <h1 data-t="attente"></h1>
+        <div class="attente">
+          <b>2</b>
+          <div class="photo lampe" data-zone="emplacement-lampe"><img src="rendus/lampe-posee.png" /></div>
+          <div class="photo vase" data-zone="emplacement-vase"><img src="rendus/vase-pose.png" /></div>
+        </div>
+      </div>
+    </div>
+    <div class="piece carte" id="stock">
+      <div class="verre" data-zone="verre">
+        <h1 data-t="stock"></h1>
+        <div class="reste">
+          <div class="photo tasse" data-zone="emplacement-tasse"><img src="rendus/tasse-posee.png" /></div>
+          <div><h2 data-t="tasse"></h2><p data-t="enstock"></p><div class="jauge"><i></i></div></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      if (new URLSearchParams(location.search).has("vide")) document.body.classList.add("vide");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mini dashboard pubs (390 × 844, capturé en ×3). Aucun chiffre, nulle part.</title>
+    <link rel="stylesheet" href="base.css" />
+    <script src="textes.js"></script>
+    <style>
+      :root { --vert: #43eda0; --doux: #b9c7f2; }
+      body { position: relative; width: 390px; height: 844px; overflow: hidden; color: var(--blanc);
+        background: linear-gradient(#17296a 0%, #101d4c 52%, #0d183f 100%); }
+      header { position: absolute; left: 26px; right: 26px; top: 50px; display: flex; align-items: center; justify-content: space-between; }
+      h1 { font-size: 50px; line-height: 1; font-weight: 600; letter-spacing: -0.025em; }
+      .etat { display: flex; align-items: center; gap: 9px; font-size: 22px; color: var(--doux); }
+      .etat::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--vert); }
+      .courbe { position: absolute; inset: 0; }
+      h2 { position: absolute; left: 26px; top: 138px; font-size: 30px; line-height: 1; font-weight: 500; color: var(--doux); }
+      .axe { position: absolute; left: 26px; right: 26px; top: 552px; display: flex; justify-content: space-between; font-size: 21px; line-height: 1; color: var(--doux); }
+      .cartes { position: absolute; left: 18px; right: 18px; top: 598px; display: grid; gap: 12px; }
+      .carte { position: relative; height: 106px; padding: 21px 0 0 22px; border-radius: 22px; background: #22377f; }
+      h3 { font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
+      .sens { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 22px; line-height: 1.1; color: #d3ddfb; }
+      .sens svg { width: 24px; margin-left: -4px; color: var(--vert); stroke-width: 2.8; }
+      .carte > svg { position: absolute; right: 22px; top: 24px; width: 122px; height: 58px; color: var(--vert); stroke-width: 4; }
+    </style>
+  </head>
+  <body>
+    <svg class="courbe" viewBox="0 0 390 844">
+      <defs>
+        <linearGradient id="nappe" x1="0" y1="200" x2="0" y2="536" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#43eda0" stop-opacity="0.3" /><stop offset="1" stop-color="#43eda0" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <g stroke="#8fa8ff" stroke-opacity="0.2" stroke-width="1"><path d="M0 284H390M0 368H390M0 452H390" /><path d="M0 536H390" stroke-opacity="0.45" /></g>
+      <g id="trace" stroke="none"></g>
+    </svg>
+    <header><h1 data-t="pubs"></h1><span class="etat" data-t="enligne"></span></header>
+    <h2 data-t="ventes"></h2>
+    <div class="axe"><span data-t="debut"></span><span data-t="fin"></span></div>
+    <div class="cartes">
+      <div class="carte"><h3 data-t="leads"></h3><p class="sens"><svg data-i="monte"></svg><span data-t="hausse"></span></p><svg class="mini" viewBox="0 0 122 58"><path /><circle r="6" fill="currentColor" stroke="none" /></svg></div>
+      <div class="carte"><h3 data-t="cout"></h3><p class="sens"><svg data-i="descend"></svg><span data-t="baisse"></span></p><svg class="mini" viewBox="0 0 122 58"><path /><circle r="6" fill="currentColor" stroke="none" /></svg></div>
+    </div>
+    <script>
+      // Spline cubique naturelle (courbure continue) : une courbe souple, sans cassure.
+      function bezier(p) {
+        const n = p.length, h = [], a = [1], b = [0];
+        for (let i = 0; i < n - 1; i++) h.push(p[i + 1][0] - p[i][0]);
+        const M = Array(n).fill(0); // dérivées secondes, résolution tridiagonale
+        for (let i = 1; i < n - 1; i++) {
+          const d = 6 * ((p[i + 1][1] - p[i][1]) / h[i] - (p[i][1] - p[i - 1][1]) / h[i - 1]);
+          const sub = i > 1 ? h[i - 1] : 0, w = 2 * (h[i - 1] + h[i]) - (i > 1 ? sub * a[i - 1] : 0);
+          a[i] = h[i] / w;
+          b[i] = (d - (i > 1 ? sub * b[i - 1] : 0)) / w;
+        }
+        for (let i = n - 2; i > 0; i--) M[i] = b[i] - a[i] * M[i + 1];
+        return h.map((l, i) => {
+          const s = (p[i + 1][1] - p[i][1]) / l, g = s - (l * (2 * M[i] + M[i + 1])) / 6, d = s + (l * (M[i] + 2 * M[i + 1])) / 6;
+          return [p[i], [p[i][0] + l / 3, p[i][1] + (g * l) / 3], [p[i + 1][0] - l / 3, p[i + 1][1] - (d * l) / 3], p[i + 1]];
+        });
+      }
+      const chemin = (s) => `M${s[0][0].join(" ")}` + s.map((k) => `C${k.slice(1).flat().map((v) => v.toFixed(2)).join(" ")}`).join("");
+
+      const VENTES = [[-14, 506], [70, 466], [140, 452], [214, 382], [282, 350], [350, 226]];
+      const segments = bezier(VENTES), trace = chemin(segments), EP = 6, BASE = 536, bout = VENTES.at(-1);
+      window.COURBE = { segments, epaisseur: EP, base: BASE, rayonPoint: 10, anneau: 4 };
+      if (!new URLSearchParams(location.search).has("sans-courbe"))
+        document.getElementById("trace").innerHTML =
+          `<path d="${trace}L${bout[0]} ${BASE}L-14 ${BASE}Z" fill="url(#nappe)"/>` +
+          `<path d="${trace}" stroke="#43eda0" stroke-width="${EP}"/>` +
+          `<circle cx="${bout[0]}" cy="${bout[1]}" r="10" fill="#43eda0" stroke="#17296a" stroke-width="4" paint-order="stroke"/>`;
+
+      const MINIS = [
+        [[4, 50], [42, 41], [76, 27], [112, 8]],
+        [[4, 8], [42, 17], [76, 33], [112, 50]],
+      ];
+      document.querySelectorAll(".mini").forEach((s, i) => {
+        s.querySelector("path").setAttribute("d", chemin(bezier(MINIS[i])));
+        const [x, y] = MINIS[i].at(-1);
+        s.querySelector("circle").setAttribute("cx", x);
+        s.querySelector("circle").setAttribute("cy", y);
+      });
+    </script>
+  </body>
+</html>
