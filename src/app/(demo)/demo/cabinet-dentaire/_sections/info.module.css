@@ -30,16 +30,13 @@
   align-items: baseline;
 }
 
-/* Heures et prix dans la police des titres : ses zéros ne sont pas barrés. */
 .rows dd,
 .phone {
   flex: none;
-  font-family: var(--titre);
 }
 
 .tag {
   margin-right: 0.75rem;
-  font-family: var(--texte);
   color: var(--vert-doux);
   font-size: 1rem;
 }
@@ -67,7 +64,7 @@
 @media (min-width: 56.25rem) {
   /* À droite, la place du bouton fixe : il ne couvre ni heure ni prix. */
   .section {
-    padding-right: max(var(--marge-page), 16.5rem);
+    padding-right: calc(var(--marge-page) + 13rem);
   }
 
   .topic {

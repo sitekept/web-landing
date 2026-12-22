@@ -74,9 +74,9 @@ export const CARE = {
 export const TEAM = {
   title: "L’équipe et le lieu",
   members: [
-    { name: "Hélène", role: "Chirurgienne-dentiste" },
+    { name: "Hélène", role: "Assistante dentaire" },
     { name: "Mathieu", role: "Chirurgien-dentiste" },
-    { name: "Sophie", role: "Responsable de l’accueil" },
+    { name: "Sophie", role: "Chirurgienne-dentiste" },
   ],
 } as const;
 
@@ -95,7 +95,7 @@ export const INFO = {
     title: "Accès",
     lines: [
       "Rez-de-chaussée, entrée de plain-pied.",
-      "Bus 4, arrêt Vieux-Cadran.",
+      "Bus\u00a04, arrêt Vieux-Cadran.",
       "Parking de la Halle, à deux minutes à pied.",
     ],
     phoneLabel: "Téléphone",

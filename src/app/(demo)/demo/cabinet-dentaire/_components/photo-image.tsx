@@ -17,6 +17,7 @@ export function PhotoImage({ photo, sizes, priority }: PhotoImageProps) {
       fill
       sizes={sizes}
       priority={priority}
+      fetchPriority={priority ? "high" : undefined}
       style={{ objectFit: "cover", objectPosition: photo.position }}
     />
   );

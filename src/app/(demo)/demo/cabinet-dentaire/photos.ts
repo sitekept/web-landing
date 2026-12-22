@@ -1,6 +1,7 @@
 /**
  * Photos de la démo, sous `public/demo/cabinet-dentaire/`. Toutes viennent
- * d'Unsplash (licence gratuite) : auteur et page d'origine sont notés ici.
+ * d'Unsplash ou de Pexels (licences gratuites) : auteur et page d'origine sont
+ * notés ici.
  */
 export interface Photo {
   src: string;
@@ -28,25 +29,26 @@ export const PHOTOS = {
     src: "/demo/cabinet-dentaire/etape-1.jpg",
     width: 1600,
     height: 2000,
-    alt: "Tasse de café posée sur des lainages crème, sur une chaise en bois",
-    position: "50% 45%",
-    author: "Kateryna Hliznitsova",
-    source: "https://unsplash.com/photos/S6L9uvOwCq8",
+    alt: "Café servi sur un plateau en bois, posé sur un fauteuil beige",
+    position: "50% 75%",
+    author: "Cup of Couple",
+    source:
+      "https://www.pexels.com/photo/a-coffee-pot-on-a-wooden-serving-stray-6963785/",
   },
   step2: {
     src: "/demo/cabinet-dentaire/etape-2.jpg",
     width: 1600,
     height: 2000,
-    alt: "Une femme en gilet crème écoute une autre femme, vue de dos",
-    position: "50% 25%",
-    author: "HLS 44",
-    source: "https://unsplash.com/photos/u8S2s4hWLgQ",
+    alt: "Sophie, en blouse crème, écoute, les mains jointes sous le menton",
+    position: "50% 40%",
+    author: "Alexander Mass",
+    source: "https://unsplash.com/photos/jzovgKvpopQ",
   },
   step3: {
     src: "/demo/cabinet-dentaire/etape-3.jpg",
     width: 1600,
     height: 2000,
-    alt: "Une praticienne, stylo en main, reçoit une patiente autour de documents",
+    alt: "Sophie, stylo en main, reçoit une patiente autour de documents",
     position: "45% 25%",
     author: "Alexander Mass",
     source: "https://unsplash.com/photos/qV0uZSffBb4",
@@ -55,10 +57,10 @@ export const PHOTOS = {
     src: "/demo/cabinet-dentaire/etape-4.jpg",
     width: 1600,
     height: 2000,
-    alt: "Une main écrit sur un bloc-notes posé sur une table en bois",
-    position: "50% 60%",
-    author: "Zach Camp",
-    source: "https://unsplash.com/photos/S4YNfBXYLVM",
+    alt: "Une main remplit un document devant une patiente",
+    position: "45% 35%",
+    author: "Alexander Mass",
+    source: "https://unsplash.com/photos/c3KSsftxniw",
   },
   care1: {
     src: "/demo/cabinet-dentaire/soin-1.jpg",
@@ -118,10 +120,10 @@ export const PHOTOS = {
     src: "/demo/cabinet-dentaire/portrait-3.jpg",
     width: 1200,
     height: 1500,
-    alt: "Sophie, lunettes et veste sombre, devant une plante",
-    position: "48% 30%",
-    author: "Md Ishak Rahman",
-    source: "https://unsplash.com/photos/niyAwrzx8jc",
+    alt: "Sophie, souriante, en blouse crème",
+    position: "50% 30%",
+    author: "Alexander Mass",
+    source: "https://unsplash.com/photos/aekO5sUOTQY",
   },
   place1: {
     src: "/demo/cabinet-dentaire/lieu-1.jpg",

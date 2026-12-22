@@ -62,7 +62,6 @@
   .pill {
     position: sticky;
     top: 0;
-    padding-inline: 2.5rem;
   }
 
   .pill > button[data-size] {
