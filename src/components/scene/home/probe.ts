@@ -1,5 +1,6 @@
 import { Box3, Mesh, Vector3, type Object3D, type PerspectiveCamera, type Scene } from "three";
 import { LOGOS } from "./logo-ring";
+import { PANEL_INSET, type Feature } from "./panel";
 import type { Cast } from "./types";
 
 /**
@@ -205,5 +206,23 @@ export function probeRects(
       if (rect) links.push({ ...rect, index, count: from.length, show: show[index] });
     });
   });
-  return { width, height, nav, devices, logos, pills, sphere, phoneBox, links };
+  // Les panneaux du CRM visibles, et leur opacité : ce qui se voit de l'image,
+  // liseré et halo compris, sans sa marge transparente.
+  const panels: (ProbeRect & { opacity: number })[] = [];
+  for (const feature of Object.keys(PANEL_INSET) as Feature[]) {
+    const mesh = scene.getObjectByName(`panneau-${feature}`);
+    if (!(mesh instanceof Mesh) || !mesh.visible || !mesh.parent?.parent?.visible) continue;
+    mesh.updateWorldMatrix(true, false);
+    const [x, y] = PANEL_INSET[feature];
+    const corners: [number, number][] = [];
+    for (let k = 0; k < 4; k++) {
+      point
+        .set((k & 1 ? 1 : -1) * (0.5 - x), (k & 2 ? 1 : -1) * (0.5 - y), 0)
+        .applyMatrix4(mesh.matrixWorld);
+      corners.push([...project(camera, width, height)]);
+    }
+    const rect = rectOf(mesh.name, corners);
+    if (rect) panels.push({ ...rect, opacity: mesh.material.uniforms.uOpacity.value });
+  }
+  return { width, height, nav, devices, logos, pills, sphere, phoneBox, links, panels };
 }

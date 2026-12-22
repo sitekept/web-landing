@@ -1,8 +1,9 @@
 import { Box3, CatmullRomCurve3, Group, Mesh, Vector3, type MeshBasicMaterial, type PerspectiveCamera, type PlaneGeometry } from "three";
 import { aspectOf, createCardGeometry, createCardMaterial } from "../assets";
-import { createPanel, type Panel } from "../panel";
+import { PANEL_INSET, createPanel, type Feature, type Panel } from "../panel";
 import type { SiteLocale } from "@/i18n/locale";
 import { PRODUCTS, SCREEN, createPatch, createProduct, onScreen, type Product } from "../products";
+import { CAPTIONS, CAPTION_MOTION } from "../timeline";
 import { clamp01, ramp, rush, settle, track, type Triple } from "../track";
 import type { Orientation, Stage, StoryScene, View } from "../types";
 import { PLACES } from "../world";
@@ -39,6 +40,22 @@ const PANELS: Record<Orientation, readonly [Place, Place, Place]> = {
     { name: "crm-stock-a-ecouler", center: [0, -0.712, 0], size: SIDE_PORTRAIT, turn: 0 },
   ],
 };
+
+/** Ce que montre chaque panneau, dans le même ordre. */
+const FEATURES = ["slots", "counter", "bar"] as const satisfies readonly Feature[];
+
+/**
+ * Aucun panneau ne descend jusqu'au texte de la scène : la pile se pose juste
+ * au-dessus de lui (`View.crmFloor`). Elle s'y range de `from` à l'entrée du
+ * texte, pendant que la caméra arrive. `soft` : arrondi du contact, en unités.
+ */
+const FLOOR = { from: 4.2, soft: 0.03 } as const;
+/**
+ * En portrait, la troisième carte sort de sous la deuxième, posée sur cette
+ * même limite, pendant que la caméra recule. `slide` : son trajet ; `clear` :
+ * l'air sous elle quand elle est pleine. En unités de scène.
+ */
+const THIRD = { slide: 0.18, clear: 0.1 } as const;
 
 /** Cases du panneau « Commandes », et hauteur du produit dans chacune. */
 const SLOTS = [
@@ -119,6 +136,23 @@ function screenY(at: Vector3, camera: PerspectiveCamera, { height }: View) {
   return ((1 - projected.y) / 2) * height;
 }
 
+/**
+ * De combien le bas visible d'un panneau dépasse une hauteur de l'écran, en
+ * unités de scène. Négatif : il est au-dessus.
+ */
+function overshoot(mesh: Mesh, feature: Feature, floor: number, camera: PerspectiveCamera, view: View) {
+  const [x, y] = PANEL_INSET[feature];
+  mesh.updateWorldMatrix(true, false);
+  let over = -Infinity;
+  for (const side of [-1, 1]) {
+    point.set(side * (0.5 - x), y - 0.5, 0).applyMatrix4(mesh.matrixWorld);
+    const bottom = screenY(point, camera, view);
+    point.y += 1;
+    over = Math.max(over, (bottom - floor) / (bottom - screenY(point, camera, view)));
+  }
+  return over;
+}
+
 /** Le haut d'un objet à l'écran, en pixels. */
 function topOf(mesh: Mesh, camera: PerspectiveCamera, view: View) {
   mesh.updateMatrixWorld();
@@ -183,6 +217,8 @@ export function createCrm(stage: Stage): StoryScene {
 
   const places = PANELS[orientation];
   let panels: Panel[] = [];
+  /** Opacité de chaque panneau, à cette image. */
+  const looks = [0, 0, 0];
   let flyers: { product: Product; path: CatmullRomCurve3; small: number }[] = [];
   let cart: {
     flyer: Mesh<PlaneGeometry, MeshBasicMaterial>;
@@ -218,9 +254,8 @@ export function createCrm(stage: Stage): StoryScene {
         PRODUCTS.map(({ name }) => stage.texture(`ecrans/${name}${suffix}.webp`))
       );
 
-      const features = ["slots", "counter", "bar"] as const;
       panels = places.map(({ size }, i) =>
-        createPanel(geometry, faces[i], size, features[i], empty)
+        createPanel(geometry, faces[i], size, FEATURES[i], empty)
       );
       for (const { mesh } of panels) board.add(mesh);
       board.updateWorldMatrix(true, false);
@@ -310,15 +345,35 @@ export function createCrm(stage: Stage): StoryScene {
         panel.mesh.rotation.y = turn + 0.014 * Math.sin(time * 0.6 + i);
         // En portrait, la troisième carte attend que la caméra recule pour
         // montrer les trois : avant, elle passerait sous le texte.
-        const shown =
+        looks[i] =
           leaving *
           (portrait && i === 2
             ? at < 4.4
               ? 1 - ramp(at, 4.2, 4.36)
               : ramp(at, 5.06, 5.24)
             : 1);
+      });
+
+      const { camera, view } = stage;
+      const { enter } = CAPTIONS.crm;
+      // Le texte arrive de plus bas : la limite monte avec lui.
+      const floor =
+        view.crmFloor +
+        CAPTION_MOTION.rise * (1 - settle(at, enter, enter + CAPTION_MOTION.enter));
+      const over = (i: number) => overshoot(panels[i].mesh, FEATURES[i], floor, camera, view);
+      // La pile entière monte du même pas ; la troisième carte du portrait, elle,
+      // ne se montre qu'une fois sa place libre.
+      const low = Math.max(...(portrait ? [0, 1] : [0, 1, 2]).map(over));
+      object.position.y +=
+        rush(at, FLOOR.from, enter) * 0.5 * (low + Math.hypot(low, FLOOR.soft));
+      if (portrait && at >= 4.4) {
+        const below = over(2);
+        looks[2] *= 1 - ramp(below, -THIRD.clear, THIRD.slide);
+        panels[2].mesh.position.y += Math.min(Math.max(below, 0), THIRD.slide) / unit;
+      }
+      panels.forEach((panel, i) => {
         const sweep = clamp01((((time + 4) % 7) - i * 0.28) / 1.7);
-        panel.set(shown, 1.15 * sweep - 0.2);
+        panel.set(looks[i], 1.15 * sweep - 0.2);
       });
       panels[1].setCounter(ramp(at, ...COUNT));
       panels[2].setBar(0.12 + 0.88 * ramp(at, ...STOCK[orientation]));

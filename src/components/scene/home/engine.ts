@@ -14,7 +14,7 @@ import type { HomeDom } from "./dom";
 import { headerBar, measureLayout } from "./layout";
 import { buildRoute } from "./route";
 import { createAds } from "./scenes/ads";
-import { createCompanion, createCompanionPath } from "./scenes/companion";
+import { OUT, createCompanion, createCompanionPath } from "./scenes/companion";
 import { createCrm } from "./scenes/crm";
 import { createShockwave } from "./scenes/shockwave";
 import { createShop } from "./scenes/shop";
@@ -114,7 +114,7 @@ export function createEngine({
 
   const started = performance.now();
   /** Partagé avec les scènes : un seul objet, mis à jour sur place. */
-  const view: View = { width: 1, height: 1, nav: 0, adsScale: 1 };
+  const view: View = { width: 1, height: 1, nav: 0, adsScale: 1, crmFloor: 1 };
 
   function aim() {
     shotAt = createCameraPath(layout);
@@ -123,6 +123,7 @@ export function createEngine({
     view.height = layout.height;
     view.nav = layout.nav;
     view.adsScale = shotAt(ADS_REST, 0).scale;
+    view.crmFloor = layout.zones.crm.y + layout.zones.crm.height;
     const { ratio, pixels } = DENSITY[quality];
     const { width, height } = layout;
     renderer.setPixelRatio(
@@ -146,10 +147,8 @@ export function createEngine({
     const blast = wave.update(at, performance.now());
     const time = frozenTime ?? (performance.now() - started) / 1000;
     const after = scroll > layout.page.storyEnd || finale > 0;
-    const shot =
-      at >= STORY_SCREENS - 0.002 && after
-        ? companionAt(scroll)
-        : shotAt(at, blast);
+    const told = shotAt(at, blast);
+    const shot = after ? companionAt(scroll, told) : told;
 
     // Le S final est posé en SVG : immobile et net, la 3D peut s'arrêter.
     const handed = Math.min(
@@ -160,7 +159,7 @@ export function createEngine({
       dom.finaleLetter.style.opacity = String(handed);
       dom.finaleStage.style.setProperty("--pose", String(handed));
     }
-    const away = handed === 1 || shot.y < -shot.scale * 1.6 || shot.y > layout.height + shot.scale * 1.6;
+    const away = handed === 1 || shot.y < -shot.scale * OUT || shot.y > layout.height + shot.scale * OUT;
     const resting = after && away;
     // Rien à voir bouger : une seule image du fond, puis plus aucun calcul.
     const key = resting ? `fond-${handed}` : "";
@@ -174,8 +173,8 @@ export function createEngine({
     if (cast.phone) cast.phone.object.visible = false;
     cast.logos?.hide();
     sphere.object.visible = false;
-    const { workTitle } = layout.page;
-    const covered = clamp01((scroll - (workTitle - layout.height)) / (layout.height * 0.15));
+    const { methodTitle } = layout.page;
+    const covered = clamp01((scroll - (methodTitle - layout.height)) / (layout.height * 0.15));
     const frame = { at, finale, time, wave: blast, covered, shot };
     for (const item of scenes) if (ready.has(item)) item.update(frame);
     if (resting) sphere.object.visible = false;
@@ -338,7 +337,6 @@ export function createEngine({
   let readyAll = prepare(build()).catch(report);
   observer.observe(dom.host);
   observer.observe(dom.story);
-  observer.observe(dom.work);
   observer.observe(dom.method);
   const header = headerBar();
   if (header) observer.observe(header);

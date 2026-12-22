@@ -8,7 +8,6 @@ export interface HomeDom {
   letter: SVGElement;
   arrow: HTMLAnchorElement;
   panels: Record<StoryPanelId, HTMLElement>;
-  work: HTMLElement;
   method: HTMLElement;
   finale: HTMLElement;
   finaleStage: HTMLElement;
@@ -43,7 +42,6 @@ export function readHomeDom(host: HTMLElement): HomeDom {
       crm: panel("crm"),
       ads: panel("ads"),
     },
-    work: section("realisations"),
     method: section("methode"),
     finale,
     finaleStage: find("[data-finale-stage]", finale),
