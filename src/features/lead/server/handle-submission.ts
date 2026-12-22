@@ -113,8 +113,9 @@ async function processSubmission(
   const crm = booking ?? (await createLead(payload));
 
   if (crm.status === "ok") {
-    // Le CRM a la demande : la copie par mail peut échouer sans conséquence.
-    await sendNotice(kind, data, { recorded: true, id: crm.data.id });
+    // Rendez-vous enregistré : le CRM prévient lui-même l'agence, pas de copie.
+    // Demande de rappel : la copie par mail peut échouer sans conséquence.
+    if (kind === "lead") await sendNotice(kind, data, { recorded: true, id: crm.data.id });
     if (kind === "lead" && data.email) await sendLeadReceipt(data.email, ip, locale);
     return {
       status: 200,

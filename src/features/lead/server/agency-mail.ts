@@ -71,8 +71,10 @@ function buildRows(data: ValidSubmission, crm: CrmRecord) {
 }
 
 /**
- * Copie de chaque demande et de chaque rendez-vous à l'agence. Rend `true` si
- * le mail est parti, ou s'il a été écrit dans le journal faute de clé Resend.
+ * Mail à l'agence : copie de chaque demande de rappel, et secours pour un
+ * rendez-vous que le CRM n'a pas enregistré (sinon, c'est lui qui prévient).
+ * Rend `true` si le mail est parti, ou s'il a été écrit dans le journal faute de
+ * clé Resend.
  * Ne lève jamais d'erreur : l'appelant décide quoi faire d'un échec.
  */
 export async function notifyAgency(
