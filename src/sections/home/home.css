@@ -73,6 +73,21 @@ html:has(.home-backdrop) body {
   transition: opacity 320ms linear;
 }
 
+/*
+ * Barre WhatsApp fixe du mobile (`site.css`) : la flèche et les textes épinglés
+ * s'arrêtent au-dessus d'elle. La scène mesure la place des textes
+ * (`layout.ts`) : ses objets remontent d'autant.
+ */
+.story {
+  --story-bar: 0px;
+}
+
+@media (width < 48rem) {
+  .story {
+    --story-bar: calc(var(--whatsapp-bar, 0px) + env(safe-area-inset-bottom));
+  }
+}
+
 /* ---- Premier écran ---------------------------------------------------- */
 
 .story-hero {
@@ -81,7 +96,8 @@ html:has(.home-backdrop) body {
   justify-items: center;
   gap: clamp(0.75rem, 2.6svh, 1.75rem);
   height: 100svh;
-  padding: calc(5rem + 2.4svh) 1.25rem clamp(0.75rem, 2svh, 1.5rem);
+  padding: calc(5rem + 2.4svh) 1.25rem
+    calc(clamp(0.75rem, 2svh, 1.5rem) + var(--story-bar));
   text-align: center;
 }
 
@@ -334,7 +350,7 @@ html:has(.home-backdrop) body {
     position: absolute;
     inset: auto 0 0;
     max-width: none;
-    padding: 0 1.25rem clamp(1.25rem, 4.2svh, 2.75rem);
+    padding: 0 1.25rem calc(clamp(1.25rem, 4.2svh, 2.75rem) + var(--story-bar));
   }
 
   .story[data-story="live"] .story-panel::before,
