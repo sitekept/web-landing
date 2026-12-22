@@ -1,5 +1,4 @@
 import { MetadataRoute } from "next";
-import { metierPages } from "@/content/metier-pages";
 import { ROUTES } from "@/config/site";
 import { SERVICE_LIST } from "@/content/services";
 import { getArticles } from "@/lib/content/blog";
@@ -59,13 +58,6 @@ const pages: PageEntry[] = [
   ...getArticles("fr").map((article) => ({
     path: `${ROUTES.blog}/${article.key}`,
     lastModified: new Date(article.dateMiseAJour),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  })),
-  // Pages métier : cible « site internet {métier} », longue traîne à forte
-  // intention commerciale.
-  ...metierPages.map((page) => ({
-    path: `/${page.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   })),

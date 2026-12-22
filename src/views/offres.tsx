@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookButton } from "@/components/site/book-button";
 import { BookCall } from "@/components/site/book-call";
-import { MetierList } from "@/components/site/metier-list";
 import { PageHero } from "@/components/site/page-hero";
-import { Section, Sheet } from "@/components/site/section";
+import { Section } from "@/components/site/section";
 import { VIGNETTE_BACKGROUNDS, VIGNETTES } from "@/components/site/vignettes";
 import { ROUTES } from "@/config/site";
 import { OFFERS, formatOfferPrice } from "@/content/pricing";
@@ -141,32 +140,26 @@ export function OffresView({ locale }: { locale: SiteLocale }) {
             <BookButton locale={locale} className="mt-8" />
           </div>
         </div>
+
+        <p id="voir-aussi" className="mt-20 font-bold lg:mt-28">
+          {t("offers.more")}
+        </p>
+        <ul aria-labelledby="voir-aussi" className="mt-1 flex flex-wrap gap-x-6">
+          {[
+            [ROUTES.pricing, t("navigation.pricing")],
+            [ROUTES.faq, t("navigation.faq")],
+            [ROUTES.conditions, t("footer.conditions")],
+            [ROUTES.visibility, t("navigation.visibility")],
+          ].map(([path, label]) => (
+            <li key={path}>
+              <Link href={href(path)} className="link inline-flex min-h-11 min-w-11 items-center text-sky">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Sheet id="metiers">
-        <div className="mx-auto max-w-(--container-sheet) px-5 py-section sm:px-8">
-          <h2 className="text-title">{t("offers.tradesTitle")}</h2>
-          <p className="mt-5 max-w-[54ch] text-lead text-ink-soft">{t("offers.tradesText")}</p>
-          <MetierList locale={locale} className="mt-10" />
-          <p id="voir-aussi" className="mt-10 font-bold">
-            {t("offers.more")}
-          </p>
-          <ul aria-labelledby="voir-aussi" className="mt-1 flex flex-wrap gap-x-6">
-            {[
-              [ROUTES.pricing, t("navigation.pricing")],
-              [ROUTES.faq, t("navigation.faq")],
-              [ROUTES.conditions, t("footer.conditions")],
-              [ROUTES.visibility, t("navigation.visibility")],
-            ].map(([path, label]) => (
-              <li key={path}>
-                <Link href={href(path)} className="link inline-flex min-h-11 min-w-11 items-center">
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Sheet>
       <BookCall locale={locale} />
     </>
   );

@@ -1,7 +1,6 @@
 import { ROUTES, SITE } from "@/config/site";
 import { getConditionsContent } from "@/content/conditions-de-vente";
 import { getFaqContent } from "@/content/faq";
-import { getMetierPage, metierPages } from "@/content/metier-pages";
 import { OFFERS, formatOfferPrice } from "@/content/pricing";
 import { SERVICE_LIST, getServiceOfferIds } from "@/content/services";
 import { getServiceContent } from "@/content/services/index";
@@ -27,7 +26,6 @@ const HEADINGS = {
     pages: "Pages principales",
     tradeOffers: "Offres par métier",
     work: "Projets",
-    trades: "Sites par métier",
     articles: "Articles",
   },
   en: {
@@ -36,7 +34,6 @@ const HEADINGS = {
     pages: "Main pages",
     tradeOffers: "Offers by trade",
     work: "Projects",
-    trades: "Websites by trade",
     articles: "Articles",
   },
 } as const;
@@ -100,10 +97,6 @@ function summary(locale: SiteLocale): string {
           `${item.resume[locale]} (${t(item.statut === "En cours" ? "work.inProgress" : "work.delivered")})`
         )
       )
-    ),
-    section(
-      h.trades,
-      metierPages.map((page) => link(getMetierPage(page.slug, locale).h1, `/${page.slug}`))
     ),
     section(
       h.articles,
