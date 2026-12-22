@@ -1,0 +1,39 @@
+/* Site vitrine d'une entreprise inventée, « Ombrelune », paysagistes. Aucun prix, aucun panier. */
+:root {
+  --ciel: #ffb52e;
+  --ciel-bas: #ffdc86;
+  --sapin: #0b3b2d;
+  --creme: #fff3dd;
+}
+body {
+  position: relative;
+  overflow: hidden;
+  color: var(--sapin);
+  background: linear-gradient(var(--ciel) 12%, var(--ciel-bas) 62%);
+}
+.soleil {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffe9ae;
+}
+.jardin {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.marque {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.marque svg {
+  fill: var(--sapin);
+  stroke: none;
+}
+h1 {
+  position: absolute;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}

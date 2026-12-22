@@ -14,6 +14,9 @@ const TEXTES = {
     commandes: "Commandes", site: "Site", appli: "Appli",
     nouvellecmd: "Nouvelle", preparation: "En préparation", expediee: "Expédiée",
     attente: "Commandes en attente", stock: "Stock à écouler", enstock: "42 en stock",
+    jardiniers: "Ombrelune", atelier: "L’atelier", jardins: "Nos jardins", contact: "Contact",
+    vitrine1: "Site", vitrine2: "vitrine",
+    promesse: "On dessine et on plante des jardins de ville.",
   },
   en: {
     tout: "All", lampes: "Lamps", vases: "Vases", tasses: "Cups",
@@ -26,6 +29,9 @@ const TEXTES = {
     commandes: "Orders", site: "Website", appli: "App",
     nouvellecmd: "New", preparation: "In progress", expediee: "Shipped",
     attente: "Pending orders", stock: "Stock to clear", enstock: "42 in stock",
+    jardiniers: "Ombrelune", atelier: "The studio", jardins: "Our gardens", contact: "Contact",
+    vitrine1: "Showcase", vitrine2: "website",
+    promesse: "We design and plant city gardens.",
   },
 }[LANGUE];
 
@@ -38,6 +44,8 @@ const ICONES = {
   coeur: '<path d="M12 19.6C7.4 16 4.2 13 4.2 9.5a4 4 0 0 1 7.8-1.4 4 4 0 0 1 7.8 1.4c0 3.5-3.2 6.5-7.8 10.1z"/>',
   monte: '<path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9"/>',
   descend: '<path d="M6.5 6.5 17.5 17.5M17.5 8.5v9h-9"/>',
+  menu: '<path d="M4 8h16M4 16h16"/>',
+  lune: '<path d="M13.5 2.5A9.6 9.6 0 1 0 21.5 15.8 8 8 0 0 1 13.5 2.5z"/><path d="M15.2 11.8c0-3 2-4.9 5.6-4.9 0 3.1-2 4.9-5.6 4.9z"/>',
   ecran: '<rect x="3.5" y="5" width="17" height="11.5" rx="2"/><path d="M9 20h6"/>',
   mobile: '<rect x="7" y="3.5" width="10" height="17" rx="2.4"/>',
 };

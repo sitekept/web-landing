@@ -1,18 +1,19 @@
-import { Box3, CatmullRomCurve3, Group, Mesh, Vector3, type MeshBasicMaterial, type PerspectiveCamera, type PlaneGeometry } from "three";
+import { Box3, CatmullRomCurve3, CubicBezierCurve3, Group, Mesh, Vector3, type MeshBasicMaterial, type PerspectiveCamera, type PlaneGeometry } from "three";
 import { aspectOf, createCardGeometry, createCardMaterial } from "../assets";
 import { PANEL_INSET, createPanel, type Feature, type Panel } from "../panel";
-import type { SiteLocale } from "@/i18n/locale";
-import { PRODUCTS, SCREEN, createPatch, createProduct, onScreen, type Product } from "../products";
+import { PRODUCTS, createProduct, type Product } from "../products";
 import { CAPTIONS, CAPTION_MOTION } from "../timeline";
 import { clamp01, ramp, rush, settle, track, type Triple } from "../track";
 import type { Orientation, Stage, StoryScene, View } from "../types";
 import { PLACES } from "../world";
+import { floatAt } from "./showcase";
 
 /**
  * Scènes 3 et 4, vues des produits. Ils se détachent de la boutique, en volume,
- * plongent dans l'écran et ressortent par l'arrière pendant que la caméra
- * tourne. Ils contournent le panneau « Commandes » par la gauche, là où il n'y a
- * pas de mot, et se posent chacun dans leur case.
+ * s'y reposent avant que la page ne défile vers le site vitrine, puis ressortent
+ * par l'arrière de l'écran pendant que la caméra tourne. Ils contournent le
+ * panneau « Commandes » par la gauche, là où il n'y a pas de mot, et se posent
+ * chacun dans leur case.
  *
  * Cotes reprises de `public/scene/ecrans/manifeste.json` (`assemblageCrm`) :
  * l'unité est la largeur du panneau « Commandes ».
@@ -68,39 +69,15 @@ const SLOTS = [
 const CART = { center: [0.344, 0.298, 0.014], width: 0.2 } as const;
 
 /**
- * Les produits sortent de l'écran, flottent devant, puis s'envolent. `rise` :
- * ils montent un peu, pour laisser leur nom lisible.
+ * Les produits sortent de l'écran et flottent devant (`rise` : ils montent un
+ * peu, pour laisser leur nom lisible). Plus tard, ils s'envolent de derrière.
  */
 const POP = { from: 2.86, every: 0.09, lasts: 0.42, lift: 0.62, rise: 0.12 } as const;
 const FLIGHT = { from: 3.6, every: 0.06, lasts: 1.06, settles: 0.22 } as const;
 /**
- * La pastille « Panier » sort de l'écran avec les produits, fait un vol court
- * vers nous, dans le cadre, et s'efface avant le virage. Sur le panneau, une
- * autre apparaît à sa place, en fondu, une fois le panneau lisible ; le
- * compteur avance juste après. Aucun trajet vers le panneau : elle ne passe
- * ni sous la barre, ni sur un mot, ni par un bord de l'image.
+ * Sur le panneau, la pastille apparaît à sa place, en fondu, une fois le panneau
+ * lisible ; le compteur avance juste après.
  */
-const CART_FLIGHT = { pop: 3.42, from: 3.82, fades: [3.84, 3.9] } as const;
-/**
- * Son vol, depuis sa place sur l'écran : vers la droite, un peu vers nous. Vue
- * de face, elle reste au-dessus de sa place vide : elle s'efface sans que rien
- * de lisible (la loupe de la boutique) ne paraisse à travers son libellé.
- */
-const CART_HOP: Triple = [0.3, 0.1, 0.2];
-
-/**
- * La pastille peinte dans l'écran (« Panier · 2 »), au pixel près, et la part
- * de l'image de la pastille 3D qu'occupe son fond violet. Quand elle sort, la
- * pastille 3D prend exactement sa place et sa taille, au même instant.
- */
-const SCREEN_PILL: Record<SiteLocale, readonly [number, number, number, number]> = {
-  fr: [0.8523, 0.0325, 0.1133, 0.065],
-  en: [0.8664, 0.0325, 0.0992, 0.065],
-};
-const PILL_BODY: Record<SiteLocale, readonly [number, number]> = {
-  fr: [0.9755, 0.9375],
-  en: [0.9717, 0.9375],
-};
 const CART_SHOWS = [4.78, 4.9] as const;
 const COUNT = [4.93, 4.96] as const;
 const STOCK: Record<Orientation, readonly [number, number]> = {
@@ -190,11 +167,19 @@ const OVER: Record<Orientation, readonly [number, number]> = {
 };
 const departs = (i: number) => FLIGHT.from + DEPARTS[i] * FLIGHT.every;
 
-/** Avancée sur le trajet : le passage par-dessus l'écran est rapide. */
+/**
+ * Jusqu'à cette part du trajet, le produit monte derrière l'ordinateur, caché
+ * par lui, puis rejoint le milieu de son trajet au-dessus de l'écran.
+ */
+const EMERGED = 0.18;
+/** Où il attend, derrière l'écran : hauteur et profondeur. */
+const HIDDEN = [0.45, -0.75] as const;
+
+/** Avancée sur le trajet : le passage au-dessus de l'écran est rapide. */
 const along = track([
   [0, 0],
   [0.1, 0.25],
-  [0.18, 0.5],
+  [EMERGED, 0.5],
   [0.45, 0.75],
   [1, 1],
 ]);
@@ -219,17 +204,17 @@ export function createCrm(stage: Stage): StoryScene {
   let panels: Panel[] = [];
   /** Opacité de chaque panneau, à cette image. */
   const looks = [0, 0, 0];
-  let flyers: { product: Product; path: CatmullRomCurve3; small: number }[] = [];
+  let flyers: {
+    product: Product;
+    rise: CubicBezierCurve3;
+    path: CatmullRomCurve3;
+    small: number;
+  }[] = [];
+  /** La pastille « Panier », rangée sur le panneau. */
   let cart: {
-    flyer: Mesh<PlaneGeometry, MeshBasicMaterial>;
     posed: Mesh<PlaneGeometry, MeshBasicMaterial>;
-    start: Vector3;
     end: Vector3;
     aspect: number;
-    /** Sa place sur l'écran, vidée quand elle en sort. */
-    spot: ReturnType<typeof createPatch>;
-    /** Taille de la pastille 3D quand elle prend la place de celle de l'écran. */
-    swap: readonly [number, number];
   } | null = null;
 
   /** Du panneau à la scène. */
@@ -266,11 +251,11 @@ export function createCrm(stage: Stage): StoryScene {
         // Les places vides font partie de l'écran : elles bougent avec lui.
         cast.computer?.object.add(product.patch.mesh);
         const slot = SLOTS[i];
-        const start = fromShop(product.home, POP.lift);
-        start.y += POP.rise;
+        const start = fromShop(product.home, HIDDEN[1]).setY(shop[1] + HIDDEN[0]);
+        const above = new Vector3(start.x * 0.5 + 0.3, shop[1] + 2, shop[2] - 1);
         const end = onBoard(slot.center);
-        // Par-dessus l'ordinateur : le produit ne traverse jamais son écran, et
-        // reste sous la barre de navigation.
+        // Au-dessus de l'ordinateur, sous la barre de navigation ; il y arrive
+        // par l'avant sur cette courbe, dont seule la suite sert (`EMERGED`).
         // Puis, en grand, au milieu du virage : chacun sur son couloir.
         // En portrait, le cadre est étroit : ils volent moins loin.
         const [mid, deep] = MIDAIR[i];
@@ -278,55 +263,42 @@ export function createCrm(stage: Stage): StoryScene {
         const path = new CatmullRomCurve3([
           start,
           new Vector3(start.x * 0.7, shop[1] + OVER[orientation][0], shop[2] + OVER[orientation][1]),
-          new Vector3(start.x * 0.5 + 0.3, shop[1] + 2, shop[2] - 1),
+          above,
           new Vector3(0.6, shop[1] + mid, shop[2] + depth),
           end,
         ]);
-        return { product, path, small: slot.height * unit };
+        // La montée rejoint le trajet à la même vitesse : aucun à-coup.
+        const speed = path.getPoint(0.5 + 1e-3).sub(path.getPoint(0.5 - 1e-3)).divideScalar(2e-3);
+        const pull = (along(EMERGED + 1e-4) - along(EMERGED - 1e-4)) / 2e-4;
+        const rise = new CubicBezierCurve3(
+          start,
+          start.clone().setY(shop[1] + 1.2),
+          above.clone().addScaledVector(speed, (-pull * EMERGED) / 3),
+          above
+        );
+        return { product, rise, path, small: slot.height * unit };
       });
 
-      const [flyer, posed] = ["pastille-vol", "pastille"].map((name) => {
-        const mesh = new Mesh(geometry, createCardMaterial(pill));
-        mesh.name = name;
-        mesh.renderOrder = 7;
-        object.add(mesh);
-        return mesh;
-      });
-      // La pastille de l'écran porte « Panier · 2 » : sa place se vide quand
-      // elle sort, sinon les deux textes se chevauchent pendant le vol. La
-      // marge reste entre la pastille et la loupe, à sa gauche.
-      const painted = SCREEN_PILL[locale];
-      const spot = createPatch(screen, pill, painted, { x: 0.016, top: 0.014, bottom: 0.014 });
-      cast.computer?.object.add(spot.mesh);
-      const [bodyX, bodyY] = PILL_BODY[locale];
-      cart = {
-        flyer,
-        posed,
-        spot,
-        swap: [(painted[2] * SCREEN.width) / bodyX, (painted[3] * SCREEN.height) / bodyY],
-        start: fromShop(onScreen(painted), 0.35),
-        end: onBoard(CART.center),
-        aspect: aspectOf(pill),
-      };
+      const posed = new Mesh(geometry, createCardMaterial(pill));
+      posed.name = "pastille";
+      posed.renderOrder = 7;
+      object.add(posed);
+      cart = { posed, end: onBoard(CART.center), aspect: aspectOf(pill) };
       if (cast.computer)
         await stage.renderer.compileAsync(cast.computer.object, stage.camera, stage.scene);
     },
-    update({ at, time, shot }) {
+    update({ at, showcase, time, shot }) {
+      const afloat = floatAt(showcase);
+      /** Décollé de la boutique, de 0 à 1. Reposé avant qu'elle ne défile. */
+      const popped = (i: number) =>
+        afloat * settle(at, POP.from + i * POP.every, POP.from + i * POP.every + POP.lasts);
       for (const [i, { product }] of flyers.entries()) {
         const { uniforms, mesh } = product.patch;
-        const pop = settle(at, POP.from + i * POP.every, POP.from + i * POP.every + POP.lasts);
-        const leave = ramp(at, departs(i), departs(i) + 0.17);
-        mesh.visible = pop > 0 && at < 4.8;
+        const pop = popped(i);
+        mesh.visible = pop > 0;
         uniforms.uEmpty.value = ramp(pop, 0, 0.05);
-        uniforms.uLift.value = pop * (1 - leave);
-        uniforms.uShade.value = ramp(pop, 0, 0.2) * (1 - ramp(leave, 0.55, 1));
-      }
-
-      if (cart) {
-        const out = settle(at, CART_FLIGHT.pop, CART_FLIGHT.pop + 0.25);
-        cart.spot.mesh.visible = out > 0 && at < 4.8;
-        // Échange net : la place se vide à l'instant où la pastille 3D la couvre.
-        cart.spot.uniforms.uEmpty.value = out > 0 ? 1 : 0;
+        uniforms.uLift.value = pop;
+        uniforms.uShade.value = ramp(pop, 0, 0.2);
       }
 
       object.visible = at > POP.from && at < 6.02;
@@ -378,17 +350,18 @@ export function createCrm(stage: Stage): StoryScene {
       panels[1].setCounter(ramp(at, ...COUNT));
       panels[2].setBar(0.12 + 0.88 * ramp(at, ...STOCK[orientation]));
 
-      flyers.forEach(({ product, path, small }, i) => {
+      flyers.forEach(({ product, rise, path, small }, i) => {
         const { mesh, home, height } = product;
-        const pop = settle(at, POP.from + i * POP.every, POP.from + i * POP.every + POP.lasts);
         const start = departs(i);
         const landing = start + FLIGHT.lasts;
         const way = ramp(at, start, landing);
+        const pop = way > 0 ? 1 : popped(i);
         const rest = clamp01((at - landing) / FLIGHT.settles);
         /** Petit rebond à l'arrivée. */
         const bounce = Math.sin(rest * Math.PI * 2) * Math.exp(-2.6 * rest);
 
-        if (way > 0) path.getPoint(along(way), mesh.position);
+        if (way >= EMERGED) path.getPoint(along(way), mesh.position);
+        else if (way > 0) rise.getPoint(way / EMERGED, mesh.position);
         else
           mesh.position
             .copy(fromShop(home, 0.01 + (POP.lift - 0.01) * pop))
@@ -415,29 +388,7 @@ export function createCrm(stage: Stage): StoryScene {
       });
 
       if (!cart) return;
-      const { flyer, posed, start, end, aspect, swap } = cart;
-      // Elle sort de l'écran, puis un vol court vers nous, et elle s'efface.
-      const out = settle(at, CART_FLIGHT.pop, CART_FLIGHT.pop + 0.25);
-      const hop = settle(at, CART_FLIGHT.from, CART_FLIGHT.fades[1], 2);
-      const fade = 1 - ramp(at, ...CART_FLIGHT.fades);
-      flyer.position.copy(start);
-      flyer.position.z -= 0.34 * (1 - out);
-      flyer.position.x += CART_HOP[0] * hop;
-      flyer.position.y += CART_HOP[1] * hop + 0.02 * out * Math.sin(time * 1.2);
-      flyer.position.z += CART_HOP[2] * hop;
-      // D'abord à la taille exacte de la pastille peinte, puis à ses proportions.
-      const width = 0.56 * (1 + 0.12 * hop);
-      const own = ramp(out, 0, 0.6);
-      flyer.scale.set(
-        swap[0] + (width - swap[0]) * own,
-        swap[1] + (width / aspect - swap[1]) * own,
-        1
-      );
-      flyer.rotation.y = shot.turn * ramp(out, 0, 0.3);
-      flyer.visible = out > 0 && fade > 0;
-      flyer.material.opacity = fade;
-      if (flyer.visible) keepUnderBar(flyer, stage.camera, stage.view);
-
+      const { posed, end, aspect } = cart;
       // Sur le panneau, à sa place, en fondu, à peine plus petite au début.
       const shows = ramp(at, ...CART_SHOWS);
       const size = CART.width * unit * (0.9 + 0.1 * shows);
@@ -454,13 +405,7 @@ export function createCrm(stage: Stage): StoryScene {
       geometry.dispose();
       for (const panel of panels) panel.dispose();
       for (const { product } of flyers) product.dispose();
-      cart?.flyer.material.dispose();
       cart?.posed.material.dispose();
-      if (cart) {
-        cart.spot.mesh.removeFromParent();
-        cart.spot.mesh.geometry.dispose();
-        cart.spot.mesh.material.dispose();
-      }
       panels = [];
       flyers = [];
       cart = null;

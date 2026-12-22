@@ -176,6 +176,13 @@ with sync_playwright() as pw:
         p = page("appli.html", 390, 844, 3, f"lang={lg}")
         enregistrer(photo(p).convert("RGB"), f"boutique-appli-{lg}", lg, "Écran du téléphone, scène boutique, 9:19,5.", 150, zones=zones(p, "body", 390, 844))
 
+        # Le site vitrine n'est pas une boutique : ni prix ni panier.
+        for f, nom, l, h, k, usage, plafond in (("vitrine.html", "vitrine-ordinateur", 1280, 800, 2, "Écran de l'ordinateur, 16:10 : arrive par le bas quand la boutique défile.", 270),
+                                                ("vitrine-appli.html", "vitrine-appli", 390, 844, 3, "Écran du téléphone, 9:19,5 : arrive par le bas quand la boutique défile.", 185)):
+            p = page(f, l, h, k, f"lang={lg}")
+            assert not any(c.isdigit() or c in "€$" for c in p.inner_text("body")), "Prix sur le site vitrine"
+            enregistrer(photo(p).convert("RGB"), f"{nom}-{lg}", lg, usage, plafond, zones=zones(p, "body", l, h))
+
         p = page("pubs.html", 390, 844, 3, f"lang={lg}")
         assert not any(c.isdigit() for c in p.inner_text("body")), "Chiffre dans le dashboard pubs"
         enregistrer(photo(p).convert("RGB"), f"dashboard-pubs-{lg}", lg, "Écran du téléphone, scène pubs, courbe dessinée.", 110)

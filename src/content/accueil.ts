@@ -45,8 +45,8 @@ export const story: {
     id: "shop",
     title: { fr: "Site internet", en: "Website" },
     text: {
-      fr: "Vitrine, boutique, catalogue.",
-      en: "Showcase, online store, catalog.",
+      fr: "Vitrine, boutique, catalogue, web app.",
+      en: "Showcase, online store, catalog, web app.",
     },
   },
   {
@@ -91,8 +91,8 @@ export const storyStills: Record<
     file: "boutique",
     localized: true,
     alt: {
-      fr: "Une boutique en ligne sur un ordinateur et sur un téléphone ; une lampe, un vase et une tasse se détachent de l'écran.",
-      en: "An online store on a computer and on a phone; a lamp, a vase and a cup stand out from the screen.",
+      fr: "Un ordinateur affiche le site vitrine d'un paysagiste, avec « Site vitrine » écrit en grand ; un téléphone affiche une boutique en ligne.",
+      en: "A computer shows a garden designer's showcase website, with “Showcase website” in large letters; a phone shows an online store.",
     },
   },
   crm: {

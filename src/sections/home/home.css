@@ -166,6 +166,11 @@ html:has(.home-backdrop) body {
   color: #dfe3ff;
 }
 
+/* « web app » ne reste pas seul sur la deuxième ligne. */
+[data-story-panel="shop"] .story-caption p {
+  text-wrap: balance;
+}
+
 /* À la suite : un fil néon relie les textes, du S au bouton final. */
 .story-panel {
   position: relative;
@@ -414,6 +419,11 @@ html:has(.home-backdrop) body {
       align-items: end;
       justify-content: space-between;
       gap: 3rem;
+    }
+
+    /* Quatre mots courts : ils tiennent sur une ligne. */
+    .story[data-story="live"] [data-story-panel="shop"] .story-caption {
+      grid-template-columns: auto minmax(16rem, max-content);
     }
   }
 }

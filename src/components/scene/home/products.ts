@@ -11,7 +11,7 @@ import { createCardGeometry } from "./assets";
 import { createRelief } from "./relief";
 
 /** Écran de l'ordinateur, en unités de scène (voir `devices/`). */
-export const SCREEN = { width: 5.1, height: 3.1875 } as const;
+const SCREEN = { width: 5.1, height: 3.1875 } as const;
 
 /** Zone d'une image : coin haut gauche, largeur et hauteur, de 0 à 1. */
 type Zone = readonly [x: number, y: number, width: number, height: number];
@@ -24,7 +24,7 @@ export const PRODUCTS = [
 ] as const satisfies readonly { name: string; zone: Zone; depth: number }[];
 
 /** Centre d'une zone de l'écran, dans le repère de l'ordinateur. */
-export const onScreen = ([x, y, width, height]: Zone) =>
+const onScreen = ([x, y, width, height]: Zone) =>
   new Vector3(
     (x + width / 2 - 0.5) * SCREEN.width,
     (0.5 - y - height / 2) * SCREEN.height,
@@ -42,24 +42,21 @@ export interface Product {
   dispose(): void;
 }
 
+/** Marge autour du produit : ce qu'il faut pour couvrir aussi son ombre. */
+const PAD = { x: 0.022, top: 0.008, bottom: 0.022 } as const;
+
 /**
  * Le produit est peint dans l'image de l'écran. Quand il en sort, sa place doit
  * être vide : elle est repeinte avec le fond de la carte, pris à gauche et à
  * droite de lui, puis l'ombre du produit s'y pose.
  */
-export function createPatch(
-  screen: Texture,
-  product: Texture,
-  zone: Zone,
-  /** Marge autour du produit : ce qu'il faut pour couvrir aussi son ombre. */
-  pad = { x: 0.022, top: 0.008, bottom: 0.022 }
-) {
+function createPatch(screen: Texture, product: Texture, zone: Zone) {
   const [x, y, width, height] = zone;
   const box = new Vector4(
-    x - pad.x,
-    y - pad.top,
-    width + 2 * pad.x,
-    height + pad.top + pad.bottom
+    x - PAD.x,
+    y - PAD.top,
+    width + 2 * PAD.x,
+    height + PAD.top + PAD.bottom
   );
   const uniforms = {
     uScreen: { value: screen },

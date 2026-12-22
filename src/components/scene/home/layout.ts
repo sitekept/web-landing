@@ -1,5 +1,5 @@
 import type { HomeDom } from "./dom";
-import { STORY_SCREENS } from "./timeline";
+import { SCROLL_SCREENS } from "./timeline";
 import type { Box, Layout } from "./types";
 
 /** Marge autour des objets, en part de la largeur de l'écran. */
@@ -104,7 +104,7 @@ export function measureLayout(dom: HomeDom): Layout {
   // Place de repos, sans le décalage de son animation d'entrée.
   const title = dom.method.querySelector<HTMLElement>("h2") ?? dom.method;
   const titleTop = pageTop(dom.method) + offsetWithin(title, dom.method);
-  const titleAtEnd = titleTop - (storyTop + STORY_SCREENS * screen);
+  const titleAtEnd = titleTop - (storyTop + SCROLL_SCREENS * screen);
   const words = document.createRange();
   words.selectNodeContents(title);
   const reaches = words.getBoundingClientRect().right > width * 0.6 - AIR;

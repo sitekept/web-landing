@@ -136,7 +136,7 @@
         },
         "produit-tasse": {
           "x": 0.7217,
-          "y": 0.5912,
+          "y": 0.5913,
           "largeur": 0.192,
           "hauteur": 0.1987
         },
@@ -209,6 +209,62 @@
           "y": 0.891,
           "largeur": 0.2269,
           "hauteur": 0.109
+        }
+      }
+    },
+    {
+      "nom": "vitrine-ordinateur-fr",
+      "langue": "fr",
+      "usage": "Écran de l'ordinateur, 16:10 : arrive par le bas quand la boutique défile.",
+      "transparent": false,
+      "plein": {
+        "fichier": "vitrine-ordinateur-fr.webp",
+        "largeur": 2560,
+        "hauteur": 1600,
+        "poidsKo": 268.1,
+        "qualite": 69
+      },
+      "mobile": {
+        "fichier": "vitrine-ordinateur-fr-mobile.webp",
+        "largeur": 1280,
+        "hauteur": 800,
+        "poidsKo": 158.8,
+        "qualite": 85
+      },
+      "zones": {
+        "titre": {
+          "x": 0.0281,
+          "y": 0.095,
+          "largeur": 0.8956,
+          "hauteur": 0.3135
+        }
+      }
+    },
+    {
+      "nom": "vitrine-appli-fr",
+      "langue": "fr",
+      "usage": "Écran du téléphone, 9:19,5 : arrive par le bas quand la boutique défile.",
+      "transparent": false,
+      "plein": {
+        "fichier": "vitrine-appli-fr.webp",
+        "largeur": 1170,
+        "hauteur": 2532,
+        "poidsKo": 182.3,
+        "qualite": 76
+      },
+      "mobile": {
+        "fichier": "vitrine-appli-fr-mobile.webp",
+        "largeur": 585,
+        "hauteur": 1266,
+        "poidsKo": 107.0,
+        "qualite": 86
+      },
+      "zones": {
+        "titre": {
+          "x": 0.0564,
+          "y": 0.1137,
+          "largeur": 0.873,
+          "hauteur": 0.271
         }
       }
     },
@@ -604,7 +660,7 @@
         },
         "produit-tasse": {
           "x": 0.7217,
-          "y": 0.5912,
+          "y": 0.5913,
           "largeur": 0.192,
           "hauteur": 0.1987
         },
@@ -677,6 +733,62 @@
           "y": 0.891,
           "largeur": 0.2269,
           "hauteur": 0.109
+        }
+      }
+    },
+    {
+      "nom": "vitrine-ordinateur-en",
+      "langue": "en",
+      "usage": "Écran de l'ordinateur, 16:10 : arrive par le bas quand la boutique défile.",
+      "transparent": false,
+      "plein": {
+        "fichier": "vitrine-ordinateur-en.webp",
+        "largeur": 2560,
+        "hauteur": 1600,
+        "poidsKo": 268.1,
+        "qualite": 67
+      },
+      "mobile": {
+        "fichier": "vitrine-ordinateur-en-mobile.webp",
+        "largeur": 1280,
+        "hauteur": 800,
+        "poidsKo": 157.2,
+        "qualite": 84
+      },
+      "zones": {
+        "titre": {
+          "x": 0.0281,
+          "y": 0.1525,
+          "largeur": 0.9312,
+          "hauteur": 0.1912
+        }
+      }
+    },
+    {
+      "nom": "vitrine-appli-en",
+      "langue": "en",
+      "usage": "Écran du téléphone, 9:19,5 : arrive par le bas quand la boutique défile.",
+      "transparent": false,
+      "plein": {
+        "fichier": "vitrine-appli-en.webp",
+        "largeur": 1170,
+        "hauteur": 2532,
+        "poidsKo": 181.8,
+        "qualite": 75
+      },
+      "mobile": {
+        "fichier": "vitrine-appli-en-mobile.webp",
+        "largeur": 585,
+        "hauteur": 1266,
+        "poidsKo": 109.5,
+        "qualite": 86
+      },
+      "zones": {
+        "titre": {
+          "x": 0.0564,
+          "y": 0.1232,
+          "largeur": 0.8893,
+          "hauteur": 0.1875
         }
       }
     },
