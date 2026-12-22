@@ -1,3 +1,4 @@
+import { BookingDialog } from "./_components/booking-dialog";
 import { BookingPill } from "./_components/booking-pill";
 import { DemoLine } from "./_components/demo-line";
 import { StickyBooking } from "./_components/sticky-booking";
@@ -26,6 +27,7 @@ export default function CabinetDentairePage() {
         <Final />
       </main>
       <StickyBooking />
+      <BookingDialog />
       <ScrollMotion />
     </>
   );

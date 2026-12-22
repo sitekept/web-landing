@@ -121,3 +121,53 @@ export const INFO = {
 } as const;
 
 export const FINAL = { title: "On vous attend." } as const;
+
+/** Fausse prise de rendez-vous : rien n'est saisi, envoyé ni gardé. */
+export const BOOKING = {
+  close: "Fermer",
+  back: "Retour",
+  confirm: "Confirmer",
+  progress: (step: number, total: number) => `Étape ${step} sur ${total}`,
+  chosen: "votre choix",
+  reason: {
+    title: "Quel est le motif de votre visite\u00a0?",
+    choices: [
+      "Première visite",
+      "Contrôle et détartrage",
+      "Une dent me gêne",
+      "Orthodontie",
+      "Implant ou prothèse",
+    ],
+    note: "Démo\u00a0: aucun rendez-vous n’est réellement pris.",
+  },
+  slot: {
+    title: "Quel moment vous convient\u00a0?",
+    at: "à",
+    /**
+     * Heures proposées, du dimanche (0) au samedi (6), dans les horaires
+     * d'`INFO.hours`. Une liste vide : le cabinet est fermé.
+     */
+    times: [
+      [],
+      ["9\u00a0h", "11\u00a0h\u00a030", "14\u00a0h", "17\u00a0h\u00a045"],
+      ["8\u00a0h\u00a030", "10\u00a0h", "15\u00a0h\u00a015", "18\u00a0h"],
+      ["9\u00a0h\u00a030", "11\u00a0h", "14\u00a0h\u00a030", "17\u00a0h"],
+      ["8\u00a0h\u00a045", "10\u00a0h\u00a030", "14\u00a0h", "18\u00a0h"],
+      ["9\u00a0h", "10\u00a0h\u00a045", "14\u00a0h", "16\u00a0h"],
+      [
+        "9\u00a0h",
+        "9\u00a0h\u00a045",
+        "10\u00a0h\u00a030",
+        "11\u00a0h\u00a030",
+      ],
+    ],
+    /** Jours fériés à date fixe, « mois-jour » : aucun créneau. */
+    holidays: ["1-1", "5-1", "5-8", "7-14", "8-15", "11-1", "11-11", "12-25"],
+  },
+  summary: {
+    title: "Est-ce bien cela\u00a0?",
+    reason: "Motif",
+    slot: "Créneau",
+  },
+  end: "C’est une démo\u00a0: sur votre site, ce rendez-vous arriverait directement au cabinet.",
+} as const;

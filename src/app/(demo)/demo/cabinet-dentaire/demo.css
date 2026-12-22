@@ -72,6 +72,11 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Fenêtre de rendez-vous ouverte : la page ne défile plus. */
+html[data-page-locked] {
+  overflow: hidden;
+}
+
 body {
   min-height: 100svh;
   font-size: var(--corps-texte);
