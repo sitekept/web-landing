@@ -45,19 +45,27 @@ const SLOTS = [0.2793, 0.5, 0.7207].map((y) => new Vector4(0.0889, y, 0.137, 0.1
 const BAR = { box: new Vector4(0.3917, 0.7294, 0.4861, 0.0423), full: 0.7997, track: 0.84 };
 const DIGIT = new Vector4(0.118, 0.45, 0.146, 0.33);
 
-/** Le « 1 » qui précède le « 2 » de l'image, dans la police du site (l'image garde la sienne). */
+/**
+ * Tracé du « 1 » de Gabarito 800, la police des images des panneaux (glyphe lu
+ * dans `@fontsource/gabarito`, 1000 unités par cadratin, axe y vers le haut) :
+ * le site ne charge pas cette police.
+ */
+const ONE = {
+  path: "M143 460Q126 451 104 445Q66 434 20 434V586Q55 586 88 597.5Q121 609 145 630.5Q169 652 178 681H306V0H143Z",
+  tall: 681,
+};
+
+/** Le « 1 » qui précède le « 2 » de l'image, dans la même police. */
 function drawOne(): CanvasTexture {
   const canvas = document.createElement("canvas");
   canvas.width = 210;
   canvas.height = 297;
   const context = canvas.getContext("2d")!;
-  const { fontFamily } = getComputedStyle(document.body);
   // Le chiffre de l'image fait 275 px de haut, posé à 11 px du bas.
-  context.font = `800 100px ${fontFamily}`;
-  const { actualBoundingBoxAscent: tall } = context.measureText("1");
-  context.font = `800 ${(275 / tall) * 100}px ${fontFamily}`;
+  const scale = 275 / ONE.tall;
+  context.setTransform(scale, 0, 0, -scale, 18, 286);
   context.fillStyle = "white";
-  context.fillText("1", 18, 286);
+  context.fill(new Path2D(ONE.path));
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   texture.flipY = false;

@@ -15,10 +15,11 @@
 
   /*
    * Texte agrandi (jusqu'à 200 %) : un mot long ne pousse jamais un bloc hors
-   * de l'écran, il se coupe. Sans effet quand le mot tient.
+   * de l'écran, il se coupe. Sans effet quand le mot tient. Une icône garde sa
+   * taille.
    */
   .site .grid > *,
-  .site .flex > :is(span:not([aria-hidden]), p, h2, h3) {
+  .site .flex > :is(span:not([aria-hidden], :has(> svg)), p, h2, h3) {
     min-width: 0;
   }
 
@@ -71,6 +72,13 @@
     min-height: 4.25rem;
     padding-inline: 2em;
     font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  }
+
+  /* Petit écran : « Message us on WhatsApp » tient sur une ligne. */
+  @media (width < 30rem) {
+    .btn-lg {
+      padding-inline: 1.1em;
+    }
   }
 
   .btn-primary {

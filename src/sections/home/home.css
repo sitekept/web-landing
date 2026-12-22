@@ -102,13 +102,23 @@ html:has(.home-backdrop) body {
 }
 
 .story-tagline {
-  /* Plafond (`cqi`) : « business » tient sur la ligne, même avec le texte agrandi. */
-  font-size: min(
-    clamp(2.6rem, 1.6rem + 3.6vw, 5.25rem),
-    11svh,
-    calc((100cqi - 2.5rem) / 5.1)
+  /*
+   * Geist est plus large que la police sur laquelle la scène 3D a été réglée :
+   * le texte est réduit (`--fit`), et sa hauteur de ligne compensée d'autant.
+   * Le bloc garde ainsi ses lignes et sa hauteur, donc la 3D sa place.
+   * Plafond (`cqi`) : « business » tient sur la ligne, même avec le texte agrandi.
+   */
+  --fit: 0.93;
+  font-size: calc(
+    var(--fit) *
+      min(
+        clamp(2.6rem, 1.6rem + 3.6vw, 5.25rem),
+        11svh,
+        (100cqi - 2.5rem) / 4.7
+      )
   );
-  line-height: 1;
+  line-height: calc(1 / var(--fit));
+  letter-spacing: -0.04em;
 }
 
 /* Chaque mot arrive à son tour (`tagline-word`, dans `site.css`). */
@@ -164,15 +174,24 @@ html:has(.home-backdrop) body {
  * Plafond (`cqi`, voir « Texte agrandi » en bas) : un peu plus grand que le
  * texte qui suit, même avec le texte agrandi ; « automatisées » se coupe alors
  * une fois. À taille normale, il reste au-dessus de la taille prévue.
+ *
+ * `--fit` : même réglage que pour le slogan. La scène mesure ces blocs
+ * (`layout.ts`) : une ligne de plus déplacerait et réduirait ses objets.
  */
 .story-caption h2 {
-  font-size: min(clamp(2rem, 1.2rem + 2.9vw, 3.75rem), calc(100cqi / 5.6));
-  line-height: 1.02;
+  --fit: 0.915;
+  font-size: calc(
+    var(--fit) * min(clamp(2rem, 1.2rem + 2.9vw, 3.75rem), 100cqi / 5.6)
+  );
+  line-height: calc(1.02 / var(--fit));
+  letter-spacing: -0.04em;
 }
 
 .story-caption p {
-  font-size: var(--text-lead);
-  line-height: 1.35;
+  --fit: 0.965;
+  font-size: calc(var(--fit) * var(--text-lead));
+  line-height: calc(1.35 / var(--fit));
+  letter-spacing: -0.01em;
   color: #dfe3ff;
 }
 
@@ -384,6 +403,10 @@ html:has(.home-backdrop) body {
     gap: 0.5rem;
   }
 
+  .story[data-story="live"] .story-caption h2 {
+    --fit: 0.925;
+  }
+
   /* Avant l'arrivée de chaque scène. GSAP prend ensuite la main. */
   .story[data-story="live"] .story-caption > * {
     opacity: 0;
@@ -431,6 +454,10 @@ html:has(.home-backdrop) body {
       gap: 3rem;
     }
 
+    .story[data-story="live"] .story-caption h2 {
+      --fit: 0.905;
+    }
+
     /* Quatre mots courts : ils tiennent sur une ligne. */
     .story[data-story="live"] [data-story-panel="shop"] .story-caption {
       grid-template-columns: auto minmax(16rem, max-content);
@@ -460,9 +487,15 @@ html:has(.home-backdrop) body {
   container-type: inline-size;
 }
 
-/* « Réservez » : 4 fois la taille du texte. */
+/*
+ * « Réservez » : 4 fois la taille du texte. `--fit` : même réglage que pour le
+ * slogan, le S final garde sa place.
+ */
 .finale-stage > h2 {
-  font-size: min(var(--text-hero), calc(100cqi / 4.2));
+  --fit: 0.9;
+  font-size: calc(var(--fit) * min(var(--text-hero), 100cqi / 3.9));
+  line-height: calc(var(--text-hero--line-height) / var(--fit));
+  letter-spacing: -0.04em;
 }
 
 /* « Comment » : 4,4 fois la taille du texte ; « construit » : 4,1. */
