@@ -30,10 +30,6 @@ export type ZoneName = "letter" | "full" | "sphere" | "shop" | "crm" | "ads" | "
 export interface PageMarks {
   /** Défilement auquel l'histoire se termine. */
   storyEnd: number;
-  /** Milieu de l'espace entre les réalisations et la méthode, dans la page. */
-  gap: number;
-  /** Hauteur de cet espace. */
-  gapHeight: number;
   /** Marge libre à droite des sections. */
   gutter: number;
   /** Haut de la dernière section, dans la page. */
@@ -44,8 +40,8 @@ export interface PageMarks {
   finaleHold: number;
   /** Place du S final dans l'écran, une fois la section collée. */
   finaleLetter: Box;
-  /** Titre de la section des réalisations, à sa place de repos, dans la page. */
-  workTitle: number;
+  /** Titre de la méthode, à sa place de repos, dans la page. */
+  methodTitle: number;
 }
 
 export interface Layout {

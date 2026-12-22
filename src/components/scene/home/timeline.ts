@@ -23,7 +23,7 @@ export const SCENES: Record<SceneId, readonly [start: number, end: number]> = {
 export const STORY_SCREENS = SCENES.shockwave[1];
 
 /**
- * « Déjà au travail » monte par-dessus la fin de l'histoire, sur cette part
+ * « Comment on travaille » monte par-dessus la fin de l'histoire, sur cette part
  * d'écran : il entre pendant que tout s'engouffre dans la sphère.
  */
 export const OVERLAP = 0.8;

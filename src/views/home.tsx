@@ -3,7 +3,6 @@ import { HomeScene } from "@/components/scene/home/home-scene";
 import type { SiteLocale } from "@/i18n/locale";
 import { buildPageMetadata } from "@/lib/page-metadata";
 import { getMessage } from "@/lib/site-messages";
-import { FeaturedWork } from "@/sections/home/featured-work";
 import { HomeFinale } from "@/sections/home/finale";
 import { Method } from "@/sections/home/method";
 import { HomeStory } from "@/sections/home/story";
@@ -28,7 +27,6 @@ export function HomeView({ locale }: { locale: SiteLocale }) {
   return (
     <>
       <HomeStory locale={locale} animated={SCENE_ENABLED} />
-      <FeaturedWork locale={locale} />
       <Method locale={locale} />
       <HomeFinale locale={locale} animated={SCENE_ENABLED} />
       <HomeScene locale={locale} enabled={SCENE_ENABLED} />

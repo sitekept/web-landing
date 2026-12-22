@@ -97,19 +97,18 @@ export function measureLayout(dom: HomeDom): Layout {
   };
 
   const storyTop = pageTop(dom.story);
-  const workBottom = pageTop(dom.work) + dom.work.offsetHeight;
-  const workInner = dom.work.lastElementChild as HTMLElement;
   const methodInner = dom.method.lastElementChild as HTMLElement;
-  const gapTop = pageTop(workInner) + workInner.offsetHeight;
-  const gapBottom = workBottom + topWithin(methodInner, dom.method);
-  // Sur écran étroit, la sphère finit au-dessus du titre de la section qui
-  // monte : là où il se trouve à la dernière image de l'histoire.
+  // La sphère finit au-dessus du titre de la section qui monte : là où il se
+  // trouve à la dernière image de l'histoire. Sur ordinateur, elle est à sa
+  // droite ; seulement si un titre long arrive jusqu'à elle, elle reste au-dessus.
   // Place de repos, sans le décalage de son animation d'entrée.
-  const workTitle = dom.work.querySelector<HTMLElement>("h2") ?? dom.work;
-  const titleAtEnd =
-    pageTop(dom.work) +
-    offsetWithin(workTitle, dom.work) -
-    (storyTop + STORY_SCREENS * screen);
+  const title = dom.method.querySelector<HTMLElement>("h2") ?? dom.method;
+  const titleTop = pageTop(dom.method) + offsetWithin(title, dom.method);
+  const titleAtEnd = titleTop - (storyTop + STORY_SCREENS * screen);
+  const words = document.createRange();
+  words.selectNodeContents(title);
+  const reaches = words.getBoundingClientRect().right > width * 0.6 - AIR;
+  const endFloor = (part: number) => Math.min(screen * part, titleAtEnd - AIR);
 
   return {
     orientation: width / screen > 0.95 ? "landscape" : "portrait",
@@ -127,24 +126,27 @@ export function measureLayout(dom: HomeDom): Layout {
       // La sphère finit là, pendant que la section suivante monte.
       end:
         width / screen > 0.95
-          ? { x: width * 0.6, y: top, width: width * 0.24, height: screen * 0.4 - top }
+          ? {
+              x: width * 0.6,
+              y: top,
+              width: width * 0.24,
+              height: Math.max((reaches ? endFloor(0.4) : screen * 0.4) - top, 80),
+            }
           : {
               x: 0,
               y: top,
               width,
-              height: Math.max(Math.min(screen * 0.42, titleAtEnd - AIR) - top, 80),
+              height: Math.max(endFloor(0.42) - top, 80),
             },
     },
     page: {
       storyEnd: storyTop + dom.story.offsetHeight - screen,
-      gap: (gapTop + gapBottom) / 2,
-      gapHeight: gapBottom - gapTop,
       gutter: (width - methodInner.offsetWidth) / 2,
       textEnd: pageTop(methodInner) + methodInner.offsetHeight,
       finaleTop: pageTop(dom.finale),
       finaleHold: dom.finale.offsetHeight - dom.finaleStage.offsetHeight,
       finaleLetter: boxWithin(dom.finaleLetter, dom.finaleStage),
-      workTitle: pageTop(dom.work) + offsetWithin(workTitle, dom.work),
+      methodTitle: titleTop,
     },
   };
 }

@@ -25,10 +25,6 @@ export function getRealisations(): Realisation[] {
   return loadAll().filter((realisation) => realisation.publie);
 }
 
-export function getFeaturedRealisations(): Realisation[] {
-  return getRealisations().filter((realisation) => realisation.aLaUne);
-}
-
 export function getRealisation(slug: string): Realisation | undefined {
   return getRealisations().find((realisation) => realisation.slug === slug);
 }
