@@ -10,28 +10,27 @@ import { cn } from "@/lib/utils";
 import { getPricingCopy } from "./copy";
 import { Mark, OfferActions, OfferPrice } from "./offer-parts";
 
-/** Fond sur lequel le tableau est posé : la page (bleu marine) ou une feuille. */
-export type PricingTone = "night" | "sheet";
+/** Fond sur lequel le tableau est posé : la page (blanche) ou une feuille marine. */
+export type PricingTone = "page" | "sheet";
 
 /**
- * Sur le fond de la page, un filet entoure chaque panneau ; dans une feuille, le
- * panneau prend le second niveau de bleu.
+ * Sur le blanc de la page, le panneau est bleu marine ; dans une feuille, déjà
+ * marine, il prend le second niveau de bleu. `pricing-*` : voir `pricing.css`.
  */
 export const PANEL = {
-  night: "border-2 border-night-line bg-night-raised",
-  sheet: "bg-night-high",
+  page: "pricing-marine bg-night",
+  sheet: "pricing-marine bg-night-high",
 } as const satisfies Record<PricingTone, string>;
 
-const TONE = {
-  night: {
-    column: "border-x-2 border-night-line bg-night-raised",
-    line: "border-night-line",
-  },
-  sheet: {
-    column: "bg-night-high",
-    line: "border-night-line",
-  },
-} as const satisfies Record<PricingTone, Record<string, string>>;
+/** Offres mises en avant : « Site + CRM » et les formules « Pro », en bleu vif. */
+const FEATURED: ReadonlySet<OfferId> = new Set<OfferId>([
+  "site-crm",
+  "maintenance-pro",
+  "contenus-pro",
+]);
+
+const panelFor = (id: OfferId, tone: PricingTone) =>
+  FEATURED.has(id) ? "pricing-vif bg-electric" : PANEL[tone];
 
 interface ComparisonTableProps {
   locale: SiteLocale;
@@ -67,9 +66,8 @@ export function ComparisonTable(props: ComparisonTableProps) {
 function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableProps) {
   const copy = getPricingCopy(locale);
   const { offers, rows }: ComparisonGroup = COMPARISON_GROUPS[group];
-  const t = TONE[tone];
-  const column = cn("px-6", t.column);
-  const line = cn("border-b-2", t.line);
+  const column = (id: OfferId) => cn("px-6", panelFor(id, tone));
+  const line = "border-b-2 border-night-line";
   const rowHeader = cn(line, "py-4 pr-6 align-top font-semibold leading-snug");
 
   return (
@@ -93,9 +91,8 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
                 key={id}
                 scope="col"
                 className={cn(
-                  column,
-                  "rounded-t-lg pb-3 pt-7 align-bottom text-xl font-extrabold leading-tight tracking-tight",
-                  tone === "night" && "border-t-2"
+                  column(id),
+                  "rounded-t-lg pb-3 pt-7 align-bottom text-xl font-extrabold leading-tight tracking-tight"
                 )}
               >
                 {OFFERS[id].label[locale]}
@@ -112,7 +109,7 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
               {copy.priceRow}
             </th>
             {offers.map((id) => (
-              <td key={id} className={cn(column, !info && line, "pb-5 align-bottom")}>
+              <td key={id} className={cn(column(id), !info && line, "pb-5 align-bottom")}>
                 <OfferPrice id={id} locale={locale} />
               </td>
             ))}
@@ -123,7 +120,7 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
                 {info.label}
               </th>
               {offers.map((id) => (
-                <td key={id} className={cn(column, line, "pb-5 align-top text-base text-mist")}>
+                <td key={id} className={cn(column(id), line, "pb-5 align-top text-base text-mist")}>
                   {info.value(id)}
                 </td>
               ))}
@@ -140,7 +137,7 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
                 ) : null}
               </th>
               {row.cells.map((cell, index) => (
-                <td key={offers[index]} className={cn(column, line, "py-4 align-top leading-snug")}>
+                <td key={offers[index]} className={cn(column(offers[index]), line, "py-4 align-top leading-snug")}>
                   <Mark cell={cell} locale={locale} />
                 </td>
               ))}
@@ -154,9 +151,8 @@ function ComparisonGrid({ locale, group, tone, caption, info }: ComparisonTableP
               <td
                 key={id}
                 className={cn(
-                  column,
-                  "rounded-b-lg pb-5 pt-6 align-top",
-                  tone === "night" && "border-b-2"
+                  column(id),
+                  "rounded-b-lg pb-5 pt-6 align-top"
                 )}
               >
                 <OfferActions id={id} locale={locale} />
@@ -178,7 +174,6 @@ function ComparisonCards({
   cardHeading: CardHeading = "h3",
 }: ComparisonTableProps) {
   const { offers, rows }: ComparisonGroup = COMPARISON_GROUPS[group];
-  const t = TONE[tone];
   const colon = locale === "fr" ? "\u00a0: " : ": ";
 
   return (
@@ -190,7 +185,7 @@ function ComparisonCards({
             key={id}
             className={cn(
               "grid gap-x-8 gap-y-5 rounded-lg p-5 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:p-7",
-              PANEL[tone]
+              panelFor(id, tone)
             )}
           >
             <div>
@@ -202,7 +197,7 @@ function ComparisonCards({
               </p>
               {info ? <p className="mt-2 text-base text-mist">{info.value(id)}</p> : null}
             </div>
-            <ul className={cn("border-t-2 sm:row-span-2", t.line)}>
+            <ul className={"border-t-2 border-night-line sm:row-span-2"}>
               {rows.map((row) => {
                 const cell = row.cells[index];
                 const included = cell !== false;
@@ -211,8 +206,7 @@ function ComparisonCards({
                   <li
                     key={row.id}
                     className={cn(
-                      "flex gap-2 border-b-2 py-3 leading-snug",
-                      t.line,
+                      "flex gap-2 border-b-2 border-night-line py-3 leading-snug",
                       !included && "text-mist"
                     )}
                   >

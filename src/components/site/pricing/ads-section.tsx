@@ -98,7 +98,7 @@ export function ConditionsPanel({ locale }: { locale: SiteLocale }) {
       aria-labelledby="conditions-titre"
       className="pb-0 pt-20 sm:pt-28"
     >
-      <div className="grid gap-x-16 gap-y-10 rounded-xl bg-electric p-7 sm:p-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="grid gap-x-16 gap-y-10 pricing-vif rounded-xl bg-electric p-7 sm:p-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
           <h2 id="conditions-titre" className="max-w-[16ch] text-title">
             {copy.title}

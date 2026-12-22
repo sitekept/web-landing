@@ -77,7 +77,8 @@ const NO_SCRIPT_CSS = `
  *
  * Au défilement, la barre devient plus transparente (classe `site-bar`, voir
  * `src/styles/site.css`). Les libellés restent blancs : même au-dessus d'une
- * image claire, le fond mélangé garde un contraste d'au moins 6:1.
+ * image claire, le fond mélangé garde un contraste d'au moins 6:1. Sur la page
+ * Tarifs, `pricing.css` inverse ces couleurs (barre blanche, textes marine).
  */
 export function SiteHeader({
   locale,
@@ -199,7 +200,7 @@ export function SiteHeader({
             aria-label={home.label}
             className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md pr-2 max-[24rem]:gap-2 max-[24rem]:pr-0 sm:gap-3 sm:pr-3"
           >
-            <span className="flex size-11 items-center justify-center rounded-md bg-white max-[24rem]:size-10">
+            <span className="flex size-11 items-center justify-center rounded-md bg-[#fff] max-[24rem]:size-10">
               <svg viewBox={LOGO_S.viewBox} aria-hidden="true" className="h-7 w-auto max-[24rem]:h-6">
                 <defs>
                   <linearGradient id="logo-s" x1="0.75" y1="0" x2="0.2" y2="1">

@@ -46,7 +46,7 @@ export function SitesSection({ locale }: { locale: SiteLocale }) {
         <ComparisonTable
           locale={locale}
           group="sites"
-          tone="night"
+          tone="page"
           caption={copy.caption}
           info={{ label: copy.deliveryLabel, value: delivery }}
         />
@@ -70,7 +70,7 @@ export function SitesSection({ locale }: { locale: SiteLocale }) {
       <div
         className={cn(
           "mt-10 grid items-center gap-x-10 gap-y-5 rounded-lg p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto_16rem]",
-          PANEL.night
+          PANEL.page
         )}
       >
         <div>
