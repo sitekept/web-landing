@@ -22,14 +22,6 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
   { source: "/templates", destination: "/realisations" },
   { source: "/en/templates", destination: "/en/our-work" },
   { source: "/admin-templates-7q4p9s2m", destination: "/" },
-  {
-    source: "/site-internet-dentiste",
-    destination: "/offres/site-cabinet-dentaire",
-  },
-  {
-    source: "/en/dentist-website",
-    destination: "/en/offers/dental-practice-website",
-  },
   // Offres devenues des pages service (refonte du 2026-12-20). Un seul saut.
   { source: "/offres/crm-sur-mesure", destination: "/services/crm-back-office" },
   { source: "/offres/integration-ia", destination: "/services/ia-automatisation" },
@@ -63,13 +55,16 @@ const PAGES_METIER: [string, string][] = [
   ["architecte-interieur", "interior-designer-website"],
   ["avocat", "law-firm-website"],
   ["agence-immobiliere", "real-estate-agency-website"],
+  // Ne mène plus à l'offre cabinet dentaire : elle n'est accessible que par son
+  // lien direct, aucune redirection ne doit y conduire.
+  ["dentiste", "dentist-website"],
 ];
 
 /**
  * Démos de templates retirées de ce dépôt le 2026-12-20 (conservées dans le
  * dépôt `sitekept/template`). Pour chaque démo : l'accueil et toutes les
- * sous-pages, en français puis en anglais, vers la page service Site internet,
- * l'offre cabinet dentaire ou les réalisations. Une seule règle par motif suffirait
+ * sous-pages, en français puis en anglais, vers la page service Site internet
+ * ou les réalisations. Une seule règle par motif suffirait
  * (`:path*` couvre aussi la racine), les deux sont écrites pour la lisibilité.
  */
 const SITE_INTERNET: [string, string] = [
@@ -77,10 +72,6 @@ const SITE_INTERNET: [string, string] = [
   "/en/services/website",
 ];
 const REALISATIONS: [string, string] = ["/realisations", "/en/our-work"];
-const DENTISTE: [string, string] = [
-  "/offres/site-cabinet-dentaire",
-  "/en/offers/dental-practice-website",
-];
 const RETIRED_DEMOS: Record<string, [string, string]> = {
   boulangerie: SITE_INTERNET,
   fleuriste: SITE_INTERNET,
@@ -96,7 +87,7 @@ const RETIRED_DEMOS: Record<string, [string, string]> = {
   "avocate-tel-aviv": SITE_INTERNET,
   "agence-immobiliere": SITE_INTERNET,
   ordinateur: SITE_INTERNET,
-  dentiste: DENTISTE,
+  dentiste: SITE_INTERNET,
   "e-commerce": REALISATIONS,
   electricien: REALISATIONS,
   osteopathe: REALISATIONS,

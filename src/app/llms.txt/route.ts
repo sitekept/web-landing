@@ -6,7 +6,6 @@ import { SERVICE_LIST, getServiceOfferIds } from "@/content/services";
 import { getServiceContent } from "@/content/services/index";
 import type { SiteLocale } from "@/i18n/locale";
 import { getArticles } from "@/lib/content/blog";
-import { getOffres } from "@/lib/content/offres";
 import { absoluteUrl, localizePath } from "@/lib/localized-routes";
 import { getMessage } from "@/lib/site-messages";
 
@@ -23,14 +22,12 @@ const HEADINGS = {
     services: "Services",
     prices: "Prix",
     pages: "Pages principales",
-    tradeOffers: "Offres par métier",
     articles: "Articles",
   },
   en: {
     services: "Services",
     prices: "Prices",
     pages: "Main pages",
-    tradeOffers: "Offers by trade",
     articles: "Articles",
   },
 } as const;
@@ -79,12 +76,6 @@ function summary(locale: SiteLocale): string {
       link(t("booking.title"), ROUTES.book, t("booking.metaDescription")),
       link(t("navigation.visibility"), ROUTES.visibility),
     ]),
-    section(
-      h.tradeOffers,
-      getOffres().map((offre) =>
-        link(offre.titre[locale], `${ROUTES.offers}/${offre.slug.fr}`, offre.accroche[locale])
-      )
-    ),
     section(
       h.articles,
       getArticles(locale).map((article) =>

@@ -7,7 +7,11 @@
  *   2. chaque page du sitemap répond 200, avec un seul <h1>, un titre, une
  *      description, une canonique égale à son adresse, et du JSON-LD valide ;
  *   3. chaque lien et chaque image internes de ces pages mènent quelque part,
- *      ancres comprises.
+ *      ancres comprises ;
+ *   4. l'offre cabinet dentaire, accessible seulement par son lien direct,
+ *      répond 200 en `noindex` dans ses deux langues, et son adresse n'est
+ *      écrite dans aucune autre page, ni dans le sitemap, llms.txt ou
+ *      robots.txt ; aucune redirection ne mène à elle.
  *
  * Usage : `pnpm check:urls` (http://localhost:3000) ou
  * `pnpm check:urls https://…vercel.app`. Sort en erreur au premier écart.
@@ -124,6 +128,55 @@ await each(targets, async ([target, from]) => {
   else if (hash && !html.includes(`id="${hash}"`))
     errors.push(`${from} pointe vers une ancre absente : ${target}`);
 });
+
+// 4. Offre accessible seulement par son lien direct
+const direct = ["/offres/site-cabinet-dentaire", "/en/offers/dental-practice-website"];
+const hidden = /site-cabinet-dentaire|dental-practice-website/;
+
+for (const [index, path] of direct.entries()) {
+  const { status, html } = await load(path);
+  const fail = (text) => errors.push(`${path} : ${text}`);
+  if (status !== 200) {
+    fail(String(status));
+    continue;
+  }
+  if (!/<meta name="robots" content="noindex, follow"/.test(html)) fail("noindex absent");
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (!canonical || new URL(canonical).pathname !== path) fail(`canonique ${canonical}`);
+  const other = direct[1 - index];
+  if (!new RegExp(`hrefLang="${index === 0 ? "en" : "fr"}" href="[^"]*${other}"`).test(html))
+    fail("hreflang vers l'autre version absent");
+  if (!html.includes(`href="${other}"`)) fail("sélecteur de langue vers l'autre version absent");
+}
+
+// Pages hors sitemap, page 404 et anciennes adresses du dentiste.
+await each(
+  [
+    "/je",
+    "/adresse-inconnue",
+    "/en/adresse-inconnue",
+    "/site-internet-dentiste",
+    "/en/dentist-website",
+    "/dentiste",
+    "/dentiste/soins",
+    "/en/dentiste",
+    "/en/dentiste/soins",
+  ],
+  load
+);
+
+for (const [path, pending] of cache) {
+  if (direct.includes(path)) continue;
+  const { location, html } = await pending;
+  if (location && hidden.test(location)) errors.push(`${path} redirige vers ${location}`);
+  if (hidden.test(html)) errors.push(`${path} contient l'adresse de l'offre`);
+}
+for (const file of ["/sitemap.xml", "/llms.txt", "/robots.txt"]) {
+  const response = await fetch(base + file);
+  if (!response.ok) errors.push(`${file} : ${response.status}`);
+  else if (hidden.test(await response.text()))
+    errors.push(`${file} contient l'adresse de l'offre`);
+}
 
 console.log(`Anciennes adresses : ${published.length} testées, ${moved.length} redirigées en 301`);
 for (const line of moved.sort()) console.log(`  ${line}`);

@@ -1,22 +1,17 @@
 import type { SiteLocale } from "@/i18n/locale";
 import { getArticleByKey, getArticles } from "@/lib/content/blog";
-import { getOffres } from "@/lib/content/offres";
+import { getOffre, getOffres } from "@/lib/content/offres";
 import { SITE_URL } from "@/lib/site-url";
 import { STATIC_PATH_MAP, localizeHref, type PathMap } from "@/lib/i18n-paths";
 
 /**
- * Pages du site, français → anglais : pages fixes, offres et articles.
- * Construite depuis `content/` : un fichier ajouté y
- * entre tout seul. C'est la table transmise au sélecteur de langue.
+ * Pages reliées entre elles, français → anglais : pages fixes et articles.
+ * Construite depuis `content/` : un fichier ajouté y entre tout seul. C'est la
+ * table transmise au sélecteur de langue, donc écrite dans le HTML de chaque
+ * page : les offres par métier, sans lien depuis le site, n'y sont pas.
  */
-export const SITE_PATH_MAP: PathMap = {
+export const LINKED_PATH_MAP: PathMap = {
   ...STATIC_PATH_MAP,
-  ...Object.fromEntries(
-    getOffres().map(({ slug }) => [
-      `/offres/${slug.fr}`,
-      `/en/offers/${slug.en}`,
-    ])
-  ),
   ...Object.fromEntries(
     getArticles("fr").map(({ key }) => [
       `/blog/${key}`,
@@ -25,8 +20,24 @@ export const SITE_PATH_MAP: PathMap = {
   ),
 };
 
-/** Table complète des chemins français → anglais, transmise aux liens. */
-export const PATH_MAP: PathMap = SITE_PATH_MAP;
+/** La seule offre demandée, pour le sélecteur de langue de sa propre page. */
+export function offerPathMap(slug: string, locale: SiteLocale): PathMap {
+  const offre = getOffre(slug, locale);
+  return offre
+    ? { [`/offres/${offre.slug.fr}`]: `/en/offers/${offre.slug.en}` }
+    : {};
+}
+
+/** Table complète des chemins français → anglais, côté serveur. */
+export const PATH_MAP: PathMap = {
+  ...LINKED_PATH_MAP,
+  ...Object.fromEntries(
+    getOffres().map(({ slug }) => [
+      `/offres/${slug.fr}`,
+      `/en/offers/${slug.en}`,
+    ])
+  ),
+};
 
 /** Chemin de la page dans la langue demandée, à partir du chemin français. */
 export function localizePath(frenchPath: string, locale: SiteLocale): string {
