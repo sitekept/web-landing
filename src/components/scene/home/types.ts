@@ -78,6 +78,8 @@ export interface Shot {
 export interface Frame {
   /** Progression de l'histoire, en écrans. La seule horloge des mouvements. */
   at: number;
+  /** Arrivée du site vitrine dans les écrans, de 0 à 1 (voir `timeline.ts`). */
+  showcase: number;
   /** Progression du dernier écran, de 0 à 1. */
   finale: number;
   /** Secondes : vie ambiante uniquement (respiration, parole, énergie). */

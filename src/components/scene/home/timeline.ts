@@ -3,7 +3,7 @@
  * section), par les textes et par la scène 3D.
  *
  * Unité : l'écran de défilement. `1.5` veut dire « quand on a fait défiler une
- * fois et demie la hauteur de l'écran ».
+ * fois et demie la hauteur de l'écran », hors pause du site vitrine (`SHOWCASE`).
  */
 import type { StoryPanelId } from "@/content/accueil";
 
@@ -21,6 +21,31 @@ export const SCENES: Record<SceneId, readonly [start: number, end: number]> = {
 
 /** Durée totale : la fin de la dernière scène. */
 export const STORY_SCREENS = SCENES.shockwave[1];
+
+/**
+ * Le site vitrine. À ce moment du récit, l'histoire se fige pendant `lasts`
+ * écrans de défilement : la boutique remonte dans les deux écrans et le site
+ * vitrine arrive par le bas. Tous les moments de ce dossier restent comptés sans
+ * cette pause.
+ */
+export const SHOWCASE = { at: 3.46, lasts: 1.4 } as const;
+
+/** Hauteur à faire défiler, pause comprise. */
+export const SCROLL_SCREENS = STORY_SCREENS + SHOWCASE.lasts;
+
+/** Du récit au défilement, en écrans. `showcase` : avancée dans la pause. */
+export const toScroll = (at: number, showcase = at > SHOWCASE.at ? 1 : 0) =>
+  at + SHOWCASE.lasts * showcase;
+
+/** Du défilement au récit, en écrans. */
+export function toStory(scroll: number): number {
+  if (scroll >= SCROLL_SCREENS) return STORY_SCREENS;
+  return Math.max(Math.min(scroll, SHOWCASE.at), scroll - SHOWCASE.lasts);
+}
+
+/** Avancée dans la pause, de 0 à 1. */
+export const showcaseAt = (scroll: number) =>
+  Math.min(Math.max((scroll - SHOWCASE.at) / SHOWCASE.lasts, 0), 1);
 
 /**
  * « Déjà au travail » monte par-dessus la fin de l'histoire, sur cette part

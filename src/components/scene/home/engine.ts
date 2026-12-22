@@ -176,7 +176,7 @@ export function createEngine({
     sphere.object.visible = false;
     const { workTitle } = layout.page;
     const covered = clamp01((scroll - (workTitle - layout.height)) / (layout.height * 0.15));
-    const frame = { at, finale, time, wave: blast, covered, shot };
+    const frame = { at, showcase: clock.showcase(), finale, time, wave: blast, covered, shot };
     for (const item of scenes) if (ready.has(item)) item.update(frame);
     if (resting) sphere.object.visible = false;
 

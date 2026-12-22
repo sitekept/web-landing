@@ -2,15 +2,16 @@ import type { SiteLocale } from "@/i18n/locale";
 import { createClock, type Frozen } from "./clock";
 import { readHomeDom, type HomeDom } from "./dom";
 import type { Engine } from "./engine";
-import { STORY_SCREENS, sceneAt } from "./timeline";
+import { SCROLL_SCREENS, STORY_SCREENS, sceneAt } from "./timeline";
 import type { Quality } from "./types";
 
 /** Outil de contrôle : en développement, ou avec `?scene-debug`. */
 interface SceneDebug {
   readonly shown: boolean;
   readonly ready: Promise<void> | undefined;
+  /** Écrans à faire défiler, pause du site vitrine comprise. */
   readonly screens: number;
-  state(): { at: number; finale: number; scene: string };
+  state(): { at: number; showcase: number; finale: number; scene: string };
   /** Fige la progression et le temps ; sans argument, tout repart. */
   freeze(moment?: Partial<Frozen> & { time?: number; wave?: number }): void;
   stats(): ReturnType<Engine["stats"]> | undefined;
@@ -122,9 +123,10 @@ export async function bootHome(
     get ready() {
       return engine?.ready;
     },
-    screens: STORY_SCREENS,
+    screens: SCROLL_SCREENS,
     state: () => ({
       at: clock.at(),
+      showcase: clock.showcase(),
       finale: clock.finale(),
       scene: sceneAt(clock.at()),
     }),
@@ -135,7 +137,11 @@ export async function bootHome(
       clock.freeze(
         progress === undefined
           ? null
-          : { at: moment?.at ?? STORY_SCREENS, finale: moment?.finale ?? 0 }
+          : {
+              at: moment?.at ?? STORY_SCREENS,
+              showcase: moment?.showcase,
+              finale: moment?.finale ?? 0,
+            }
       );
     },
     stats: () => engine?.stats(),

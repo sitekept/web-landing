@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { OVERLAP, STORY_SCREENS } from "@/components/scene/home/timeline";
+import { OVERLAP, SCROLL_SCREENS } from "@/components/scene/home/timeline";
 import { LogoNeon } from "@/components/site/logo-neon";
 import { heroScroll, heroTagline, story } from "@/content/accueil";
 import { getLocalizedText, type SiteLocale } from "@/i18n/locale";
@@ -28,7 +28,7 @@ export function HomeStory({
       data-story={animated ? "live" : "static"}
       style={
         {
-          "--story-screens": STORY_SCREENS,
+          "--story-screens": SCROLL_SCREENS,
           "--story-overlap": OVERLAP,
         } as CSSProperties
       }

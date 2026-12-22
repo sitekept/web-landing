@@ -1,5 +1,5 @@
 import type { HomeDom } from "./dom";
-import { STORY_SCREENS } from "./timeline";
+import { SCROLL_SCREENS } from "./timeline";
 import type { Box, Layout } from "./types";
 
 /** Marge autour des objets, en part de la largeur de l'écran. */
@@ -109,7 +109,7 @@ export function measureLayout(dom: HomeDom): Layout {
   const titleAtEnd =
     pageTop(dom.work) +
     offsetWithin(workTitle, dom.work) -
-    (storyTop + STORY_SCREENS * screen);
+    (storyTop + SCROLL_SCREENS * screen);
 
   return {
     orientation: width / screen > 0.95 ? "landscape" : "portrait",

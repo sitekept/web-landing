@@ -28,6 +28,8 @@ export interface Device {
   setScreen(texture: Texture | null): void;
   /** Fondu entre deux écrans, de `a` (0) à `b` (1). */
   setScreenMix(a: Texture | null, b: Texture | null, t: number): void;
+  /** Défilement : `a` monte et sort par le haut, `b` arrive par le bas (1). */
+  setScreenScroll(a: Texture | null, b: Texture | null, t: number): void;
   /** Liseré lumineux de la tranche, de 0 (rien) à 1. */
   setGlow(value: number): void;
 }
@@ -152,6 +154,7 @@ export async function createDevices({
       object,
       setScreen: ecran.set,
       setScreenMix: ecran.mix,
+      setScreenScroll: ecran.scroll,
       setGlow(value) {
         lueur.uGlow.value = Math.min(Math.max(value, 0), 1);
         // Éteint : pas même un appel de dessin.

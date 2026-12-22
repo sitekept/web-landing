@@ -6,7 +6,10 @@ import {
   CAPTION_MOTION,
   FIRST_STOP,
   HERO_EXIT,
-  STORY_SCREENS,
+  SCROLL_SCREENS,
+  showcaseAt,
+  toScroll,
+  toStory,
 } from "./timeline";
 
 /** Retard du mouvement sur le doigt ou la molette, en secondes. */
@@ -15,6 +18,8 @@ const SCRUB = 0.6;
 /** Moment figé, pour les captures. `null` : le défilement reprend la main. */
 export interface Frozen {
   at: number;
+  /** Avancée du site vitrine ; par défaut, celle qui va avec `at`. */
+  showcase?: number;
   finale: number;
 }
 
@@ -24,6 +29,8 @@ export interface Frozen {
  */
 export interface Clock {
   at(): number;
+  /** Arrivée du site vitrine, de 0 à 1 : `at` ne bouge pas pendant ce temps. */
+  showcase(): number;
   finale(): number;
   freeze(moment: Frozen | null): void;
   /** La scène 3D prend la main sur le titre : il suit alors le S. */
@@ -54,8 +61,9 @@ export function createClock(dom: HomeDom): Clock {
         invalidateOnRefresh: true,
       },
     });
-    // La timeline dure autant d'unités que l'histoire fait d'écrans.
-    story.set({}, {}, STORY_SCREENS);
+    // La timeline dure autant d'unités qu'il y a d'écrans à faire défiler. Un
+    // moment du récit s'y place avec `toScroll`.
+    story.set({}, {}, SCROLL_SCREENS);
 
     const [leave, gone] = HERO_EXIT;
     // Du même pas que le S : il glisse sous la navigation sans s'effacer.
@@ -95,10 +103,10 @@ export function createClock(dom: HomeDom): Clock {
         duration: CAPTION_MOTION.exit,
         ease: "power1.in",
       };
-      story.fromTo(title, enterFrom, settled, enter);
-      story.fromTo(line, enterFrom, settled, enter + CAPTION_MOTION.line);
-      story.to(title, leaveTo, exit);
-      story.to(line, leaveTo, exit + CAPTION_MOTION.lineExit);
+      story.fromTo(title, enterFrom, settled, toScroll(enter));
+      story.fromTo(line, enterFrom, settled, toScroll(enter + CAPTION_MOTION.line));
+      story.to(title, leaveTo, toScroll(exit));
+      story.to(line, leaveTo, toScroll(exit + CAPTION_MOTION.lineExit));
     }
 
     finale = gsap.timeline({
@@ -126,7 +134,7 @@ export function createClock(dom: HomeDom): Clock {
     event.preventDefault();
     const { start, end } = story.scrollTrigger!;
     window.scrollTo({
-      top: start + ((end - start) * FIRST_STOP) / STORY_SCREENS,
+      top: start + ((end - start) * toScroll(FIRST_STOP)) / SCROLL_SCREENS,
       behavior: "smooth",
     });
   };
@@ -162,7 +170,8 @@ export function createClock(dom: HomeDom): Clock {
   ScrollTrigger.addEventListener("refresh", restore);
 
   return {
-    at: () => story.time(),
+    at: () => toStory(story.time()),
+    showcase: () => showcaseAt(story.time()),
     finale: () => finale.progress(),
     releaseHeadline() {
       headline.kill();
@@ -177,7 +186,7 @@ export function createClock(dom: HomeDom): Clock {
         else trigger.enable(false);
       }
       if (!moment) return;
-      story.time(moment.at);
+      story.time(toScroll(moment.at, moment.showcase));
       finale.progress(moment.finale);
     },
     dispose() {
