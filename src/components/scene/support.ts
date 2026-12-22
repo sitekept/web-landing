@@ -35,3 +35,11 @@ export function whenLoaded(signal: AbortSignal): Promise<void> {
     else window.addEventListener("load", rest, { once: true, signal });
   });
 }
+
+/** Au prochain moment libre du navigateur, entre deux images. */
+export function calmly(): Promise<void> {
+  return new Promise((resolve) => {
+    if ("requestIdleCallback" in window) requestIdleCallback(() => resolve(), { timeout: 1500 });
+    else setTimeout(resolve, 100);
+  });
+}

@@ -14,7 +14,7 @@ import type { HomeDom } from "./dom";
 import { headerBar, measureLayout } from "./layout";
 import { buildRoute } from "./route";
 import { createAds } from "./scenes/ads";
-import { OUT, createCompanion, createCompanionPath } from "./scenes/companion";
+import { MORPH, OUT, createCompanion, createCompanionPath } from "./scenes/companion";
 import { createCrm } from "./scenes/crm";
 import { createShockwave } from "./scenes/shockwave";
 import { createShop } from "./scenes/shop";
@@ -39,6 +39,8 @@ const DENSITY: Record<Quality, { ratio: number; pixels: number }> = {
 /** Échantillons du fil le long du S. */
 const LOGO_SAMPLES: Record<Quality, number> = { high: 420, low: 300 };
 
+/** Fin de page : la sphère a fini de devenir le S. La bulle IA attend ce signal. */
+const FORMED = MORPH[1];
 /** Fin de page : le S dessiné en SVG prend le relais du S en 3D. */
 const HANDOFF = [0.93, 0.985] as const;
 
@@ -160,6 +162,8 @@ export function createEngine({
     if (shown) {
       dom.finaleLetter.style.opacity = String(handed);
       dom.finaleStage.style.setProperty("--pose", String(handed));
+      if (finale >= FORMED) dom.finale.dataset.sphere = "gone";
+      else delete dom.finale.dataset.sphere;
     }
     const away = handed === 1 || shot.y < -shot.scale * OUT || shot.y > layout.height + shot.scale * OUT;
     const resting = after && away;
@@ -388,6 +392,7 @@ export function createEngine({
       canvas.remove();
       delete dom.story.dataset.scene;
       delete dom.finale.dataset.scene;
+      delete dom.finale.dataset.sphere;
       dom.finaleLetter.style.opacity = "";
       dom.finaleStage.style.removeProperty("--pose");
       dom.headline.style.transform = "";

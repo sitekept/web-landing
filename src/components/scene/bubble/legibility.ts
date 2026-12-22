@@ -1,76 +1,141 @@
 /**
- * La bulle est-elle derrière un texte ? Elle passe sous tout le contenu : une
- * carte ou une image pleine la cache, mais un texte posé sur le fond nu la
- * laisserait voir entre ses lettres. Elle s'efface alors presque entièrement.
+ * Où sont les textes que la bulle traverserait ? Elle passe sous tout le
+ * contenu : une carte pleine la cache, mais un texte posé sur le fond nu la
+ * laisserait voir entre ses lettres. Le relevé tient les lignes de ces textes,
+ * dans la page : la bulle y lit aussi celles qu'elle n'a pas encore atteintes.
  */
 
-/** Écart entre deux points sondés : moins qu'une ligne de texte. */
-const STEP = 20;
-
-/** Air gardé autour de la bulle : elle s'efface juste avant de toucher. */
+/** Air gardé autour de la bulle, en pixels. */
 const AIR = 6;
 
-const CONTROLS = "a, button, input, select, textarea, summary, label";
+/** Textes remesurés à chaque image : ils bougent peu, tous y passent vite. */
+const BATCH = 30;
 
-/** Ce qu'un élément pose sur le fond nu : rien, des lignes de texte, ou un bouton. */
-type Kind = "nothing" | "text" | "control";
+/** Ces champs comptent en entier, pas seulement leur texte. */
+const FIELDS = "button, input, select, textarea";
 
-/** Un élément garde son fond et son texte : la réponse est retenue. */
-const known = new WeakMap<Element, Kind>();
-
-const textsOf = (element: Element) =>
-  [...element.childNodes].filter(
-    (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim()
-  );
-
-function kindOf(element: Element, root: Element): Kind {
-  const control = element.closest(CONTROLS) !== null;
-  if ((!control && textsOf(element).length === 0) || !isBare(element, root)) return "nothing";
-  return control ? "control" : "text";
+interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
 }
 
-/** Le texte est-il à nu, sans fond plein entre lui et la bulle ? */
-function isBare(element: Element, root: Element): boolean {
-  for (let node: Element | null = element; node && node !== root; node = node.parentElement) {
-    const color = getComputedStyle(node).backgroundColor;
-    // `rgb(…)`, `oklch(…)` sans barre ni quatrième valeur : une couleur pleine.
-    if (!color.includes("/") && !color.startsWith("rgba") && color !== "transparent") return false;
-  }
-  return true;
+interface Entry {
+  node: Text | Element;
+  /** Collé à l'écran : il ne suit pas toujours la page. */
+  pinned: boolean;
+  /** Ses lignes, comptées depuis le haut de la page. */
+  lines: Box[];
 }
 
-/** Le bloc d'un texte est souvent bien plus grand que ses lignes : elles seules comptent. */
-function touchesLine(element: Element, x: number, y: number, reach: number): boolean {
-  const range = document.createRange();
-  return textsOf(element).some((node) => {
-    range.selectNodeContents(node);
-    return [...range.getClientRects()].some(({ left, right, top, bottom }) => {
-      const dx = x - Math.min(Math.max(x, left), right);
-      const dy = y - Math.min(Math.max(y, top), bottom);
-      return dx * dx + dy * dy < reach * reach;
-    });
-  });
+/** Ce qu'un élément fait de ses textes. `bare` : sans fond plein sous eux. */
+interface Ground {
+  bare: boolean;
+  pinned: boolean;
+}
+
+/** Un point du trajet : à l'écran, et le défilement à ce moment-là. */
+export interface Step {
+  x: number;
+  y: number;
+  scroll: number;
 }
 
 /** `root` : la page, sous laquelle passe la bulle. */
-export function isBehindText(x: number, y: number, radius: number, root: Element): boolean {
-  const reach = radius + AIR;
-  const seen = new Set<Element>();
-  // Des cercles, du bord au centre : un texte arrive toujours par le bord.
-  for (let away = reach; away > 0; away -= STEP) {
-    const count = Math.ceil((2 * Math.PI * away) / STEP);
-    for (let i = 0; i < count; i++) {
-      const angle = (2 * Math.PI * i) / count;
-      const element = document.elementFromPoint(
-        x + away * Math.cos(angle),
-        y + away * Math.sin(angle)
-      );
-      if (!element || seen.has(element) || !root.contains(element)) continue;
-      seen.add(element);
-      const kind = known.get(element) ?? kindOf(element, root);
-      known.set(element, kind);
-      if (kind === "control" || (kind === "text" && touchesLine(element, x, y, reach))) return true;
+export function createTextMap(root: Element) {
+  let entries: Entry[] = [];
+  let next = 0;
+
+  function measure(entry: Entry) {
+    const { node } = entry;
+    const element = node instanceof Element ? node : node.parentElement;
+    entry.lines = [];
+    if (!element?.isConnected) return;
+    const shown = element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true });
+    if (shown === false) return;
+    let boxes: Iterable<DOMRect> = [];
+    if (node instanceof Element) boxes = [node.getBoundingClientRect()];
+    else {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      boxes = range.getClientRects();
+    }
+    const { scrollY } = window;
+    for (const { left, right, top, bottom, width } of boxes)
+      if (width > 1) entry.lines.push({ left, right, top: top + scrollY, bottom: bottom + scrollY });
+  }
+
+  /** Relève tous les textes à nu de la page. */
+  function collect() {
+    const grounds = new Map<Element, Ground>([[root, { bare: true, pinned: false }]]);
+    const groundOf = (element: Element): Ground => {
+      const seen = grounds.get(element);
+      if (seen) return seen;
+      const { parentElement } = element;
+      const under = parentElement ? groundOf(parentElement) : { bare: false, pinned: false };
+      const ground = { ...under };
+      if (under.bare) {
+        const { backgroundColor: color, position, width } = getComputedStyle(element);
+        // `rgb(…)`, `oklch(…)` sans barre ni quatrième valeur : une couleur pleine.
+        const clear = color.includes("/") || color.startsWith("rgba") || color === "transparent";
+        // Texte réservé aux lecteurs d'écran : une boîte d'un pixel.
+        ground.bare = clear && !(position === "absolute" && width === "1px");
+        ground.pinned ||= position === "sticky" || position === "fixed";
+      }
+      grounds.set(element, ground);
+      return ground;
+    };
+
+    entries = [];
+    next = 0;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text;
+      if (!node.data.trim() || !node.parentElement) continue;
+      const { bare, pinned } = groundOf(node.parentElement);
+      if (bare) entries.push({ node, pinned, lines: [] });
+    }
+    for (const node of root.querySelectorAll(FIELDS)) {
+      const { bare, pinned } = groundOf(node);
+      if (bare) entries.push({ node, pinned, lines: [] });
+    }
+    entries.forEach(measure);
+  }
+
+  /** Remesure les textes collés à l'écran et une part des autres. */
+  function refresh() {
+    for (const entry of entries) if (entry.pinned) measure(entry);
+    for (let i = 0; i < Math.min(BATCH, entries.length); i++) {
+      next = (next + 1) % entries.length;
+      measure(entries[next]);
     }
   }
-  return false;
+
+  /** Rang du premier point où la bulle touche un texte ; -1 : aucun. */
+  function firstContact(steps: Step[], radius: number): number {
+    const reach = radius + AIR;
+    const { scrollY } = window;
+    const tops = steps.map(({ y, scroll }) => y + Math.min(scroll, scrollY));
+    const lows = steps.map(({ y, scroll }) => y + Math.max(scroll, scrollY));
+    const top = Math.min(...tops) - reach;
+    const low = Math.max(...lows) + reach;
+    const near: (Box & { pinned: boolean })[] = [];
+    for (const { lines, pinned } of entries)
+      for (const line of lines)
+        if (line.bottom > top && line.top < low) near.push({ ...line, pinned });
+
+    const touches = (x: number, y: number, line: Box) => {
+      const dx = x - Math.min(Math.max(x, line.left), line.right);
+      const dy = y - Math.min(Math.max(y, line.top), line.bottom);
+      return dx * dx + dy * dy < reach * reach;
+    };
+    return steps.findIndex(({ x, y, scroll }) =>
+      near.some(
+        (line) => touches(x, y + scroll, line) || (line.pinned && touches(x, y + scrollY, line))
+      )
+    );
+  }
+
+  return { collect, refresh, firstContact };
 }

@@ -1,6 +1,7 @@
 import { PerspectiveCamera, Scene, Vector3, WebGLRenderer } from "three";
 import { createSphereRig } from "../home/sphere-rig";
 import { createBackdrop } from "../sphere";
+import { calmly } from "../support";
 
 /** Comme les autres scènes ; à cette taille, davantage ne se voit pas. */
 const DENSITY = 2;
@@ -24,8 +25,10 @@ export interface BubbleView {
  * la version légère, sans réfraction. `onLost` : la carte graphique l'a lâchée.
  */
 export async function createBubbleView(size: number, onLost: () => void): Promise<BubbleView> {
+  // Une étape par moment libre : à l'accueil, tout se fait pendant l'animation.
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: "low-power" });
   const canvas = renderer.domElement;
+  await calmly();
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 50);
   const half = Math.tan((FOV * Math.PI) / 360);
@@ -64,9 +67,11 @@ export async function createBubbleView(size: number, onLost: () => void): Promis
     },
   };
   try {
+    await calmly();
     view.resize(size);
     sphere.set({ position, scale: 1, turn: 0, time: 0, talk: TALK });
     await renderer.compileAsync(scene, camera);
+    await calmly();
     view.draw(0);
   } catch (error) {
     view.dispose();

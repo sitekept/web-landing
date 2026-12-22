@@ -1,9 +1,9 @@
 import { clamp01 } from "../home/track";
-import { hasWebGl, savesData } from "../support";
+import { calmly, hasWebGl, savesData } from "../support";
 import type { BubbleView } from "./engine";
-import { isBehindText } from "./legibility";
-import { readTurn } from "./other-sphere";
-import { placeAt, restAt, sizeFor, type Room } from "./path";
+import { createTextMap, type Step } from "./legibility";
+import { measurePerch, measureTurn } from "./other-sphere";
+import { follow, placeAt, restAt, sizeFor, type Room } from "./path";
 
 /** `NEXT_PUBLIC_SCENE=off` coupe la 3D : la bulle garde son image fixe. */
 const SCENE_ENABLED = process.env.NEXT_PUBLIC_SCENE !== "off";
@@ -11,47 +11,35 @@ const SCENE_ENABLED = process.env.NEXT_PUBLIC_SCENE !== "off";
 /** Image de la bulle, sans WebGL, en économie de données ou en mouvement réduit. */
 const STILL = "/bulle/sphere.webp";
 
-/** Opacité dans un espace libre : ordinateur, puis téléphone. */
-const CLEAR = { wide: 0.95, narrow: 0.6 } as const;
+/** Opacité dans un espace libre : ordinateur, téléphone, et téléphone à l'accueil. */
+const CLEAR = { wide: 0.95, narrow: 0.6, relay: 0.8 } as const;
 /** Derrière un texte : il garde un contraste de 4,5:1 au moins, sur chaque fond. */
 const FAINT = 0.14;
 
 /** Elle apparaît entre ces deux défilements, en pixels. */
 const APPEAR = [24, 160] as const;
 
-/** Temps mis pour rejoindre sa place ; pour s'effacer ; pour revenir. En secondes. */
-const FOLLOW = 0.42;
-const FADE_OUT = 0.07;
-const FADE_IN = 0.45;
+/** Temps mis pour revenir, en secondes. Pour s'effacer, elle suit `AHEAD`. */
+const FADE_IN = 0.28;
+/** À l'accueil, l'écran final passe vite : elle y prend le relais plus vite. */
+const RELAY_IN = 0.12;
+
+/**
+ * Un texte sur son trajet la fait pâlir avant qu'elle ne l'atteigne : elle le
+ * voit venir à `from` secondes, et elle est pâle à `to` secondes de lui.
+ */
+const AHEAD = { from: 0.25, to: 0.045, steps: 10 } as const;
+/** Vitesse du défilement : lissée sur ce temps, et plafonnée (un saut n'en est pas une). */
+const PACE = { smooth: 0.1, most: 3000 } as const;
 
 /** Arrêtée, elle respire à cadence basse, puis s'endort. */
 const BREATH = { height: 3, frame: 50, lasts: 9, ends: 2 } as const;
-
-/**
- * Cachée, elle veille encore un peu après le dernier défilement, en secondes : à
- * l'accueil, la scène finit de bouger après lui.
- */
-const WATCH = 1.5;
-
-/** Le texte n'est sondé qu'à cet intervalle, en millisecondes. */
-const PROBE = 80;
-/** Pendant le défilement, le texte est cherché plus loin, en pixels au plus. */
-const AHEAD = 40;
 
 export interface Bubble {
   /** La page a changé sous elle. */
   visit(): void;
   dispose(): void;
 }
-
-/** Laisse passer la scène de la page, chargée au même moment. */
-const later = () =>
-  new Promise<void>((resolve) =>
-    setTimeout(() => {
-      if ("requestIdleCallback" in window) requestIdleCallback(() => resolve(), { timeout: 1500 });
-      else resolve();
-    }, 900)
-  );
 
 /**
  * La bulle IA : elle accompagne le défilement, sous le contenu de la page. La
@@ -65,6 +53,12 @@ export function createBubble(host: HTMLElement, { still }: { still: boolean }): 
   host.append(ball);
 
   const room: Room = { width: 1, height: 1, size: 0, gutter: 0 };
+  const texts = createTextMap(page);
+  let mapped = false;
+  let mapping = false;
+  let readTurn = measureTurn(still);
+  /** Hauteur tenue sur l'écran final de l'accueil. Ailleurs, elle suit son trajet. */
+  let perch: number | null = null;
   let end = 0;
   /** Prête à se montrer : le canvas ou l'image est en place. */
   let dressed = false;
@@ -77,9 +71,9 @@ export function createBubble(host: HTMLElement, { still }: { still: boolean }): 
   const speed = { x: 0, y: 0 };
   let placed = false;
   let opacity = 0;
-  let behind = false;
-  let probed = 0;
-  let probedAt = 0;
+  /** Vitesse du défilement, en pixels par seconde. */
+  let pace = 0;
+  let scrolled = window.scrollY;
   /** Temps propre à la bulle : il ralentit et s'arrête quand elle s'endort. */
   let time = 0;
   let last = 0;
@@ -95,10 +89,28 @@ export function createBubble(host: HTMLElement, { still }: { still: boolean }): 
     const side = width < 40 * rem ? 1.25 * rem : 2 * rem;
     Object.assign(room, { width, height, gutter: Math.max(side, (width - 80 * rem) / 2) });
     end = document.documentElement.scrollHeight - window.innerHeight;
+    readTurn = measureTurn(still);
+    relay.disconnect();
+    const finale = document.querySelector("[data-finale]");
+    if (finale) relay.observe(finale, { attributeFilter: ["data-sphere"] });
+    perch = measurePerch(height, size, end);
+    if (mapped) void map();
     if (size === room.size) return;
     room.size = size;
     ball.style.width = ball.style.height = `${size}px`;
     view?.resize(size);
+  }
+
+  /** Relève les textes de la page, sans gêner ce qui bouge. */
+  async function map() {
+    if (mapping || still) return;
+    mapping = true;
+    await calmly();
+    mapping = false;
+    if (disposed) return;
+    texts.collect();
+    mapped = true;
+    wake();
   }
 
   /** Va chercher la 3D, ou l'image. Une seule fois, au premier besoin. */
@@ -107,7 +119,9 @@ export function createBubble(host: HTMLElement, { still }: { still: boolean }): 
     dressing = true;
     if (live) {
       try {
-        await later();
+        // Hors de l'accueil, la scène de la page se charge au même moment.
+        if (perch === null) await new Promise((resolve) => setTimeout(resolve, 900));
+        await calmly();
         if (disposed) return;
         const { createBubbleView } = await import("./engine");
         if (disposed) return;
@@ -141,56 +155,80 @@ export function createBubble(host: HTMLElement, { still }: { still: boolean }): 
     void dress();
   }
 
-  /** Ressort amorti : elle rejoint sa place sans à-coup et sans la dépasser. */
-  function follow(axis: "x" | "y", goal: number, step: number) {
-    const pull = 2 / FOLLOW;
-    const gap = at[axis] - goal;
-    const push = (speed[axis] + pull * gap) * step;
-    const fade = Math.exp(-pull * step);
-    speed[axis] = (speed[axis] - pull * push) * fade;
-    at[axis] = goal + (gap + push) * fade;
+  const goalAt = (scroll: number, from: number) =>
+    perch === null
+      ? placeAt(scroll, from, end, room)
+      : { x: room.width - restAt(room), y: perch };
+
+  /**
+   * L'opacité permise par les textes : son trajet est joué d'avance, au rythme
+   * du moment, jusqu'au premier texte qu'elle toucherait.
+   */
+  function allowed(scroll: number, from: number, clear: number): number {
+    texts.refresh();
+    const step = AHEAD.from / AHEAD.steps;
+    const steps: Step[] = [{ ...at, scroll }];
+    let x = { at: at.x, speed: speed.x };
+    let y = { at: at.y, speed: speed.y };
+    for (let i = 1; i <= AHEAD.steps; i++) {
+      const next = Math.min(Math.max(scroll + pace * step * i, 0), Math.max(end, 0));
+      const goal = goalAt(next, from);
+      x = follow(x.at, x.speed, goal.x, step);
+      y = follow(y.at, y.speed, goal.y, step);
+      steps.push({ x: x.at, y: y.at, scroll: next });
+    }
+    const met = texts.firstContact(steps, room.size / 2);
+    if (met < 0) return clear;
+    return FAINT + (clear - FAINT) * clamp01((met * step - AHEAD.to) / (AHEAD.from - AHEAD.to));
   }
 
   /** Avance d'un pas ; rend vrai si quelque chose bouge encore. */
-  function move(now: number, step: number): boolean {
+  function move(real: number, step: number): boolean {
     const scroll = window.scrollY;
-    const turn = readTurn(still);
+    const raw = Math.min(Math.max((scroll - scrolled) / real, -PACE.most), PACE.most);
+    pace += (raw - pace) * (1 - Math.exp(-real / PACE.smooth));
+    if (Math.abs(pace) < 1) pace = 0;
+    scrolled = scroll;
+
+    const turn = readTurn();
     const seen = clamp01((scroll - turn.from - APPEAR[0]) / (APPEAR[1] - APPEAR[0]));
     const present = Math.min(turn.open, turn.from > 0 ? 1 : seen);
-    if (present > 0 && !dressed) void dress();
+    if ((present > 0 || turn.soon) && !dressing) void dress();
+    if ((present > 0 || turn.soon) && !mapped) void map();
 
     const goal = still
       ? { x: room.width - restAt(room), y: room.height / 2 }
-      : placeAt(scroll, turn.from, end, room);
+      : goalAt(scroll, turn.from);
     // Invisible, elle est déjà à sa place : elle n'arrive jamais de loin.
     if (!placed || still || opacity === 0) {
       Object.assign(at, goal);
       speed.x = speed.y = 0;
       placed = true;
-    } else {
-      follow("x", goal.x, step);
-      follow("y", goal.y, step);
-    }
+    } else
+      for (const axis of ["x", "y"] as const) {
+        const next = follow(at[axis], speed[axis], goal[axis], step);
+        at[axis] = next.at;
+        speed[axis] = next.speed;
+      }
 
-    const radius = room.size / 2;
-    if (still) behind = restAt(room) + radius > room.gutter;
-    else if (present > 0 && now - probed >= PROBE) {
-      probed = now;
-      const ahead = Math.min(Math.abs(scroll - probedAt), AHEAD);
-      probedAt = scroll;
-      behind = isBehindText(at.x, at.y, radius + ahead, page);
+    const small = perch === null ? CLEAR.narrow : CLEAR.relay;
+    const clear = room.width < 768 ? small : CLEAR.wide;
+    let shown = 0;
+    if (still) {
+      const crowded = restAt(room) + room.size / 2 > room.gutter;
+      shown = dressed ? Math.min(crowded ? FAINT : clear, clear * present) : 0;
+      opacity = shown;
+    } else {
+      if (dressed && mapped && present > 0)
+        shown = Math.min(allowed(scroll, turn.from, clear), clear * present);
+      const rise = perch === null ? FADE_IN : RELAY_IN;
+      // Elle revient en douceur, et ne dépasse jamais ce que le texte permet.
+      opacity = Math.min(shown, opacity + (shown - opacity) * (1 - Math.exp(-step / rise)));
+      if (shown - opacity < 0.004) opacity = shown;
     }
-    const clear = room.width < 768 ? CLEAR.narrow : CLEAR.wide;
-    const shown = dressed ? Math.min(behind ? FAINT : clear, clear * present) : 0;
-    opacity = still
-      ? shown
-      : opacity + (shown - opacity) * (1 - Math.exp(-step / (shown < opacity ? FADE_OUT : FADE_IN)));
-    // Une autre sphère revient à l'écran : la bulle lui laisse la place aussitôt.
-    opacity = Math.min(opacity, clear * turn.open);
-    if (Math.abs(shown - opacity) < 0.004) opacity = shown;
 
     const away = Math.hypot(at.x - goal.x, at.y - goal.y);
-    return opacity !== shown || away > 0.3 || Math.hypot(speed.x, speed.y) > 2;
+    return opacity !== shown || pace !== 0 || away > 0.3 || Math.hypot(speed.x, speed.y) > 2;
   }
 
   function paint() {
@@ -203,20 +241,23 @@ export function createBubble(host: HTMLElement, { still }: { still: boolean }): 
     if (opacity > 0) view?.draw(time);
   }
 
-  function tick(now: number) {
+  function tick() {
     frame = timer = 0;
     if (disposed || document.hidden) return;
+    const now = performance.now();
+    // Le défilement vient de la placer, dans cette même image.
+    if (last && now - last < 4) return void (frame = requestAnimationFrame(tick));
     const real = last ? (now - last) / 1000 : 1 / 60;
     last = now;
     const step = Math.min(real, 0.05);
-    const moving = move(now, step);
+    const moving = move(real, step);
     calm = moving ? 0 : calm + real;
-    const pace = clamp01((BREATH.lasts - calm) / BREATH.ends);
-    time += Math.min(real, 0.1) * pace;
+    const breath = clamp01((BREATH.lasts - calm) / BREATH.ends);
+    time += Math.min(real, 0.1) * breath;
     paint();
 
     if (moving) frame = requestAnimationFrame(tick);
-    else if (calm < WATCH || (opacity > 0 && !still && pace > 0))
+    else if (opacity > 0 && !still && breath > 0)
       timer = window.setTimeout(() => (frame = requestAnimationFrame(tick)), BREATH.frame);
     else last = 0;
   }
@@ -230,12 +271,29 @@ export function createBubble(host: HTMLElement, { still }: { still: boolean }): 
     frame = requestAnimationFrame(tick);
   }
 
+  /** Défilement : elle est à jour avant toute autre lecture de cette image. */
+  function onScroll() {
+    if (opacity === 0 || disposed || document.hidden) return wake();
+    calm = 0;
+    cancelAnimationFrame(frame);
+    window.clearTimeout(timer);
+    tick();
+  }
+
   function rest() {
     cancelAnimationFrame(frame);
     window.clearTimeout(timer);
     frame = timer = last = 0;
   }
 
+  // À l'accueil, la scène rend ou reprend la place : dans l'image même.
+  const relay = new MutationObserver(() => {
+    if (opacity > 0 && readTurn().open === 0) {
+      opacity = 0;
+      paint();
+    }
+    wake();
+  });
   const onVisibility = () => (document.hidden ? rest() : wake());
   // La fenêtre, ou la hauteur de la page : un volet ouvert, une image arrivée.
   const resizes = new ResizeObserver(() => {
@@ -244,17 +302,17 @@ export function createBubble(host: HTMLElement, { still }: { still: boolean }): 
   });
   resizes.observe(host);
   resizes.observe(page);
-  window.addEventListener("scroll", wake, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", onVisibility);
   measure();
-  // L'accueil a sa propre 3D : la bulle n'y charge la sienne qu'à son tour.
-  if (!document.querySelector("[data-story]")) void dress();
   wake();
 
   return {
     visit() {
       opacity = 0;
-      placed = behind = false;
+      placed = mapped = false;
+      pace = 0;
+      scrolled = window.scrollY;
       measure();
       wake();
     },
@@ -262,7 +320,8 @@ export function createBubble(host: HTMLElement, { still }: { still: boolean }): 
       disposed = true;
       rest();
       resizes.disconnect();
-      window.removeEventListener("scroll", wake);
+      relay.disconnect();
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
       view?.dispose();
       ball.remove();

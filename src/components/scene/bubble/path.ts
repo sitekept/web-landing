@@ -37,6 +37,18 @@ export function restAt({ size, gutter }: Pick<Room, "size" | "gutter">): number 
   return Math.max(Math.min(gutter / 2, gutter - radius - 8), radius * 0.2);
 }
 
+/** Ressort amorti : la vitesse à laquelle elle rejoint sa place, en secondes. */
+const FOLLOW = 0.42;
+
+/** Avance d'un pas vers `goal`, sans à-coup et sans le dépasser. */
+export function follow(at: number, speed: number, goal: number, step: number) {
+  const pull = 2 / FOLLOW;
+  const gap = at - goal;
+  const push = (speed + pull * gap) * step;
+  const fade = Math.exp(-pull * step);
+  return { at: goal + (gap + push) * fade, speed: (speed - pull * push) * fade };
+}
+
 /** `from` : défilement où le trajet commence. `end` : bas de la page. */
 export function placeAt(scroll: number, from: number, end: number, room: Room) {
   const { width, height } = room;

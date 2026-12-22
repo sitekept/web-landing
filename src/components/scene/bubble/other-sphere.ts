@@ -1,3 +1,4 @@
+import { SCENES, SCROLL_SCREENS, toScroll } from "../home/timeline";
 import { clamp01 } from "../home/track";
 
 /**
@@ -9,32 +10,55 @@ export interface Turn {
   open: number;
   /** Défilement à partir duquel elle peut se montrer : son trajet y commence. */
   from: number;
+  /** Son tour approche : elle se prépare, invisible. */
+  soon: boolean;
 }
 
 /** Une fois l'autre sphère sortie, distance pendant laquelle la bulle apparaît. */
 const FADE = 140;
 
-/** Ouvert quand le bas de `box` est passé au-dessus de l'écran. */
-function past(box: Element): Turn {
-  const { bottom } = box.getBoundingClientRect();
-  return { open: clamp01(-bottom / FADE), from: window.scrollY + bottom };
-}
+/** À l'accueil, elle se prépare dès la scène des pubs. */
+const SOON = toScroll(SCENES.ads[0]) / SCROLL_SCREENS;
 
-export function readTurn(still: boolean): Turn {
+/** Mesure la page une fois ; la réponse se lit ensuite à chaque image. */
+export function measureTurn(still: boolean): () => Turn {
+  const { scrollY, innerHeight } = window;
+  /** Ouvert quand le bas de `box` est passé au-dessus de l'écran. */
+  const past = (box: Element) => {
+    const from = scrollY + box.getBoundingClientRect().bottom;
+    return () => ({ open: clamp01((window.scrollY - from) / FADE), from, soon: true });
+  };
+
   const banner = document.querySelector('[data-service-banner="sphere"]');
   if (banner) return past(banner);
 
   const story = document.querySelector<HTMLElement>("[data-story]");
-  if (!story) return { open: 1, from: 0 };
+  const finale = document.querySelector<HTMLElement>("[data-finale]");
+  if (!story || !finale) return () => ({ open: 1, from: 0, soon: true });
   // Version fixe : la sphère est dans une image de l'histoire.
-  if (still || story.dataset.story === "static") return past(story);
+  if (still) return past(story);
 
-  // La sphère finit en S, puis le S dessiné dans la page prend le relais :
-  // `--pose` vaut alors 1 (voir `home/engine.ts`).
+  const { top, height } = story.getBoundingClientRect();
+  const ads = scrollY + top + (height - innerHeight) * SOON;
+  const from = scrollY + finale.getBoundingClientRect().bottom - innerHeight;
+  const fixed = past(story);
+  return () => {
+    if (story.dataset.story === "static") return fixed();
+    // La sphère finit en S : la scène le signale (`home/engine.ts`).
+    const open = finale.dataset.sphere === "gone" ? 1 : 0;
+    return { open, from, soon: window.scrollY >= ads };
+  };
+}
+
+/**
+ * L'accueil finit avec son animation : il ne reste à la bulle que l'écran final.
+ * Rend la hauteur où elle s'y tient, au-dessus du pied de page une fois celui-ci
+ * arrivé, ou `null` sur les autres pages.
+ */
+export function measurePerch(height: number, size: number, end: number): number | null {
   const finale = document.querySelector("[data-finale]");
-  const stage = finale?.querySelector<HTMLElement>("[data-finale-stage]");
-  if (!finale || !stage) return { open: 0, from: 0 };
-  const pose = Number(stage.style.getPropertyValue("--pose"));
-  const { bottom } = finale.getBoundingClientRect();
-  return { open: pose === 1 ? 1 : 0, from: window.scrollY + bottom - window.innerHeight };
+  if (!finale) return null;
+  const floor = window.scrollY + finale.getBoundingClientRect().bottom - end - size / 2 - 20;
+  // Sur téléphone, le pied de page prend tout l'écran : plus haut, il l'atteint plus tard.
+  return floor < size * 1.4 ? height * 0.18 : Math.min(height * 0.36, floor);
 }

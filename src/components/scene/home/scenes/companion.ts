@@ -17,7 +17,7 @@ import { LEVELS, behind } from "../world";
 export const OUT = 1.6;
 
 /** La sphère posée, le S se déroule, puis plus rien ne bouge. */
-const MORPH = [0.45, 0.88] as const;
+export const MORPH = [0.45, 0.88] as const;
 
 /**
  * La sphère est-elle passée à l'écran final ? L'écran final monte pendant la fin
