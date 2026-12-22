@@ -16,8 +16,8 @@ export function Etiquette({ label }: { label: string }) {
 }
 
 /**
- * Une carte : aperçu, titre, description, puis les deux boutons, alignés en bas
- * de carte d'une colonne à l'autre.
+ * Une carte : aperçu, titre, description, résultats s'il y en a, puis les deux
+ * boutons, alignés en bas de carte d'une colonne à l'autre.
  */
 function RealisationCard({
   realisation,
@@ -26,7 +26,7 @@ function RealisationCard({
   realisation: Realisation;
   locale: SiteLocale;
 }) {
-  const { slug, titre, etiquette, image, lien } = realisation;
+  const { slug, titre, etiquette, image, lien, resultats } = realisation;
   const t = (key: string) => getMessage(locale, key, { name: titre });
   // Projet à page dédiée : toute la carte y mène, les boutons restent au-dessus.
   const page = `${ROUTES.work}/${slug}` === ROUTES.mila ? ROUTES.mila : undefined;
@@ -61,6 +61,16 @@ function RealisationCard({
         <p className="mt-4 text-mist">
           {getLocalizedText(realisation.resume, locale)}
         </p>
+        {resultats ? (
+          <div className="mt-5 border-t-2 border-night-line pt-4">
+            <p className="font-bold text-balance">
+              {getLocalizedText(resultats.chiffres, locale)}
+            </p>
+            <p className="mt-1.5 text-base text-mist">
+              {getLocalizedText(resultats.mesure, locale)}
+            </p>
+          </div>
+        ) : null}
         <div className="relative z-10 mt-auto flex flex-wrap gap-3 pt-7">
           <a
             href={lien}

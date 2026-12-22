@@ -30,6 +30,14 @@ export const realisationSchema = z
     /** Étiquette facultative, identique dans les deux langues. */
     etiquette: z.string().min(1).optional(),
     resume: texteBilingue,
+    /**
+     * Résultats relevés, facultatifs : la phrase chiffrée, puis la période et la
+     * source de la mesure.
+     */
+    resultats: z
+      .object({ chiffres: texteBilingue, mesure: texteBilingue })
+      .strict()
+      .optional(),
     /** Aperçu sous `public/`, par exemple `/realisations/mila.webp`. */
     image: z.string().startsWith("/"),
     /** Site ou application, ouvert dans un nouvel onglet. */

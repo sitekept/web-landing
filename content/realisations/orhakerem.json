@@ -5,6 +5,16 @@
     "fr": "Site vitrine élégant pour la location courte durée et les événements privés à Tel Aviv, avec un design professionnel et une navigation intuitive pour les futurs visiteurs.",
     "en": "Elegant business website for short-term rentals and private events in Tel Aviv, with a professional design and intuitive navigation for prospective guests."
   },
+  "resultats": {
+    "chiffres": {
+      "fr": "+506\u00a0% d'impressions et +374\u00a0% de clics sur Google en 6 mois",
+      "en": "+506% impressions and +374% clicks on Google in 6 months"
+    },
+    "mesure": {
+      "fr": "Du 21 juin au 20 décembre 2026, par rapport aux 6 mois précédents. Recherche Web.",
+      "en": "21 June to 20 December 2026, compared with the previous 6 months. Web search."
+    }
+  },
   "image": "/realisations/orhakerem.webp",
   "lien": "https://orhakerem.com"
 }
