@@ -441,6 +441,10 @@ html:has([data-booking-callback]) [data-lead-callback] {
  * Bouton WhatsApp rond, en bas à droite de toutes les pages. Masqué
  * (`data-masked`, voir `whatsapp-float.tsx`), il s'efface en fondu puis sort de
  * la page. Sans JavaScript, il reste visible.
+ *
+ * Avec JavaScript, il attend la première mesure (`data-ready`) pour ne pas
+ * paraître un instant sur un bouton ; si le script ne se charge pas, il se
+ * montre au bout de 5 s.
  */
 .whatsapp-float {
   position: fixed;
@@ -469,6 +473,21 @@ html:has([data-booking-callback]) [data-lead-callback] {
   box-shadow:
     0 0 0 3px var(--color-night),
     0 10px 24px -8px rgb(4 9 28 / 0.75);
+}
+
+@media (scripting: enabled) {
+  .whatsapp-float:not([data-ready]) {
+    opacity: 0;
+    visibility: hidden;
+    animation: whatsapp-secours 0s 5s forwards;
+  }
+}
+
+@keyframes whatsapp-secours {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 .whatsapp-float[data-masked] {

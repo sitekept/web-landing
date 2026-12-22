@@ -21,7 +21,12 @@ function Skeleton({ label }: { label: string }) {
   const bar = "rounded-md bg-night-high motion-safe:animate-pulse";
 
   return (
-    <div role="status" className="grid gap-x-16 gap-y-14 lg:grid-cols-2 xl:gap-x-24">
+    // `data-loading` : le bouton WhatsApp rond ne s'installe pas là où des créneaux arrivent.
+    <div
+      role="status"
+      data-loading
+      className="grid gap-x-16 gap-y-14 lg:grid-cols-2 xl:gap-x-24"
+    >
       <span className="sr-only">{label}</span>
       <div aria-hidden="true" className="space-y-5">
         <div className={`${bar} h-9 w-64 max-w-full`} />

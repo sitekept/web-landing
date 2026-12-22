@@ -41,7 +41,8 @@ export function SiteFooter({ locale }: { locale: SiteLocale }) {
   const t = (key: string) => getMessage(locale, key);
 
   return (
-    <footer className="relative bg-night px-5 pb-10 pt-20 sm:px-8">
+    // Sous 48rem, la marge basse garde la place du bouton WhatsApp rond (16 + 56 px).
+    <footer className="relative bg-night px-5 pb-[calc(4.75rem+env(safe-area-inset-bottom))] pt-20 sm:px-8 md:pb-10">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-12 sm:gap-x-10 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
         <div className="col-span-2 lg:col-span-1">
           <p className="text-4xl font-extrabold tracking-tight">{SITE.name}</p>

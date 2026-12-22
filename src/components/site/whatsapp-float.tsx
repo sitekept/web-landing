@@ -10,9 +10,14 @@ const LABEL = {
   en: "Message us on WhatsApp (Sitekept, new tab)",
 } as const;
 
-/** Ce que le bouton ne doit jamais recouvrir. */
+/**
+ * Ce que le bouton ne doit jamais recouvrir : boutons, champs, sélecteurs (jour,
+ * créneau, facturation), leur place pendant le chargement (`data-loading`) et
+ * bandeau cookies. Les liens de texte et les lignes dépliables (`summary`) n'y
+ * sont pas : elles restent cliquables à côté de lui.
+ */
 const CONTROLS =
-  "a[href], button, input:not([type=hidden]), select, textarea, summary, label, [role=button], [role=option], [data-cookie-banner]";
+  ".btn, button, input:not([type=hidden]), select, textarea, [role=button], [role=option], label:has(input:is([type=radio], [type=checkbox])), [data-loading], [data-cookie-banner]";
 
 /** Fenêtre ouverte : formulaire, ou menu mobile de l'en-tête. */
 const WINDOWS =
@@ -25,8 +30,11 @@ const FIELDS =
 /** Air autour du bouton : il s'efface un peu avant de toucher. */
 const MARGIN = 8;
 
-/** Il ne revient qu'une fois la place restée libre : pas de clignotement. */
-const RETURN_DELAY = 250;
+/**
+ * Il revient après ce délai sans défilement, si la place est libre : pas
+ * d'aller-retour pendant qu'on défile.
+ */
+const RETURN_DELAY = 200;
 
 /** Vrai tant que le bouton ne doit pas être là. */
 function mustHide(button: HTMLElement): boolean {
@@ -51,9 +59,7 @@ function mustHide(button: HTMLElement): boolean {
     rect.bottom > top;
 
   for (const control of document.querySelectorAll<HTMLElement>(CONTROLS)) {
-    if (control === button || !touches(control.getBoundingClientRect())) continue;
-    // Un lien sur deux lignes : chaque ligne compte, pas le vide entre elles.
-    if (![...control.getClientRects()].some(touches)) continue;
+    if (!touches(control.getBoundingClientRect())) continue;
     const seen =
       control.checkVisibility?.({
         opacityProperty: true,
@@ -68,10 +74,11 @@ function mustHide(button: HTMLElement): boolean {
  * Bouton WhatsApp rond, en bas à droite de toutes les pages.
  *
  * Il s'efface, et ne reçoit plus ni clic ni focus, tant qu'il recouvrirait un
- * lien, un bouton ou un champ, qu'une fenêtre est ouverte, ou qu'un champ a le
- * focus sur mobile. La mesure n'a lieu qu'après un changement (défilement,
- * taille, contenu, focus), une fois par image au plus. Sans JavaScript, il
- * reste visible.
+ * bouton ou un champ, qu'une fenêtre est ouverte, ou qu'un champ a le focus sur
+ * mobile. Il part tout de suite et ne revient qu'une fois le défilement arrêté.
+ * La mesure n'a lieu qu'après un changement (défilement, taille, contenu,
+ * focus), une fois par image au plus. Avec JavaScript, il attend la première
+ * mesure pour se montrer ; sans JavaScript, il est visible tout de suite.
  */
 export function WhatsAppFloat({ locale }: { locale: SiteLocale }) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -81,39 +88,55 @@ export function WhatsAppFloat({ locale }: { locale: SiteLocale }) {
     if (!button) return;
     let frame = 0;
     let timer = 0;
+    let back = 0;
 
     const mask = (masked: boolean) => {
       button.toggleAttribute("data-masked", masked);
       button.inert = masked;
     };
+    const cancelReturn = () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(back);
+      timer = 0;
+    };
     const check = () => {
       frame = 0;
       if (mustHide(button)) {
-        window.clearTimeout(timer);
-        timer = 0;
+        cancelReturn();
         mask(true);
       } else if (button.inert && !timer) {
+        // L'image suivante avant de revenir : un défilement en cours, retardé
+        // par une page chargée, y est signalé d'abord et annule le retour.
         timer = window.setTimeout(() => {
-          timer = 0;
-          mask(mustHide(button));
+          back = requestAnimationFrame(() => {
+            timer = 0;
+            mask(mustHide(button));
+          });
         }, RETURN_DELAY);
       }
+      // Première mesure faite : le bouton peut se montrer (`site.css`).
+      button.setAttribute("data-ready", "");
     };
     const schedule = () => {
       frame ||= requestAnimationFrame(check);
     };
+    // Chaque défilement repousse le retour.
+    const scrolled = () => {
+      cancelReturn();
+      schedule();
+    };
 
     // En capture : les zones qui défilent dans la page, et les images chargées.
+    const capture = { capture: true, passive: true } as const;
+    document.addEventListener("scroll", scrolled, capture);
     const events = [
-      "scroll",
       "load",
       "focusin",
       "focusout",
       "transitionend",
       "animationend",
     ] as const;
-    for (const type of events)
-      document.addEventListener(type, schedule, { capture: true, passive: true });
+    for (const type of events) document.addEventListener(type, schedule, capture);
     window.addEventListener("resize", schedule);
     const resized = new ResizeObserver(schedule);
     resized.observe(document.body);
@@ -128,9 +151,9 @@ export function WhatsAppFloat({ locale }: { locale: SiteLocale }) {
 
     return () => {
       cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-      for (const type of events)
-        document.removeEventListener(type, schedule, { capture: true });
+      cancelReturn();
+      document.removeEventListener("scroll", scrolled, capture);
+      for (const type of events) document.removeEventListener(type, schedule, capture);
       window.removeEventListener("resize", schedule);
       resized.disconnect();
       changed.disconnect();
