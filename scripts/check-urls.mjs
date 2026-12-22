@@ -11,7 +11,9 @@
  *   4. l'offre cabinet dentaire, accessible seulement par son lien direct,
  *      répond 200 en `noindex` dans ses deux langues, et son adresse n'est
  *      écrite dans aucune autre page, ni dans le sitemap, llms.txt ou
- *      robots.txt ; aucune redirection ne mène à elle.
+ *      robots.txt ; aucune redirection ne mène à elle ;
+ *   5. la démo du cabinet dentaire répond 200 en `noindex`, avec un seul <h1>,
+ *      et son adresse n'est écrite que dans l'offre française.
  *
  * Usage : `pnpm check:urls` (http://localhost:3000) ou
  * `pnpm check:urls https://…vercel.app`. Sort en erreur au premier écart.
@@ -132,6 +134,7 @@ await each(targets, async ([target, from]) => {
 // 4. Offre accessible seulement par son lien direct
 const direct = ["/offres/site-cabinet-dentaire", "/en/offers/dental-practice-website"];
 const hidden = /site-cabinet-dentaire|dental-practice-website/;
+const demo = "/demo/cabinet-dentaire";
 
 for (const [index, path] of direct.entries()) {
   const { status, html } = await load(path);
@@ -147,6 +150,23 @@ for (const [index, path] of direct.entries()) {
   if (!new RegExp(`hrefLang="${index === 0 ? "en" : "fr"}" href="[^"]*${other}"`).test(html))
     fail("hreflang vers l'autre version absent");
   if (!html.includes(`href="${other}"`)) fail("sélecteur de langue vers l'autre version absent");
+}
+
+// 5. Démo du cabinet dentaire, liée par la seule offre française
+{
+  const { status, html } = await load(demo);
+  const fail = (text) => errors.push(`${demo} : ${text}`);
+  if (status !== 200) fail(String(status));
+  else {
+    if (!/<meta name="robots" content="noindex, follow"/.test(html)) fail("noindex absent");
+    const h1 = html.match(/<h1[\s>]/g)?.length ?? 0;
+    if (h1 !== 1) fail(`${h1} <h1>`);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if (!canonical || new URL(canonical).pathname !== demo) fail(`canonique ${canonical}`);
+    if (!html.includes(`href="${direct[0]}"`)) fail("lien vers l'offre absent");
+  }
+  if (!(await load(direct[0])).html.includes(`href="${demo}"`))
+    errors.push(`${direct[0]} : lien vers la démo absent`);
 }
 
 // Pages hors sitemap, page 404 et anciennes adresses du dentiste.
@@ -166,16 +186,24 @@ await each(
 );
 
 for (const [path, pending] of cache) {
-  if (direct.includes(path)) continue;
   const { location, html } = await pending;
+  if (path !== demo && path !== direct[0]) {
+    if (location?.includes(demo)) errors.push(`${path} redirige vers ${location}`);
+    if (html.includes(demo)) errors.push(`${path} contient l'adresse de la démo`);
+  }
+  // La démo renvoie vers l'offre : c'est le seul autre lien admis.
+  if (direct.includes(path) || path === demo) continue;
   if (location && hidden.test(location)) errors.push(`${path} redirige vers ${location}`);
   if (hidden.test(html)) errors.push(`${path} contient l'adresse de l'offre`);
 }
 for (const file of ["/sitemap.xml", "/llms.txt", "/robots.txt"]) {
   const response = await fetch(base + file);
   if (!response.ok) errors.push(`${file} : ${response.status}`);
-  else if (hidden.test(await response.text()))
-    errors.push(`${file} contient l'adresse de l'offre`);
+  else {
+    const text = await response.text();
+    if (hidden.test(text)) errors.push(`${file} contient l'adresse de l'offre`);
+    if (text.includes(demo)) errors.push(`${file} contient l'adresse de la démo`);
+  }
 }
 
 console.log(`Anciennes adresses : ${published.length} testées, ${moved.length} redirigées en 301`);

@@ -1,0 +1,54 @@
+.pill {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+  pointer-events: none;
+}
+
+.pill > * {
+  flex: none;
+  margin-top: 1rem;
+  /* Filet crème : le bouton reste lisible sur une photo ou sur le vert. */
+  outline: 2px solid var(--creme);
+  pointer-events: auto;
+}
+
+.pill > :focus-visible {
+  outline: 3px solid var(--terracotta);
+}
+
+/* Mobile : le nom et le bouton tiennent sur une ligne à 320 px. */
+@media (max-width: 30rem) {
+  .pill > button[data-size] {
+    padding-inline: 0.875rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Tant qu'il défile avec le héros, un simple contour : un seul bouton plein. */
+@media (max-width: 56.24rem) {
+  .pill > button[data-size]:not(:focus-visible) {
+    outline: 1.5px solid var(--vert);
+    outline-offset: -1.5px;
+  }
+
+  .pill > button[data-size] {
+    background-color: transparent;
+    color: var(--vert);
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .pill {
+    position: sticky;
+    top: 0;
+    padding-inline: 2.5rem;
+  }
+
+  .pill > button[data-size] {
+    margin-top: 1.75rem;
+    min-height: 3rem;
+  }
+}

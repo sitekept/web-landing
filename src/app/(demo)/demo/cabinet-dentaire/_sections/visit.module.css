@@ -1,0 +1,92 @@
+.section {
+  padding-block: calc(var(--entre-sections) * 0.75) 0;
+}
+
+.title {
+  padding-inline: var(--marge-page);
+}
+
+.progress {
+  display: none;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background-color: var(--terracotta);
+}
+
+.steps {
+  display: grid;
+  gap: 4.5rem;
+  margin-top: 2.5rem;
+  padding-inline: var(--marge-page);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: clip;
+  border-radius: var(--rayon);
+  background-color: var(--sable);
+}
+
+.copy {
+  margin-top: 1.5rem;
+}
+
+.number {
+  display: block;
+  color: var(--terracotta);
+  font-family: var(--titre);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.stepTitle {
+  margin-top: 0.625rem;
+  font-size: clamp(2.125rem, 1.4rem + 2.7vw, 3.75rem);
+  line-height: 1.08;
+}
+
+.text {
+  max-width: 24em;
+  margin-top: 0.75rem;
+  color: var(--vert-doux);
+}
+
+@media (min-width: 56.25rem) {
+  .steps {
+    gap: 8rem;
+    margin-top: 5rem;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  /* Une étape sur deux passe la photo à droite. */
+  .step:nth-child(even) .photo {
+    order: 1;
+  }
+
+  .copy {
+    margin: 0;
+    padding-inline: clamp(3rem, 7vw, 7rem) 1rem;
+  }
+
+  .step:nth-child(even) .copy {
+    padding-inline: 0 3rem;
+  }
+
+  .stepTitle {
+    margin-top: 1.25rem;
+  }
+
+  .text {
+    margin-top: 1.25rem;
+    font-size: 1.375rem;
+  }
+}

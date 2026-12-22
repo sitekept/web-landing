@@ -1,0 +1,126 @@
+.section {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: var(--entre-sections);
+}
+
+.photo {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--rayon);
+  background-color: var(--sable);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+}
+
+.place1 {
+  aspect-ratio: 4 / 3;
+  margin-inline: calc(var(--marge-page) * -1) 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.place2 {
+  aspect-ratio: 4 / 5;
+  width: 84%;
+  justify-self: end;
+}
+
+.members {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.member {
+  width: 76%;
+}
+
+.member:nth-child(2) {
+  justify-self: end;
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.name {
+  margin-top: 1rem;
+}
+
+.role {
+  color: var(--vert-doux);
+}
+
+@media (min-width: 40rem) {
+  .members {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .member,
+  .member:nth-child(2) {
+    width: auto;
+    justify-self: stretch;
+  }
+
+  .member:nth-child(2) {
+    margin-top: 5rem;
+  }
+
+  .member:nth-child(3) {
+    margin-top: 2rem;
+  }
+}
+
+/*
+ * Ordinateur, douze colonnes : le titre et la grande photo du lieu ; dessous,
+ * la seconde photo remonte sous le titre, l'équipe descend en escalier.
+ */
+@media (min-width: 56.25rem) {
+  .section {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .title {
+    grid-column: 1 / span 4;
+  }
+
+  .place1 {
+    grid-column: 5 / -1;
+    aspect-ratio: 16 / 10;
+    margin-inline: 0;
+    border-radius: var(--rayon);
+  }
+
+  .place2 {
+    grid-row: 2;
+    grid-column: 1 / span 4;
+    width: auto;
+    margin-top: -11vw;
+    justify-self: stretch;
+  }
+
+  .members {
+    grid-row: 2;
+    grid-column: 5 / -1;
+    gap: 2rem;
+  }
+
+  .role {
+    font-size: 1.0625rem;
+  }
+
+  .member:nth-child(2) {
+    margin-top: 3.5rem;
+  }
+
+  .member:nth-child(3) {
+    margin-top: 7rem;
+  }
+}

@@ -151,6 +151,12 @@ export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }
             label={t("navigation.book")}
             large
           />
+          {/* Lien simple : la démo a son propre layout racine. */}
+          {offre.demo && locale === "fr" ? (
+            <a href={offre.demo.lien} className="btn btn-secondary btn-lg">
+              {offre.demo.bouton}
+            </a>
+          ) : null}
         </div>
       </PageHero>
 

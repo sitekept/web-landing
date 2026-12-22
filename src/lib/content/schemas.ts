@@ -74,6 +74,11 @@ export const offreSchema = z
       .object({ titre: texteBilingue, elements: z.array(texteBilingue).min(1) })
       .strict(),
     horsTarif: texteBilingue.nullable(),
+    /** Site de démonstration, lié depuis la version française seulement. */
+    demo: z
+      .object({ lien: z.string().startsWith("/"), bouton: z.string().min(1) })
+      .strict()
+      .optional(),
     faq: z
       .array(z.object({ question: texteBilingue, reponse: texteBilingue }).strict())
       .min(1),

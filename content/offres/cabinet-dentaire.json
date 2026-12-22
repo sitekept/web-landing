@@ -149,6 +149,10 @@
     "fr": "Les pages en plus et les fonctions sur mesure (réservation propre au cabinet, espace patient) font l'objet d'un devis séparé.",
     "en": "Extra pages and custom features (your own booking system, a patient portal) are quoted separately."
   },
+  "demo": {
+    "lien": "/demo/cabinet-dentaire",
+    "bouton": "Voir la démo"
+  },
   "faq": [
     {
       "question": {

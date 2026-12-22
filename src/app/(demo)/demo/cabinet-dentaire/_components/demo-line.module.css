@@ -1,0 +1,28 @@
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--ligne-demo);
+  background-color: var(--sable);
+  color: var(--vert-doux);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.link {
+  position: relative;
+  z-index: 2;
+}
+
+/* Zone tactile de 44 px autour d'un lien discret. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: -0.875rem -0.75rem;
+}
+
+.link:hover {
+  color: var(--vert);
+}

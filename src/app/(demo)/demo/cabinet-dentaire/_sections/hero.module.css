@@ -1,0 +1,157 @@
+/* Mobile : le texte, puis la photo encadrée dans toute la hauteur qui reste. */
+.stage {
+  display: grid;
+  grid-template-rows: auto minmax(10rem, 1fr);
+  row-gap: 1.25rem;
+  min-height: calc(100svh - var(--ligne-demo));
+  padding: 5.375rem 0 1.5rem;
+}
+
+.name {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  left: var(--marge-page);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-family: var(--titre);
+  font-size: 1.1875rem;
+  line-height: 1.1;
+}
+
+/* Petit écran : le nom sur deux lignes laisse sa place au bouton. */
+@media (max-width: 30rem) {
+  .name span {
+    width: min-content;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .name {
+    font-size: 1.0625rem;
+  }
+
+  .mark {
+    display: none;
+  }
+}
+
+.mark {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--marge-page);
+}
+
+.title {
+  font-size: var(--corps-1);
+}
+
+/* Chaque ligne est un masque ; sa marge basse laisse passer les jambages. */
+.line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+.line > span {
+  display: block;
+}
+
+.lead {
+  max-width: 24em;
+  margin-top: 0.875rem;
+  color: var(--vert-doux);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.discover {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.photo {
+  position: relative;
+  margin-inline: var(--marge-page);
+  overflow: clip;
+  border-radius: var(--rayon);
+  background-color: var(--sable);
+}
+
+@media (min-width: 56.25rem) {
+  /* Ordinateur : la photo tient la moitié droite, jusqu'aux bords de l'étage. */
+  .stage {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0;
+    min-height: max(36rem, calc(100svh - var(--ligne-demo)));
+    padding: 0;
+  }
+
+  .name {
+    top: 1.75rem;
+    min-height: 3rem;
+    font-size: 1.5rem;
+  }
+
+  .mark {
+    width: 2.125rem;
+    height: 2.125rem;
+  }
+
+  .copy {
+    align-self: center;
+    padding-block: 6rem 3rem;
+    padding-inline: max(var(--marge), calc((100vw - 85rem) / 2)) 2rem;
+  }
+
+  .lead {
+    margin-top: 1.75rem;
+    font-size: 1.375rem;
+  }
+
+  .actions {
+    margin-top: 2.25rem;
+  }
+
+  .photo {
+    margin: 1rem 1rem 1rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line > span {
+    animation: rise 560ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+
+  .line:nth-child(2) > span {
+    animation-delay: 110ms;
+  }
+
+  .line:nth-child(3) > span {
+    animation-delay: 220ms;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
