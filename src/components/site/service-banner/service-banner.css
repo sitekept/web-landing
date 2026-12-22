@@ -28,17 +28,17 @@
 }
 
 /*
- * Le canvas couvre tout le haut de la page, derrière le texte, et passe sous le
- * bord arrondi de la feuille qui suit : l'onde n'est coupée nulle part.
+ * Le canvas couvre tout le haut de la page, derrière le texte : les lueurs qui
+ * débordent du cadre n'y sont pas coupées.
  */
 .banner-scene {
   position: absolute;
-  inset: 0 0 calc(-1 * var(--radius-xl));
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
 
-/* Côté texte, l'onde passe plus doucement : les mots restent lisibles. */
+/* Côté texte, les lueurs s'adoucissent : les mots restent lisibles. */
 .banner-canvas {
   display: block;
   width: 100%;

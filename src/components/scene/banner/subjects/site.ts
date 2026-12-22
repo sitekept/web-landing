@@ -1,11 +1,10 @@
-import { Group, Vector3, type Texture } from "three";
+import { Group, type Texture } from "three";
 import type { BannerFormat } from "@/components/site/service-banner/frames";
 import { createDevices, type Device, type Devices } from "../../devices";
 import { placeDevice } from "../../home/scenes/place";
 import { ramp } from "../../home/track";
 import { LEVELS, PLACES, type Place } from "../../home/world";
-import { OPENING } from "../opening";
-import type { BannerFrame, BannerStage, Subject } from "../types";
+import { GLOW, type BannerFrame, type BannerStage, type Subject } from "../types";
 
 const { shop } = LEVELS.landscape;
 const { computer, phone } = PLACES.landscape;
@@ -23,18 +22,14 @@ const SPOTS: Record<BannerFormat, { computer: Place; phone: Place }> = {
 const TURN = { waits: 5, slides: 2.4 } as const;
 
 function slideAt(time: number): number {
-  const past = Math.max(time - OPENING.end, 0) % (2 * (TURN.waits + TURN.slides));
+  const past = time % (2 * (TURN.waits + TURN.slides));
   const back = 2 * TURN.waits + TURN.slides;
   return ramp(past, TURN.waits, TURN.waits + TURN.slides) - ramp(past, back, back + TURN.slides);
 }
 
-/** Du milieu d'un appareil à son bord touché le premier par l'onde. */
-const NEAR = 0.9;
-
 /** Page « Site internet » : l'ordinateur et le téléphone, avec leurs écrans. */
 export function createSite({ quality, locale, texture }: BannerStage): Subject {
   const object = new Group();
-  const spot = new Vector3();
   let devices: Devices | null = null;
   let screens: Record<"computer" | "phone", readonly [Texture, Texture]> | null = null;
 
@@ -42,20 +37,15 @@ export function createSite({ quality, locale, texture }: BannerStage): Subject {
     device: Device,
     place: Place,
     [first, second]: readonly [Texture, Texture],
-    { time, life, hit, push, light, glow }: BannerFrame,
+    { time, life }: BannerFrame,
     beat: number
   ) {
-    spot.set(...place.at);
-    const { lit, since } = hit(spot, NEAR);
-    push(spot, since);
-    placeDevice(
-      device,
-      { ...place, at: spot.toArray() },
-      { lift: 0.03 * life * Math.sin(time * beat), spin: 0.04 * life * Math.sin(time * beat * 0.7) }
-    );
-    if (time < OPENING.end) device.setScreenMix(null, first, light(lit));
-    else device.setScreenScroll(first, second, slideAt(time));
-    device.setGlow(glow(lit));
+    placeDevice(device, place, {
+      lift: 0.03 * life * Math.sin(time * beat),
+      spin: 0.04 * life * Math.sin(time * beat * 0.7),
+    });
+    device.setScreenScroll(first, second, slideAt(time));
+    device.setGlow(GLOW);
   }
 
   return {
@@ -66,11 +56,6 @@ export function createSite({ quality, locale, texture }: BannerStage): Subject {
     },
     turn: -9,
     tilt: 3,
-    sphere: {
-      wide: { at: [3.32, shop + 1.5, 0.6], radius: 0.46 },
-      compact: { at: [-1.75, shop - 2.35, 0.9], radius: 0.6 },
-    },
-    wave: { wide: 1.5, compact: 1.2 },
     async prepare() {
       const suffix = quality === "low" ? "-mobile" : "";
       const [made, ...images] = await Promise.all([

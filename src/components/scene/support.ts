@@ -21,3 +21,17 @@ export function pickQuality(): Quality {
   };
   return touch || window.innerWidth < 768 || deviceMemory < 4 ? "low" : "high";
 }
+
+/** Attend que la page soit chargée, puis que le navigateur soit au repos. */
+export function whenLoaded(signal: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    const rest = () => {
+      if ("requestIdleCallback" in window)
+        requestIdleCallback(() => resolve(), { timeout: 1500 });
+      // Safari n'a pas `requestIdleCallback`.
+      else setTimeout(resolve, 200);
+    };
+    if (document.readyState === "complete") rest();
+    else window.addEventListener("load", rest, { once: true, signal });
+  });
+}

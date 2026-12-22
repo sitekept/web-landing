@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { Banner } from "@/components/scene/banner/engine";
-import { hasWebGl, pickQuality, savesData } from "@/components/scene/support";
+import { hasWebGl, pickQuality, savesData, whenLoaded } from "@/components/scene/support";
 import type { ServiceBannerKind } from "@/content/services";
 import type { SiteLocale } from "@/i18n/locale";
 
@@ -15,20 +15,6 @@ declare global {
 
 /** `NEXT_PUBLIC_SCENE=off` coupe la scène 3D : l'image fixe reste. */
 const ENABLED = process.env.NEXT_PUBLIC_SCENE !== "off";
-
-/** Attend que la page soit chargée, puis que le navigateur soit au repos. */
-function whenLoaded(signal: AbortSignal): Promise<void> {
-  return new Promise((resolve) => {
-    const rest = () => {
-      if ("requestIdleCallback" in window)
-        requestIdleCallback(() => resolve(), { timeout: 1500 });
-      // Safari n'a pas `requestIdleCallback`.
-      else setTimeout(resolve, 200);
-    };
-    if (document.readyState === "complete") rest();
-    else window.addEventListener("load", rest, { once: true, signal });
-  });
-}
 
 /**
  * La place du canvas 3D : tout le haut de la page, derrière le texte. Le code de
