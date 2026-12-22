@@ -9,13 +9,15 @@ import { ROUTES } from "@/config/site";
 import { SERVICE_LIST } from "@/content/services";
 import { siteFont } from "@/fonts/site-font";
 import type { SiteLocale } from "@/i18n/locale";
-import { SITE_PATH_MAP, linkLocalizer } from "@/lib/localized-routes";
+import type { PathMap } from "@/lib/i18n-paths";
+import { LINKED_PATH_MAP, linkLocalizer } from "@/lib/localized-routes";
 import { getMessage } from "@/lib/site-messages";
 
 /**
  * Coquille des pages commerciales, partagée par le layout français
  * (`src/app/(marketing)/layout.tsx`) et le layout anglais
- * (`src/app/(site-en)/en/layout.tsx`).
+ * (`src/app/(site-en)/en/layout.tsx`), ainsi que par ceux des pages d'offre
+ * (groupes `(offre)` et `(offer-en)`).
  *
  * Trois plans : la scène, fixe, au fond ; la page, au-dessus ; l'en-tête, fixe,
  * au-dessus de tout. Sur mobile, la barre WhatsApp, fixe, ferme le bas de
@@ -23,9 +25,12 @@ import { getMessage } from "@/lib/site-messages";
  */
 export function SiteShell({
   locale,
+  extraPaths,
   children,
 }: {
   locale: SiteLocale;
+  /** Paire français → anglais propre à une page hors de la table commune. */
+  extraPaths?: PathMap;
   children: ReactNode;
 }) {
   const href = linkLocalizer(locale);
@@ -47,7 +52,7 @@ export function SiteShell({
       <ScenePlaceholder />
       <SiteHeader
         locale={locale}
-        pathMap={SITE_PATH_MAP}
+        pathMap={{ ...LINKED_PATH_MAP, ...extraPaths }}
         home={{ href: href(ROUTES.home), label: t("navigation.homeAria") }}
         services={SERVICE_LIST.map((service) => ({
           href: href(service.path),

@@ -154,10 +154,6 @@ export const PRICING_LINKS: { title: LocalizedText; links: CrossLink[] } = {
       label: { fr: "Les questions sur les prix et le paiement", en: "Questions about pricing and payment" },
     },
     {
-      to: ROUTES.offers,
-      label: { fr: "Voir les offres par métier", en: "See the offers by trade" },
-    },
-    {
       to: ROUTES.work,
       label: { fr: "Voir les réalisations de l'agence", en: "See the agency's work" },
     },
@@ -328,10 +324,4 @@ export const SERVICE_WORK_LINK: Record<
     fr: { before: "Vos publications renvoient vers un site ou un outil\u00a0: ", anchor: "voyez ceux qu'on a construits", after: "." },
     en: { before: "Your posts send people to a website or a tool: ", anchor: "see the ones we have built", after: "." },
   },
-};
-
-/** Lien vers `/offres`, sur la page service Site internet. */
-export const OFFERS_LINK: Record<SiteLocale, { before: string; anchor: string; after: string }> = {
-  fr: { before: "Retrouvez aussi ", anchor: "toutes nos offres, par service et par métier", after: "." },
-  en: { before: "See also ", anchor: "all our offers, by service and by trade", after: "." },
 };

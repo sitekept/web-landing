@@ -91,12 +91,18 @@ export function offreMetadata(locale: SiteLocale, slug: string): Metadata {
   const offre = getOffre(slug, locale);
   if (!offre) return notFoundMetadata(locale);
 
-  return buildPageMetadata({
-    title: getLocalizedText(offre.seoTitre, locale),
-    description: `${getLocalizedText(offre.seoDescription, locale)} ${offerSentence(offre, locale)}`,
-    path: `${ROUTES.offers}/${offre.slug.fr}`,
-    locale,
-  });
+  return {
+    ...buildPageMetadata({
+      title: getLocalizedText(offre.seoTitre, locale),
+      description: `${getLocalizedText(offre.seoDescription, locale)} ${offerSentence(offre, locale)}`,
+      path: `${ROUTES.offers}/${offre.slug.fr}`,
+      locale,
+    }),
+    // Page accessible seulement par son lien direct : hors des moteurs, du
+    // sitemap, de llms.txt et sans lien depuis le site. robots.txt ne la bloque
+    // pas, sinon le `noindex` ne serait jamais lu.
+    robots: { index: false, follow: true },
+  };
 }
 
 export function OffreView({ locale, slug }: { locale: SiteLocale; slug: string }) {

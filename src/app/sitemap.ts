@@ -2,7 +2,6 @@ import { MetadataRoute } from "next";
 import { ROUTES } from "@/config/site";
 import { SERVICE_LIST } from "@/content/services";
 import { getArticles } from "@/lib/content/blog";
-import { getOffres } from "@/lib/content/offres";
 import {
   absoluteUrl,
   getLanguageAlternates,
@@ -11,6 +10,9 @@ import {
 
 /**
  * Sitemap des pages commerciales uniquement.
+ *
+ * Les offres par métier (`content/offres/`) n'y figurent pas : elles sont en
+ * `noindex` et accessibles seulement par leur lien direct.
  *
  * Les anciennes adresses des démos de templates (/boulangerie, /dentiste, ...)
  * n'y figurent pas : elles redirigent en 301 (`src/lib/redirects.ts`).
@@ -41,11 +43,6 @@ const pages: PageEntry[] = [
     priority: 0.9,
   })),
   { path: ROUTES.offers, changeFrequency: "monthly", priority: 0.9 },
-  ...getOffres().map((offre) => ({
-    path: `${ROUTES.offers}/${offre.slug.fr}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.9,
-  })),
   { path: ROUTES.work, changeFrequency: "monthly", priority: 0.9 },
   { path: ROUTES.mila, changeFrequency: "monthly", priority: 0.8 },
   { path: ROUTES.book, changeFrequency: "yearly", priority: 0.8 },
