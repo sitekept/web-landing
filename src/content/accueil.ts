@@ -1,9 +1,6 @@
 import type { LocalizedText } from "@/i18n/locale";
 
-/**
- * Textes de l'accueil. Les réalisations à la une viennent de
- * `content/realisations/` (champ `aLaUne`).
- */
+/** Textes de l'accueil. */
 
 /**
  * H1 de l'accueil, sous la navigation. Repris sur l'image de partage
@@ -198,19 +195,6 @@ export const whatWeBuild: {
       },
     },
   ],
-};
-
-export const featuredWork: {
-  title: LocalizedText;
-  text: LocalizedText;
-  link: LocalizedText;
-} = {
-  title: { fr: "Déjà au travail", en: "Already at work" },
-  text: {
-    fr: "Quelques projets livrés, et un en cours.",
-    en: "A few delivered projects, and one in progress.",
-  },
-  link: { fr: "Toutes les réalisations", en: "All our work" },
 };
 
 export const method: {

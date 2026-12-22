@@ -221,17 +221,15 @@ export function ServiceJsonLd({
   );
 }
 
-/** Réalisation : œuvre créée par Sitekept. */
-export function RealisationJsonLd({
+/** Page Mila : œuvre créée par Sitekept. */
+export function MilaJsonLd({
   realisation,
   locale,
 }: {
   realisation: Realisation;
   locale: SiteLocale;
 }) {
-  const url = absoluteUrl(
-    localizePath(`${ROUTES.work}/${realisation.slug}`, locale)
-  );
+  const url = absoluteUrl(localizePath(ROUTES.mila, locale));
 
   return (
     <JsonLd
@@ -240,21 +238,11 @@ export function RealisationJsonLd({
         "@type": "CreativeWork",
         "@id": `${url}#projet`,
         url,
-        name: realisation.titre[locale],
+        name: realisation.titre,
         description: realisation.resume[locale],
-        genre: realisation.type[locale],
-        creativeWorkStatus: getMessage(
-          locale,
-          realisation.statut === "En cours" ? "work.inProgress" : "work.delivered"
-        ),
         creator: { "@id": `${SITE_URL}/#organization` },
-        // Projet en cours : le lien mène au site du client, pas au projet.
-        ...(realisation.statut === "Livré"
-          ? { sameAs: realisation.liens.map((lien) => lien.url) }
-          : {}),
-        ...(realisation.captures.length > 0
-          ? { image: realisation.captures.map((item) => `${SITE_URL}${item.src}`) }
-          : {}),
+        sameAs: [realisation.lien],
+        image: `${SITE_URL}${realisation.image}`,
       }}
     />
   );

@@ -1,45 +1,10 @@
 {
-  "titre": {
-    "fr": "ComizGlobal",
-    "en": "ComizGlobal"
-  },
-  "client": "ComizGlobal",
-  "type": {
-    "fr": "Site internet",
-    "en": "Website"
-  },
-  "statut": "Livré",
-  "ordre": 13,
-  "aLaUne": false,
-  "publie": false,
+  "titre": "ComizGlobal",
+  "ordre": 6,
   "resume": {
     "fr": "Plateforme de sourcing international mettant en relation les entreprises avec des fabricants vérifiés, avec un suivi de la chaîne d'approvisionnement de la vérification usine à la livraison finale.",
     "en": "International sourcing platform connecting businesses with verified manufacturers, with supply chain tracking from factory verification to final delivery."
   },
-  "contexte": {
-    "fr": "Plateforme de sourcing international mettant en relation les entreprises avec des fabricants vérifiés, avec un suivi de la chaîne d'approvisionnement de la vérification usine à la livraison finale.",
-    "en": "International sourcing platform connecting businesses with verified manufacturers, with supply chain tracking from factory verification to final delivery."
-  },
-  "construit": [],
-  "chiffres": [],
-  "captures": [],
-  "liens": [
-    {
-      "url": "https://www.comizglobal.com",
-      "label": {
-        "fr": "Voir ComizGlobal",
-        "en": "Visit ComizGlobal"
-      }
-    }
-  ],
-  "services": [
-    "site-internet"
-  ],
-  "video": null,
-  "aCompleter": [
-    "Fiche non publiée : passer « publie » à true pour l'afficher.",
-    "Section « construit » à écrire.",
-    "Capture à refaire : celle de l'ancien site était cassée.",
-    "Texte repris de l'ancien site, à relire."
-  ]
+  "image": "/realisations/comizglobal.webp",
+  "lien": "https://www.comizglobal.com/"
 }

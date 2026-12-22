@@ -3,7 +3,6 @@ import { ROUTES } from "@/config/site";
 import { SERVICE_LIST } from "@/content/services";
 import { getArticles } from "@/lib/content/blog";
 import { getOffres } from "@/lib/content/offres";
-import { getRealisations } from "@/lib/content/realisations";
 import {
   absoluteUrl,
   getLanguageAlternates,
@@ -48,11 +47,7 @@ const pages: PageEntry[] = [
     priority: 0.9,
   })),
   { path: ROUTES.work, changeFrequency: "monthly", priority: 0.9 },
-  ...getRealisations().map((realisation) => ({
-    path: `${ROUTES.work}/${realisation.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  })),
+  { path: ROUTES.mila, changeFrequency: "monthly", priority: 0.8 },
   { path: ROUTES.book, changeFrequency: "yearly", priority: 0.8 },
   { path: ROUTES.blog, changeFrequency: "weekly", priority: 0.8 },
   ...getArticles("fr").map((article) => ({

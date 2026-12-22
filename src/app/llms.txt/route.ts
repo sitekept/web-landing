@@ -7,15 +7,14 @@ import { getServiceContent } from "@/content/services/index";
 import type { SiteLocale } from "@/i18n/locale";
 import { getArticles } from "@/lib/content/blog";
 import { getOffres } from "@/lib/content/offres";
-import { getRealisations } from "@/lib/content/realisations";
 import { absoluteUrl, localizePath } from "@/lib/localized-routes";
 import { getMessage } from "@/lib/site-messages";
 
 /**
  * `GET /llms.txt` : résumé du site pour les moteurs de réponse IA. Écrit au
  * build à partir des mêmes données que les pages (registre des services,
- * `pricing.ts`, contenus) : il ne peut pas les contredire, et une réalisation
- * ajoutée y apparaît toute seule.
+ * `pricing.ts`, contenus) : il ne peut pas les contredire. Aucun nom de projet
+ * ni de client ici : ils restent sur la page Réalisations et la page Mila.
  */
 export const dynamic = "force-static";
 
@@ -25,7 +24,6 @@ const HEADINGS = {
     prices: "Prix",
     pages: "Pages principales",
     tradeOffers: "Offres par métier",
-    work: "Projets",
     articles: "Articles",
   },
   en: {
@@ -33,7 +31,6 @@ const HEADINGS = {
     prices: "Prices",
     pages: "Main pages",
     tradeOffers: "Offers by trade",
-    work: "Projects",
     articles: "Articles",
   },
 } as const;
@@ -86,16 +83,6 @@ function summary(locale: SiteLocale): string {
       h.tradeOffers,
       getOffres().map((offre) =>
         link(offre.titre[locale], `${ROUTES.offers}/${offre.slug.fr}`, offre.accroche[locale])
-      )
-    ),
-    section(
-      h.work,
-      getRealisations().map((item) =>
-        link(
-          item.titre[locale],
-          `${ROUTES.work}/${item.slug}`,
-          `${item.resume[locale]} (${t(item.statut === "En cours" ? "work.inProgress" : "work.delivered")})`
-        )
       )
     ),
     section(

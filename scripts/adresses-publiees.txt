@@ -105,3 +105,10 @@
 /en/agence-immobiliere
 /ordinateur
 /en/ordinateur
+# Pages de détail des réalisations, retirées (elles redirigent vers la liste).
+/realisations/45beach-or-hakerem
+/en/our-work/45beach-or-hakerem
+/realisations/iaformaplus
+/en/our-work/iaformaplus
+/realisations/les-assureurs-experts
+/en/our-work/les-assureurs-experts

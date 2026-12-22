@@ -22,6 +22,8 @@ export const SHOW_TODO_MARKERS = process.env.VERCEL_ENV !== "production";
 export const ROUTES = {
   home: "/",
   work: "/realisations",
+  /** Seul projet à avoir sa propre page. */
+  mila: "/realisations/mila",
   offers: "/offres",
   blog: "/blog",
   book: "/reserver-un-appel",
