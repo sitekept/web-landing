@@ -454,11 +454,6 @@ html:has(.home-backdrop) body {
   font-size: min(var(--text-title), calc(100cqi / 4.3));
 }
 
-/* Titre d'une réalisation, dans sa carte (marges de 1,75rem) : « IAFormaplus », 5,5. */
-.home-work h3.text-title {
-  font-size: min(var(--text-title), calc((100cqi - 3.5rem) / 5.7));
-}
-
 /* Peu de place pour la taille du texte : le fil des scènes se resserre. */
 @container story (width < 20rem) {
   .story-panel {
