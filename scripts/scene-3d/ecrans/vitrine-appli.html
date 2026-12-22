@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Site vitrine sur téléphone (390 × 844, capturée en ×3)</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="vitrine.css" />
+    <script src="textes.js"></script>
+    <style>
+      body { width: 390px; height: 844px; }
+      .soleil { width: 250px; height: 250px; left: 70px; top: 396px; }
+      .jardin { bottom: -36px; }
+      nav { position: absolute; inset: 40px 26px auto; display: flex; align-items: center; justify-content: space-between; }
+      nav > svg { width: 36px; stroke-width: 2.4; }
+      .marque { gap: 9px; font-size: 27px; }
+      .marque svg { width: 32px; }
+      h1 { left: 22px; top: 96px; font-size: 133px; line-height: 0.86; }
+      [lang="en"] h1 { top: 104px; font-size: 86px; line-height: 0.92; }
+      .promesse { position: absolute; left: 27px; right: 24px; top: 340px; font-size: 25px; line-height: 1.14; font-weight: 600; }
+      [lang="en"] .promesse { top: 280px; }
+    </style>
+  </head>
+  <body>
+    <div class="soleil"></div>
+    <img class="jardin" src="rendus/jardin-appli.png" />
+    <nav>
+      <span class="marque"><svg data-i="lune"></svg><span data-t="jardiniers"></span></span>
+      <svg data-i="menu"></svg>
+    </nav>
+    <h1 data-zone="titre"><span data-t="vitrine1"></span><br /><span data-t="vitrine2"></span></h1>
+    <p class="promesse" data-t="promesse"></p>
+  </body>
+</html>
