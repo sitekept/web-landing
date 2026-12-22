@@ -9,29 +9,9 @@ export const texteBilingue = z
   .object({ fr: z.string().min(1), en: z.string().min(1) })
   .strict();
 
-export const capture = z
-  .object({
-    /** Chemin sous `public/`, par exemple `/realisations/mila-accueil.webp`. */
-    src: z.string().startsWith("/"),
-    /** Dimensions réelles du fichier : elles réservent la place à l'écran. */
-    largeur: z.number().int().positive(),
-    hauteur: z.number().int().positive(),
-    cadre: z.enum(["ordinateur", "mobile"]),
-    alt: texteBilingue,
-  })
-  .strict();
-
 const slug = z
   .string()
   .regex(/^[a-z0-9-]+$/, "minuscules, chiffres et tirets uniquement");
-
-/** Identifiants des services (`src/content/services.ts`). */
-const serviceId = z.enum([
-  "site-internet",
-  "crm-back-office",
-  "ia-automatisation",
-  "reseaux-sociaux-publicite",
-] as const satisfies readonly ServiceId[]);
 
 /** Identifiant d'une offre de `src/content/pricing.ts`. */
 const offerId = z.enum(OFFER_IDS as [OfferId, ...OfferId[]]);
@@ -40,44 +20,20 @@ const dateIso = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "date attendue au format AAAA-MM-JJ, entre guillemets");
 
+/** Une carte de la page Réalisations. */
 export const realisationSchema = z
   .object({
-    titre: texteBilingue,
-    client: z.string().min(1),
-    type: texteBilingue,
-    statut: z.enum(["Livré", "En cours"]),
+    /** Nom du projet, identique dans les deux langues. */
+    titre: z.string().min(1),
     /** Ordre d'affichage, du plus petit au plus grand. */
     ordre: z.number(),
-    aLaUne: z.boolean(),
-    /** `false` : le fichier est gardé, la page n'existe pas. */
-    publie: z.boolean(),
+    /** Étiquette facultative, identique dans les deux langues. */
+    etiquette: z.string().min(1).optional(),
     resume: texteBilingue,
-    /**
-     * Description pour les moteurs, quand `resume` sort de 110 à 165 signes.
-     * Faite seulement de phrases déjà écrites dans la fiche.
-     */
-    metaDescription: texteBilingue.optional(),
-    contexte: texteBilingue,
-    construit: z.array(
-      z.object({ titre: texteBilingue, texte: texteBilingue }).strict()
-    ),
-    chiffres: z.array(
-      z.object({ valeur: z.string().min(1), libelle: texteBilingue }).strict()
-    ),
-    captures: z.array(capture),
-    /** Dessin affiché dans les listes quand il n'y a pas de capture. */
-    illustration: illustration.optional(),
-    liens: z.array(
-      z.object({ url: z.string().url(), label: texteBilingue }).strict()
-    ),
-    /** Services utilisés sur le projet : liens vers les pages service. */
-    services: z.array(serviceId).min(1),
-    /** Offre de `pricing.ts` qui correspond clairement au projet, s'il y en a une. */
-    offre: z.enum(["site", "site-crm", "ia"]).optional(),
-    /** Adresse d'un fichier vidéo (mp4 ou webm), ou `null`. */
-    video: z.string().min(1).nullable(),
-    /** Ce qui manque. Visible hors production seulement. */
-    aCompleter: z.array(z.string().min(1)),
+    /** Aperçu sous `public/`, par exemple `/realisations/mila.webp`. */
+    image: z.string().startsWith("/"),
+    /** Site ou application, ouvert dans un nouvel onglet. */
+    lien: z.string().url(),
   })
   .strict();
 
@@ -121,8 +77,6 @@ export const offreSchema = z
     faq: z
       .array(z.object({ question: texteBilingue, reponse: texteBilingue }).strict())
       .min(1),
-    /** Noms de fichiers de `content/realisations/`, sans extension. */
-    realisationsLiees: z.array(slug),
     /** Noms de fichiers de `content/blog/fr/`, sans extension. */
     articlesLies: z.array(slug),
     aCompleter: z.array(z.string().min(1)),
@@ -172,7 +126,6 @@ export const articleSchema = z
   })
   .strict();
 
-export type Capture = z.infer<typeof capture>;
 export type RealisationData = z.infer<typeof realisationSchema>;
 export type OffreData = z.infer<typeof offreSchema>;
 export type ArticleData = z.infer<typeof articleSchema>;

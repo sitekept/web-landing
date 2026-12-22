@@ -40,6 +40,11 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
   { source: "/en/offers/custom-crm", destination: "/en/services/crm-back-office" },
   { source: "/en/offers/ai-integration", destination: "/en/services/ai-automation" },
   { source: "/en/offers/ad-campaigns", destination: "/en/services/social-media-ads" },
+  // Pages de détail des réalisations, retirées : tout est sur la liste.
+  ...["45beach-or-hakerem", "iaformaplus", "les-assureurs-experts"].flatMap((slug) => [
+    { source: `/realisations/${slug}`, destination: "/realisations" },
+    { source: `/en/our-work/${slug}`, destination: "/en/our-work" },
+  ]),
 ];
 
 /**

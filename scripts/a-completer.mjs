@@ -2,13 +2,11 @@
 /** Liste tout ce qui porte la mention « À COMPLÉTER ». Usage : `pnpm a-completer`. */
 import { readdirSync, readFileSync } from "node:fs";
 
-for (const folder of ["content/realisations", "content/offres"]) {
-  for (const file of readdirSync(folder).sort()) {
-    const data = JSON.parse(readFileSync(`${folder}/${file}`, "utf8"));
-    if (!data.aCompleter?.length) continue;
-    console.log(`\n${folder}/${file}${data.publie === false ? " (non publiée)" : ""}`);
-    for (const item of data.aCompleter) console.log(`  - ${item}`);
-  }
+for (const file of readdirSync("content/offres").sort()) {
+  const data = JSON.parse(readFileSync(`content/offres/${file}`, "utf8"));
+  if (!data.aCompleter?.length) continue;
+  console.log(`\ncontent/offres/${file}${data.publie === false ? " (non publiée)" : ""}`);
+  for (const item of data.aCompleter) console.log(`  - ${item}`);
 }
 
 console.log("\nmessages/fr.json");

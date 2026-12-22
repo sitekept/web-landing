@@ -18,6 +18,7 @@ export const STATIC_PATH_MAP: PathMap = {
   "/": "/en",
   "/tarifs": "/en/pricing",
   "/realisations": "/en/our-work",
+  "/realisations/mila": "/en/our-work/mila",
   "/offres": "/en/offers",
   "/services/site-internet": "/en/services/website",
   "/services/crm-back-office": "/en/services/crm-back-office",

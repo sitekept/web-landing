@@ -1,56 +1,10 @@
 {
-  "titre": {
-    "fr": "ETS RUNI",
-    "en": "ETS RUNI"
-  },
-  "client": "ETS RUNI",
-  "type": {
-    "fr": "Site internet",
-    "en": "Website"
-  },
-  "statut": "Livré",
-  "ordre": 15,
-  "aLaUne": false,
-  "publie": false,
+  "titre": "ETS RUNI",
+  "ordre": 9,
   "resume": {
     "fr": "Site vitrine multilingue pour importateur et distributeur de spiritueux au Maroc, avec identité de marque soignée et catalogue structuré par catégories.",
     "en": "Multilingual business website for a spirits importer and distributor in Morocco, with polished branding and a catalog organized by category."
   },
-  "contexte": {
-    "fr": "Site vitrine multilingue pour importateur et distributeur de spiritueux au Maroc, avec identité de marque soignée et catalogue structuré par catégories.",
-    "en": "Multilingual business website for a spirits importer and distributor in Morocco, with polished branding and a catalog organized by category."
-  },
-  "construit": [],
-  "chiffres": [],
-  "captures": [
-    {
-      "src": "/realisations/ets-runi-accueil.webp",
-      "largeur": 1840,
-      "hauteur": 945,
-      "cadre": "ordinateur",
-      "alt": {
-        "fr": "Page d'accueil de ETS RUNI",
-        "en": "ETS RUNI home page"
-      }
-    }
-  ],
-  "liens": [
-    {
-      "url": "https://www.etsruni.com",
-      "label": {
-        "fr": "Voir ETS RUNI",
-        "en": "Visit ETS RUNI"
-      }
-    }
-  ],
-  "services": [
-    "site-internet"
-  ],
-  "offre": "site",
-  "video": null,
-  "aCompleter": [
-    "Fiche non publiée : passer « publie » à true pour l'afficher.",
-    "Section « construit » à écrire.",
-    "Texte repris de l'ancien site, à relire."
-  ]
+  "image": "/realisations/ets-runi.webp",
+  "lien": "https://www.etsruni.com/"
 }

@@ -3,23 +3,16 @@ import { metierPages } from "@/content/metier-pages";
 import { metierPagesEn } from "@/content/metier-pages-en";
 import { getArticleByKey, getArticles } from "@/lib/content/blog";
 import { getOffres } from "@/lib/content/offres";
-import { getRealisations } from "@/lib/content/realisations";
 import { SITE_URL } from "@/lib/site-url";
 import { STATIC_PATH_MAP, localizeHref, type PathMap } from "@/lib/i18n-paths";
 
 /**
- * Pages du site, français → anglais : pages fixes, réalisations, offres,
- * articles et pages métier. Construite depuis `content/` : un fichier ajouté y
+ * Pages du site, français → anglais : pages fixes, offres, articles et pages
+ * métier. Construite depuis `content/` : un fichier ajouté y
  * entre tout seul. C'est la table transmise au sélecteur de langue.
  */
 export const SITE_PATH_MAP: PathMap = {
   ...STATIC_PATH_MAP,
-  ...Object.fromEntries(
-    getRealisations().map(({ slug }) => [
-      `/realisations/${slug}`,
-      `/en/our-work/${slug}`,
-    ])
-  ),
   ...Object.fromEntries(
     getOffres().map(({ slug }) => [
       `/offres/${slug.fr}`,

@@ -367,22 +367,17 @@
     }
   },
   "work": {
-    "metaTitle": "Our work: CRM, AI, websites and apps | Sitekept",
-    "metaDescription": "Projects built by Sitekept: the 45Beach and Or HaKerem CRM and back office, the IAFormaplus website, AI tools for Les Assureurs Experts, the Mila app.",
+    "metaTitle": "Our work | Websites delivered by Sitekept",
+    "metaDescription": "Explore the websites Sitekept has delivered for small businesses, freelancers and shops: design, SEO structure and launch. Request a free quote.",
     "title": "What we have built",
-    "lead": "Tools in service, used by real teams. And one project in progress.",
+    "lead": "Discover our recent projects that have transformed our clients' online presence. Each one reflects our commitment to excellence and our technical expertise.",
     "listTitle": "Project list",
-    "delivered": "Delivered",
-    "inProgress": "In progress",
-    "client": "Client",
-    "type": "Project type",
-    "status": "Status",
-    "built": "What we built",
-    "building": "What we are building",
-    "figures": "In figures",
-    "next": "Next project:",
-    "services": "Services used:",
-    "likeThis": "I want a project like this"
+    "preview": "Preview of {name}",
+    "visit": "Visit",
+    "visitName": "Visit {name}",
+    "likeThis": "Discuss a similar project",
+    "openMila": "Open Mila",
+    "back": "Back to our work"
   },
   "offers": {
     "metaTitle": "Offers: websites, CRM, AI, social media and ads | Sitekept",
