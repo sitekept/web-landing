@@ -40,11 +40,11 @@ export function Hero() {
           </div>
         </div>
         <div className={styles.photo} data-hero-photo>
-          {/* Le cadre s'ouvrira à tout l'écran : largeur utile de l'étage. */}
+          {/* Le cadre s'ouvrira à tout l'écran : taille de la photo à ce moment. */}
           <div className={styles.layer} data-hero-layer>
             <PhotoImage
               photo={PHOTOS.hero}
-              sizes="(max-width: 56.24rem) 150vw, 100vw"
+              sizes="(max-width: 56.24rem) 150vh, 100vw"
               priority
             />
           </div>

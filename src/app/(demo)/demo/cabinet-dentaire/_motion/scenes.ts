@@ -63,7 +63,7 @@ const isFixed = (stage: HTMLElement) =>
  * à zéro) et va au-delà, en marges négatives ; la photo grandit du même pas,
  * donc elle remplit toujours l'ouverture.
  */
-export function heroScene(root: HTMLElement): Scene {
+export function heroScene(root: HTMLElement, desktop: boolean): Scene {
   const stage = one(root, "[data-stage]");
   const name = one(root, "[data-bar-name]");
   const copy = one(root, "[data-hero-copy]");
@@ -86,6 +86,9 @@ export function heroScene(root: HTMLElement): Scene {
       if (!isFixed(stage)) return;
       const width = stage.offsetWidth;
       const height = Math.max(stage.offsetHeight, largeViewport());
+      const focus = parseFloat(
+        getComputedStyle(layer).getPropertyValue("--foyer")
+      );
       const left = frame.offsetLeft;
       const top = frame.offsetTop;
       const right = width - left - frame.offsetWidth;
@@ -98,9 +101,13 @@ export function heroScene(root: HTMLElement): Scene {
       const gap =
         copy.offsetTop + title.offsetTop - name.offsetTop - name.offsetHeight;
       const lift = Math.min(0.07 * height, Math.max(gap - 4, 0));
-      // Le texte s'efface d'abord, la photo ne passe pas dessous encore lisible.
-      const from = length * 0.06;
-      const open = { duration: length * 0.76, ease: "power1.inOut" };
+      // Ordinateur : le texte s'efface d'abord, la photo ne passe pas dessous
+      // encore lisible. Mobile : elle le recouvre en montant, sans laisser de vide.
+      const from = length * (desktop ? 0.06 : 0.02);
+      const open = {
+        duration: length * 0.76,
+        ease: desktop ? "power1.inOut" : "none",
+      };
 
       timeline
         .fromTo(
@@ -117,7 +124,7 @@ export function heroScene(root: HTMLElement): Scene {
           { x: 0, y: 0, scale: 1 },
           {
             x:
-              (width - layer.offsetWidth * scale) * 0.38 -
+              (width - layer.offsetWidth * scale) * focus -
               left -
               layer.offsetLeft,
             y:
@@ -133,7 +140,7 @@ export function heroScene(root: HTMLElement): Scene {
         .fromTo(
           copy,
           { autoAlpha: 1, y: 0 },
-          { autoAlpha: 0, y: -lift, duration: length * 0.25 },
+          { autoAlpha: 0, y: -lift, duration: length * (desktop ? 0.25 : 0.5) },
           0
         );
     },

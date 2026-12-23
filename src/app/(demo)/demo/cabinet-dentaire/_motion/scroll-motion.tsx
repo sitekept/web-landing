@@ -109,7 +109,7 @@ async function startMotion() {
     const find = (name: string) =>
       document.querySelector<HTMLElement>(`[data-scene="${name}"]`);
     const make: [string, (element: HTMLElement) => Scene][] = [
-      ["hero", heroScene],
+      ["hero", (element) => heroScene(element, desktop)],
       ["visit", (element) => visitScene(element, desktop)],
       ["care", (element) => careScene(element, desktop)],
       ["team", (element) => teamScene(element, desktop)],

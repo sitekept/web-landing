@@ -20,6 +20,11 @@
   --rayon: 6px;
   /* Hauteur de la ligne « Démo Sitekept », au-dessus du héros. */
   --ligne-demo: 2.25rem;
+  /*
+   * Fond des photos d'un étage fixe. Safari iOS peint sous l'heure et derrière sa
+   * barre la couleur de fond de ce qui touche le bord, et la garde ensuite.
+   */
+  --fond-fixe: var(--creme);
   --marge: 1.5rem;
   --marge-page: max(
     var(--marge),

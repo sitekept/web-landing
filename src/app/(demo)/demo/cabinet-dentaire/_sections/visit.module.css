@@ -160,6 +160,7 @@
     grid-area: photo;
     margin-top: 1rem;
     aspect-ratio: auto;
+    background-color: var(--fond-fixe);
   }
 
   :global(html[data-motion="on"]) .copy {

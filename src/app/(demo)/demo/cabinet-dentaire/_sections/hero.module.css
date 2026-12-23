@@ -109,7 +109,8 @@
 .layer {
   position: absolute;
   top: calc((100cqh - max(100cqh, 66.6667cqw)) * 0.5);
-  left: calc((100cqw - max(100cqw, 150cqh)) * 0.38);
+  --foyer: 0.38;
+  left: calc((100cqw - max(100cqw, 150cqh)) * var(--foyer));
   width: max(100cqw, 150cqh);
   aspect-ratio: 3 / 2;
 }
@@ -225,6 +226,23 @@
     top: 0;
     min-height: 100svh;
     padding-bottom: calc(1.5rem + var(--ligne-demo));
+  }
+
+  /* En s'ouvrant, la photo passe par-dessus le texte, jamais dessous. */
+  :global(html[data-motion="on"]) .photo {
+    z-index: 2;
+    background-color: var(--fond-fixe);
+  }
+
+  /*
+   * La photo a d'emblée, à 12 % près, sa taille plein écran : le cadre en montre
+   * une bande, puis s'ouvre. Elle se découvre, elle n'est pas agrandie.
+   */
+  :global(html[data-motion="on"]) .layer {
+    --foyer: 0.44;
+    top: calc(50cqh - 100lvh * 0.88 * 0.48);
+    left: calc(50cqw - 0.88 * ((150lvh - 100vw) * var(--foyer) + 50vw));
+    width: calc(150lvh * 0.88);
   }
 }
 

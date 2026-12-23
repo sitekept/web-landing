@@ -5,11 +5,12 @@
   padding: 0 var(--marge-page) calc(1rem + env(safe-area-inset-bottom));
   visibility: hidden;
   opacity: 0;
-  transform: translateY(1rem);
-  /* Départ vif : rien ne doit glisser sous un bouton à demi effacé. */
+  /*
+   * Départ vif : rien ne doit glisser sous un bouton à demi effacé. Sans
+   * mouvement : au bord de l'écran, Safari iOS prendrait sa couleur.
+   */
   transition:
     opacity 120ms ease-out,
-    transform 120ms ease-out,
     visibility 0s 120ms;
   pointer-events: none;
 }
@@ -17,9 +18,8 @@
 .bar[data-shown="true"] {
   visibility: visible;
   opacity: 1;
-  transform: none;
   transition-delay: 0s;
-  transition-duration: 240ms, 240ms, 0s;
+  transition-duration: 240ms, 0s;
 }
 
 .bar > * {
