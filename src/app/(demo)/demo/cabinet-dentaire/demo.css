@@ -117,9 +117,17 @@ ol {
   list-style: none;
 }
 
+/*
+ * Sur iPhone, un appui un peu long soulèverait la photo, ou sélectionnerait le
+ * texte voisin, au lieu de faire défiler la page.
+ */
 img {
   display: block;
   max-width: 100%;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 a {
