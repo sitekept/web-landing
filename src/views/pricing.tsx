@@ -43,7 +43,7 @@ export function pricingMetadata(locale: SiteLocale): Metadata {
  * Ordre : en-tête et sommaire, sites, puis les abonnements (sélecteur
  * « Mensuel / Annuel », maintenance, SEO / GEO / AEO, réseaux), les pubs, le
  * renvoi vers les Conditions de vente et le bloc « Pour aller plus loin » (FAQ,
- * offres par métier, réalisations, un article par famille d'offres).
+ * réalisations, un article par famille d'offres).
  *
  * `.pricing-billing` entoure le sélecteur et toutes les grilles qu'il
  * commande : c'est la portée du `:has()` de `pricing.css`.

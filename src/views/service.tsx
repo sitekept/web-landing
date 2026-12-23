@@ -13,7 +13,6 @@ import { BannerScene, ServiceBanner } from "@/components/site/service-banner";
 import { ServiceJsonLd, type ServiceJsonLdOffer } from "@/components/structured-data";
 import { ROUTES } from "@/config/site";
 import {
-  OFFERS_LINK,
   SERVICE_FAQ_LINK,
   SERVICE_TARGETS,
   SERVICE_WORK_LINK,
@@ -227,16 +226,6 @@ export function ServiceView({ locale, slug }: { locale: SiteLocale; slug: string
           />
 
           <ReadAlso service={service.id} locale={locale} />
-
-          {service.id === "site-internet" ? (
-            <p className="text-lead">
-              {OFFERS_LINK[locale].before}
-              <Link href={href(ROUTES.offers)} className="link">
-                {OFFERS_LINK[locale].anchor}
-              </Link>
-              {OFFERS_LINK[locale].after}
-            </p>
-          ) : null}
 
           <p className="text-lead">
             {workLink.before}
