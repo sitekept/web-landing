@@ -1,4 +1,6 @@
 .section {
+  /* Fond propre à chaque section : celui de la page passe au vert à la fin. */
+  background-color: var(--creme);
   display: grid;
   gap: 2.5rem;
   padding-block: var(--entre-sections);

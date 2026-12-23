@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Atkinson_Hyperlegible, Marcellus } from "next/font/google";
+import { Figtree, Marcellus } from "next/font/google";
 import { SITE_URL } from "@/lib/site-url";
 import { MOTION_BOOT_SCRIPT } from "./_motion/boot-script";
 import { CABINET, DEMO_PATH } from "./content";
 import { PHOTOS } from "./photos";
 import "./demo.css";
+import "./page-end.css";
 
 /**
  * Layout racine de la démo, à part du site commercial : son propre document,
@@ -20,8 +21,7 @@ const titleFont = Marcellus({
   variable: "--police-titre",
 });
 
-const textFont = Atkinson_Hyperlegible({
-  weight: ["400", "700"],
+const textFont = Figtree({
   subsets: ["latin"],
   display: "swap",
   variable: "--police-texte",

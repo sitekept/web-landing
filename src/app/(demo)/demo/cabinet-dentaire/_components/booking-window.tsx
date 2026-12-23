@@ -20,6 +20,8 @@ const TITLE_ID = "titre-fenetre-rendez-vous";
 const PROGRESS_ID = "etape-fenetre-rendez-vous";
 /** Garde-fou : la fenêtre se ferme même si une transition ne finit pas. */
 const LONGEST_EXIT = 400;
+/** Durée, en ms, pendant laquelle un écran neuf ignore le pointeur. */
+const SETTLE = 350;
 
 const TITLES = [
   BOOKING.reason.title,
@@ -57,6 +59,7 @@ export function BookingWindow({ origin, onClosed }: BookingWindowProps) {
   const closing = useRef(false);
   const closed = useRef(false);
   const pressedOutside = useRef(false);
+  const shownAt = useRef(0);
 
   const [days] = useState(() => nextOpenDays(3));
   const [step, setStep] = useState(1);
@@ -76,6 +79,10 @@ export function BookingWindow({ origin, onClosed }: BookingWindowProps) {
     dialog.setAttribute("data-shown", "");
     return unlock;
   }, []);
+
+  useLayoutEffect(() => {
+    shownAt.current = performance.now();
+  }, [step]);
 
   // Le titre reçoit le focus : le lecteur d'écran lit la nouvelle étape.
   useEffect(() => {
@@ -111,9 +118,15 @@ export function BookingWindow({ origin, onClosed }: BookingWindowProps) {
     setStep(next);
   };
 
-  /** Le second clic d'un double-clic ne vaut pas pour l'écran suivant. */
+  /**
+   * Le second temps d'un double-clic ou d'un double toucher ne vaut pas pour
+   * l'écran qui vient d'arriver. Au clavier (`detail` à 0), rien n'attend.
+   */
+  const isStray = ({ detail }: MouseEvent) =>
+    detail > 1 ||
+    (detail === 1 && performance.now() - shownAt.current < SETTLE);
   const once = (action: () => void) => (event: MouseEvent) => {
-    if (event.detail < 2) action();
+    if (!isStray(event)) action();
   };
 
   return (
@@ -132,7 +145,7 @@ export function BookingWindow({ origin, onClosed }: BookingWindowProps) {
       }}
       onClick={(event) => {
         const outside = event.target === scrimOf(event.currentTarget);
-        if (outside && pressedOutside.current && event.detail < 2) close();
+        if (outside && pressedOutside.current && !isStray(event)) close();
       }}
     >
       <div className={styles.scrim} data-scrim />
@@ -147,7 +160,7 @@ export function BookingWindow({ origin, onClosed }: BookingWindowProps) {
             type="button"
             className={styles.close}
             aria-label={BOOKING.close}
-            onClick={close}
+            onClick={once(close)}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5.5 5.5l13 13M18.5 5.5l-13 13" />
@@ -250,7 +263,7 @@ export function BookingWindow({ origin, onClosed }: BookingWindowProps) {
                   <button
                     type="button"
                     className={styles.back}
-                    onClick={() => goTo(step - 1)}
+                    onClick={once(() => goTo(step - 1))}
                   >
                     {BOOKING.back}
                   </button>

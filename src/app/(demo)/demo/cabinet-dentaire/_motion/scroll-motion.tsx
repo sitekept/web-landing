@@ -19,10 +19,21 @@ const sections = () =>
   Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
 
 /** Repère de lecture : une section, et la part déjà défilée. */
-function placeOf(y: number, bounds: Bounds[]) {
+interface Place {
+  index: number;
+  part: number;
+  /** Tout en bas de la page : y rester, quelles que soient les hauteurs. */
+  atEnd: boolean;
+}
+
+function placeOf(y: number, view: number, bounds: Bounds[]): Place | null {
+  const last = bounds.at(-1);
+  const atEnd = !!last && y + view >= last.top + last.height - 4;
   for (let index = bounds.length - 1; index >= 0; index -= 1) {
     const { top, height } = bounds[index];
-    if (y >= top) return { index, part: Math.min((y - top) / height, 1) };
+    if (y >= top) {
+      return { index, part: Math.min((y - top) / height, 1), atEnd };
+    }
   }
   return null;
 }
@@ -39,8 +50,12 @@ const readBounds = (): Bounds[] =>
   }));
 
 /** Remet le lecteur au même endroit quand les hauteurs ont changé. */
-function returnTo(place: ReturnType<typeof placeOf>) {
+function returnTo(place: Place | null) {
   if (!place) return;
+  if (place.atEnd) {
+    window.scrollTo(0, root().scrollHeight);
+    return;
+  }
   const target = readBounds()[place.index];
   window.scrollTo(0, target.top + place.part * target.height);
 }
@@ -56,12 +71,13 @@ async function startMotion() {
 
   let running: { scene: Scene; timeline: gsap.core.Timeline }[] = [];
 
-  // Dernier repère stable : largeur d'écran, position, sections. Il ne bouge plus
+  // Dernier repère stable : taille d'écran, position, sections. Il ne bouge plus
   // dès que la largeur change, quel que soit l'ordre des événements d'une rotation.
   let width = window.innerWidth;
+  let view = window.innerHeight;
   let y = window.scrollY;
   let bounds = readBounds();
-  let place: ReturnType<typeof placeOf> = null;
+  let place: Place | null = null;
   const isStable = () => !place && window.innerWidth === width;
 
   /** Rend un élément à sa feuille de style : une scène en flux normal n'en garde rien. */
@@ -128,11 +144,11 @@ async function startMotion() {
   };
   // Après un recalcul, chaque scène est mise d'emblée à sa place, sans rattrapage.
   const settleScenes = () => {
-    running.forEach(({ timeline }) => {
+    running.forEach(({ scene, timeline }) => {
       const trigger = timeline.scrollTrigger;
       if (!trigger) return;
       trigger.getTween()?.progress(1);
-      timeline.progress(1, true).progress(0, true);
+      timeline.progress(scene.primed ?? 1, true).progress(0, true);
       timeline.progress(trigger.progress, true);
     });
   };
@@ -151,9 +167,12 @@ async function startMotion() {
     if (isStable()) y = window.scrollY;
   };
   const onResize = () => {
-    if (window.innerWidth === width && !place) return;
+    if (isStable()) {
+      view = window.innerHeight;
+      return;
+    }
     width = window.innerWidth;
-    place ??= placeOf(y, bounds);
+    place ??= placeOf(y, view, bounds);
     returnTo(place);
     window.clearTimeout(settle);
     settle = window.setTimeout(() => {
@@ -170,6 +189,7 @@ async function startMotion() {
         restore();
         place = null;
         y = window.scrollY;
+        view = window.innerHeight;
         bounds = readBounds();
       });
     }, 300);
@@ -205,6 +225,35 @@ async function startMotion() {
   );
   sections().forEach((section) => near.observe(section));
 
+  // Les photos sont demandées trois écrans à l'avance, en priorité normale.
+  const ahead = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        ahead.unobserve(target);
+        target.querySelectorAll("img").forEach((image) => {
+          image.loading = "eager";
+        });
+      });
+    },
+    { rootMargin: "300% 0px" }
+  );
+  sections().forEach((section) => ahead.observe(section));
+
+  // Réseau lent : une photo pas encore là se fond dans son cadre à l'arrivée,
+  // le rideau ne s'ouvre pas sur un aplat.
+  const curtains = document.querySelectorAll<HTMLElement>("[data-curtain]");
+  curtains.forEach((curtain) => {
+    const image = curtain.querySelector("img");
+    if (!image || image.complete) return;
+    const show = () => curtain.removeAttribute("data-waiting");
+    curtain.setAttribute("data-waiting", "");
+    image.addEventListener("error", show, { once: true });
+    image.addEventListener("load", () => image.decode().then(show, show), {
+      once: true,
+    });
+  });
+
   // Au clavier, le bouton de fin peut être atteint avant d'être apparu.
   const action = document.querySelector<HTMLElement>("[data-final-action]");
   const onFocus = () => {
@@ -220,6 +269,8 @@ async function startMotion() {
     window.removeEventListener("resize", onResize);
     action?.removeEventListener("focusin", onFocus);
     near.disconnect();
+    ahead.disconnect();
+    curtains.forEach((curtain) => curtain.removeAttribute("data-waiting"));
     ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
     ScrollTrigger.removeEventListener("refresh", onRefresh);
     media.revert();
@@ -241,7 +292,7 @@ export function ScrollMotion() {
 
     const setMotion = (on: boolean) => {
       if (root().hasAttribute("data-motion") === on) return;
-      const place = placeOf(window.scrollY, readBounds());
+      const place = placeOf(window.scrollY, window.innerHeight, readBounds());
       if (on) root().setAttribute("data-motion", "on");
       else root().removeAttribute("data-motion");
       returnTo(place);

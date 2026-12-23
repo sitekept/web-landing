@@ -15,6 +15,11 @@ export interface Scene {
   scrub: number;
   /** Début et fin, en position de défilement. */
   range: () => [start: number, end: number];
+  /**
+   * Avancement qui suffit à préparer toutes ses animations (1 par défaut),
+   * quand aller jusqu'au bout aurait un effet visible.
+   */
+  primed?: number;
   build: (timeline: Timeline, length: number) => void;
 }
 
@@ -68,6 +73,9 @@ export function heroScene(root: HTMLElement): Scene {
   return {
     root,
     scrub: 0.45,
+    // Au chargement, le titre est en train de monter : passer par
+    // `visibility: hidden`, même un instant, casse son animation dans WebKit.
+    primed: 0.07,
     range: () => [
       0,
       pageTop(root) + Math.max(root.offsetHeight - stage.offsetHeight, 1),
@@ -138,8 +146,8 @@ export function visitScene(root: HTMLElement, desktop: boolean): Scene {
   }));
   /** L'animation commence un peu avant que l'étage se fige. */
   const lead = desktop ? 0.4 : 0.22;
-  const fade = desktop ? 0.4 : 0.34;
-  const lighting = desktop ? 0.36 : 0.32;
+  const fade = desktop ? 0.3 : 0.26;
+  const lighting = desktop ? 0.2 : 0.18;
   const zoom = desktop ? 1.06 : 1.04;
   const shift = desktop ? 20 : 12;
 
@@ -211,7 +219,7 @@ export function visitScene(root: HTMLElement, desktop: boolean): Scene {
           words,
           { opacity: 0.18 },
           { opacity: 1, duration: each, stagger: { amount: lit - each } },
-          index === 0 ? 0.04 * unit : change + half * 0.4
+          index === 0 ? 0.04 * unit : change + half * 0.2
         );
       });
     },
@@ -341,13 +349,23 @@ export function teamScene(root: HTMLElement, desktop: boolean): Scene {
   };
 }
 
-/** Le crème passe au vert, puis la phrase, puis le bouton. */
+/**
+ * Part du fondu où le vert foncé et le crème ont le même contraste avec le fond
+ * (3,3:1). La phrase y change de couleur d'un coup : un échange progressif la
+ * ferait passer par la teinte du fond, donc disparaître un instant.
+ */
+const EVEN_CONTRAST = 0.575;
+
+/**
+ * L'étage se fige avec sa phrase, le fond passe du crème au vert, puis vient le
+ * bouton. Rien d'autre ne bouge. Unité : un écran.
+ */
 export function finalScene(root: HTMLElement): Scene {
   const stage = one(root, "[data-stage]");
   const veil = one(root, "[data-final-veil]");
-  const title = one(root, "[data-final-title]");
+  const dark = one(root, "[data-final-dark]");
+  const light = one(root, "[data-final-light]");
   const action = one(root, "[data-final-action]");
-  const lead = 0.55;
 
   return {
     root,
@@ -357,39 +375,33 @@ export function finalScene(root: HTMLElement): Scene {
       const top = pageTop(root);
       const bottom = top + root.offsetHeight;
       return [
-        top - lead * unit,
+        top,
         // Barre du navigateur repliée, la page s'arrête un peu plus tôt.
         Math.max(Math.min(bottom - unit, bottom - largeViewport()), top + 1),
       ];
     },
-    build(timeline, length) {
+    build(timeline) {
       if (!isFixed(stage)) return;
-      const at = (fraction: number) => fraction * length;
+      const unit = stage.offsetHeight;
+      const from = 0.04 * unit;
+      const turn = 0.9 * unit;
+      // Inverse de `sine.inOut` : l'instant où le voile atteint cette opacité.
+      const swap = from + (turn * Math.acos(1 - 2 * EVEN_CONTRAST)) / Math.PI;
 
       timeline
         .fromTo(
           veil,
           { opacity: 0 },
-          { opacity: 1, duration: at(0.55), ease: "sine.inOut" },
-          0
+          { opacity: 1, duration: turn, ease: "sine.inOut" },
+          from
         )
-        .fromTo(
-          title,
-          { opacity: 0, y: 36 },
-          { opacity: 1, y: 0, duration: at(0.24), ease: "sine.out" },
-          at(0.52)
-        )
+        .set(dark, { opacity: 0 }, swap)
+        .set(light, { opacity: 1 }, swap)
         .fromTo(
           action,
-          { opacity: 0, y: 24, pointerEvents: "none" },
-          {
-            opacity: 1,
-            y: 0,
-            pointerEvents: "auto",
-            duration: at(0.18),
-            ease: "sine.out",
-          },
-          at(0.7)
+          { opacity: 0, pointerEvents: "none" },
+          { opacity: 1, pointerEvents: "auto", duration: 0.24 * unit },
+          from + turn
         );
     },
   };

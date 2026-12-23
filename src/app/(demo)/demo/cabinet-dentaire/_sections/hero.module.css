@@ -1,4 +1,6 @@
 .section {
+  /* Fond propre à chaque section : celui de la page passe au vert à la fin. */
+  background-color: var(--creme);
   position: relative;
 }
 
@@ -150,6 +152,47 @@
 
   .photo {
     margin: 1rem 1rem 1rem 0;
+  }
+}
+
+/* Téléphone couché, fenêtre basse : tout le texte et le bouton à l'ouverture. */
+@media (min-width: 35rem) and (max-height: 29.99rem),
+  (min-width: 56.25rem) and (max-height: 35.99rem) {
+  .stage {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 0;
+    min-height: calc(100svh - var(--ligne-demo));
+    padding: 0;
+  }
+
+  .name {
+    top: 0.75rem;
+  }
+
+  .copy {
+    align-self: center;
+    padding-block: max(3.75rem, 19.5svh) 0.75rem;
+    padding-right: 1.5rem;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, min(4.2vw, 9.5svh), 3.5rem);
+  }
+
+  .lead {
+    margin-top: 0.625rem;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  .actions {
+    column-gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .photo {
+    margin: 4.75rem var(--marge-page) 1rem 0;
   }
 }
 

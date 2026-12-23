@@ -1,4 +1,6 @@
 .section {
+  /* Fond propre à chaque section : celui de la page passe au vert à la fin. */
+  background-color: var(--creme);
   display: grid;
   gap: 2.5rem;
   padding-top: var(--entre-sections);
@@ -136,6 +138,14 @@
 
 :global(html[data-motion="on"]) .place2 {
   clip-path: inset(0 0 0 100%);
+}
+
+.photo {
+  transition: opacity 400ms ease-out;
+}
+
+.photo[data-waiting] {
+  opacity: 0;
 }
 
 .section[data-live] .image {

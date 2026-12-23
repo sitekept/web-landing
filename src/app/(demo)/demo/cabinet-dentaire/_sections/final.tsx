@@ -16,7 +16,11 @@ export function Final() {
       <div className={`stage ${styles.stage}`} data-stage>
         <div className={`${styles.copy} page-width`} data-final-copy>
           <h2 id="titre-rendez-vous" className={styles.title} data-final-title>
-            {FINAL.title}
+            <span data-final-dark>{FINAL.title}</span>
+            {/* La même, en crème, exactement par-dessus. */}
+            <span className={styles.light} data-final-light aria-hidden="true">
+              {FINAL.title}
+            </span>
           </h2>
           <div className={styles.action} data-final-action>
             <BookingButton origin="fin" variant="creme" />

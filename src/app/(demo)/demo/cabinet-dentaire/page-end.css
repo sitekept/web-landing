@@ -1,0 +1,4 @@
+/* Bouton de fin à l'écran : sous la page, le document est vert comme elle. */
+html[data-page-end] {
+  background-color: var(--vert);
+}

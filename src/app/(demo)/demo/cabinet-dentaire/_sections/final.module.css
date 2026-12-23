@@ -33,18 +33,24 @@
   top: 52%;
   left: 0;
   width: 1px;
-  height: 12%;
+  height: 48%;
   pointer-events: none;
 }
 
+/* Sert à la scène ; ailleurs, la phrase est déjà en crème. */
+.light {
+  display: none;
+}
+
 /*
- * Scène : le vert monte par-dessus le crème pendant que l'étage est fixe. Son
- * bord haut est un dégradé : aucune ligne nette sous les infos pratiques.
+ * Scène : l'étage arrive en crème avec sa phrase, se fige, et le fond entier
+ * passe au vert. Deux phrases superposées échangent leur place en chemin.
  */
 @media (max-width: 56.24rem) and (min-height: 30rem),
   (min-width: 56.25rem) and (min-height: 36rem) {
   :global(html[data-motion="on"]) .section {
-    height: 220svh;
+    height: 250svh;
+    background-color: var(--creme);
   }
 
   :global(html[data-motion="on"]) .stage {
@@ -53,18 +59,29 @@
     height: 100svh;
   }
 
-  :global(html[data-motion="on"]) .veil {
-    background: linear-gradient(transparent, var(--vert) 50svh);
-    opacity: 0;
+  :global(html[data-motion="on"]) .title {
+    display: grid;
+    color: var(--vert);
   }
 
-  :global(html[data-motion="on"]) .title,
+  :global(html[data-motion="on"]) .title > * {
+    grid-area: 1 / 1;
+  }
+
+  :global(html[data-motion="on"]) .light {
+    display: block;
+    color: var(--creme);
+  }
+
+  :global(html[data-motion="on"]) .veil,
+  :global(html[data-motion="on"]) .light,
   :global(html[data-motion="on"]) .action {
     opacity: 0;
   }
 
+  /* Atteint quand le fond est presque vert, barre du navigateur repliée. */
   :global(html[data-motion="on"]) .mark {
-    top: 160svh;
+    top: calc(89svh + 100lvh);
     height: auto;
     bottom: 0;
   }

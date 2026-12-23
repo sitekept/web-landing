@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { BookingButton } from "../_components/booking-button";
+import { DiscoverLink } from "../_components/discover-link";
 import { Mark } from "../_components/mark";
 import { PhotoImage } from "../_components/photo-image";
 import { CABINET, HERO } from "../content";
@@ -33,9 +34,9 @@ export function Hero() {
           <p className={styles.lead}>{HERO.lead}</p>
           <div className={styles.actions}>
             <BookingButton origin="heros" />
-            <a href="#premiere-visite" className={styles.discover}>
+            <DiscoverLink href="#premiere-visite" className={styles.discover}>
               {HERO.discover}
-            </a>
+            </DiscoverLink>
           </div>
         </div>
         <div className={styles.photo} data-hero-photo>
