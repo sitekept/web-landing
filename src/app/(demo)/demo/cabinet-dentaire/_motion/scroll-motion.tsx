@@ -225,7 +225,8 @@ async function startMotion() {
   );
   sections().forEach((section) => near.observe(section));
 
-  // Les photos sont demandées trois écrans à l'avance, en priorité normale.
+  // Une fois la page chargée, les photos sont demandées trois écrans à l'avance,
+  // en priorité normale : elles ne disputent pas le réseau à celle du héros.
   const ahead = new IntersectionObserver(
     (entries) => {
       entries.forEach(({ target, isIntersecting }) => {
@@ -238,7 +239,9 @@ async function startMotion() {
     },
     { rootMargin: "300% 0px" }
   );
-  sections().forEach((section) => ahead.observe(section));
+  void loaded.then(() => {
+    if (!stopped) sections().forEach((section) => ahead.observe(section));
+  });
 
   // Réseau lent : une photo pas encore là se fond dans son cadre à l'arrivée,
   // le rideau ne s'ouvre pas sur un aplat.

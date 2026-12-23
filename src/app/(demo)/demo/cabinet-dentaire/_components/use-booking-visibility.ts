@@ -14,12 +14,13 @@ export function useBookingVisibility() {
     const end = document.querySelector("[data-final-mark]");
     if (!hero || !end) return;
 
-    // Le héros est passé quand il n'en reste qu'une bande en haut : en remontant,
-    // les boutons fixes sont partis avant que le titre suivant ne les croise.
+    // Le héros est passé un tiers d'écran après sa sortie : en remontant, le
+    // bouton du bas est parti avant que l'étage suivant ne se décroche et que
+    // son texte ne descende sur lui.
     const heroObserver = new IntersectionObserver(
       ([entry]) =>
         setState((state) => ({ ...state, pastHero: !entry.isIntersecting })),
-      { rootMargin: "0px 0px -88% 0px" }
+      { rootMargin: "35% 0px -100% 0px" }
     );
     const endObserver = new IntersectionObserver(([entry]) => {
       setState((state) => ({ ...state, atEnd: entry.isIntersecting }));

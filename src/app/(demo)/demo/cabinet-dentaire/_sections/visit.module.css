@@ -114,6 +114,11 @@
   }
 }
 
+/* `loading="lazy"` : une image sans boîte n'est pas téléchargée. */
+:global(html[data-hero-pending]) .photo img {
+  display: none;
+}
+
 /*
  * Scène : étage fixe, photos superposées, textes au même endroit. `contents`
  * place photos et textes de la liste directement dans la grille de l'étage.
