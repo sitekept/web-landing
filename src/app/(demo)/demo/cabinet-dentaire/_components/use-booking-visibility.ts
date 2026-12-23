@@ -20,7 +20,7 @@ export function useBookingVisibility() {
     const heroObserver = new IntersectionObserver(
       ([entry]) =>
         setState((state) => ({ ...state, pastHero: !entry.isIntersecting })),
-      { rootMargin: "35% 0px -100% 0px" }
+      { rootMargin: "35% 0px 0px 0px" }
     );
     const endObserver = new IntersectionObserver(([entry]) => {
       setState((state) => ({ ...state, atEnd: entry.isIntersecting }));

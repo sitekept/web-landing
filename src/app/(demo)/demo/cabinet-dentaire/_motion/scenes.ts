@@ -65,7 +65,9 @@ const isFixed = (stage: HTMLElement) =>
  */
 export function heroScene(root: HTMLElement): Scene {
   const stage = one(root, "[data-stage]");
+  const name = one(root, "[data-bar-name]");
   const copy = one(root, "[data-hero-copy]");
+  const title = one(copy, "h1");
   const frame = one(root, "[data-hero-photo]");
   const layer = one(root, "[data-hero-layer]");
   const image = one(layer, "img");
@@ -92,6 +94,10 @@ export function heroScene(root: HTMLElement): Scene {
         width / layer.offsetWidth,
         height / layer.offsetHeight
       );
+      // Le texte monte sans jamais atteindre le nom du cabinet.
+      const gap =
+        copy.offsetTop + title.offsetTop - name.offsetTop - name.offsetHeight;
+      const lift = Math.min(0.07 * height, Math.max(gap - 4, 0));
       // Le texte s'efface d'abord, la photo ne passe pas dessous encore lisible.
       const from = length * 0.06;
       const open = { duration: length * 0.76, ease: "power1.inOut" };
@@ -127,7 +133,7 @@ export function heroScene(root: HTMLElement): Scene {
         .fromTo(
           copy,
           { autoAlpha: 1, y: 0 },
-          { autoAlpha: 0, y: -0.07 * height, duration: length * 0.25 },
+          { autoAlpha: 0, y: -lift, duration: length * 0.25 },
           0
         );
     },
