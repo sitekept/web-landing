@@ -25,6 +25,16 @@ export const PHOTOS = {
     author: "Ruben Ramirez",
     source: "https://unsplash.com/photos/XiDbCLyJKd4",
   },
+  /** La même, voilages prolongés vers le haut : un écran de mobile est vertical. */
+  heroTall: {
+    src: "/demo/cabinet-dentaire/hero-haute.jpg",
+    width: 2400,
+    height: 2400,
+    alt: "Salon d’accueil avec fauteuil en bois, plante verte et voilages clairs",
+    position: "28% 80%",
+    author: "Ruben Ramirez",
+    source: "https://unsplash.com/photos/XiDbCLyJKd4",
+  },
   step1: {
     src: "/demo/cabinet-dentaire/etape-1.jpg",
     width: 1600,

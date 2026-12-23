@@ -86,9 +86,9 @@ export function heroScene(root: HTMLElement, desktop: boolean): Scene {
       if (!isFixed(stage)) return;
       const width = stage.offsetWidth;
       const height = Math.max(stage.offsetHeight, largeViewport());
-      const focus = parseFloat(
-        getComputedStyle(layer).getPropertyValue("--foyer")
-      );
+      const style = getComputedStyle(layer);
+      const focusX = parseFloat(style.getPropertyValue("--foyer-x"));
+      const focusY = parseFloat(style.getPropertyValue("--foyer-y"));
       const left = frame.offsetLeft;
       const top = frame.offsetTop;
       const right = width - left - frame.offsetWidth;
@@ -101,13 +101,11 @@ export function heroScene(root: HTMLElement, desktop: boolean): Scene {
       const gap =
         copy.offsetTop + title.offsetTop - name.offsetTop - name.offsetHeight;
       const lift = Math.min(0.07 * height, Math.max(gap - 4, 0));
-      // Ordinateur : le texte s'efface d'abord, la photo ne passe pas dessous
-      // encore lisible. Mobile : elle le recouvre en montant, sans laisser de vide.
-      const from = length * (desktop ? 0.06 : 0.02);
-      const open = {
-        duration: length * 0.76,
-        ease: desktop ? "power1.inOut" : "none",
-      };
+      // Le texte s'efface d'abord, la photo ne passe pas dessous encore lisible.
+      // Mobile : elle le recouvre en montant, il peut rester un peu plus.
+      const fade = length * (desktop ? 0.25 : 0.38);
+      const from = length * 0.06;
+      const open = { duration: length * 0.76, ease: "power1.inOut" };
 
       timeline
         .fromTo(
@@ -124,11 +122,11 @@ export function heroScene(root: HTMLElement, desktop: boolean): Scene {
           { x: 0, y: 0, scale: 1 },
           {
             x:
-              (width - layer.offsetWidth * scale) * focus -
+              (width - layer.offsetWidth * scale) * focusX -
               left -
               layer.offsetLeft,
             y:
-              (height - layer.offsetHeight * scale) * 0.5 -
+              (height - layer.offsetHeight * scale) * focusY -
               top -
               layer.offsetTop,
             scale,
@@ -140,7 +138,7 @@ export function heroScene(root: HTMLElement, desktop: boolean): Scene {
         .fromTo(
           copy,
           { autoAlpha: 1, y: 0 },
-          { autoAlpha: 0, y: -lift, duration: length * (desktop ? 0.25 : 0.5) },
+          { autoAlpha: 0, y: -lift, duration: fade },
           0
         );
     },

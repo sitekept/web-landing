@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { BookingButton } from "../_components/booking-button";
 import { DiscoverLink } from "../_components/discover-link";
 import { Mark } from "../_components/mark";
-import { PhotoImage } from "../_components/photo-image";
+import { FirstPhoto } from "../_components/photo-image";
 import { CABINET, HERO } from "../content";
 import { PHOTOS } from "../photos";
 import styles from "./hero.module.css";
@@ -42,10 +42,14 @@ export function Hero() {
         <div className={styles.photo} data-hero-photo>
           {/* Le cadre s'ouvrira à tout l'écran : taille de la photo à ce moment. */}
           <div className={styles.layer} data-hero-layer>
-            <PhotoImage
+            <FirstPhoto
               photo={PHOTOS.hero}
-              sizes="(max-width: 56.24rem) 150vh, 100vw"
-              priority
+              sizes="100vw"
+              other={{
+                photo: PHOTOS.heroTall,
+                sizes: "80vh",
+                media: "(max-width: 56.24rem)",
+              }}
             />
           </div>
         </div>

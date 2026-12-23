@@ -103,16 +103,20 @@
 }
 
 /*
- * La photo entière (3/2), à la taille qui couvre le cadre : même coupe que
+ * La photo entière, à la taille qui couvre le cadre : même coupe que
  * `object-fit: cover`, mais ce qui dépasse existe et peut se découvrir.
+ * `--forme` : largeur sur hauteur. `--foyer-x`, `--foyer-y` : part de ce qui
+ * dépasse laissée à gauche et en haut, cadre ouvert ou non.
  */
 .layer {
+  --forme: 1;
+  --foyer-x: 0.28;
+  --foyer-y: 0.8;
   position: absolute;
-  top: calc((100cqh - max(100cqh, 66.6667cqw)) * 0.5);
-  --foyer: 0.38;
-  left: calc((100cqw - max(100cqw, 150cqh)) * var(--foyer));
-  width: max(100cqw, 150cqh);
-  aspect-ratio: 3 / 2;
+  top: calc((100cqh - max(100cqh, 100cqw / var(--forme))) * var(--foyer-y));
+  left: calc((100cqw - max(100cqw, 100cqh * var(--forme))) * var(--foyer-x));
+  width: max(100cqw, 100cqh * var(--forme));
+  aspect-ratio: var(--forme);
 }
 
 @media (min-width: 56.25rem) {
@@ -153,6 +157,12 @@
 
   .photo {
     margin: 1rem 1rem 1rem 0;
+  }
+
+  .layer {
+    --forme: 1.5;
+    --foyer-x: 0.38;
+    --foyer-y: 0.5;
   }
 }
 
@@ -235,14 +245,20 @@
   }
 
   /*
-   * La photo a d'emblée, à 12 % près, sa taille plein écran : le cadre en montre
-   * une bande, puis s'ouvre. Elle se découvre, elle n'est pas agrandie.
+   * Même effet que sur ordinateur : la photo a d'emblée, à 12 % près, sa taille
+   * et sa place plein écran, et le cadre s'ouvre autour d'elle. `--centre` :
+   * milieu du cadre dans l'étage, seul point qui ne bouge pas.
    */
   :global(html[data-motion="on"]) .layer {
-    --foyer: 0.44;
-    top: calc(50cqh - 100lvh * 0.88 * 0.48);
-    left: calc(50cqw - 0.88 * ((150lvh - 100vw) * var(--foyer) + 50vw));
-    width: calc(150lvh * 0.88);
+    --pleine: max(100vw, 100lvh);
+    --centre: calc(100svh - 1.5rem - var(--ligne-demo) - 50cqh);
+    top: calc(
+      50cqh - 0.88 * (var(--centre) - (100lvh - var(--pleine)) * var(--foyer-y))
+    );
+    left: calc(
+      50cqw - 0.88 * ((var(--pleine) - 100vw) * var(--foyer-x) + 50vw)
+    );
+    width: calc(0.88 * var(--pleine));
   }
 }
 
